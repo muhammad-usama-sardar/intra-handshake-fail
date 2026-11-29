@@ -1,6 +1,6 @@
 {
   "magic": "E!vIA5L86J2I",
-  "timestamp": "2026-11-24T07:36:02.237497+00:00",
+  "timestamp": "2026-11-29T04:37:35.695777+00:00",
   "repo": "muhammad-usama-sardar/intra-handshake-fail",
   "labels": [
     {
@@ -2444,6 +2444,300 @@
       },
       "comments": [],
       "reviews": []
+    },
+    {
+      "number": 43,
+      "id": "PR_kwDOTPsy-c8AAAABSC2K0A",
+      "title": "Add AI agent identity to Section 14.4",
+      "url": "https://github.com/muhammad-usama-sardar/intra-handshake-fail/pull/43",
+      "state": "OPEN",
+      "author": "maxchop",
+      "authorAssociation": "COLLABORATOR",
+      "assignees": [],
+      "labels": [],
+      "body": "@muhammad-usama-sardar here's a subsection for the end of 14.4 on who the agent acts for and what it's allowed to do. Attestation Evidence covers neither and 14.4 leaves both open. Machine identity, the other half of your gap 1, stays with your attestation work. Eva's three paragraphs are untouched.\n\nI've used draft-morrison-acts-for-04 as the one worked example and kept to what that draft already says (Sections 6.2 to 6.4). The last paragraph says the profile is single-hop, doesn't cover A2A chains and makes no use of platform attestation.\n\nCheers",
+      "createdAt": "2026-11-26T07:34:48Z",
+      "updatedAt": "2026-11-29T02:16:44Z",
+      "baseRepository": "muhammad-usama-sardar/intra-handshake-fail",
+      "baseRefName": "main",
+      "baseRefOid": "9a3e767f2dfb1a555e87cea6a553cfb2d313a2d1",
+      "headRepository": "maxchop/intra-handshake-fail",
+      "headRefName": "patch-1",
+      "headRefOid": "851fd932ad980c5fa51253fbd25518d69f388779",
+      "closedAt": null,
+      "mergedAt": null,
+      "mergedBy": null,
+      "mergeCommit": null,
+      "comments": [
+        {
+          "author": "maxchop",
+          "authorAssociation": "COLLABORATOR",
+          "body": "@muhammad-usama-sardar #43 has been cut down to one paragraph. It keeps the early attestation point and the pointer to the acts-for draft. Let me know if it needs trimming any further. \r\n\r\nCheers",
+          "createdAt": "2026-11-29T02:16:44Z",
+          "updatedAt": "2026-11-29T02:16:44Z"
+        }
+      ],
+      "reviews": []
+    },
+    {
+      "number": 44,
+      "id": "PR_kwDOTPsy-c8AAAABSC7mzw",
+      "title": "Fix CVE table rows, scores and broken links",
+      "url": "https://github.com/muhammad-usama-sardar/intra-handshake-fail/pull/44",
+      "state": "MERGED",
+      "author": "maxchop",
+      "authorAssociation": "COLLABORATOR",
+      "assignees": [],
+      "labels": [],
+      "body": "- Add CVE-2026-108361 and CVE-2026-108362, with EUVD-2026-97782\n  and EUVD-2026-97781, to the published GHSAs/CVEs table.\n- Timeline: the five Privasys GHSAs of 3 September are CVSS 9.1\n  (Critical) on their advisory pages, as Section 2 already says.\n- EUVD-2026-87853 is CVSS 8.6 on the ENISA record, as Section 2\n  already says; fix the timeline and ENISA table.\n- Drop the duplicate EUVD-2026-87851 reference definition.\n- Fix the Veraison GHSA-q46g-34w4-vhmp label, the GHSA-f96w-jjf8-xpw3\n  timeline link, the CVE-2025-61972 link and the IETF 127 Hackathon\n  label.\n- Fix \"DSMC\" (dmsc list) and \"complemetary\".\n- Add the BCP 14 boilerplate for the capitalised MUSTs in 14.3 and\n  18.2.2.\n\n@muhammad-usama-sardar a separate PR for the CVE counts and broken links. It's independent of the gap 1 PR.\n\nCheers",
+      "createdAt": "2026-11-26T07:42:30Z",
+      "updatedAt": "2026-11-26T11:48:49Z",
+      "baseRepository": "muhammad-usama-sardar/intra-handshake-fail",
+      "baseRefName": "main",
+      "baseRefOid": "9a3e767f2dfb1a555e87cea6a553cfb2d313a2d1",
+      "headRepository": "maxchop/intra-handshake-fail",
+      "headRefName": "patch-2",
+      "headRefOid": "528170d3a319d634ae60c4813d82b340f1ccc310",
+      "closedAt": "2026-11-26T09:40:03Z",
+      "mergedAt": "2026-11-26T09:40:03Z",
+      "mergedBy": "muhammad-usama-sardar",
+      "mergeCommit": {
+        "oid": "841c8bf616dc964d99ca1bb60b71c15fac4dbc9b"
+      },
+      "comments": [],
+      "reviews": [
+        {
+          "id": "PRR_kwDOTPsy-c8AAAABaebqhA",
+          "commit": {
+            "abbreviatedOid": "528170d"
+          },
+          "author": "muhammad-usama-sardar",
+          "authorAssociation": "OWNER",
+          "state": "APPROVED",
+          "body": "Thanks a lot for the corrections. ",
+          "createdAt": "2026-11-26T09:39:33Z",
+          "updatedAt": "2026-11-26T09:39:33Z",
+          "comments": []
+        }
+      ]
+    },
+    {
+      "number": 45,
+      "id": "PR_kwDOTPsy-c8AAAABSHGeRg",
+      "title": "Add Blake",
+      "url": "https://github.com/muhammad-usama-sardar/intra-handshake-fail/pull/45",
+      "state": "MERGED",
+      "author": "muhammad-usama-sardar",
+      "authorAssociation": "OWNER",
+      "assignees": [],
+      "labels": [],
+      "body": "Contribution #43 and #44 ",
+      "createdAt": "2026-11-26T12:53:08Z",
+      "updatedAt": "2026-11-26T14:38:21Z",
+      "baseRepository": "muhammad-usama-sardar/intra-handshake-fail",
+      "baseRefName": "main",
+      "baseRefOid": "841c8bf616dc964d99ca1bb60b71c15fac4dbc9b",
+      "headRepository": "muhammad-usama-sardar/intra-handshake-fail",
+      "headRefName": "add-blake",
+      "headRefOid": "90347f676ee513f340ea7212591c18b6d1657749",
+      "closedAt": "2026-11-26T14:38:21Z",
+      "mergedAt": "2026-11-26T14:38:21Z",
+      "mergedBy": "muhammad-usama-sardar",
+      "mergeCommit": {
+        "oid": "9e5c5afae9591f649fb31d5e36495d379682c8d2"
+      },
+      "comments": [],
+      "reviews": [
+        {
+          "id": "PRR_kwDOTPsy-c8AAAABahrHGQ",
+          "commit": {
+            "abbreviatedOid": "90347f6"
+          },
+          "author": "ercihan",
+          "authorAssociation": "COLLABORATOR",
+          "state": "APPROVED",
+          "body": "",
+          "createdAt": "2026-11-26T13:39:36Z",
+          "updatedAt": "2026-11-26T13:39:36Z",
+          "comments": []
+        },
+        {
+          "id": "PRR_kwDOTPsy-c8AAAABah10OQ",
+          "commit": {
+            "abbreviatedOid": "90347f6"
+          },
+          "author": "maxchop",
+          "authorAssociation": "COLLABORATOR",
+          "state": "APPROVED",
+          "body": "@muhammad-usama-sardar Thankyou for adding me. Happy to merge.",
+          "createdAt": "2026-11-26T13:51:52Z",
+          "updatedAt": "2026-11-26T13:51:52Z",
+          "comments": []
+        },
+        {
+          "id": "PRR_kwDOTPsy-c8AAAABaiRGJg",
+          "commit": {
+            "abbreviatedOid": "90347f6"
+          },
+          "author": "B1ueD0g",
+          "authorAssociation": "COLLABORATOR",
+          "state": "APPROVED",
+          "body": "",
+          "createdAt": "2026-11-26T14:22:01Z",
+          "updatedAt": "2026-11-26T14:22:01Z",
+          "comments": []
+        }
+      ]
+    },
+    {
+      "number": 46,
+      "id": "PR_kwDOTPsy-c8AAAABSLAbfA",
+      "title": "Massimiliano feedback",
+      "url": "https://github.com/muhammad-usama-sardar/intra-handshake-fail/pull/46",
+      "state": "OPEN",
+      "author": "muhammad-usama-sardar",
+      "authorAssociation": "OWNER",
+      "assignees": [],
+      "labels": [],
+      "body": "Text proposed by Massimiliano\r\n(added one sentence before the last sentence in that paragraph).",
+      "createdAt": "2026-11-26T17:24:01Z",
+      "updatedAt": "2026-11-29T02:10:39Z",
+      "baseRepository": "muhammad-usama-sardar/intra-handshake-fail",
+      "baseRefName": "main",
+      "baseRefOid": "2b49eb862573e84d49c003c06135d5594fc2b8e7",
+      "headRepository": "muhammad-usama-sardar/intra-handshake-fail",
+      "headRefName": "massimiliano-feedback",
+      "headRefOid": "727c27a76fe3694f4848323e2e8bb203daa8d1d5",
+      "closedAt": null,
+      "mergedAt": null,
+      "mergedBy": null,
+      "mergeCommit": null,
+      "comments": [
+        {
+          "author": "ECMW",
+          "authorAssociation": "COLLABORATOR",
+          "body": "Thanks, Massimiliano and Usama. I support this addition. Could we also say how the party authorized to intervene can tell whether revocation has taken effect? A request can be acknowledged while enforcement is still pending.\n\nI suggest adding one sentence immediately after Massimiliano's:\n\n> For example, the party authorized to intervene could check a status record for the delegated authority showing which enforcement points have confirmed revocation, when each applied it, and where confirmation is still pending.\n\nThis would help that party decide whether further intervention is needed if the stated deadline passes.",
+          "createdAt": "2026-11-26T17:28:36Z",
+          "updatedAt": "2026-11-26T17:28:36Z"
+        },
+        {
+          "author": "muhammad-usama-sardar",
+          "authorAssociation": "OWNER",
+          "body": "@ECMW thanks a lot for checking and proposing an example. \r\n\r\n@phiomegaruntime-rgb Please check if you are okay with the added example. ",
+          "createdAt": "2026-11-26T17:44:03Z",
+          "updatedAt": "2026-11-26T17:44:51Z"
+        },
+        {
+          "author": "phiomegaruntime-rgb",
+          "authorAssociation": "COLLABORATOR",
+          "body": "Thanks, Usama and @ECMW. Yes, the example works for me as written. The preceding sentence says where and by when revocation should take effect. The example gives the person responsible for intervention a way to see which enforcement points have applied it, when, and which confirmations are still missing. That is the distinction I wanted to capture. I support keeping both sentences.\r\n\r\nMassimiliano Brighindi (AI-assisted wording)",
+          "createdAt": "2026-11-26T17:53:08Z",
+          "updatedAt": "2026-11-26T17:53:08Z"
+        },
+        {
+          "author": "ECMW",
+          "authorAssociation": "COLLABORATOR",
+          "body": "Thank you, Muhammad, for including the example, and Massimiliano for reviewing it. I support keeping both sentences. I have one small suggestion for the end of the example. After \u201cwhen each applied it\u201d, could we use the following wording?\n\n> where confirmation is still pending, and whether previously accepted or further delegated operations may still proceed.\n\nThis would help the person authorized to intervene answer a practical question even after an enforcement point has confirmed revocation: which operations, if any, can still go ahead?",
+          "createdAt": "2026-11-26T19:04:06Z",
+          "updatedAt": "2026-11-26T19:04:06Z"
+        },
+        {
+          "author": "phiomegaruntime-rgb",
+          "authorAssociation": "COLLABORATOR",
+          "body": "Thanks, Eva. I support your proposed wording. If a service has applied the revocation but a job it already handed to another service may still run, the person intervening needs to see both facts. Your addition makes that clear and fits the preceding sentence about work already accepted.\r\n\r\nMassimiliano Brighindi (AI-assisted wording)",
+          "createdAt": "2026-11-26T19:11:46Z",
+          "updatedAt": "2026-11-26T19:11:46Z"
+        },
+        {
+          "author": "ECMW",
+          "authorAssociation": "COLLABORATOR",
+          "body": "@muhammad-usama-sardar @phiomegaruntime-rgb\n\nI read Hazy Research\u2019s *Plato\u2019s Key*, which shows how one language model can use an adapted internal representation from another to recall a fact. It prompted a question about our revocation example.\n\nSuppose a service stops a delegated task when its authority is revoked, but still holds a representation it received for that task. Who can authorize its reuse for a different task, and how could the person intervening check whether that authorization exists?\n\nhttps://hazyresearch.stanford.edu/blog/2026-11-25-platos-key",
+          "createdAt": "2026-11-27T10:38:05Z",
+          "updatedAt": "2026-11-27T10:38:05Z"
+        },
+        {
+          "author": "phiomegaruntime-rgb",
+          "authorAssociation": "COLLABORATOR",
+          "body": "Thanks, Eva. For the status record, I would separate two questions.\r\nHas task A stopped? What authorizes this service to use the retained\r\nrepresentation for task B? The second decision belongs to whoever the\r\napplicable policy empowers to grant that use. A valid grant might\r\nalready cover B. If it does not, the service needs separate\r\nauthorization before using the representation for B. Possession alone\r\ngives the person intervening no basis for answering yes.\r\n\r\nI would let that person check a reference to the decision, who issued\r\nit, which service, representation and purpose it covers, and whether\r\nit is still valid. If the record is inaccessible, the status can say\r\n\u201cauthorization unverified\u201d and hold the reuse. A missing confirmation\r\nis also no evidence that the representation was erased. For this PR,\r\nyour sentence about accepted or delegated work stands on its own.\r\nReuse for a new purpose could be a separate example.\r\n\r\nMassimiliano Brighindi (AI-assisted wording)\r\n\r\nOn Fri, 27 Nov 2026 02:38:30 -0800, ECMW ***@***.***> wrote:\r\n> ECMW left a comment (muhammad-usama-sardar/intra-handshake-fail#46)\r\n>\r\n> @muhammad-usama-sardar @phiomegaruntime-rgb\r\n>\r\n> I read Hazy Research\u2019s *Plato\u2019s Key*, which shows how one language model can use an adapted internal representation from another to recall a fact. It prompted a question about our revocation example.\r\n>\r\n> Suppose a service stops a delegated task when its authority is revoked, but still holds a representation it received for that task. Who can authorize its reuse for a different task, and how could the person intervening check whether that authorization exists?\r\n>\r\n> https://hazyresearch.stanford.edu/blog/2026-11-25-platos-key\r\n>\r\n> --\r\n> Reply to this email directly or view it on GitHub:\r\n> https://github.com/muhammad-usama-sardar/intra-handshake-fail/pull/46#issuecomment-7216121280\r\n> You are receiving this because you were mentioned.\r\n>\r\n> Message ID: ***@***.***>\r\n",
+          "createdAt": "2026-11-27T11:25:25Z",
+          "updatedAt": "2026-11-27T11:25:25Z"
+        },
+        {
+          "author": "ECMW",
+          "authorAssociation": "COLLABORATOR",
+          "body": "Thanks, Massimiliano. The point about an existing grant is helpful. Even after task A has stopped, the person intervening still needs to be able to verify whether that grant covers reuse for task B. I agree that this would make a good separate example.",
+          "createdAt": "2026-11-27T11:37:33Z",
+          "updatedAt": "2026-11-27T11:37:33Z"
+        }
+      ],
+      "reviews": [
+        {
+          "id": "PRR_kwDOTPsy-c8AAAABak8UUQ",
+          "commit": {
+            "abbreviatedOid": "b9f0929"
+          },
+          "author": "github-actions",
+          "authorAssociation": "CONTRIBUTOR",
+          "state": "COMMENTED",
+          "body": "",
+          "createdAt": "2026-11-26T17:41:43Z",
+          "updatedAt": "2026-11-26T17:41:43Z",
+          "comments": [
+            {
+              "originalPosition": 6,
+              "body": "````suggestion\nIn Agent2Agent interactions, this distinction also matters over time and across delegation chains.\nAttestation evidence obtained at one point does not, by itself, establish that an agent's subsequent actions remain within the authority granted for a particular task, that changes in permissions or delegation have been accounted for, or that intervention remains feasible as agents interact.\n````",
+              "createdAt": "2026-11-26T17:41:43Z",
+              "updatedAt": "2026-11-26T17:41:43Z"
+            }
+          ]
+        },
+        {
+          "id": "PRR_kwDOTPsy-c8AAAABarHf5Q",
+          "commit": {
+            "abbreviatedOid": "5ffccaf"
+          },
+          "author": "phiomegaruntime-rgb",
+          "authorAssociation": "COLLABORATOR",
+          "state": "APPROVED",
+          "body": "I approve the two additions to the Agent2Agent paragraph in commit 5ffccaf. The first sentence asks deployments to say whether accepted work may finish after revocation. The example makes clear which enforcement points have applied it, when each applied it, and where confirmation is pending. I also support Eva\u2019s proposed wording about work already delegated to another service. That last detail is still a suggestion at this commit. My review covers the documentation change.\n\nMassimiliano Brighindi (AI-assisted review)",
+          "createdAt": "2026-11-27T07:51:04Z",
+          "updatedAt": "2026-11-27T07:51:04Z",
+          "comments": []
+        },
+        {
+          "id": "PRR_kwDOTPsy-c8AAAABas1LeQ",
+          "commit": {
+            "abbreviatedOid": "5ffccaf"
+          },
+          "author": "ECMW",
+          "authorAssociation": "COLLABORATOR",
+          "state": "COMMENTED",
+          "body": "",
+          "createdAt": "2026-11-27T10:34:10Z",
+          "updatedAt": "2026-11-27T10:34:10Z",
+          "comments": [
+            {
+              "originalPosition": 9,
+              "body": "Thanks, Massimiliano. That\u2019s exactly the case I had in mind. Usama, I suggest adding one sentence to make that visible in the status record.\n\n```suggestion\nFor example, the party authorized to intervene could check a status record for the delegated authority showing which enforcement points have confirmed revocation, when each applied it, and where confirmation is still pending.\nThe record could also indicate whether work already accepted or passed on to another service can still proceed, and flag any cases where this is unknown.\n```",
+              "createdAt": "2026-11-27T10:34:10Z",
+              "updatedAt": "2026-11-27T10:34:10Z"
+            }
+          ]
+        },
+        {
+          "id": "PRR_kwDOTPsy-c8AAAABa6ZBcg",
+          "commit": {
+            "abbreviatedOid": "727c27a"
+          },
+          "author": "maxchop",
+          "authorAssociation": "COLLABORATOR",
+          "state": "APPROVED",
+          "body": "",
+          "createdAt": "2026-11-29T02:10:39Z",
+          "updatedAt": "2026-11-29T02:10:39Z",
+          "comments": []
+        }
+      ]
     }
   ]
 }
