@@ -1,6 +1,6 @@
 {
   "magic": "E!vIA5L86J2I",
-  "timestamp": "2026-11-29T04:37:35.695777+00:00",
+  "timestamp": "2026-12-01T13:03:00.710056+00:00",
   "repo": "muhammad-usama-sardar/intra-handshake-fail",
   "labels": [
     {
@@ -2457,13 +2457,13 @@
       "labels": [],
       "body": "@muhammad-usama-sardar here's a subsection for the end of 14.4 on who the agent acts for and what it's allowed to do. Attestation Evidence covers neither and 14.4 leaves both open. Machine identity, the other half of your gap 1, stays with your attestation work. Eva's three paragraphs are untouched.\n\nI've used draft-morrison-acts-for-04 as the one worked example and kept to what that draft already says (Sections 6.2 to 6.4). The last paragraph says the profile is single-hop, doesn't cover A2A chains and makes no use of platform attestation.\n\nCheers",
       "createdAt": "2026-11-26T07:34:48Z",
-      "updatedAt": "2026-11-29T02:16:44Z",
+      "updatedAt": "2026-11-30T15:13:28Z",
       "baseRepository": "muhammad-usama-sardar/intra-handshake-fail",
       "baseRefName": "main",
       "baseRefOid": "9a3e767f2dfb1a555e87cea6a553cfb2d313a2d1",
       "headRepository": "maxchop/intra-handshake-fail",
       "headRefName": "patch-1",
-      "headRefOid": "851fd932ad980c5fa51253fbd25518d69f388779",
+      "headRefOid": "eda92baeefa75f5c150e416c81c470d818e84f6b",
       "closedAt": null,
       "mergedAt": null,
       "mergedBy": null,
@@ -2475,9 +2475,57 @@
           "body": "@muhammad-usama-sardar #43 has been cut down to one paragraph. It keeps the early attestation point and the pointer to the acts-for draft. Let me know if it needs trimming any further. \r\n\r\nCheers",
           "createdAt": "2026-11-29T02:16:44Z",
           "updatedAt": "2026-11-29T02:16:44Z"
+        },
+        {
+          "author": "muhammad-usama-sardar",
+          "authorAssociation": "OWNER",
+          "body": "Many thanks. I have added the relevant people for review to move it forward.",
+          "createdAt": "2026-11-29T09:39:26Z",
+          "updatedAt": "2026-11-29T09:39:26Z"
+        },
+        {
+          "author": "maxchop",
+          "authorAssociation": "COLLABORATOR",
+          "body": "@ECMW The opening now asks who authorised the agent, whether that covers the action and whether it still holds when the action is performed. The withdrawal case is the example in the third sentence.\r\n\r\nCheers",
+          "createdAt": "2026-11-30T00:37:04Z",
+          "updatedAt": "2026-11-30T00:37:04Z"
+        },
+        {
+          "author": "maxchop",
+          "authorAssociation": "COLLABORATOR",
+          "body": "@phiomegaruntime-rgb\r\n\r\nGood catch, thanks Massimiliano. Both changes are updated per your revised wording.\r\n\r\nCheers",
+          "createdAt": "2026-11-30T15:13:28Z",
+          "updatedAt": "2026-11-30T15:13:28Z"
         }
       ],
-      "reviews": []
+      "reviews": [
+        {
+          "id": "PRR_kwDOTPsy-c8AAAABa7z9Xw",
+          "commit": {
+            "abbreviatedOid": "851fd93"
+          },
+          "author": "ECMW",
+          "authorAssociation": "COLLABORATOR",
+          "state": "COMMENTED",
+          "body": "Thanks, Blake. The withdrawal example makes the timing clear. Could you bring that point into the opening as well? \nEven when a relying party can identify the agent, it still needs to establish who authorised it to act and whether that authority covers the specific action, at the time it is performed.",
+          "createdAt": "2026-11-29T10:41:20Z",
+          "updatedAt": "2026-11-29T10:41:20Z",
+          "comments": []
+        },
+        {
+          "id": "PRR_kwDOTPsy-c8AAAABbBkAMQ",
+          "commit": {
+            "abbreviatedOid": "677183f"
+          },
+          "author": "phiomegaruntime-rgb",
+          "authorAssociation": "COLLABORATOR",
+          "state": "COMMENTED",
+          "body": "Thanks, Blake. The revised opening makes the timing clear. I would make two small wording changes to keep the claims aligned with the cited sources.\n\n- In the RFC 9334 sentence, consider \u201cdo not by themselves establish the principal\u2019s delegation for this action.\u201d Under RFC 9334 \u00a73, a relying party can use Attestation Results as an input to its own authorization decision.\n- In the Acts-For example, consider \u201cOnce the issuer records withdrawal, it stops issuing passes for that grant. A pass already issued can remain valid until its expiry, at most 300 seconds after withdrawal was recorded.\u201d That distinguishes the status of the grant from what the site can infer from a still-valid pass (\u00a7\u00a76.3\u20136.4).\n\nI reviewed the wording and cited sections at 677183f. This is a document review only.\n\nMassimiliano Brighindi (AI-assisted review)",
+          "createdAt": "2026-11-30T07:55:46Z",
+          "updatedAt": "2026-11-30T07:55:46Z",
+          "comments": []
+        }
+      ]
     },
     {
       "number": 44,
@@ -2601,7 +2649,7 @@
       "labels": [],
       "body": "Text proposed by Massimiliano\r\n(added one sentence before the last sentence in that paragraph).",
       "createdAt": "2026-11-26T17:24:01Z",
-      "updatedAt": "2026-11-29T02:10:39Z",
+      "updatedAt": "2026-11-30T19:40:21Z",
       "baseRepository": "muhammad-usama-sardar/intra-handshake-fail",
       "baseRefName": "main",
       "baseRefOid": "2b49eb862573e84d49c003c06135d5594fc2b8e7",
@@ -2668,6 +2716,13 @@
           "body": "Thanks, Massimiliano. The point about an existing grant is helpful. Even after task A has stopped, the person intervening still needs to be able to verify whether that grant covers reuse for task B. I agree that this would make a good separate example.",
           "createdAt": "2026-11-27T11:37:33Z",
           "updatedAt": "2026-11-27T11:37:33Z"
+        },
+        {
+          "author": "muhammad-usama-sardar",
+          "authorAssociation": "OWNER",
+          "body": "Eva, if the current text is good, please approve the PR. I'll wait for your approval to merge. ",
+          "createdAt": "2026-11-30T18:23:14Z",
+          "updatedAt": "2026-11-30T18:23:14Z"
         }
       ],
       "reviews": [
@@ -2735,6 +2790,19 @@
           "body": "",
           "createdAt": "2026-11-29T02:10:39Z",
           "updatedAt": "2026-11-29T02:10:39Z",
+          "comments": []
+        },
+        {
+          "id": "PRR_kwDOTPsy-c8AAAABbLxhLw",
+          "commit": {
+            "abbreviatedOid": "727c27a"
+          },
+          "author": "ECMW",
+          "authorAssociation": "COLLABORATOR",
+          "state": "APPROVED",
+          "body": "",
+          "createdAt": "2026-11-30T19:40:21Z",
+          "updatedAt": "2026-11-30T19:40:21Z",
           "comments": []
         }
       ]
