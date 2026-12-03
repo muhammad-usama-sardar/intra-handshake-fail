@@ -1,6 +1,6 @@
 {
   "magic": "E!vIA5L86J2I",
-  "timestamp": "2026-12-01T13:03:00.710056+00:00",
+  "timestamp": "2026-12-03T22:50:11.419538+00:00",
   "repo": "muhammad-usama-sardar/intra-handshake-fail",
   "labels": [
     {
@@ -2642,24 +2642,26 @@
       "id": "PR_kwDOTPsy-c8AAAABSLAbfA",
       "title": "Massimiliano feedback",
       "url": "https://github.com/muhammad-usama-sardar/intra-handshake-fail/pull/46",
-      "state": "OPEN",
+      "state": "MERGED",
       "author": "muhammad-usama-sardar",
       "authorAssociation": "OWNER",
       "assignees": [],
       "labels": [],
       "body": "Text proposed by Massimiliano\r\n(added one sentence before the last sentence in that paragraph).",
       "createdAt": "2026-11-26T17:24:01Z",
-      "updatedAt": "2026-11-30T19:40:21Z",
+      "updatedAt": "2026-12-03T02:52:04Z",
       "baseRepository": "muhammad-usama-sardar/intra-handshake-fail",
       "baseRefName": "main",
       "baseRefOid": "2b49eb862573e84d49c003c06135d5594fc2b8e7",
       "headRepository": "muhammad-usama-sardar/intra-handshake-fail",
       "headRefName": "massimiliano-feedback",
       "headRefOid": "727c27a76fe3694f4848323e2e8bb203daa8d1d5",
-      "closedAt": null,
-      "mergedAt": null,
-      "mergedBy": null,
-      "mergeCommit": null,
+      "closedAt": "2026-12-03T02:52:04Z",
+      "mergedAt": "2026-12-03T02:52:04Z",
+      "mergedBy": "muhammad-usama-sardar",
+      "mergeCommit": {
+        "oid": "a302ec53de038e3dbe0c9cc51f807bca8552a619"
+      },
       "comments": [
         {
           "author": "ECMW",
@@ -2723,6 +2725,13 @@
           "body": "Eva, if the current text is good, please approve the PR. I'll wait for your approval to merge. ",
           "createdAt": "2026-11-30T18:23:14Z",
           "updatedAt": "2026-11-30T18:23:14Z"
+        },
+        {
+          "author": "muhammad-usama-sardar",
+          "authorAssociation": "OWNER",
+          "body": "Seems the discussion has settled down and there are 3 approvals, in particular, Eva, who is leading this section, approved it. So merging it. Thank you all for the contribution. ",
+          "createdAt": "2026-12-03T02:51:54Z",
+          "updatedAt": "2026-12-03T02:51:54Z"
         }
       ],
       "reviews": [
@@ -2803,6 +2812,81 @@
           "body": "",
           "createdAt": "2026-11-30T19:40:21Z",
           "updatedAt": "2026-11-30T19:40:21Z",
+          "comments": []
+        }
+      ]
+    },
+    {
+      "number": 47,
+      "id": "PR_kwDOTPsy-c8AAAABTqZQng",
+      "title": "Execution authority after suspension and recovery (Section 14.4)",
+      "url": "https://github.com/muhammad-usama-sardar/intra-handshake-fail/pull/47",
+      "state": "OPEN",
+      "author": "E-AI-MODEL",
+      "authorAssociation": "NONE",
+      "assignees": [],
+      "labels": [],
+      "body": "This contribution extends Section 14.4 with an implementation-backed distinction between revocation, completion rejection and execution termination.\n\nThe proposed text references existing EAIwork source code and regression tests executed on 21 November 2026.\n\nCI evidence: https://github.com/E-AI-MODEL/EAIwork-/actions/runs/44886536388/job/136792920265\n\nThe contribution complements PRs #43 and #46 without modifying their proposals or claiming additional formal security properties.\n\nH.V. (AI-assisted drafting)",
+      "createdAt": "2026-12-02T20:51:13Z",
+      "updatedAt": "2026-12-03T18:44:01Z",
+      "baseRepository": "muhammad-usama-sardar/intra-handshake-fail",
+      "baseRefName": "main",
+      "baseRefOid": "a302ec53de038e3dbe0c9cc51f807bca8552a619",
+      "headRepository": "E-AI-MODEL/intra-handshake-fail",
+      "headRefName": "execution-authority-recovery",
+      "headRefOid": "903e4211525dfed2cdc33ff5ab56f5fa276527eb",
+      "closedAt": null,
+      "mergedAt": null,
+      "mergedBy": null,
+      "mergeCommit": null,
+      "comments": [
+        {
+          "author": "muhammad-usama-sardar",
+          "authorAssociation": "OWNER",
+          "body": "Thanks for the PR. I have added related experts for review and discussion. ",
+          "createdAt": "2026-12-03T02:49:20Z",
+          "updatedAt": "2026-12-03T02:49:20Z"
+        },
+        {
+          "author": "maxchop",
+          "authorAssociation": "COLLABORATOR",
+          "body": "@E-AI-MODEL I think the EAIwork paragraph belongs in an Implementation Status section (RFC 7942) because the RFC Editor takes that section out and links pinned to commit 8754936 will date in 14.4. Leave its closing sentence on G3 where it is since that sentence states the draft's own goal.\r\n\r\nThe enforcement-point paragraph looks good to me alongside #43 and #46.\r\n\r\nCheers\r\n\r\n\r\nN.B. Fat fingered the PR closure, now reopened. Apologies  ",
+          "createdAt": "2026-12-03T05:19:16Z",
+          "updatedAt": "2026-12-03T05:20:11Z"
+        },
+        {
+          "author": "E-AI-MODEL",
+          "authorAssociation": "NONE",
+          "body": "Thank you all for the review, and for checking the pinned source and tests.\n\nI have updated the PR in 903e421. The enforcement-point paragraph and the closing sentence concerning G3 remain in Section 14.4. The EAIwork example is now in a separate Implementation Status section, with a removal note for the RFC Editor, and is explicitly distinguished from an implementation of the handshake protocol itself.\n\nI agree with the distinction between scheduler restart reconciliation and process restart. The revised text describes the retained lease, rejection of completion (HTTP 409), absence of a new claim (HTTP 204), and completion under explicitly authorized continuation (HTTP 200) without an additional task start.\n\nI rechecked the pinned sources and the original CI logs from 21 November 2026. All four cited tests passed in that run; I did not rerun them.\n\nA few other parts of the public EAIwork repository may be relevant to the broader discussion in Section 14.4:\n\n* Worker input authorization: execution is denied when a principal can read a worker target but cannot read its declared inputs.\n* Result acceptance after input changes: a result from a controlled test provider is discarded if a declared input changes during generation.\n* Recovery after an interrupted local code change: an unexpected file state after a simulated interruption leaves recovery blocked rather than overwriting the file.\n\nThese tests also passed in the same CI run. They illustrate application-level enforcement boundaries, rather than cryptographic identity binding or cross-domain revocation.\n\nThe security model documents the trust assumptions and limitations.\n\nH.V. (AI-assisted drafting)\n\n[Worker input authorization](https://github.com/E-AI-MODEL/EAIwork-/blob/8754936ffe594766339e8f8493c963c41a0b4206/tests/server.test.ts#L431-L441)\n\n[Result acceptance after input changes](https://github.com/E-AI-MODEL/EAIwork-/blob/8754936ffe594766339e8f8493c963c41a0b4206/tests/server.test.ts#L627-L692)\n\n[Recovery after an interrupted local code change](https://github.com/E-AI-MODEL/EAIwork-/blob/8754936ffe594766339e8f8493c963c41a0b4206/tests/local-code-recovery.test.ts#L128-L151)\n\n[Security model and trust boundaries](https://github.com/E-AI-MODEL/EAIwork-/blob/8754936ffe594766339e8f8493c963c41a0b4206/SECURITY.md)\n\n[CI execution and test results](https://github.com/E-AI-MODEL/EAIwork-/actions/runs/44886536388/job/136792920265)",
+          "createdAt": "2026-12-03T07:55:37Z",
+          "updatedAt": "2026-12-03T07:56:35Z"
+        }
+      ],
+      "reviews": [
+        {
+          "id": "PRR_kwDOTPsy-c8AAAABb3LyCQ",
+          "commit": {
+            "abbreviatedOid": "d8ff087"
+          },
+          "author": "phiomegaruntime-rgb",
+          "authorAssociation": "COLLABORATOR",
+          "state": "COMMENTED",
+          "body": "I reviewed the proposed wording and the tests pinned to `8754936` using M, with AI-assisted source checking. I agree with keeping the general distinction in \u00a714.4 and moving the EAIwork example to Implementation Status.\n\nOne precision for the example: the two tests call `recoverInterrupted()` inside the existing harness. With continuation disabled, the task record still says `running` and retains its lease, while completion returns 409. With explicitly authorized continuation, the same claim can complete and the start count stays at one. I would call this **scheduler restart reconciliation** and describe the observed effect as **rejection of completion**. The tests do not observe a process restart or worker termination.\n\nThis was a source review of the pinned tests; I did not rerun their CI.",
+          "createdAt": "2026-12-03T06:33:15Z",
+          "updatedAt": "2026-12-03T06:33:15Z",
+          "comments": []
+        },
+        {
+          "id": "PRR_kwDOTPsy-c8AAAABcCFfsA",
+          "commit": {
+            "abbreviatedOid": "903e421"
+          },
+          "author": "ECMW",
+          "authorAssociation": "COLLABORATOR",
+          "state": "APPROVED",
+          "body": "Thank you for clarifying the wording in Section 14.4. I support the revised governance text, particularly the distinction between refusing new work, rejecting a result and stopping work already in progress.",
+          "createdAt": "2026-12-03T18:44:01Z",
+          "updatedAt": "2026-12-03T18:44:01Z",
           "comments": []
         }
       ]
