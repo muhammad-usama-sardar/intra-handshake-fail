@@ -1078,7 +1078,7 @@ In Agent2Agent interactions, this distinction also matters over time and across 
 
 An enforcement point may refuse new work, refuse to commit the result of work already accepted, or terminate ongoing execution. A confirmation of one of these effects does not establish the others. Where an operation can proceed through independently authorized execution paths, a revocation confirmation should identify the principal, credential, execution path and enforcement stage it covers. Other paths may remain available or unverified. Recovery of execution state should not itself restore authority.
 
-A bounded implementation example is [EAIwork](https://github.com/E-AI-MODEL/EAIwork-/blob/8754936ffe594766339e8f8493c963c41a0b4206/packages/operations/src/executor-channel.ts#L144-L194). Its [restart-reconciliation tests](https://github.com/E-AI-MODEL/EAIwork-/blob/8754936ffe594766339e8f8493c963c41a0b4206/tests/loopback-executor.test.ts#L159-L207) distinguish a retained task lease from current execution consent: the coordinator rejects completion after nonpersistent consent has been withdrawn, but accepts completion when restart continuation was explicitly authorized and the lease remains valid. Its [historical journal tests](https://github.com/E-AI-MODEL/EAIwork-/blob/8754936ffe594766339e8f8493c963c41a0b4206/tests/executor-mission-scopes.test.ts#L92-L117) also distinguish recovery of historical records from authority to claim new work. These tests concern fixed text tasks without external side effects; they do not establish process termination or cross-domain revocation. Correlation of Evidence with the application traffic key (G3) alone does not establish these operational properties.
+Correlation of Evidence with the application traffic key (G3) alone does not establish these operational properties.
 
 # Technical Details
 
@@ -1470,6 +1470,14 @@ Attester. Failure to do so results in relay attacks {{GHSA-Edgeless-Systems}}.
 relay attacks {{GHSA-Cocos-AI2}}, {{GHSA-Cocos-AI3}}.
 - Binder MUST contain shared secrets. Failure to do so results in relay
 attacks {{GHSA-Privasys-rustls}}, {{GHSA-Privasys-go}}, {{GHSA-Privasys-eov}}, {{GHSA-Privasys-eom}}, {{GHSA-Privasys-rtc}}, {{GHSA-Privasys-rtc-da}}, {{GHSA-Privasys-rtc-tcu}}.
+
+# Implementation Status
+
+RFC Editor: Please remove this section before publication.
+
+This section records related implementation experience for the operational governance discussion in Section 14.4, following the approach described in [RFC 7942](https://www.rfc-editor.org/rfc/rfc7942.html). It does not report an implementation of the handshake protocol or its attestation binding.
+
+[EAIwork](https://github.com/E-AI-MODEL/EAIwork-) provides a bounded example of application-level execution authorization. At commit [8754936](https://github.com/E-AI-MODEL/EAIwork-/commit/8754936ffe594766339e8f8493c963c41a0b4206), its [executor channel](https://github.com/E-AI-MODEL/EAIwork-/blob/8754936ffe594766339e8f8493c963c41a0b4206/packages/operations/src/executor-channel.ts#L144-L194) checks current authorization as well as lease validity when accepting completion. Its [scheduler restart reconciliation tests](https://github.com/E-AI-MODEL/EAIwork-/blob/8754936ffe594766339e8f8493c963c41a0b4206/tests/loopback-executor.test.ts#L159-L207) invoke recoverInterrupted() within the existing test harness. With restart continuation disabled, reconciliation disables automation while the task remains marked as running and retains its lease; the coordinator rejects completion (HTTP 409) and grants no new claim (HTTP 204). With explicitly authorized restart continuation, the same claim can complete (HTTP 200) without an additional task start. The [historical journal tests](https://github.com/E-AI-MODEL/EAIwork-/blob/8754936ffe594766339e8f8493c963c41a0b4206/tests/executor-mission-scopes.test.ts#L92-L169) also distinguish recovery of historical records from authority to claim new work. All four tests passed in the [CI run of 21 November 2026](https://github.com/E-AI-MODEL/EAIwork-/actions/runs/44886536388/job/136792920265). These tests concern fixed text tasks without external side effects. They do not observe a process restart or worker termination, or establish cross-domain revocation.
 
 # Security Considerations
 
