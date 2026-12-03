@@ -486,6 +486,9 @@ informative:
   I-D.fossati-tls-attestation-09:
   I-D.fossati-tls-attestation-10:
   I-D.ritz-seat-facts:
+  I-D.morrison-acts-for-04:
+  RFC8693:
+  RFC9334:
 ...
 
 --- abstract
@@ -1081,6 +1084,10 @@ For delegated operations, deployments should state where and by when revocation 
 For example, the party authorized to intervene could check a status record for the delegated authority showing which enforcement points have confirmed revocation, when each applied it, and where confirmation is still pending.
 The record could also indicate whether work already accepted or passed on to another service can still proceed, and flag any cases where this is unknown.
 These are operational governance considerations, not additional security properties established by the formal analysis in this draft.
+
+### Identity of the AI Agent
+
+A relying party that can identify an agent still has to establish who authorised the agent to act, whether that authority covers the specific action, and whether the authority still holds when the action is performed. Attestation Evidence and the Attestation Results a Verifier produces from it {{RFC9334}} describe the platform and workload the agent runs on and do not by themselves establish the principal's delegation for this action. Early attestation can leave a relying party holding valid Evidence from a genuine platform for an agent its principal never authorised, one that has gone beyond the authority granted, or one whose authority was withdrawn after attestation. {{I-D.morrison-acts-for-04}} covers those questions for an agent signing in to a website on behalf of a person: its pass names the person by an identifier specific to that website and the agent as actor in the sense of Section 4.1 of {{RFC8693}} and carries the limits the person set. Once the issuer records withdrawal, it stops issuing passes for that grant. A pass already issued can remain valid until its expiry, at most 300 seconds after withdrawal was recorded. The profile is single-hop, leaves out how the person grants authority to the agent and makes no use of platform attestation. The profile adds no security property to the formal analysis in this draft.
 
 # Technical Details
 
