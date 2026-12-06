@@ -1,6 +1,6 @@
 {
   "magic": "E!vIA5L86J2I",
-  "timestamp": "2026-12-03T22:50:11.419538+00:00",
+  "timestamp": "2026-12-06T04:51:37.090049+00:00",
   "repo": "muhammad-usama-sardar/intra-handshake-fail",
   "labels": [
     {
@@ -2887,6 +2887,46 @@
           "body": "Thank you for clarifying the wording in Section 14.4. I support the revised governance text, particularly the distinction between refusing new work, rejecting a result and stopping work already in progress.",
           "createdAt": "2026-12-03T18:44:01Z",
           "updatedAt": "2026-12-03T18:44:01Z",
+          "comments": []
+        }
+      ]
+    },
+    {
+      "number": 48,
+      "id": "PR_kwDOTPsy-c8AAAABUSFPNw",
+      "title": "Updated status (big update)",
+      "url": "https://github.com/muhammad-usama-sardar/intra-handshake-fail/pull/48",
+      "state": "OPEN",
+      "author": "muhammad-usama-sardar",
+      "authorAssociation": "OWNER",
+      "assignees": [],
+      "labels": [],
+      "body": "- Restructuring\n- Added 13 new issued CVEs\n- Added new GHSAs\n- Patch status not covered; refer to papers\n- Naming vulnerable vendors was not well-received by a vendor; refer to papers for vulnerabilities",
+      "createdAt": "2026-12-04T23:32:50Z",
+      "updatedAt": "2026-12-05T02:17:53Z",
+      "baseRepository": "muhammad-usama-sardar/intra-handshake-fail",
+      "baseRefName": "main",
+      "baseRefOid": "a302ec53de038e3dbe0c9cc51f807bca8552a619",
+      "headRepository": "muhammad-usama-sardar/intra-handshake-fail",
+      "headRefName": "update-cves",
+      "headRefOid": "aafdf830f8eaa8d250b8687aa09c03fdd1d7d152",
+      "closedAt": null,
+      "mergedAt": null,
+      "mergedBy": null,
+      "mergeCommit": null,
+      "comments": [],
+      "reviews": [
+        {
+          "id": "PRR_kwDOTPsy-c8AAAABcYjI8g",
+          "commit": {
+            "abbreviatedOid": "aafdf83"
+          },
+          "author": "R4iid3n",
+          "authorAssociation": "COLLABORATOR",
+          "state": "APPROVED",
+          "body": "",
+          "createdAt": "2026-12-05T02:17:53Z",
+          "updatedAt": "2026-12-05T02:17:53Z",
           "comments": []
         }
       ]
