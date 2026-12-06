@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta content="Common,Han,Latin" name="scripts">
 <meta content="initial-scale=1.0" name="viewport">
-<title>Early Attestation Ecosystem Considered Very Harmful (CVE-2026-100833, CVE-2026-100835, CVE-2026-108265, CVE-2026-112377, CVE-2026-119344, CVE-2026-92701, CVE-2026-92702, CVE-2026-108362, CVE-2026-33697, CVE-2026-108361 and others)</title>
+<title>Early Attestation Ecosystem Considered Very Harmful (CVE-2026-100833, CVE-2026-100835, CVE-2026-108265, CVE-2026-112377, CVE-2026-119344, CVE-2026-92701, CVE-2026-92702, CVE-2026-108362, CVE-2026-145829, CVE-2026-33697, CVE-2026-108361 and others)</title>
 <meta content="Muhammad Usama Sardar" name="author">
 <meta content="Viacheslav Dubeyko" name="author">
 <meta content="Jean-Marie Jacquet" name="author">
@@ -33,10 +33,10 @@ Confidential Computing Consortium (CCC) Attestation Special Interest Group (SIG)
 Moreover, authors of   have  withdrawn their vulnerable draft  because of our discovered vulnerabilities.
 Finally,   has been archived.
 This draft aims to provide technical details of these vulnerabilities.
-Vulnerabilities include  CVE-2026-137018  of CVSS 9.8,   of CVSS 9.6,   of CVSS 9.1,   of CVSS 9.1,   of CVSS 9.1,   of CVSS 9.1,   of CVSS 9.1,   of CVSS 9.1,   of CVSS 9.1,   of CVSS 9.1,   of CVSS 9.1,   of CVSS 9.1,   of CVSS 9.1,  CVE-2026-137019  of CVSS 9.1,  CVE-2026-137021  of CVSS 8.2,  CVE-2026-137026  of CVSS 7.7,   of CVSS 7.5,  CVE-2026-137024  of CVSS 7.5,  CVE-2026-137025  of CVSS 7.5,  CVE-2026-137022  of CVSS 7.4,   of CVSS 7.2,   of CVSS 7.2,   of CVSS 7.0,  CVE-2026-137020  of CVSS 6.5,  CVE-2026-137023  of CVSS 6.3,  CVE-2026-137027  of CVSS 5.3,  CVE-2026-137028  of CVSS 4.4,  CVE-2026-137030  of CVSS 4.2,  CVE-2026-137029  of CVSS 3.7 and 21 GitHub Security Advisories (GHSAs) against early attestation ecosystem in the process of getting CVE IDs, which provide substantial technical evidence of how the broader early attestation ecosystem, including   and  , fails in practice, even  without physical access  to the  desired  machine in our formal security analysis.
+Vulnerabilities include  CVE-2026-137018  of CVSS 9.8,   of CVSS 9.6,   of CVSS 9.1,   of CVSS 9.1,   of CVSS 9.1,   of CVSS 9.1,   of CVSS 9.1,   of CVSS 9.1,   of CVSS 9.1,   of CVSS 9.1,   of CVSS 9.1,   of CVSS 9.1,   of CVSS 9.1,   of CVSS 9.1,  CVE-2026-137019  of CVSS 9.1,  CVE-2026-137021  of CVSS 8.2,  CVE-2026-137026  of CVSS 7.7,   of CVSS 7.5,  CVE-2026-137024  of CVSS 7.5,  CVE-2026-137025  of CVSS 7.5,  CVE-2026-137022  of CVSS 7.4,   of CVSS 7.2,   of CVSS 7.2,   of CVSS 7.0,  CVE-2026-137020  of CVSS 6.5,  CVE-2026-137023  of CVSS 6.3,  CVE-2026-137027  of CVSS 5.3,  CVE-2026-137028  of CVSS 4.4,  CVE-2026-137030  of CVSS 4.2,  CVE-2026-137029  of CVSS 3.7 and 21 GitHub Security Advisories (GHSAs) against early attestation ecosystem in the process of getting CVE IDs, which provide substantial technical evidence of how the broader early attestation ecosystem, including   and  , fails in practice, even  without physical access  to the  desired  machine in our formal security analysis.
 Moreover, since continuous attestation is generally required    , early attestation adds  unnecessary complexity .
 The results are backed by the research  ,  ,  ,  ,   and the artifacts  ,   in state-of-the-art formal analysis tool, ProVerif, under Apache-2.0 license for reproducibility, extensibility, and review, and have been acknowledged by many relevant stakeholders.
-Currently, there is  one CVE of CVSS 9.8, one CVE of CVSS 9.6, 12 CVEs of CVSS 9.1, one CVE of CVSS 8.2, one CVE of CVSS 7.7, three CVEs of CVSS 7.5, one CVE of CVSS 7.4, two CVEs of CVSS 7.2, one CVE of CVSS 7.0, one CVE of CVSS 6.5, one CVE of CVSS 6.3, one CVE of CVSS 5.3, one CVE of CVSS 4.4, one CVE of CVSS 4.2, one CVE of CVSS 3.7, and 21 GHSAs published awaiting CVE IDs against the broader early attestation covering all layers of the ecosystem up to the application .
+Currently, there is  one CVE of CVSS 9.8, one CVE of CVSS 9.6, 13 CVEs of CVSS 9.1, one CVE of CVSS 8.2, one CVE of CVSS 7.7, three CVEs of CVSS 7.5, one CVE of CVSS 7.4, two CVEs of CVSS 7.2, one CVE of CVSS 7.0, one CVE of CVSS 6.5, one CVE of CVSS 6.3, one CVE of CVSS 5.3, one CVE of CVSS 4.4, one CVE of CVSS 4.2, one CVE of CVSS 3.7, and 21 GHSAs published awaiting CVE IDs against the broader early attestation covering all layers of the ecosystem up to the application .
 The research papers on these are currently either under submission or being prepared for submission.
 The artifacts of these papers will be shared with the community under Apache-2.0 license for reproducibility, extensibility, and review.
 Based on our work, as noted above, most implementations of early attestation have been archived, withdrawn, or moved to post-handshake attestation.
@@ -1087,7 +1087,7 @@ svg {
 </tr></thead>
 <tfoot><tr>
 <td class="left">Sardar, et al.</td>
-<td class="center">Expires 7 June 2027</td>
+<td class="center">Expires 9 June 2027</td>
 <td class="right">[Page]</td>
 </tr></tfoot>
 </table>
@@ -1100,12 +1100,12 @@ svg {
 <dd class="internet-draft">draft-intra-handshake-fail-latest</dd>
 <dt class="label-published">Published:</dt>
 <dd class="published">
-<time datetime="2026-12-04" class="published">4 December 2026</time>
+<time datetime="2026-12-06" class="published">6 December 2026</time>
     </dd>
 <dt class="label-intended-status">Intended Status:</dt>
 <dd class="intended-status">Informational</dd>
 <dt class="label-expires">Expires:</dt>
-<dd class="expires"><time datetime="2027-06-07">7 June 2027</time></dd>
+<dd class="expires"><time datetime="2027-06-09">9 June 2027</time></dd>
 <dt class="label-authors">Authors:</dt>
 <dd class="authors">
 <div class="author">
@@ -1183,7 +1183,7 @@ svg {
 </dd>
 </dl>
 </div>
-<h1 id="title">Early Attestation Ecosystem Considered Very Harmful (CVE-2026-100833, CVE-2026-100835, CVE-2026-108265, CVE-2026-112377, CVE-2026-119344, CVE-2026-92701, CVE-2026-92702, CVE-2026-108362, CVE-2026-33697, CVE-2026-108361 and others)</h1>
+<h1 id="title">Early Attestation Ecosystem Considered Very Harmful (CVE-2026-100833, CVE-2026-100835, CVE-2026-108265, CVE-2026-112377, CVE-2026-119344, CVE-2026-92701, CVE-2026-92702, CVE-2026-108362, CVE-2026-145829, CVE-2026-33697, CVE-2026-108361 and others)</h1>
 <section id="section-abstract">
       <h2 id="abstract"><a href="#abstract" class="selfRef">Abstract</a></h2>
 <p id="section-abstract-1">This Internet-Draft is a work-in-progress based on several research papers, such as <span>[<a href="#ID-Crisis" class="cite xref">ID-Crisis</a>]</span>, <span>[<a href="#Intra-handshake.fail" class="cite xref">Intra-handshake.fail</a>]</span>, <span>[<a href="#TLS-RA" class="cite xref">TLS-RA</a>]</span>, <span>[<a href="#EarlyAttestationBleed" class="cite xref">EarlyAttestationBleed</a>]</span>, <span>[<a href="#EarlyAttestationTschuess" class="cite xref">EarlyAttestationTschuess</a>]</span> (EAT), and some ongoing research.
@@ -1195,10 +1195,10 @@ Confidential Computing Consortium (CCC) Attestation Special Interest Group (SIG)
 Moreover, authors of <span>[<a href="#I-D.fossati-tls-attestation-10" class="cite xref">I-D.fossati-tls-attestation-10</a>]</span> have <a href="https://mailarchive.ietf.org/arch/msg/i-d-announce/4QeQmyBwZpZ69MRry4wGzkGyU0o/">withdrawn their vulnerable draft</a> because of our discovered vulnerabilities.
 Finally, <span>[<a href="#I-D.ritz-seat-facts" class="cite xref">I-D.ritz-seat-facts</a>]</span> has been archived.
 This draft aims to provide technical details of these vulnerabilities.
-Vulnerabilities include <a href="https://www.cve.org/CVERecord?id=CVE-2026-137018">CVE-2026-137018</a> of CVSS 9.8, <span>[<a href="#CVE-2026-100833" class="cite xref">CVE-2026-100833</a>]</span> of CVSS 9.6, <span>[<a href="#CVE-2026-112377" class="cite xref">CVE-2026-112377</a>]</span> of CVSS 9.1, <span>[<a href="#CVE-2026-108265" class="cite xref">CVE-2026-108265</a>]</span> of CVSS 9.1, <span>[<a href="#CVE-2026-108266" class="cite xref">CVE-2026-108266</a>]</span> of CVSS 9.1, <span>[<a href="#CVE-2026-108267" class="cite xref">CVE-2026-108267</a>]</span> of CVSS 9.1, <span>[<a href="#CVE-2026-108268" class="cite xref">CVE-2026-108268</a>]</span> of CVSS 9.1, <span>[<a href="#CVE-2026-108269" class="cite xref">CVE-2026-108269</a>]</span> of CVSS 9.1, <span>[<a href="#CVE-2026-100835" class="cite xref">CVE-2026-100835</a>]</span> of CVSS 9.1, <span>[<a href="#CVE-2026-92701" class="cite xref">CVE-2026-92701</a>]</span> of CVSS 9.1, <span>[<a href="#CVE-2026-92702" class="cite xref">CVE-2026-92702</a>]</span> of CVSS 9.1, <span>[<a href="#CVE-2026-108362" class="cite xref">CVE-2026-108362</a>]</span> of CVSS 9.1, <span>[<a href="#CVE-2026-119344" class="cite xref">CVE-2026-119344</a>]</span> of CVSS 9.1, <a href="https://www.cve.org/CVERecord?id=CVE-2026-137019">CVE-2026-137019</a> of CVSS 9.1, <a href="https://www.cve.org/CVERecord?id=CVE-2026-137021">CVE-2026-137021</a> of CVSS 8.2, <a href="https://www.cve.org/CVERecord?id=CVE-2026-137026">CVE-2026-137026</a> of CVSS 7.7, <span>[<a href="#CVE-2026-33697" class="cite xref">CVE-2026-33697</a>]</span> of CVSS 7.5, <a href="https://www.cve.org/CVERecord?id=CVE-2026-137024">CVE-2026-137024</a> of CVSS 7.5, <a href="https://www.cve.org/CVERecord?id=CVE-2026-137025">CVE-2026-137025</a> of CVSS 7.5, <a href="https://www.cve.org/CVERecord?id=CVE-2026-137022">CVE-2026-137022</a> of CVSS 7.4, <span>[<a href="#CVE-2026-108361" class="cite xref">CVE-2026-108361</a>]</span> of CVSS 7.2, <span>[<a href="#CVE-2026-119345" class="cite xref">CVE-2026-119345</a>]</span> of CVSS 7.2, <span>[<a href="#CVE-2026-129092" class="cite xref">CVE-2026-129092</a>]</span> of CVSS 7.0, <a href="https://www.cve.org/CVERecord?id=CVE-2026-137020">CVE-2026-137020</a> of CVSS 6.5, <a href="https://www.cve.org/CVERecord?id=CVE-2026-137023">CVE-2026-137023</a> of CVSS 6.3, <a href="https://www.cve.org/CVERecord?id=CVE-2026-137027">CVE-2026-137027</a> of CVSS 5.3, <a href="https://www.cve.org/CVERecord?id=CVE-2026-137028">CVE-2026-137028</a> of CVSS 4.4, <a href="https://www.cve.org/CVERecord?id=CVE-2026-137030">CVE-2026-137030</a> of CVSS 4.2, <a href="https://www.cve.org/CVERecord?id=CVE-2026-137029">CVE-2026-137029</a> of CVSS 3.7 and 21 GitHub Security Advisories (GHSAs) against early attestation ecosystem in the process of getting CVE IDs, which provide substantial technical evidence of how the broader early attestation ecosystem, including <span>[<a href="#I-D.fossati-tls-attestation-10" class="cite xref">I-D.fossati-tls-attestation-10</a>]</span> and <span>[<a href="#I-D.fossati-seat-early-attestation" class="cite xref">I-D.fossati-seat-early-attestation</a>]</span>, fails in practice, even <strong>without physical access</strong> to the <strong>desired</strong> machine in our formal security analysis.
+Vulnerabilities include <a href="https://www.cve.org/CVERecord?id=CVE-2026-137018">CVE-2026-137018</a> of CVSS 9.8, <span>[<a href="#CVE-2026-100833" class="cite xref">CVE-2026-100833</a>]</span> of CVSS 9.6, <span>[<a href="#CVE-2026-112377" class="cite xref">CVE-2026-112377</a>]</span> of CVSS 9.1, <span>[<a href="#CVE-2026-108265" class="cite xref">CVE-2026-108265</a>]</span> of CVSS 9.1, <span>[<a href="#CVE-2026-108266" class="cite xref">CVE-2026-108266</a>]</span> of CVSS 9.1, <span>[<a href="#CVE-2026-108267" class="cite xref">CVE-2026-108267</a>]</span> of CVSS 9.1, <span>[<a href="#CVE-2026-108268" class="cite xref">CVE-2026-108268</a>]</span> of CVSS 9.1, <span>[<a href="#CVE-2026-108269" class="cite xref">CVE-2026-108269</a>]</span> of CVSS 9.1, <span>[<a href="#CVE-2026-100835" class="cite xref">CVE-2026-100835</a>]</span> of CVSS 9.1, <span>[<a href="#CVE-2026-92701" class="cite xref">CVE-2026-92701</a>]</span> of CVSS 9.1, <span>[<a href="#CVE-2026-92702" class="cite xref">CVE-2026-92702</a>]</span> of CVSS 9.1, <span>[<a href="#CVE-2026-108362" class="cite xref">CVE-2026-108362</a>]</span> of CVSS 9.1, <span>[<a href="#CVE-2026-119344" class="cite xref">CVE-2026-119344</a>]</span> of CVSS 9.1, <span>[<a href="#CVE-2026-145829" class="cite xref">CVE-2026-145829</a>]</span> of CVSS 9.1, <a href="https://www.cve.org/CVERecord?id=CVE-2026-137019">CVE-2026-137019</a> of CVSS 9.1, <a href="https://www.cve.org/CVERecord?id=CVE-2026-137021">CVE-2026-137021</a> of CVSS 8.2, <a href="https://www.cve.org/CVERecord?id=CVE-2026-137026">CVE-2026-137026</a> of CVSS 7.7, <span>[<a href="#CVE-2026-33697" class="cite xref">CVE-2026-33697</a>]</span> of CVSS 7.5, <a href="https://www.cve.org/CVERecord?id=CVE-2026-137024">CVE-2026-137024</a> of CVSS 7.5, <a href="https://www.cve.org/CVERecord?id=CVE-2026-137025">CVE-2026-137025</a> of CVSS 7.5, <a href="https://www.cve.org/CVERecord?id=CVE-2026-137022">CVE-2026-137022</a> of CVSS 7.4, <span>[<a href="#CVE-2026-108361" class="cite xref">CVE-2026-108361</a>]</span> of CVSS 7.2, <span>[<a href="#CVE-2026-119345" class="cite xref">CVE-2026-119345</a>]</span> of CVSS 7.2, <span>[<a href="#CVE-2026-129092" class="cite xref">CVE-2026-129092</a>]</span> of CVSS 7.0, <a href="https://www.cve.org/CVERecord?id=CVE-2026-137020">CVE-2026-137020</a> of CVSS 6.5, <a href="https://www.cve.org/CVERecord?id=CVE-2026-137023">CVE-2026-137023</a> of CVSS 6.3, <a href="https://www.cve.org/CVERecord?id=CVE-2026-137027">CVE-2026-137027</a> of CVSS 5.3, <a href="https://www.cve.org/CVERecord?id=CVE-2026-137028">CVE-2026-137028</a> of CVSS 4.4, <a href="https://www.cve.org/CVERecord?id=CVE-2026-137030">CVE-2026-137030</a> of CVSS 4.2, <a href="https://www.cve.org/CVERecord?id=CVE-2026-137029">CVE-2026-137029</a> of CVSS 3.7 and 21 GitHub Security Advisories (GHSAs) against early attestation ecosystem in the process of getting CVE IDs, which provide substantial technical evidence of how the broader early attestation ecosystem, including <span>[<a href="#I-D.fossati-tls-attestation-10" class="cite xref">I-D.fossati-tls-attestation-10</a>]</span> and <span>[<a href="#I-D.fossati-seat-early-attestation" class="cite xref">I-D.fossati-seat-early-attestation</a>]</span>, fails in practice, even <strong>without physical access</strong> to the <strong>desired</strong> machine in our formal security analysis.
 Moreover, since continuous attestation is generally required <span>[<a href="#CSA-eBPF" class="cite xref">CSA-eBPF</a>]</span> <span>[<a href="#MITRE-Continuous-Attestation" class="cite xref">MITRE-Continuous-Attestation</a>]</span>, early attestation adds <strong>unnecessary complexity</strong>.
 The results are backed by the research <span>[<a href="#ID-Crisis" class="cite xref">ID-Crisis</a>]</span>, <span>[<a href="#Intra-handshake.fail" class="cite xref">Intra-handshake.fail</a>]</span>, <span>[<a href="#TLS-RA" class="cite xref">TLS-RA</a>]</span>, <span>[<a href="#EarlyAttestationBleed" class="cite xref">EarlyAttestationBleed</a>]</span>, <span>[<a href="#EarlyAttestationTschuess" class="cite xref">EarlyAttestationTschuess</a>]</span> and the artifacts <span>[<a href="#ID-Crisis-repo" class="cite xref">ID-Crisis-repo</a>]</span>, <span>[<a href="#Intra-handshake.fail-repo" class="cite xref">Intra-handshake.fail-repo</a>]</span> in state-of-the-art formal analysis tool, ProVerif, under Apache-2.0 license for reproducibility, extensibility, and review, and have been acknowledged by many relevant stakeholders.
-Currently, there is <strong>one CVE of CVSS 9.8, one CVE of CVSS 9.6, 12 CVEs of CVSS 9.1, one CVE of CVSS 8.2, one CVE of CVSS 7.7, three CVEs of CVSS 7.5, one CVE of CVSS 7.4, two CVEs of CVSS 7.2, one CVE of CVSS 7.0, one CVE of CVSS 6.5, one CVE of CVSS 6.3, one CVE of CVSS 5.3, one CVE of CVSS 4.4, one CVE of CVSS 4.2, one CVE of CVSS 3.7, and 21 GHSAs published awaiting CVE IDs against the broader early attestation covering all layers of the ecosystem up to the application</strong>.
+Currently, there is <strong>one CVE of CVSS 9.8, one CVE of CVSS 9.6, 13 CVEs of CVSS 9.1, one CVE of CVSS 8.2, one CVE of CVSS 7.7, three CVEs of CVSS 7.5, one CVE of CVSS 7.4, two CVEs of CVSS 7.2, one CVE of CVSS 7.0, one CVE of CVSS 6.5, one CVE of CVSS 6.3, one CVE of CVSS 5.3, one CVE of CVSS 4.4, one CVE of CVSS 4.2, one CVE of CVSS 3.7, and 21 GHSAs published awaiting CVE IDs against the broader early attestation covering all layers of the ecosystem up to the application</strong>.
 The research papers on these are currently either under submission or being prepared for submission.
 The artifacts of these papers will be shared with the community under Apache-2.0 license for reproducibility, extensibility, and review.
 Based on our work, as noted above, most implementations of early attestation have been archived, withdrawn, or moved to post-handshake attestation.
@@ -1236,7 +1236,7 @@ If you are aware of any open-source implementation of early attestation that is 
         time. It is inappropriate to use Internet-Drafts as reference
         material or to cite them other than as "work in progress."<a href="#section-boilerplate.1-3" class="pilcrow">¶</a></p>
 <p id="section-boilerplate.1-4">
-        This Internet-Draft will expire on 7 June 2027.<a href="#section-boilerplate.1-4" class="pilcrow">¶</a></p>
+        This Internet-Draft will expire on 9 June 2027.<a href="#section-boilerplate.1-4" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="copyright">
@@ -1410,28 +1410,31 @@ If you are aware of any open-source implementation of early attestation that is 
                 <p id="section-toc.1-1.16.2.1.1"><a href="#section-16.1" class="auto internal xref">16.1</a>.  <a href="#name-earlyattestationtschuss-eat-3" class="internal xref">EarlyAttestationTschüss (EAT)</a></p>
 <ul class="compact toc ulBare ulEmpty">
 <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.16.2.1.2.1">
-                    <p id="section-toc.1-1.16.2.1.2.1.1"><a href="#section-16.1.1" class="auto internal xref">16.1.1</a>.  <a href="#name-cve-2026-100835" class="internal xref">CVE-2026-100835</a></p>
+                    <p id="section-toc.1-1.16.2.1.2.1.1"><a href="#section-16.1.1" class="auto internal xref">16.1.1</a>.  <a href="#name-cve-2026-145829" class="internal xref">CVE-2026-145829</a></p>
 </li>
                   <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.16.2.1.2.2">
-                    <p id="section-toc.1-1.16.2.1.2.2.1"><a href="#section-16.1.2" class="auto internal xref">16.1.2</a>.  <a href="#name-cve-2026-112377" class="internal xref">CVE-2026-112377</a></p>
+                    <p id="section-toc.1-1.16.2.1.2.2.1"><a href="#section-16.1.2" class="auto internal xref">16.1.2</a>.  <a href="#name-cve-2026-100835" class="internal xref">CVE-2026-100835</a></p>
 </li>
                   <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.16.2.1.2.3">
-                    <p id="section-toc.1-1.16.2.1.2.3.1"><a href="#section-16.1.3" class="auto internal xref">16.1.3</a>.  <a href="#name-cve-2026-108362" class="internal xref">CVE-2026-108362</a></p>
+                    <p id="section-toc.1-1.16.2.1.2.3.1"><a href="#section-16.1.3" class="auto internal xref">16.1.3</a>.  <a href="#name-cve-2026-112377" class="internal xref">CVE-2026-112377</a></p>
 </li>
                   <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.16.2.1.2.4">
-                    <p id="section-toc.1-1.16.2.1.2.4.1"><a href="#section-16.1.4" class="auto internal xref">16.1.4</a>.  <a href="#name-cve-2026-108265" class="internal xref">CVE-2026-108265</a></p>
+                    <p id="section-toc.1-1.16.2.1.2.4.1"><a href="#section-16.1.4" class="auto internal xref">16.1.4</a>.  <a href="#name-cve-2026-108362" class="internal xref">CVE-2026-108362</a></p>
 </li>
                   <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.16.2.1.2.5">
-                    <p id="section-toc.1-1.16.2.1.2.5.1"><a href="#section-16.1.5" class="auto internal xref">16.1.5</a>.  <a href="#name-cve-2026-108266" class="internal xref">CVE-2026-108266</a></p>
+                    <p id="section-toc.1-1.16.2.1.2.5.1"><a href="#section-16.1.5" class="auto internal xref">16.1.5</a>.  <a href="#name-cve-2026-108265" class="internal xref">CVE-2026-108265</a></p>
 </li>
                   <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.16.2.1.2.6">
-                    <p id="section-toc.1-1.16.2.1.2.6.1"><a href="#section-16.1.6" class="auto internal xref">16.1.6</a>.  <a href="#name-cve-2026-108267" class="internal xref">CVE-2026-108267</a></p>
+                    <p id="section-toc.1-1.16.2.1.2.6.1"><a href="#section-16.1.6" class="auto internal xref">16.1.6</a>.  <a href="#name-cve-2026-108266" class="internal xref">CVE-2026-108266</a></p>
 </li>
                   <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.16.2.1.2.7">
-                    <p id="section-toc.1-1.16.2.1.2.7.1"><a href="#section-16.1.7" class="auto internal xref">16.1.7</a>.  <a href="#name-cve-2026-108268" class="internal xref">CVE-2026-108268</a></p>
+                    <p id="section-toc.1-1.16.2.1.2.7.1"><a href="#section-16.1.7" class="auto internal xref">16.1.7</a>.  <a href="#name-cve-2026-108267" class="internal xref">CVE-2026-108267</a></p>
 </li>
                   <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.16.2.1.2.8">
-                    <p id="section-toc.1-1.16.2.1.2.8.1"><a href="#section-16.1.8" class="auto internal xref">16.1.8</a>.  <a href="#name-cve-2026-108269" class="internal xref">CVE-2026-108269</a></p>
+                    <p id="section-toc.1-1.16.2.1.2.8.1"><a href="#section-16.1.8" class="auto internal xref">16.1.8</a>.  <a href="#name-cve-2026-108268" class="internal xref">CVE-2026-108268</a></p>
+</li>
+                  <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.16.2.1.2.9">
+                    <p id="section-toc.1-1.16.2.1.2.9.1"><a href="#section-16.1.9" class="auto internal xref">16.1.9</a>.  <a href="#name-cve-2026-108269" class="internal xref">CVE-2026-108269</a></p>
 </li>
                 </ul>
 </li>
@@ -1566,9 +1569,9 @@ appear in all capitals, as shown here.<a href="#section-1.1-3" class="pilcrow">�
                 <strong>GHSAs Published</strong>
 </td>
               <td class="text-center" rowspan="1" colspan="1">
-                <strong>50</strong>
+                <strong>51</strong>
 </td>
-              <td class="text-center" rowspan="1" colspan="1">13</td>
+              <td class="text-center" rowspan="1" colspan="1">14</td>
               <td class="text-center" rowspan="1" colspan="1">18</td>
               <td class="text-center" rowspan="1" colspan="1">16</td>
               <td class="text-center" rowspan="1" colspan="1">3</td>
@@ -1590,9 +1593,9 @@ appear in all capitals, as shown here.<a href="#section-1.1-3" class="pilcrow">�
                 <strong>CVEs in Process</strong>
 </td>
               <td class="text-center" rowspan="1" colspan="1">
-                <strong>46</strong>
+                <strong>45</strong>
 </td>
-              <td class="text-center" rowspan="1" colspan="1">4</td>
+              <td class="text-center" rowspan="1" colspan="1">3</td>
               <td class="text-center" rowspan="1" colspan="1">22</td>
               <td class="text-center" rowspan="1" colspan="1">20</td>
               <td class="text-center" rowspan="1" colspan="1">0</td>
@@ -1738,7 +1741,7 @@ Severity is based on <a href="https://nvd.nist.gov/vuln-metrics/cvss">NIST stand
               <tr>
                 <td class="text-left" rowspan="1" colspan="1">9.1</td>
                 <td class="text-left" rowspan="1" colspan="1">Critical</td>
-                <td class="text-left" rowspan="1" colspan="1">8</td>
+                <td class="text-left" rowspan="1" colspan="1">9</td>
                 <td class="text-left" rowspan="1" colspan="1">12</td>
               </tr>
               <tr>
@@ -1946,31 +1949,34 @@ most runtime Claims may not be available at the handshake time.<a href="#section
 <p id="section-1.7-1"><span>[<a href="#EarlyAttestationTschuess" class="cite xref">EarlyAttestationTschuess</a>]</span> resulted in the following CVEs demonstrating relay and diversion attacks against early attestation implementations/deployments:<a href="#section-1.7-1" class="pilcrow">¶</a></p>
 <ul class="normal">
 <li class="normal" id="section-1.7-2.1">
-            <p id="section-1.7-2.1.1"><span>[<a href="#CVE-2026-100835" class="cite xref">CVE-2026-100835</a>]</span> of CVSS 9.1 against Edgeless Systems Contrast &lt;= v1.16.0<a href="#section-1.7-2.1.1" class="pilcrow">¶</a></p>
+            <p id="section-1.7-2.1.1"><span>[<a href="#CVE-2026-100835" class="cite xref">CVE-2026-100835</a>]</span> of CVSS 9.1 against Edgeless Systems Contrast &lt; v1.16.0: see <span>[<a href="#ContrastMisbinding" class="cite xref">ContrastMisbinding</a>]</span><a href="#section-1.7-2.1.1" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="section-1.7-2.2">
-            <p id="section-1.7-2.2.1"><span>[<a href="#CVE-2026-112377" class="cite xref">CVE-2026-112377</a>]</span> of CVSS 9.1 against CCC Attestation SIG<a href="#section-1.7-2.2.1" class="pilcrow">¶</a></p>
+            <p id="section-1.7-2.2.1"><span>[<a href="#CVE-2026-145829" class="cite xref">CVE-2026-145829</a>]</span> of CVSS 9.1 against Edgeless Systems Contrast &lt;= v1.28.1<a href="#section-1.7-2.2.1" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="section-1.7-2.3">
-            <p id="section-1.7-2.3.1"><span>[<a href="#CVE-2026-108362" class="cite xref">CVE-2026-108362</a>]</span> of CVSS 9.1 against Privasys<a href="#section-1.7-2.3.1" class="pilcrow">¶</a></p>
+            <p id="section-1.7-2.3.1"><span>[<a href="#CVE-2026-112377" class="cite xref">CVE-2026-112377</a>]</span> of CVSS 9.1 against CCC Attestation SIG<a href="#section-1.7-2.3.1" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="section-1.7-2.4">
-            <p id="section-1.7-2.4.1"><span>[<a href="#CVE-2026-108265" class="cite xref">CVE-2026-108265</a>]</span> of CVSS 9.1 against Privasys<a href="#section-1.7-2.4.1" class="pilcrow">¶</a></p>
+            <p id="section-1.7-2.4.1"><span>[<a href="#CVE-2026-108362" class="cite xref">CVE-2026-108362</a>]</span> of CVSS 9.1 against Privasys<a href="#section-1.7-2.4.1" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="section-1.7-2.5">
-            <p id="section-1.7-2.5.1"><span>[<a href="#CVE-2026-108266" class="cite xref">CVE-2026-108266</a>]</span> of CVSS 9.1 against Privasys<a href="#section-1.7-2.5.1" class="pilcrow">¶</a></p>
+            <p id="section-1.7-2.5.1"><span>[<a href="#CVE-2026-108265" class="cite xref">CVE-2026-108265</a>]</span> of CVSS 9.1 against Privasys<a href="#section-1.7-2.5.1" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="section-1.7-2.6">
-            <p id="section-1.7-2.6.1"><span>[<a href="#CVE-2026-108267" class="cite xref">CVE-2026-108267</a>]</span> of CVSS 9.1 against Privasys<a href="#section-1.7-2.6.1" class="pilcrow">¶</a></p>
+            <p id="section-1.7-2.6.1"><span>[<a href="#CVE-2026-108266" class="cite xref">CVE-2026-108266</a>]</span> of CVSS 9.1 against Privasys<a href="#section-1.7-2.6.1" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="section-1.7-2.7">
-            <p id="section-1.7-2.7.1"><span>[<a href="#CVE-2026-108268" class="cite xref">CVE-2026-108268</a>]</span> of CVSS 9.1 against Privasys<a href="#section-1.7-2.7.1" class="pilcrow">¶</a></p>
+            <p id="section-1.7-2.7.1"><span>[<a href="#CVE-2026-108267" class="cite xref">CVE-2026-108267</a>]</span> of CVSS 9.1 against Privasys<a href="#section-1.7-2.7.1" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="section-1.7-2.8">
-            <p id="section-1.7-2.8.1"><span>[<a href="#CVE-2026-108269" class="cite xref">CVE-2026-108269</a>]</span> of CVSS 9.1 against Privasys<a href="#section-1.7-2.8.1" class="pilcrow">¶</a></p>
+            <p id="section-1.7-2.8.1"><span>[<a href="#CVE-2026-108268" class="cite xref">CVE-2026-108268</a>]</span> of CVSS 9.1 against Privasys<a href="#section-1.7-2.8.1" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="section-1.7-2.9">
-            <p id="section-1.7-2.9.1"><span>[<a href="#CVE-2026-119344" class="cite xref">CVE-2026-119344</a>]</span> of CVSS 9.1 against Cocos AI<a href="#section-1.7-2.9.1" class="pilcrow">¶</a></p>
+            <p id="section-1.7-2.9.1"><span>[<a href="#CVE-2026-108269" class="cite xref">CVE-2026-108269</a>]</span> of CVSS 9.1 against Privasys<a href="#section-1.7-2.9.1" class="pilcrow">¶</a></p>
+</li>
+          <li class="normal" id="section-1.7-2.10">
+            <p id="section-1.7-2.10.1"><span>[<a href="#CVE-2026-119344" class="cite xref">CVE-2026-119344</a>]</span> of CVSS 9.1 against Cocos AI<a href="#section-1.7-2.10.1" class="pilcrow">¶</a></p>
 </li>
         </ul>
 </section>
@@ -2633,13 +2639,17 @@ most runtime Claims may not be available at the handshake time.<a href="#section
             <td class="text-left" rowspan="1" colspan="1">Muhammad Usama Sardar</td>
           </tr>
           <tr>
-            <td class="text-left" rowspan="1" colspan="1">TBA</td>
-            <td class="text-left" rowspan="1" colspan="1">9.1*</td>
+            <td class="text-left" rowspan="1" colspan="1">
+              <span>[<a href="#CVE-2026-145829" class="cite xref">CVE-2026-145829</a>]</span>
+</td>
+            <td class="text-left" rowspan="1" colspan="1">9.1</td>
             <td class="text-left" rowspan="1" colspan="1">Muhammad Usama Sardar and Songbo Bu</td>
           </tr>
           <tr>
-            <td class="text-left" rowspan="1" colspan="1">TBA</td>
-            <td class="text-left" rowspan="1" colspan="1">9.1*</td>
+            <td class="text-left" rowspan="1" colspan="1">
+              <span>[<a href="#ContrastMisbinding" class="cite xref">ContrastMisbinding</a>]</span>
+</td>
+            <td class="text-left" rowspan="1" colspan="1">9.1</td>
             <td class="text-left" rowspan="1" colspan="1">Muhammad Usama Sardar and Songbo Bu</td>
           </tr>
           <tr>
@@ -3405,6 +3415,16 @@ and trust domains. The following table provides a corresponding low-level view.<
 </td>
             <td class="text-left" rowspan="1" colspan="1">30 November, 2026</td>
           </tr>
+          <tr>
+            <td class="text-left" rowspan="1" colspan="1">VulnCheck published <span>[<a href="#ContrastMisbinding" class="cite xref">ContrastMisbinding</a>]</span>
+</td>
+            <td class="text-left" rowspan="1" colspan="1">6 December, 2026</td>
+          </tr>
+          <tr>
+            <td class="text-left" rowspan="1" colspan="1">
+              <span>[<a href="#CVE-2026-145829" class="cite xref">CVE-2026-145829</a>]</span> published</td>
+            <td class="text-left" rowspan="1" colspan="1">6 December, 2026</td>
+          </tr>
         </tbody>
       </table>
 <p id="section-5-2"><strong>Neither the GHSAs nor the CVEs have any dependency whatsoever on the considered threat model with <code>WeakHash</code>, <code>WeakDH</code>, or <code>BadElement</code>.</strong> They hold independent of those, i.e., with <code>StrongHash</code> and <code>StrongDH</code> and all good elements within a group.<a href="#section-5-2" class="pilcrow">¶</a></p>
@@ -3850,7 +3870,9 @@ and trust domains. The following table provides a corresponding low-level view.<
 </li>
       </ul>
 <p id="section-9-3">If you are aware of any other early (intra-handshake) attestation implementation not covered in the papers <span>[<a href="#Intra-handshake.fail" class="cite xref">Intra-handshake.fail</a>]</span> and <span>[<a href="#EarlyAttestationTschuess" class="cite xref">EarlyAttestationTschuess</a>]</span>, please let us know so that we can check and responsibly disclose the vulnerabilities to them.<a href="#section-9-3" class="pilcrow">¶</a></p>
-<p id="section-9-4">See <span>[<a href="#EarlyAttestationTschuess" class="cite xref">EarlyAttestationTschuess</a>]</span> for the details on implementations that we believe to be still vulnerable.<a href="#section-9-4" class="pilcrow">¶</a></p>
+<p id="section-9-4">See <span>[<a href="#CVE-2026-145829" class="cite xref">CVE-2026-145829</a>]</span>, <span>[<a href="#ContrastMisbinding" class="cite xref">ContrastMisbinding</a>]</span>, and <span>[<a href="#EarlyAttestationTschuess" class="cite xref">EarlyAttestationTschuess</a>]</span> for the details on implementations that we believe to be still vulnerable at the time of writing.
+Readers are encouraged to perform their own judgement.
+Any corrections to the draft are welcome at <a href="https://github.com/muhammad-usama-sardar/intra-handshake-fail">https://github.com/muhammad-usama-sardar/intra-handshake-fail</a>.<a href="#section-9-4" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="vulnerable-protocol-specifications">
@@ -4337,187 +4359,206 @@ From <span>[<a href="#ID-Crisis" class="cite xref">ID-Crisis</a>]</span>:<a href
             <p id="section-16.1-2.7.1"><a href="https://nhimg.org/community/nhi-breaches/attested-tls-relay-attacks-what-do-security-teams-need-to-change/">NHI Forum</a><a href="#section-16.1-2.7.1" class="pilcrow">¶</a></p>
 </li>
         </ul>
-<div id="cve-2026-100835">
+<div id="cve-2026-145829">
 <section id="section-16.1.1">
-          <h4 id="name-cve-2026-100835">
-<a href="#section-16.1.1" class="section-number selfRef">16.1.1. </a><a href="#name-cve-2026-100835" class="section-name selfRef">CVE-2026-100835</a>
+          <h4 id="name-cve-2026-145829">
+<a href="#section-16.1.1" class="section-number selfRef">16.1.1. </a><a href="#name-cve-2026-145829" class="section-name selfRef">CVE-2026-145829</a>
           </h4>
-<p id="section-16.1.1-1"><span>[<a href="#CVE-2026-100835" class="cite xref">CVE-2026-100835</a>]</span><a href="#section-16.1.1-1" class="pilcrow">¶</a></p>
+<p id="section-16.1.1-1"><span>[<a href="#CVE-2026-145829" class="cite xref">CVE-2026-145829</a>]</span><a href="#section-16.1.1-1" class="pilcrow">¶</a></p>
 <ul class="normal">
 <li class="normal" id="section-16.1.1-2.1">
-              <p id="section-16.1.1-2.1.1"><a href="https://radar.offseq.com/threat/contrast-before-1160-is-susceptible-to-remote-attestation-relay-attacks-cve-2026-100835-3833ee713219f7e3">Threat radar</a><a href="#section-16.1.1-2.1.1" class="pilcrow">¶</a></p>
+              <p id="section-16.1.1-2.1.1"><a href="https://www.thehackerwire.com/vulnerability/CVE-2026-145829/">Hackerwire</a><a href="#section-16.1.1-2.1.1" class="pilcrow">¶</a></p>
 </li>
             <li class="normal" id="section-16.1.1-2.2">
-              <p id="section-16.1.1-2.2.1"><a href="https://buttondown.com/vulnfeed/archive/vulnfeed-2-critical-cves-2026-09-27-0400-utc/">vulnfeed</a><a href="#section-16.1.1-2.2.1" class="pilcrow">¶</a></p>
+              <p id="section-16.1.1-2.2.1"><a href="https://securityonline.info/cve-watchtower/cve-2026-145829/">securityonline</a><a href="#section-16.1.1-2.2.1" class="pilcrow">¶</a></p>
 </li>
             <li class="normal" id="section-16.1.1-2.3">
-              <p id="section-16.1.1-2.3.1"><a href="https://www.ervik.as/cves/CVE-2026-100835">ervik</a><a href="#section-16.1.1-2.3.1" class="pilcrow">¶</a></p>
+              <p id="section-16.1.1-2.3.1"><a href="https://feedly.com/cve/CVE-2026-145829">feedly</a><a href="#section-16.1.1-2.3.1" class="pilcrow">¶</a></p>
 </li>
-            <li class="normal" id="section-16.1.1-2.4">
-              <p id="section-16.1.1-2.4.1"><a href="https://securityvulnerability.io/vulnerability/CVE-2026-100835">securityvulnerability.io</a><a href="#section-16.1.1-2.4.1" class="pilcrow">¶</a></p>
+          </ul>
+</section>
+</div>
+<div id="cve-2026-100835">
+<section id="section-16.1.2">
+          <h4 id="name-cve-2026-100835">
+<a href="#section-16.1.2" class="section-number selfRef">16.1.2. </a><a href="#name-cve-2026-100835" class="section-name selfRef">CVE-2026-100835</a>
+          </h4>
+<p id="section-16.1.2-1"><span>[<a href="#CVE-2026-100835" class="cite xref">CVE-2026-100835</a>]</span><a href="#section-16.1.2-1" class="pilcrow">¶</a></p>
+<ul class="normal">
+<li class="normal" id="section-16.1.2-2.1">
+              <p id="section-16.1.2-2.1.1"><a href="https://radar.offseq.com/threat/contrast-before-1160-is-susceptible-to-remote-attestation-relay-attacks-cve-2026-100835-3833ee713219f7e3">Threat radar</a><a href="#section-16.1.2-2.1.1" class="pilcrow">¶</a></p>
 </li>
-            <li class="normal" id="section-16.1.1-2.5">
-              <p id="section-16.1.1-2.5.1">CIRCL's <a href="https://vulnerability.circl.lu/vuln/cve-2026-100835">vulnerability</a><a href="#section-16.1.1-2.5.1" class="pilcrow">¶</a></p>
+            <li class="normal" id="section-16.1.2-2.2">
+              <p id="section-16.1.2-2.2.1"><a href="https://buttondown.com/vulnfeed/archive/vulnfeed-2-critical-cves-2026-09-27-0400-utc/">vulnfeed</a><a href="#section-16.1.2-2.2.1" class="pilcrow">¶</a></p>
+</li>
+            <li class="normal" id="section-16.1.2-2.3">
+              <p id="section-16.1.2-2.3.1"><a href="https://www.ervik.as/cves/CVE-2026-100835">ervik</a><a href="#section-16.1.2-2.3.1" class="pilcrow">¶</a></p>
+</li>
+            <li class="normal" id="section-16.1.2-2.4">
+              <p id="section-16.1.2-2.4.1"><a href="https://securityvulnerability.io/vulnerability/CVE-2026-100835">securityvulnerability.io</a><a href="#section-16.1.2-2.4.1" class="pilcrow">¶</a></p>
+</li>
+            <li class="normal" id="section-16.1.2-2.5">
+              <p id="section-16.1.2-2.5.1">CIRCL's <a href="https://vulnerability.circl.lu/vuln/cve-2026-100835">vulnerability</a><a href="#section-16.1.2-2.5.1" class="pilcrow">¶</a></p>
 </li>
           </ul>
 </section>
 </div>
 <div id="cve-2026-112377">
-<section id="section-16.1.2">
+<section id="section-16.1.3">
           <h4 id="name-cve-2026-112377">
-<a href="#section-16.1.2" class="section-number selfRef">16.1.2. </a><a href="#name-cve-2026-112377" class="section-name selfRef">CVE-2026-112377</a>
+<a href="#section-16.1.3" class="section-number selfRef">16.1.3. </a><a href="#name-cve-2026-112377" class="section-name selfRef">CVE-2026-112377</a>
           </h4>
-<p id="section-16.1.2-1"><span>[<a href="#CVE-2026-112377" class="cite xref">CVE-2026-112377</a>]</span><a href="#section-16.1.2-1" class="pilcrow">¶</a></p>
+<p id="section-16.1.3-1"><span>[<a href="#CVE-2026-112377" class="cite xref">CVE-2026-112377</a>]</span><a href="#section-16.1.3-1" class="pilcrow">¶</a></p>
 <ul class="normal">
-<li class="normal" id="section-16.1.2-2.1">
-              <p id="section-16.1.2-2.1.1"><a href="https://shellbulletin.com/section/vulnerabilities/shut-down-ccc-attestation-tls-poc-on-open/">shellbulletin</a><a href="#section-16.1.2-2.1.1" class="pilcrow">¶</a></p>
+<li class="normal" id="section-16.1.3-2.1">
+              <p id="section-16.1.3-2.1.1"><a href="https://shellbulletin.com/section/vulnerabilities/shut-down-ccc-attestation-tls-poc-on-open/">shellbulletin</a><a href="#section-16.1.3-2.1.1" class="pilcrow">¶</a></p>
 </li>
-            <li class="normal" id="section-16.1.2-2.2">
-              <p id="section-16.1.2-2.2.1"><a href="https://podcasts.apple.com/us/podcast/top-vulnerabilidades-cr%C3%ADticas-20-10-2026/id1877409819?i=1000797192823&amp;l=zh-Hans-CN">Apple podcast</a><a href="#section-16.1.2-2.2.1" class="pilcrow">¶</a></p>
+            <li class="normal" id="section-16.1.3-2.2">
+              <p id="section-16.1.3-2.2.1"><a href="https://podcasts.apple.com/us/podcast/top-vulnerabilidades-cr%C3%ADticas-20-10-2026/id1877409819?i=1000797192823&amp;l=zh-Hans-CN">Apple podcast</a><a href="#section-16.1.3-2.2.1" class="pilcrow">¶</a></p>
 </li>
-            <li class="normal" id="section-16.1.2-2.3">
-              <p id="section-16.1.2-2.3.1"><a href="https://www.hackerstorm.com/nvd/search/cveTestReport.php?id=CVE-2026-112377">Hackerstorm</a><a href="#section-16.1.2-2.3.1" class="pilcrow">¶</a></p>
+            <li class="normal" id="section-16.1.3-2.3">
+              <p id="section-16.1.3-2.3.1"><a href="https://www.hackerstorm.com/nvd/search/cveTestReport.php?id=CVE-2026-112377">Hackerstorm</a><a href="#section-16.1.3-2.3.1" class="pilcrow">¶</a></p>
 </li>
           </ul>
 </section>
 </div>
 <div id="cve-2026-108362">
-<section id="section-16.1.3">
+<section id="section-16.1.4">
           <h4 id="name-cve-2026-108362">
-<a href="#section-16.1.3" class="section-number selfRef">16.1.3. </a><a href="#name-cve-2026-108362" class="section-name selfRef">CVE-2026-108362</a>
+<a href="#section-16.1.4" class="section-number selfRef">16.1.4. </a><a href="#name-cve-2026-108362" class="section-name selfRef">CVE-2026-108362</a>
           </h4>
-<p id="section-16.1.3-1"><span>[<a href="#CVE-2026-108362" class="cite xref">CVE-2026-108362</a>]</span><a href="#section-16.1.3-1" class="pilcrow">¶</a></p>
+<p id="section-16.1.4-1"><span>[<a href="#CVE-2026-108362" class="cite xref">CVE-2026-108362</a>]</span><a href="#section-16.1.4-1" class="pilcrow">¶</a></p>
 <ul class="normal">
-<li class="normal" id="section-16.1.3-2.1">
-              <p id="section-16.1.3-2.1.1"><a href="https://datasafetimes.com/topic/vulnerabilities/cvss-9-1-privasys-ra-tls-clients-0-11-0-fixes/">datasafetimes</a><a href="#section-16.1.3-2.1.1" class="pilcrow">¶</a></p>
+<li class="normal" id="section-16.1.4-2.1">
+              <p id="section-16.1.4-2.1.1"><a href="https://datasafetimes.com/topic/vulnerabilities/cvss-9-1-privasys-ra-tls-clients-0-11-0-fixes/">datasafetimes</a><a href="#section-16.1.4-2.1.1" class="pilcrow">¶</a></p>
 </li>
-            <li class="normal" id="section-16.1.3-2.2">
-              <p id="section-16.1.3-2.2.1"><a href="https://firewallchronicle.com/topic/vulnerabilities/privasys-ra-tls-clients-identity-validation-flaw/">firewallchronicle</a><a href="#section-16.1.3-2.2.1" class="pilcrow">¶</a></p>
+            <li class="normal" id="section-16.1.4-2.2">
+              <p id="section-16.1.4-2.2.1"><a href="https://firewallchronicle.com/topic/vulnerabilities/privasys-ra-tls-clients-identity-validation-flaw/">firewallchronicle</a><a href="#section-16.1.4-2.2.1" class="pilcrow">¶</a></p>
 </li>
-            <li class="normal" id="section-16.1.3-2.3">
-              <p id="section-16.1.3-2.3.1"><a href="https://podcasts.apple.com/pl/podcast/top-vulnerabilidades-cr%C3%ADticas-13-10-2026/id1877409819?i=1000796060867&amp;l=pl">Apple podcast</a><a href="#section-16.1.3-2.3.1" class="pilcrow">¶</a></p>
+            <li class="normal" id="section-16.1.4-2.3">
+              <p id="section-16.1.4-2.3.1"><a href="https://podcasts.apple.com/pl/podcast/top-vulnerabilidades-cr%C3%ADticas-13-10-2026/id1877409819?i=1000796060867&amp;l=pl">Apple podcast</a><a href="#section-16.1.4-2.3.1" class="pilcrow">¶</a></p>
 </li>
-            <li class="normal" id="section-16.1.3-2.4">
-              <p id="section-16.1.3-2.4.1"><a href="https://phishherald.com/topic/vulnerabilities/orgs-face-impersonation-risk-privasys-ra-tls/">Phish Herald</a><a href="#section-16.1.3-2.4.1" class="pilcrow">¶</a></p>
+            <li class="normal" id="section-16.1.4-2.4">
+              <p id="section-16.1.4-2.4.1"><a href="https://phishherald.com/topic/vulnerabilities/orgs-face-impersonation-risk-privasys-ra-tls/">Phish Herald</a><a href="#section-16.1.4-2.4.1" class="pilcrow">¶</a></p>
 </li>
           </ul>
 </section>
 </div>
 <div id="cve-2026-108265">
-<section id="section-16.1.4">
+<section id="section-16.1.5">
           <h4 id="name-cve-2026-108265">
-<a href="#section-16.1.4" class="section-number selfRef">16.1.4. </a><a href="#name-cve-2026-108265" class="section-name selfRef">CVE-2026-108265</a>
+<a href="#section-16.1.5" class="section-number selfRef">16.1.5. </a><a href="#name-cve-2026-108265" class="section-name selfRef">CVE-2026-108265</a>
           </h4>
-<p id="section-16.1.4-1"><span>[<a href="#CVE-2026-108265" class="cite xref">CVE-2026-108265</a>]</span><a href="#section-16.1.4-1" class="pilcrow">¶</a></p>
+<p id="section-16.1.5-1"><span>[<a href="#CVE-2026-108265" class="cite xref">CVE-2026-108265</a>]</span><a href="#section-16.1.5-1" class="pilcrow">¶</a></p>
 <ul class="normal">
-<li class="normal" id="section-16.1.4-2.1">
-              <p id="section-16.1.4-2.1.1"><a href="https://circuitobserver.com/section/vulnerabilities/9-1-cve-allows-relay-attack-on-privasys-enclave/">circuitobserver</a><a href="#section-16.1.4-2.1.1" class="pilcrow">¶</a></p>
+<li class="normal" id="section-16.1.5-2.1">
+              <p id="section-16.1.5-2.1.1"><a href="https://circuitobserver.com/section/vulnerabilities/9-1-cve-allows-relay-attack-on-privasys-enclave/">circuitobserver</a><a href="#section-16.1.5-2.1.1" class="pilcrow">¶</a></p>
 </li>
-            <li class="normal" id="section-16.1.4-2.2">
-              <p id="section-16.1.4-2.2.1"><a href="https://techwirebeat.com/topic/vulnerabilities/organisations-at-risk-privasys-sgx-apps-face/">techwirebeat</a><a href="#section-16.1.4-2.2.1" class="pilcrow">¶</a></p>
+            <li class="normal" id="section-16.1.5-2.2">
+              <p id="section-16.1.5-2.2.1"><a href="https://techwirebeat.com/topic/vulnerabilities/organisations-at-risk-privasys-sgx-apps-face/">techwirebeat</a><a href="#section-16.1.5-2.2.1" class="pilcrow">¶</a></p>
 </li>
-            <li class="normal" id="section-16.1.4-2.3">
-              <p id="section-16.1.4-2.3.1"><a href="https://www.acidpeak.com/product/privasys-enclave-os-mini/">acidpeak</a><a href="#section-16.1.4-2.3.1" class="pilcrow">¶</a></p>
+            <li class="normal" id="section-16.1.5-2.3">
+              <p id="section-16.1.5-2.3.1"><a href="https://www.acidpeak.com/product/privasys-enclave-os-mini/">acidpeak</a><a href="#section-16.1.5-2.3.1" class="pilcrow">¶</a></p>
 </li>
           </ul>
 </section>
 </div>
 <div id="cve-2026-108266">
-<section id="section-16.1.5">
+<section id="section-16.1.6">
           <h4 id="name-cve-2026-108266">
-<a href="#section-16.1.5" class="section-number selfRef">16.1.5. </a><a href="#name-cve-2026-108266" class="section-name selfRef">CVE-2026-108266</a>
+<a href="#section-16.1.6" class="section-number selfRef">16.1.6. </a><a href="#name-cve-2026-108266" class="section-name selfRef">CVE-2026-108266</a>
           </h4>
-<p id="section-16.1.5-1"><span>[<a href="#CVE-2026-108266" class="cite xref">CVE-2026-108266</a>]</span><a href="#section-16.1.5-1" class="pilcrow">¶</a></p>
+<p id="section-16.1.6-1"><span>[<a href="#CVE-2026-108266" class="cite xref">CVE-2026-108266</a>]</span><a href="#section-16.1.6-1" class="pilcrow">¶</a></p>
 <ul class="normal">
-<li class="normal" id="section-16.1.5-2.1">
-              <p id="section-16.1.5-2.1.1"><a href="https://honeypotdaily.com/category/vulnerabilities/can-attackers-impersonate-privasys-rustls/">honeypotdaily</a><a href="#section-16.1.5-2.1.1" class="pilcrow">¶</a></p>
+<li class="normal" id="section-16.1.6-2.1">
+              <p id="section-16.1.6-2.1.1"><a href="https://honeypotdaily.com/category/vulnerabilities/can-attackers-impersonate-privasys-rustls/">honeypotdaily</a><a href="#section-16.1.6-2.1.1" class="pilcrow">¶</a></p>
 </li>
-            <li class="normal" id="section-16.1.5-2.2">
-              <p id="section-16.1.5-2.2.1"><a href="https://techsecobserver.com/section/vulnerabilities/privasys-rustls-v0-8-1-patches-cve-2026-108266-to/">techsecobserver</a><a href="#section-16.1.5-2.2.1" class="pilcrow">¶</a></p>
+            <li class="normal" id="section-16.1.6-2.2">
+              <p id="section-16.1.6-2.2.1"><a href="https://techsecobserver.com/section/vulnerabilities/privasys-rustls-v0-8-1-patches-cve-2026-108266-to/">techsecobserver</a><a href="#section-16.1.6-2.2.1" class="pilcrow">¶</a></p>
 </li>
-            <li class="normal" id="section-16.1.5-2.3">
-              <p id="section-16.1.5-2.3.1"><a href="https://techsecheadlines.com/section/vulnerabilities/privasys-rustls-ra-tls-binding-flaw-cve-2026/">techsecheadlines</a><a href="#section-16.1.5-2.3.1" class="pilcrow">¶</a></p>
+            <li class="normal" id="section-16.1.6-2.3">
+              <p id="section-16.1.6-2.3.1"><a href="https://techsecheadlines.com/section/vulnerabilities/privasys-rustls-ra-tls-binding-flaw-cve-2026/">techsecheadlines</a><a href="#section-16.1.6-2.3.1" class="pilcrow">¶</a></p>
 </li>
-            <li class="normal" id="section-16.1.5-2.4">
-              <p id="section-16.1.5-2.4.1"><a href="https://cloudsecpulse.com/c/vulnerabilities/orgs-at-risk-critical-privasys-rustls-bug/">cloudsecpulse</a><a href="#section-16.1.5-2.4.1" class="pilcrow">¶</a></p>
+            <li class="normal" id="section-16.1.6-2.4">
+              <p id="section-16.1.6-2.4.1"><a href="https://cloudsecpulse.com/c/vulnerabilities/orgs-at-risk-critical-privasys-rustls-bug/">cloudsecpulse</a><a href="#section-16.1.6-2.4.1" class="pilcrow">¶</a></p>
 </li>
-            <li class="normal" id="section-16.1.5-2.5">
-              <p id="section-16.1.5-2.5.1"><a href="https://datasaferadar.com/section/vulnerabilities/privasys-rustls-quote-relay-flaw-bypasses/">datasaferadar</a><a href="#section-16.1.5-2.5.1" class="pilcrow">¶</a></p>
+            <li class="normal" id="section-16.1.6-2.5">
+              <p id="section-16.1.6-2.5.1"><a href="https://datasaferadar.com/section/vulnerabilities/privasys-rustls-quote-relay-flaw-bypasses/">datasaferadar</a><a href="#section-16.1.6-2.5.1" class="pilcrow">¶</a></p>
 </li>
           </ul>
 </section>
 </div>
 <div id="cve-2026-108267">
-<section id="section-16.1.6">
+<section id="section-16.1.7">
           <h4 id="name-cve-2026-108267">
-<a href="#section-16.1.6" class="section-number selfRef">16.1.6. </a><a href="#name-cve-2026-108267" class="section-name selfRef">CVE-2026-108267</a>
+<a href="#section-16.1.7" class="section-number selfRef">16.1.7. </a><a href="#name-cve-2026-108267" class="section-name selfRef">CVE-2026-108267</a>
           </h4>
-<p id="section-16.1.6-1"><span>[<a href="#CVE-2026-108267" class="cite xref">CVE-2026-108267</a>]</span><a href="#section-16.1.6-1" class="pilcrow">¶</a></p>
+<p id="section-16.1.7-1"><span>[<a href="#CVE-2026-108267" class="cite xref">CVE-2026-108267</a>]</span><a href="#section-16.1.7-1" class="pilcrow">¶</a></p>
 <ul class="normal">
-<li class="normal" id="section-16.1.6-2.1">
-              <p id="section-16.1.6-2.1.1"><a href="https://vectorupdate.com/news/vulnerabilities/update-privasys-go-to-v0-5-1-to-stop-attackers/">vectorupdate</a><a href="#section-16.1.6-2.1.1" class="pilcrow">¶</a></p>
+<li class="normal" id="section-16.1.7-2.1">
+              <p id="section-16.1.7-2.1.1"><a href="https://vectorupdate.com/news/vulnerabilities/update-privasys-go-to-v0-5-1-to-stop-attackers/">vectorupdate</a><a href="#section-16.1.7-2.1.1" class="pilcrow">¶</a></p>
 </li>
-            <li class="normal" id="section-16.1.6-2.2">
-              <p id="section-16.1.6-2.2.1"><a href="https://cloudsecpulse.com/c/vulnerabilities/privasys-go-flaw-lets-attackers-relay-attestation/">cloudsecpulse</a><a href="#section-16.1.6-2.2.1" class="pilcrow">¶</a></p>
+            <li class="normal" id="section-16.1.7-2.2">
+              <p id="section-16.1.7-2.2.1"><a href="https://cloudsecpulse.com/c/vulnerabilities/privasys-go-flaw-lets-attackers-relay-attestation/">cloudsecpulse</a><a href="#section-16.1.7-2.2.1" class="pilcrow">¶</a></p>
 </li>
-            <li class="normal" id="section-16.1.6-2.3">
-              <p id="section-16.1.6-2.3.1"><a href="https://redteamtribune.com/topic/vulnerabilities/privasys-go-quote-relay-bug-bypasses-attestation/">redteamtribune</a><a href="#section-16.1.6-2.3.1" class="pilcrow">¶</a></p>
+            <li class="normal" id="section-16.1.7-2.3">
+              <p id="section-16.1.7-2.3.1"><a href="https://redteamtribune.com/topic/vulnerabilities/privasys-go-quote-relay-bug-bypasses-attestation/">redteamtribune</a><a href="#section-16.1.7-2.3.1" class="pilcrow">¶</a></p>
 </li>
-            <li class="normal" id="section-16.1.6-2.4">
-              <p id="section-16.1.6-2.4.1"><a href="https://darkwebdispatch.com/topic/vulnerabilities/patch-privasys-go-before-v0-5-1-to-block-critical/">darkwebdispatch</a><a href="#section-16.1.6-2.4.1" class="pilcrow">¶</a></p>
+            <li class="normal" id="section-16.1.7-2.4">
+              <p id="section-16.1.7-2.4.1"><a href="https://darkwebdispatch.com/topic/vulnerabilities/patch-privasys-go-before-v0-5-1-to-block-critical/">darkwebdispatch</a><a href="#section-16.1.7-2.4.1" class="pilcrow">¶</a></p>
 </li>
           </ul>
 </section>
 </div>
 <div id="cve-2026-108268">
-<section id="section-16.1.7">
+<section id="section-16.1.8">
           <h4 id="name-cve-2026-108268">
-<a href="#section-16.1.7" class="section-number selfRef">16.1.7. </a><a href="#name-cve-2026-108268" class="section-name selfRef">CVE-2026-108268</a>
+<a href="#section-16.1.8" class="section-number selfRef">16.1.8. </a><a href="#name-cve-2026-108268" class="section-name selfRef">CVE-2026-108268</a>
           </h4>
-<p id="section-16.1.7-1"><span>[<a href="#CVE-2026-108268" class="cite xref">CVE-2026-108268</a>]</span><a href="#section-16.1.7-1" class="pilcrow">¶</a></p>
+<p id="section-16.1.8-1"><span>[<a href="#CVE-2026-108268" class="cite xref">CVE-2026-108268</a>]</span><a href="#section-16.1.8-1" class="pilcrow">¶</a></p>
 <ul class="normal">
-<li class="normal" id="section-16.1.7-2.1">
-              <p id="section-16.1.7-2.1.1"><a href="https://vulnpost.com/news/vulnerabilities/privasys-enclave-os-tls-quote-relay-bug-bypasses/">vulnpost</a><a href="#section-16.1.7-2.1.1" class="pilcrow">¶</a></p>
+<li class="normal" id="section-16.1.8-2.1">
+              <p id="section-16.1.8-2.1.1"><a href="https://vulnpost.com/news/vulnerabilities/privasys-enclave-os-tls-quote-relay-bug-bypasses/">vulnpost</a><a href="#section-16.1.8-2.1.1" class="pilcrow">¶</a></p>
 </li>
-            <li class="normal" id="section-16.1.7-2.2">
-              <p id="section-16.1.7-2.2.1"><a href="https://malwarechronicle.com/category/vulnerabilities/update-privasys-enclave-os-now-to-block-critical/">malwarechronicle</a><a href="#section-16.1.7-2.2.1" class="pilcrow">¶</a></p>
+            <li class="normal" id="section-16.1.8-2.2">
+              <p id="section-16.1.8-2.2.1"><a href="https://malwarechronicle.com/category/vulnerabilities/update-privasys-enclave-os-now-to-block-critical/">malwarechronicle</a><a href="#section-16.1.8-2.2.1" class="pilcrow">¶</a></p>
 </li>
-            <li class="normal" id="section-16.1.7-2.3">
-              <p id="section-16.1.7-2.3.1"><a href="https://avd.aliyun.com/detail?id=AVD-2026-108268">avd</a><a href="#section-16.1.7-2.3.1" class="pilcrow">¶</a></p>
+            <li class="normal" id="section-16.1.8-2.3">
+              <p id="section-16.1.8-2.3.1"><a href="https://avd.aliyun.com/detail?id=AVD-2026-108268">avd</a><a href="#section-16.1.8-2.3.1" class="pilcrow">¶</a></p>
 </li>
-            <li class="normal" id="section-16.1.7-2.4">
-              <p id="section-16.1.7-2.4.1"><a href="https://bitshieldnews.com/section/vulnerabilities/9-1-cvss-privasys-enclave-os-critical-flaw/">bitshieldnews</a><a href="#section-16.1.7-2.4.1" class="pilcrow">¶</a></p>
+            <li class="normal" id="section-16.1.8-2.4">
+              <p id="section-16.1.8-2.4.1"><a href="https://bitshieldnews.com/section/vulnerabilities/9-1-cvss-privasys-enclave-os-critical-flaw/">bitshieldnews</a><a href="#section-16.1.8-2.4.1" class="pilcrow">¶</a></p>
 </li>
           </ul>
 </section>
 </div>
 <div id="cve-2026-108269">
-<section id="section-16.1.8">
+<section id="section-16.1.9">
           <h4 id="name-cve-2026-108269">
-<a href="#section-16.1.8" class="section-number selfRef">16.1.8. </a><a href="#name-cve-2026-108269" class="section-name selfRef">CVE-2026-108269</a>
+<a href="#section-16.1.9" class="section-number selfRef">16.1.9. </a><a href="#name-cve-2026-108269" class="section-name selfRef">CVE-2026-108269</a>
           </h4>
-<p id="section-16.1.8-1"><span>[<a href="#CVE-2026-108269" class="cite xref">CVE-2026-108269</a>]</span><a href="#section-16.1.8-1" class="pilcrow">¶</a></p>
+<p id="section-16.1.9-1"><span>[<a href="#CVE-2026-108269" class="cite xref">CVE-2026-108269</a>]</span><a href="#section-16.1.9-1" class="pilcrow">¶</a></p>
 <ul class="normal">
-<li class="normal" id="section-16.1.8-2.1">
-              <p id="section-16.1.8-2.1.1"><a href="https://cloudsecpulse.com/c/vulnerabilities/organizations-at-risk-critical-privasys-ra-tls/">cloudsecpulse</a><a href="#section-16.1.8-2.1.1" class="pilcrow">¶</a></p>
+<li class="normal" id="section-16.1.9-2.1">
+              <p id="section-16.1.9-2.1.1"><a href="https://cloudsecpulse.com/c/vulnerabilities/organizations-at-risk-critical-privasys-ra-tls/">cloudsecpulse</a><a href="#section-16.1.9-2.1.1" class="pilcrow">¶</a></p>
 </li>
-            <li class="normal" id="section-16.1.8-2.2">
-              <p id="section-16.1.8-2.2.1"><a href="https://vulnpost.com/news/vulnerabilities/privasys-ra-tls-relay-flaw-bypasses-security-in/">vulnpost</a><a href="#section-16.1.8-2.2.1" class="pilcrow">¶</a></p>
+            <li class="normal" id="section-16.1.9-2.2">
+              <p id="section-16.1.9-2.2.1"><a href="https://vulnpost.com/news/vulnerabilities/privasys-ra-tls-relay-flaw-bypasses-security-in/">vulnpost</a><a href="#section-16.1.9-2.2.1" class="pilcrow">¶</a></p>
 </li>
-            <li class="normal" id="section-16.1.8-2.3">
-              <p id="section-16.1.8-2.3.1"><a href="https://netsecobserver.com/news/vulnerabilities/privasys-ra-tls-critical-relay-vulnerability/">netsecobserver</a><a href="#section-16.1.8-2.3.1" class="pilcrow">¶</a></p>
+            <li class="normal" id="section-16.1.9-2.3">
+              <p id="section-16.1.9-2.3.1"><a href="https://netsecobserver.com/news/vulnerabilities/privasys-ra-tls-critical-relay-vulnerability/">netsecobserver</a><a href="#section-16.1.9-2.3.1" class="pilcrow">¶</a></p>
 </li>
-            <li class="normal" id="section-16.1.8-2.4">
-              <p id="section-16.1.8-2.4.1"><a href="https://datasafetimes.com/topic/vulnerabilities/cvss-9-1-privasys-ra-tls-clients-0-5-0-vulnerable/">datasafetimes</a><a href="#section-16.1.8-2.4.1" class="pilcrow">¶</a></p>
+            <li class="normal" id="section-16.1.9-2.4">
+              <p id="section-16.1.9-2.4.1"><a href="https://datasafetimes.com/topic/vulnerabilities/cvss-9-1-privasys-ra-tls-clients-0-5-0-vulnerable/">datasafetimes</a><a href="#section-16.1.9-2.4.1" class="pilcrow">¶</a></p>
 </li>
-            <li class="normal" id="section-16.1.8-2.5">
-              <p id="section-16.1.8-2.5.1"><a href="https://sandboxgazette.com/c/vulnerabilities/how-privasys-ra-tls-clients-let-attackers-spoof/">sandboxgazette</a><a href="#section-16.1.8-2.5.1" class="pilcrow">¶</a></p>
+            <li class="normal" id="section-16.1.9-2.5">
+              <p id="section-16.1.9-2.5.1"><a href="https://sandboxgazette.com/c/vulnerabilities/how-privasys-ra-tls-clients-let-attackers-spoof/">sandboxgazette</a><a href="#section-16.1.9-2.5.1" class="pilcrow">¶</a></p>
 </li>
-            <li class="normal" id="section-16.1.8-2.6">
-              <p id="section-16.1.8-2.6.1"><a href="https://cloudsecpulse.com/c/vulnerabilities/organizations-at-risk-critical-privasys-ra-tls/">cloudsecpulse</a><a href="#section-16.1.8-2.6.1" class="pilcrow">¶</a></p>
+            <li class="normal" id="section-16.1.9-2.6">
+              <p id="section-16.1.9-2.6.1"><a href="https://cloudsecpulse.com/c/vulnerabilities/organizations-at-risk-critical-privasys-ra-tls/">cloudsecpulse</a><a href="#section-16.1.9-2.6.1" class="pilcrow">¶</a></p>
 </li>
-            <li class="normal" id="section-16.1.8-2.7">
-              <p id="section-16.1.8-2.7.1"><a href="https://redteamlog.com/category/vulnerabilities/privasys-ra-tls-fixes-enclave-session-binding/">redteamlog</a><a href="#section-16.1.8-2.7.1" class="pilcrow">¶</a></p>
+            <li class="normal" id="section-16.1.9-2.7">
+              <p id="section-16.1.9-2.7.1"><a href="https://redteamlog.com/category/vulnerabilities/privasys-ra-tls-fixes-enclave-session-binding/">redteamlog</a><a href="#section-16.1.9-2.7.1" class="pilcrow">¶</a></p>
 </li>
           </ul>
 </section>
@@ -5890,6 +5931,10 @@ We also sincerely thank the author of <span>[<a href="#I-D.ritz-seat-facts" clas
 <a href="#section-23.1" class="section-number selfRef">23.1. </a><a href="#name-normative-references" class="section-name selfRef">Normative References</a>
         </h3>
 <dl class="references">
+<dt id="ContrastMisbinding">[ContrastMisbinding]</dt>
+        <dd>
+<span class="refAuthor">Cocos AI</span>, <span class="refTitle">"Contrast through 1.28.1 Attestation Evidence Not Bound to TLS Handshake"</span>, <time datetime="2026-12" class="refDate">December 2026</time>, <span>&lt;<a href="https://www.vulncheck.com/advisories/contrast-through-1.28.1-attestation-evidence-not-bound-to-tls-handshake">https://www.vulncheck.com/advisories/contrast-through-1.28.1-attestation-evidence-not-bound-to-tls-handshake</a>&gt;</span>. </dd>
+<dd class="break"></dd>
 <dt id="CSA-eBPF">[CSA-eBPF]</dt>
         <dd>
 <span class="refAuthor">Cloud Security Alliance</span>, <span class="refTitle">"MITRE's New Framework: Securing the eBPF Layer Your AI Depends On"</span>, <time datetime="2026-09" class="refDate">September 2026</time>, <span>&lt;<a href="https://cloudsecurityalliance.org/blog/2026/09/09/mitre-s-new-framework-securing-the-ebpf-layer-your-ai-depends-on">https://cloudsecurityalliance.org/blog/2026/09/09/mitre-s-new-framework-securing-the-ebpf-layer-your-ai-depends-on</a>&gt;</span>. </dd>
@@ -5957,6 +6002,10 @@ We also sincerely thank the author of <span>[<a href="#I-D.ritz-seat-facts" clas
 <dt id="CVE-2026-129092">[CVE-2026-129092]</dt>
         <dd>
 <span class="refAuthor">CVE</span>, <span class="refTitle">"CVE-2026-129092"</span>, <time datetime="2026-11" class="refDate">November 2026</time>, <span>&lt;<a href="https://www.cve.org/CVERecord?id=CVE-2026-129092">https://www.cve.org/CVERecord?id=CVE-2026-129092</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="CVE-2026-145829">[CVE-2026-145829]</dt>
+        <dd>
+<span class="refAuthor">CVE</span>, <span class="refTitle">"CVE-2026-145829"</span>, <span>n.d.</span>, <span>&lt;<a href="https://www.cve.org/CVERecord?id=CVE-2026-145829">https://www.cve.org/CVERecord?id=CVE-2026-145829</a>&gt;</span>. </dd>
 <dd class="break"></dd>
 <dt id="EarlyAttestationBleed">[EarlyAttestationBleed]</dt>
         <dd>
