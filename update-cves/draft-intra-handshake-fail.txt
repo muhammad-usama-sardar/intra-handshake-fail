@@ -1690,7 +1690,7 @@ Table of Contents
    |                                                                            |December, |
    |                                                                            |2026      |
    +----------------------------------------------------------------------------+----------+
-   |ENISA published [EUVD-2026-145953] published                                |6         |
+   |ENISA published [EUVD-2026-145953]                                          |6         |
    |                                                                            |December, |
    |                                                                            |2026      |
    +----------------------------------------------------------------------------+----------+
@@ -2321,7 +2321,7 @@ Table of Contents
 
    [CVE-2026-145829]
 
-   *  Alibaba Cloud Vvulnerability Database (https://avd.aliyun.com/
+   *  Alibaba Cloud Vulnerability Database (https://avd.aliyun.com/
       detail?id=AVD-2026-145829)
 
    *  Hackerwire (https://www.thehackerwire.com/vulnerability/CVE-
