@@ -1914,7 +1914,7 @@ Table of Contents
    and responsibly disclose the vulnerabilities to them.
 
    See [CVE-2026-145829], [EUVD-2026-145953], [ContrastMisbinding],
-   [GHSA-fg4x-3qwj-v2w5], and [EarlyAttestationTschuess] for the details
+   [GHSA-cfr4-mrfp-44px], and [EarlyAttestationTschuess] for the details
    on implementations that we believe to be potentially vulnerable at
    the time of writing.  Readers are encouraged to perform their own
    judgement.  Any corrections to the draft are welcome at
