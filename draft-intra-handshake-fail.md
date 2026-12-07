@@ -960,7 +960,7 @@ Per-VM memory-encryption key is used to encrypt confidential VM's RAM.
 | VulnCheck published {{ContrastMisbinding}} | 6 December, 2026 |
 | GitHub published {{GHSA-cfr4-mrfp-44px}} | 6 December, 2026 |
 | {{CVE-2026-145829}} published | 6 December, 2026 |
-| ENISA published {{EUVD-2026-145953}} published | 6 December, 2026 |
+| ENISA published {{EUVD-2026-145953}} | 6 December, 2026 |
 {: title="Detailed vulnerability disclosure timeline and acknowledgements"}
 
 **Neither the GHSAs nor the CVEs have any dependency whatsoever on the considered threat model with `WeakHash`, `WeakDH`, or `BadElement`.** They hold independent of those, i.e., with `StrongHash` and `StrongDH` and all good elements within a group.
@@ -1232,7 +1232,7 @@ Several cybersecurity and media professionals and bloggers have covered the vuln
 
 {{CVE-2026-145829}}
 
-- [Alibaba Cloud Vvulnerability Database](https://avd.aliyun.com/detail?id=AVD-2026-145829)
+- [Alibaba Cloud Vulnerability Database](https://avd.aliyun.com/detail?id=AVD-2026-145829)
 - [Hackerwire](https://www.thehackerwire.com/vulnerability/CVE-2026-145829/)
 - [securityonline](https://securityonline.info/cve-watchtower/cve-2026-145829/)
 - [feedly](https://feedly.com/cve/CVE-2026-145829)
