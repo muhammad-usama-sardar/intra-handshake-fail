@@ -496,7 +496,7 @@ normative:
     target: https://www.vulncheck.com/advisories/contrast-through-1.28.1-attestation-evidence-not-bound-to-tls-handshake
     author:
       - ins: VulnCheck
-  GHSA-fg4x-3qwj-v2w5:
+  GHSA-cfr4-mrfp-44px:
     title: "Edgeless Systems Contrast through 1.28.1 contains an attestation binding weakness in attested TLS that binds evidence to the TLS public key but not the handshake."
     date: 6 December 2026
     target: https://github.com/advisories/GHSA-cfr4-mrfp-44px
@@ -757,7 +757,7 @@ most runtime Claims may not be available at the handshake time.
 | {{CVE-2026-145829}} | 9.1 | Muhammad Usama Sardar and Songbo Bu |
 | {{EUVD-2026-145953}} | 9.1 | Muhammad Usama Sardar and Songbo Bu |
 | {{ContrastMisbinding}} | 9.1 | Muhammad Usama Sardar and Songbo Bu |
-| {{GHSA-fg4x-3qwj-v2w5}} | 9.1 | Muhammad Usama Sardar and Songbo Bu |
+| {{GHSA-cfr4-mrfp-44px}} | 9.1 | Muhammad Usama Sardar and Songbo Bu |
 {: title="GHSAs/CVEs for implementations of early attestation and finders in (roughly) chronological order of publishing.  CVSS scores marked with * are preliminary"}
 
 # Intra-handshake.fail
@@ -958,7 +958,7 @@ Per-VM memory-encryption key is used to encrypt confidential VM's RAM.
 | GitHub published [CVE-2026-137030](https://www.cve.org/CVERecord?id=CVE-2026-137030) | 30 November, 2026 |
 | Cocos AI published {{GHSA-fg4x-3qwj-v2w5}} | 30 November, 2026 |
 | VulnCheck published {{ContrastMisbinding}} | 6 December, 2026 |
-| GitHub published {{GHSA-fg4x-3qwj-v2w5}} | 6 December, 2026 |
+| GitHub published {{GHSA-cfr4-mrfp-44px}} | 6 December, 2026 |
 | {{CVE-2026-145829}} published | 6 December, 2026 |
 | ENISA published {{EUVD-2026-145953}} published | 6 December, 2026 |
 {: title="Detailed vulnerability disclosure timeline and acknowledgements"}
