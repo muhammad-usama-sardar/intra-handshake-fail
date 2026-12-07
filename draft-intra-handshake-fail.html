@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta content="Common,Han,Latin" name="scripts">
 <meta content="initial-scale=1.0" name="viewport">
-<title>Early Attestation Considered Very Harmful (CVE-2026-100833, CVE-2026-100835,CVE-2026-108265, CVE-2026-108266, CVE-2026-108267, CVE-2026-108268, CVE-2026-108269, CVE-2026-92701, CVE-2026-92702, CVE-2026-108362, CVE-2026-33697, CVE-2026-108361 and others)</title>
+<title>Early Attestation Ecosystem Considered Very Harmful (CVE-2026-100833, CVE-2026-100835, CVE-2026-108265, CVE-2026-112377, CVE-2026-119344, CVE-2026-92701, CVE-2026-92702, CVE-2026-108362, CVE-2026-145829, CVE-2026-33697, CVE-2026-108361 and others)</title>
 <meta content="Muhammad Usama Sardar" name="author">
 <meta content="Viacheslav Dubeyko" name="author">
 <meta content="Jean-Marie Jacquet" name="author">
@@ -24,23 +24,24 @@
 <meta content="Ammara Gul" name="author">
 <meta content="Venkat Malladi" name="author">
 <meta content="
-       As presented in   (EAT), all major early attestation implementations have declared end of life of early attestation, because of our responsibly disclosed vulnerabilities.
+       This Internet-Draft is a work-in-progress based on several research papers, such as  ,  ,  ,  ,   (EAT), and some ongoing research.
+As presented in   (EAT), many major open-source early attestation implementations have declared end of life of early attestation, because of our responsibly disclosed vulnerabilities.
 Privasys  declared end of life  of early attestation in  Go , archived the early attestation repo on 04.09, and moved to standard (post-handshake) attestation.
 Privasys  declared end of life  of early attestation in  rustls , archived the early attestation repo on 04.09, and moved to standard attestation.
-Cocos AI  declared end of life  of early attestation, and moved to standard attestation.
-CCC Attestation SIG  declared end of life  of early attestation, and archived the repo on 22.07.
+Cocos AI  declared end of life  of early attestation on 27.03, and moved to standard attestation.
+Confidential Computing Consortium (CCC) Attestation Special Interest Group (SIG)  declared end of life  of early attestation, and archived the repo on 22.07.
 Moreover, authors of   have  withdrawn their vulnerable draft  because of our discovered vulnerabilities.
 Finally,   has been archived.
 This draft aims to provide technical details of these vulnerabilities.
-Vulnerabilities include   of CVSS 9.6,   of CVSS 9.1,   of CVSS 9.1,   of CVSS 9.1,   of CVSS 9.1,   of CVSS 9.1,   of CVSS 9.1,   of CVSS 9.1,   of CVSS 9.1,   of CVSS 9.1,   of CVSS 9.1,   of CVSS 7.5,   of CVSS 7.2,   of CVSS 7.2, and 26+ GitHub Security Advisories (GHSAs) against early attestation in the process of getting CVE IDs, which provide substantial technical evidence of how early attestation, such as  , fails in practice, even  without physical access  to the desired machine.
+Vulnerabilities include  CVE-2026-137018  of CVSS 9.8,   of CVSS 9.6,   of CVSS 9.1,   of CVSS 9.1,   of CVSS 9.1,   of CVSS 9.1,   of CVSS 9.1,   of CVSS 9.1,   of CVSS 9.1,   of CVSS 9.1,   of CVSS 9.1,   of CVSS 9.1,   of CVSS 9.1,   of CVSS 9.1,  CVE-2026-137019  of CVSS 9.1,  CVE-2026-137021  of CVSS 8.2,  CVE-2026-137026  of CVSS 7.7,   of CVSS 7.5,  CVE-2026-137024  of CVSS 7.5,  CVE-2026-137025  of CVSS 7.5,  CVE-2026-137022  of CVSS 7.4,   of CVSS 7.2,   of CVSS 7.2,   of CVSS 7.0,  CVE-2026-137020  of CVSS 6.5,  CVE-2026-137023  of CVSS 6.3,  CVE-2026-137027  of CVSS 5.3,  CVE-2026-137028  of CVSS 4.4,  CVE-2026-137030  of CVSS 4.2,  CVE-2026-137029  of CVSS 3.7 and 21 GitHub Security Advisories (GHSAs) against early attestation ecosystem in the process of getting CVE IDs, which provide substantial technical evidence of how the broader early attestation ecosystem, including   and  , fails in practice, even  without physical access  to the  desired  machine in our formal security analysis.
 Moreover, since continuous attestation is generally required    , early attestation adds  unnecessary complexity .
-The results are backed by the research  ,  ,  ,   and the artifacts   in state-of-the-art formal analysis tool, ProVerif, under Apache-2.0 license for reproducibility, extensibility, and review, and have been acknowledged by the relevant stakeholders.
-Currently, there is  one CVE of CVSS 9.6, 13 CVEs of CVSS 9.1, one CVE of CVSS 8.2, one CVE of CVSS 7.5, two CVEs of CVSS 7.2, two CVEs of 7.0, and 26+ GHSAs published awaiting CVE IDs against the broader early attestation covering all layers of the ecosystem up to the application .
+The results are backed by the research  ,  ,  ,  ,   and the artifacts  ,   in state-of-the-art formal analysis tool, ProVerif, under Apache-2.0 license for reproducibility, extensibility, and review, and have been acknowledged by many relevant stakeholders.
+Currently, there is  one CVE of CVSS 9.8, one CVE of CVSS 9.6, 13 CVEs of CVSS 9.1, one CVE of CVSS 8.2, one CVE of CVSS 7.7, three CVEs of CVSS 7.5, one CVE of CVSS 7.4, two CVEs of CVSS 7.2, one CVE of CVSS 7.0, one CVE of CVSS 6.5, one CVE of CVSS 6.3, one CVE of CVSS 5.3, one CVE of CVSS 4.4, one CVE of CVSS 4.2, one CVE of CVSS 3.7, and 21 GHSAs published awaiting CVE IDs against the broader early attestation covering all layers of the ecosystem up to the application .
 The research papers on these are currently either under submission or being prepared for submission.
 The artifacts of these papers will be shared with the community under Apache-2.0 license for reproducibility, extensibility, and review.
-Based on our work, as noted above, all except two implementations of early attestation have been archived, withdrawn, or moved to post-handshake attestation.
-In our analysis  ,  , and   (EAT) and based on discussions in the CCC Attestation SIG, IETF SEAT WG, IRTF UFMRG, IRTF CFRG, and several other forums, the remaining two implementations of early attestation -- Edgeless Systems Contrast and Meta's AI following withdrawn   -- remain vulnerable due to lack of binding to the underlying connection.
-We recommend users of these two implementations to carefully evaluate their systems and understand the risks.
+Based on our work, as noted above, most implementations of early attestation have been archived, withdrawn, or moved to post-handshake attestation.
+In our analysis  ,  , and   (EAT) and based on discussions in the CCC Attestation SIG, IETF SEAT WG, IRTF UFMRG, IRTF CFRG, and several other forums, the two other implementations of early attestation using the binding mechanism proposed in the withdrawn   remain vulnerable due to lack of binding to the underlying connection.
+We recommend users of these implementations to carefully evaluate their systems and understand the risks.
 If you are aware of any open-source implementation of early attestation that is not yet covered in this draft, please let us know to responsibly disclose the vulnerabilities to them. 
     " name="description">
 <meta content="xml2rfc 3.35.0" name="generator">
@@ -56,17 +57,17 @@ If you are aware of any open-source implementation of early attestation that is 
 <!-- Generator version information:
   xml2rfc 3.35.0
     Python 3.14.10
-    ConfigArgParse 1.10.1
+    ConfigArgParse 1.10.2
     google-i18n-address 3.1.1
     intervaltree 3.2.1
     Jinja2 3.1.6
-    lxml 6.1.1
+    lxml 6.2.1
     natsort 8.4.0
-    platformdirs 4.14.7
+    platformdirs 4.14.9
     pycountry 24.6.1
-    PyYAML 6.0.3
-    requests 2.33.1
-    wcwidth 0.9.4
+    PyYAML 6.0.4
+    requests 2.34.2
+    wcwidth 0.9.6
 -->
 <link href="draft-intra-handshake-fail.xml" rel="alternate" type="application/rfc+xml">
 <link href="#copyright" rel="license">
@@ -1086,7 +1087,7 @@ svg {
 </tr></thead>
 <tfoot><tr>
 <td class="left">Sardar, et al.</td>
-<td class="center">Expires 6 June 2027</td>
+<td class="center">Expires 10 June 2027</td>
 <td class="right">[Page]</td>
 </tr></tfoot>
 </table>
@@ -1099,12 +1100,12 @@ svg {
 <dd class="internet-draft">draft-intra-handshake-fail-latest</dd>
 <dt class="label-published">Published:</dt>
 <dd class="published">
-<time datetime="2026-12-03" class="published">3 December 2026</time>
+<time datetime="2026-12-07" class="published">7 December 2026</time>
     </dd>
 <dt class="label-intended-status">Intended Status:</dt>
 <dd class="intended-status">Informational</dd>
 <dt class="label-expires">Expires:</dt>
-<dd class="expires"><time datetime="2027-06-06">6 June 2027</time></dd>
+<dd class="expires"><time datetime="2027-06-10">10 June 2027</time></dd>
 <dt class="label-authors">Authors:</dt>
 <dd class="authors">
 <div class="author">
@@ -1182,26 +1183,27 @@ svg {
 </dd>
 </dl>
 </div>
-<h1 id="title">Early Attestation Considered Very Harmful (CVE-2026-100833, CVE-2026-100835,CVE-2026-108265, CVE-2026-108266, CVE-2026-108267, CVE-2026-108268, CVE-2026-108269, CVE-2026-92701, CVE-2026-92702, CVE-2026-108362, CVE-2026-33697, CVE-2026-108361 and others)</h1>
+<h1 id="title">Early Attestation Ecosystem Considered Very Harmful (CVE-2026-100833, CVE-2026-100835, CVE-2026-108265, CVE-2026-112377, CVE-2026-119344, CVE-2026-92701, CVE-2026-92702, CVE-2026-108362, CVE-2026-145829, CVE-2026-33697, CVE-2026-108361 and others)</h1>
 <section id="section-abstract">
       <h2 id="abstract"><a href="#abstract" class="selfRef">Abstract</a></h2>
-<p id="section-abstract-1">As presented in <span>[<a href="#EarlyAttestationTschuess" class="cite xref">EarlyAttestationTschuess</a>]</span> (EAT), all major early attestation implementations have declared end of life of early attestation, because of our responsibly disclosed vulnerabilities.
+<p id="section-abstract-1">This Internet-Draft is a work-in-progress based on several research papers, such as <span>[<a href="#ID-Crisis" class="cite xref">ID-Crisis</a>]</span>, <span>[<a href="#Intra-handshake.fail" class="cite xref">Intra-handshake.fail</a>]</span>, <span>[<a href="#TLS-RA" class="cite xref">TLS-RA</a>]</span>, <span>[<a href="#EarlyAttestationBleed" class="cite xref">EarlyAttestationBleed</a>]</span>, <span>[<a href="#EarlyAttestationTschuess" class="cite xref">EarlyAttestationTschuess</a>]</span> (EAT), and some ongoing research.
+As presented in <span>[<a href="#EarlyAttestationTschuess" class="cite xref">EarlyAttestationTschuess</a>]</span> (EAT), many major open-source early attestation implementations have declared end of life of early attestation, because of our responsibly disclosed vulnerabilities.
 Privasys <a href="https://github.com/Privasys/go/commit/91195564d435a374e45d485d39edbc6cf8235901">declared end of life</a> of early attestation in <strong>Go</strong>, archived the early attestation repo on 04.09, and moved to standard (post-handshake) attestation.
 Privasys <a href="https://github.com/Privasys/rustls/commit/c39f7107dffd710c5087b1885a71b4bb8ff2de31">declared end of life</a> of early attestation in <strong>rustls</strong>, archived the early attestation repo on 04.09, and moved to standard attestation.
-Cocos AI <a href="https://github.com/ultravioletrs/cocos/releases/tag/v0.9.0">declared end of life</a> of early attestation, and moved to standard attestation.
-CCC Attestation SIG <a href="https://github.com/CCC-Attestation/attested-tls-poc/pull/60">declared end of life</a> of early attestation, and archived the repo on 22.07.
+Cocos AI <a href="https://github.com/ultravioletrs/cocos/releases/tag/v0.9.0">declared end of life</a> of early attestation on 27.03, and moved to standard attestation.
+Confidential Computing Consortium (CCC) Attestation Special Interest Group (SIG) <a href="https://github.com/CCC-Attestation/attested-tls-poc/pull/60">declared end of life</a> of early attestation, and archived the repo on 22.07.
 Moreover, authors of <span>[<a href="#I-D.fossati-tls-attestation-10" class="cite xref">I-D.fossati-tls-attestation-10</a>]</span> have <a href="https://mailarchive.ietf.org/arch/msg/i-d-announce/4QeQmyBwZpZ69MRry4wGzkGyU0o/">withdrawn their vulnerable draft</a> because of our discovered vulnerabilities.
 Finally, <span>[<a href="#I-D.ritz-seat-facts" class="cite xref">I-D.ritz-seat-facts</a>]</span> has been archived.
 This draft aims to provide technical details of these vulnerabilities.
-Vulnerabilities include <span>[<a href="#CVE-2026-100833" class="cite xref">CVE-2026-100833</a>]</span> of CVSS 9.6, <span>[<a href="#CVE-2026-108265" class="cite xref">CVE-2026-108265</a>]</span> of CVSS 9.1, <span>[<a href="#CVE-2026-108266" class="cite xref">CVE-2026-108266</a>]</span> of CVSS 9.1, <span>[<a href="#CVE-2026-108267" class="cite xref">CVE-2026-108267</a>]</span> of CVSS 9.1, <span>[<a href="#CVE-2026-108268" class="cite xref">CVE-2026-108268</a>]</span> of CVSS 9.1, <span>[<a href="#CVE-2026-108269" class="cite xref">CVE-2026-108269</a>]</span> of CVSS 9.1, <span>[<a href="#CVE-2026-100835" class="cite xref">CVE-2026-100835</a>]</span> of CVSS 9.1, <span>[<a href="#CVE-2026-92701" class="cite xref">CVE-2026-92701</a>]</span> of CVSS 9.1, <span>[<a href="#CVE-2026-92702" class="cite xref">CVE-2026-92702</a>]</span> of CVSS 9.1, <span>[<a href="#CVE-2026-108362" class="cite xref">CVE-2026-108362</a>]</span> of CVSS 9.1, <span>[<a href="#CVE-2026-119344" class="cite xref">CVE-2026-119344</a>]</span> of CVSS 9.1, <span>[<a href="#CVE-2026-33697" class="cite xref">CVE-2026-33697</a>]</span> of CVSS 7.5, <span>[<a href="#CVE-2026-108361" class="cite xref">CVE-2026-108361</a>]</span> of CVSS 7.2, <span>[<a href="#CVE-2026-119345" class="cite xref">CVE-2026-119345</a>]</span> of CVSS 7.2, and 26+ GitHub Security Advisories (GHSAs) against early attestation in the process of getting CVE IDs, which provide substantial technical evidence of how early attestation, such as <span>[<a href="#I-D.fossati-seat-early-attestation" class="cite xref">I-D.fossati-seat-early-attestation</a>]</span>, fails in practice, even <strong>without physical access</strong> to the desired machine.
+Vulnerabilities include <a href="https://www.cve.org/CVERecord?id=CVE-2026-137018">CVE-2026-137018</a> of CVSS 9.8, <span>[<a href="#CVE-2026-100833" class="cite xref">CVE-2026-100833</a>]</span> of CVSS 9.6, <span>[<a href="#CVE-2026-112377" class="cite xref">CVE-2026-112377</a>]</span> of CVSS 9.1, <span>[<a href="#CVE-2026-108265" class="cite xref">CVE-2026-108265</a>]</span> of CVSS 9.1, <span>[<a href="#CVE-2026-108266" class="cite xref">CVE-2026-108266</a>]</span> of CVSS 9.1, <span>[<a href="#CVE-2026-108267" class="cite xref">CVE-2026-108267</a>]</span> of CVSS 9.1, <span>[<a href="#CVE-2026-108268" class="cite xref">CVE-2026-108268</a>]</span> of CVSS 9.1, <span>[<a href="#CVE-2026-108269" class="cite xref">CVE-2026-108269</a>]</span> of CVSS 9.1, <span>[<a href="#CVE-2026-100835" class="cite xref">CVE-2026-100835</a>]</span> of CVSS 9.1, <span>[<a href="#CVE-2026-92701" class="cite xref">CVE-2026-92701</a>]</span> of CVSS 9.1, <span>[<a href="#CVE-2026-92702" class="cite xref">CVE-2026-92702</a>]</span> of CVSS 9.1, <span>[<a href="#CVE-2026-108362" class="cite xref">CVE-2026-108362</a>]</span> of CVSS 9.1, <span>[<a href="#CVE-2026-119344" class="cite xref">CVE-2026-119344</a>]</span> of CVSS 9.1, <span>[<a href="#CVE-2026-145829" class="cite xref">CVE-2026-145829</a>]</span> of CVSS 9.1, <a href="https://www.cve.org/CVERecord?id=CVE-2026-137019">CVE-2026-137019</a> of CVSS 9.1, <a href="https://www.cve.org/CVERecord?id=CVE-2026-137021">CVE-2026-137021</a> of CVSS 8.2, <a href="https://www.cve.org/CVERecord?id=CVE-2026-137026">CVE-2026-137026</a> of CVSS 7.7, <span>[<a href="#CVE-2026-33697" class="cite xref">CVE-2026-33697</a>]</span> of CVSS 7.5, <a href="https://www.cve.org/CVERecord?id=CVE-2026-137024">CVE-2026-137024</a> of CVSS 7.5, <a href="https://www.cve.org/CVERecord?id=CVE-2026-137025">CVE-2026-137025</a> of CVSS 7.5, <a href="https://www.cve.org/CVERecord?id=CVE-2026-137022">CVE-2026-137022</a> of CVSS 7.4, <span>[<a href="#CVE-2026-108361" class="cite xref">CVE-2026-108361</a>]</span> of CVSS 7.2, <span>[<a href="#CVE-2026-119345" class="cite xref">CVE-2026-119345</a>]</span> of CVSS 7.2, <span>[<a href="#CVE-2026-129092" class="cite xref">CVE-2026-129092</a>]</span> of CVSS 7.0, <a href="https://www.cve.org/CVERecord?id=CVE-2026-137020">CVE-2026-137020</a> of CVSS 6.5, <a href="https://www.cve.org/CVERecord?id=CVE-2026-137023">CVE-2026-137023</a> of CVSS 6.3, <a href="https://www.cve.org/CVERecord?id=CVE-2026-137027">CVE-2026-137027</a> of CVSS 5.3, <a href="https://www.cve.org/CVERecord?id=CVE-2026-137028">CVE-2026-137028</a> of CVSS 4.4, <a href="https://www.cve.org/CVERecord?id=CVE-2026-137030">CVE-2026-137030</a> of CVSS 4.2, <a href="https://www.cve.org/CVERecord?id=CVE-2026-137029">CVE-2026-137029</a> of CVSS 3.7 and 21 GitHub Security Advisories (GHSAs) against early attestation ecosystem in the process of getting CVE IDs, which provide substantial technical evidence of how the broader early attestation ecosystem, including <span>[<a href="#I-D.fossati-tls-attestation-10" class="cite xref">I-D.fossati-tls-attestation-10</a>]</span> and <span>[<a href="#I-D.fossati-seat-early-attestation" class="cite xref">I-D.fossati-seat-early-attestation</a>]</span>, fails in practice, even <strong>without physical access</strong> to the <strong>desired</strong> machine in our formal security analysis.
 Moreover, since continuous attestation is generally required <span>[<a href="#CSA-eBPF" class="cite xref">CSA-eBPF</a>]</span> <span>[<a href="#MITRE-Continuous-Attestation" class="cite xref">MITRE-Continuous-Attestation</a>]</span>, early attestation adds <strong>unnecessary complexity</strong>.
-The results are backed by the research <span>[<a href="#Intra-handshake.fail" class="cite xref">Intra-handshake.fail</a>]</span>, <span>[<a href="#TLS-RA" class="cite xref">TLS-RA</a>]</span>, <span>[<a href="#EarlyAttestationBleed" class="cite xref">EarlyAttestationBleed</a>]</span>, <span>[<a href="#EarlyAttestationTschuess" class="cite xref">EarlyAttestationTschuess</a>]</span> and the artifacts <span>[<a href="#Intra-handshake.fail-repo" class="cite xref">Intra-handshake.fail-repo</a>]</span> in state-of-the-art formal analysis tool, ProVerif, under Apache-2.0 license for reproducibility, extensibility, and review, and have been acknowledged by the relevant stakeholders.
-Currently, there is <strong>one CVE of CVSS 9.6, 13 CVEs of CVSS 9.1, one CVE of CVSS 8.2, one CVE of CVSS 7.5, two CVEs of CVSS 7.2, two CVEs of 7.0, and 26+ GHSAs published awaiting CVE IDs against the broader early attestation covering all layers of the ecosystem up to the application</strong>.
+The results are backed by the research <span>[<a href="#ID-Crisis" class="cite xref">ID-Crisis</a>]</span>, <span>[<a href="#Intra-handshake.fail" class="cite xref">Intra-handshake.fail</a>]</span>, <span>[<a href="#TLS-RA" class="cite xref">TLS-RA</a>]</span>, <span>[<a href="#EarlyAttestationBleed" class="cite xref">EarlyAttestationBleed</a>]</span>, <span>[<a href="#EarlyAttestationTschuess" class="cite xref">EarlyAttestationTschuess</a>]</span> and the artifacts <span>[<a href="#ID-Crisis-repo" class="cite xref">ID-Crisis-repo</a>]</span>, <span>[<a href="#Intra-handshake.fail-repo" class="cite xref">Intra-handshake.fail-repo</a>]</span> in state-of-the-art formal analysis tool, ProVerif, under Apache-2.0 license for reproducibility, extensibility, and review, and have been acknowledged by many relevant stakeholders.
+Currently, there is <strong>one CVE of CVSS 9.8, one CVE of CVSS 9.6, 13 CVEs of CVSS 9.1, one CVE of CVSS 8.2, one CVE of CVSS 7.7, three CVEs of CVSS 7.5, one CVE of CVSS 7.4, two CVEs of CVSS 7.2, one CVE of CVSS 7.0, one CVE of CVSS 6.5, one CVE of CVSS 6.3, one CVE of CVSS 5.3, one CVE of CVSS 4.4, one CVE of CVSS 4.2, one CVE of CVSS 3.7, and 21 GHSAs published awaiting CVE IDs against the broader early attestation covering all layers of the ecosystem up to the application</strong>.
 The research papers on these are currently either under submission or being prepared for submission.
 The artifacts of these papers will be shared with the community under Apache-2.0 license for reproducibility, extensibility, and review.
-Based on our work, as noted above, all except two implementations of early attestation have been archived, withdrawn, or moved to post-handshake attestation.
-In our analysis <span>[<a href="#Intra-handshake.fail-repo" class="cite xref">Intra-handshake.fail-repo</a>]</span>, <span>[<a href="#ID-Crisis-repo" class="cite xref">ID-Crisis-repo</a>]</span>, and <span>[<a href="#EarlyAttestationTschuess" class="cite xref">EarlyAttestationTschuess</a>]</span> (EAT) and based on discussions in the CCC Attestation SIG, IETF SEAT WG, IRTF UFMRG, IRTF CFRG, and several other forums, the remaining two implementations of early attestation -- Edgeless Systems Contrast and Meta's AI following withdrawn <span>[<a href="#I-D.fossati-tls-attestation-10" class="cite xref">I-D.fossati-tls-attestation-10</a>]</span> -- remain vulnerable due to lack of binding to the underlying connection.
-We recommend users of these two implementations to carefully evaluate their systems and understand the risks.
+Based on our work, as noted above, most implementations of early attestation have been archived, withdrawn, or moved to post-handshake attestation.
+In our analysis <span>[<a href="#Intra-handshake.fail-repo" class="cite xref">Intra-handshake.fail-repo</a>]</span>, <span>[<a href="#ID-Crisis-repo" class="cite xref">ID-Crisis-repo</a>]</span>, and <span>[<a href="#EarlyAttestationTschuess" class="cite xref">EarlyAttestationTschuess</a>]</span> (EAT) and based on discussions in the CCC Attestation SIG, IETF SEAT WG, IRTF UFMRG, IRTF CFRG, and several other forums, the two other implementations of early attestation using the binding mechanism proposed in the withdrawn <span>[<a href="#I-D.fossati-tls-attestation-10" class="cite xref">I-D.fossati-tls-attestation-10</a>]</span> remain vulnerable due to lack of binding to the underlying connection.
+We recommend users of these implementations to carefully evaluate their systems and understand the risks.
 If you are aware of any open-source implementation of early attestation that is not yet covered in this draft, please let us know to responsibly disclose the vulnerabilities to them.<a href="#section-abstract-1" class="pilcrow">¶</a></p>
 </section>
 <section class="note rfcEditorRemove" id="section-note.1">
@@ -1234,7 +1236,7 @@ If you are aware of any open-source implementation of early attestation that is 
         time. It is inappropriate to use Internet-Drafts as reference
         material or to cite them other than as "work in progress."<a href="#section-boilerplate.1-3" class="pilcrow">¶</a></p>
 <p id="section-boilerplate.1-4">
-        This Internet-Draft will expire on 6 June 2027.<a href="#section-boilerplate.1-4" class="pilcrow">¶</a></p>
+        This Internet-Draft will expire on 10 June 2027.<a href="#section-boilerplate.1-4" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="copyright">
@@ -1267,32 +1269,35 @@ If you are aware of any open-source implementation of early attestation that is 
             <p id="section-toc.1-1.1.1"><a href="#section-1" class="auto internal xref">1</a>.  <a href="#name-introduction" class="internal xref">Introduction</a></p>
 <ul class="compact toc ulBare ulEmpty">
 <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.1.2.1">
-                <p id="section-toc.1-1.1.2.1.1" class="keepWithNext"><a href="#section-1.1" class="auto internal xref">1.1</a>.  <a href="#name-executive-summary-of-curren" class="internal xref">Executive Summary of Current Status</a></p>
+                <p id="section-toc.1-1.1.2.1.1" class="keepWithNext"><a href="#section-1.1" class="auto internal xref">1.1</a>.  <a href="#name-scope" class="internal xref">Scope</a></p>
 </li>
               <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.1.2.2">
-                <p id="section-toc.1-1.1.2.2.1" class="keepWithNext"><a href="#section-1.2" class="auto internal xref">1.2</a>.  <a href="#name-earlyattestationtschuss-eat" class="internal xref">EarlyAttestationTschüss (EAT) Profiles</a></p>
-<ul class="compact toc ulBare ulEmpty">
-<li class="compact toc ulBare ulEmpty" id="section-toc.1-1.1.2.2.2.1">
-                    <p id="section-toc.1-1.1.2.2.2.1.1" class="keepWithNext"><a href="#section-1.2.1" class="auto internal xref">1.2.1</a>.  <a href="#name-published-ghsas-and-cves" class="internal xref">Published GHSAs and CVEs</a></p>
-</li>
-                </ul>
+                <p id="section-toc.1-1.1.2.2.1" class="keepWithNext"><a href="#section-1.2" class="auto internal xref">1.2</a>.  <a href="#name-executive-summary-of-curren" class="internal xref">Executive Summary of Current Status</a></p>
 </li>
               <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.1.2.3">
-                <p id="section-toc.1-1.1.2.3.1"><a href="#section-1.3" class="auto internal xref">1.3</a>.  <a href="#name-intra-handshakefail" class="internal xref">Intra-handshake.fail</a></p>
-</li>
-              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.1.2.4">
-                <p id="section-toc.1-1.1.2.4.1"><a href="#section-1.4" class="auto internal xref">1.4</a>.  <a href="#name-id-crisis" class="internal xref">ID-Crisis</a></p>
-</li>
-              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.1.2.5">
-                <p id="section-toc.1-1.1.2.5.1"><a href="#section-1.5" class="auto internal xref">1.5</a>.  <a href="#name-earlyattestationbleed" class="internal xref">EarlyAttestationBleed</a></p>
+                <p id="section-toc.1-1.1.2.3.1"><a href="#section-1.3" class="auto internal xref">1.3</a>.  <a href="#name-earlyattestationtschuss-eat" class="internal xref">EarlyAttestationTschüss (EAT) Profiles</a></p>
 <ul class="compact toc ulBare ulEmpty">
-<li class="compact toc ulBare ulEmpty" id="section-toc.1-1.1.2.5.2.1">
-                    <p id="section-toc.1-1.1.2.5.2.1.1"><a href="#section-1.5.1" class="auto internal xref">1.5.1</a>.  <a href="#name-architectural-flaws-in-earl" class="internal xref">Architectural Flaws in Early Attestation</a></p>
+<li class="compact toc ulBare ulEmpty" id="section-toc.1-1.1.2.3.2.1">
+                    <p id="section-toc.1-1.1.2.3.2.1.1" class="keepWithNext"><a href="#section-1.3.1" class="auto internal xref">1.3.1</a>.  <a href="#name-published-ghsas-and-cves" class="internal xref">Published GHSAs and CVEs</a></p>
 </li>
                 </ul>
 </li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.1.2.4">
+                <p id="section-toc.1-1.1.2.4.1"><a href="#section-1.4" class="auto internal xref">1.4</a>.  <a href="#name-intra-handshakefail" class="internal xref">Intra-handshake.fail</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.1.2.5">
+                <p id="section-toc.1-1.1.2.5.1"><a href="#section-1.5" class="auto internal xref">1.5</a>.  <a href="#name-id-crisis" class="internal xref">ID-Crisis</a></p>
+</li>
               <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.1.2.6">
-                <p id="section-toc.1-1.1.2.6.1"><a href="#section-1.6" class="auto internal xref">1.6</a>.  <a href="#name-earlyattestationtschuss-eat-2" class="internal xref">EarlyAttestationTschüss (EAT)</a></p>
+                <p id="section-toc.1-1.1.2.6.1"><a href="#section-1.6" class="auto internal xref">1.6</a>.  <a href="#name-earlyattestationbleed" class="internal xref">EarlyAttestationBleed</a></p>
+<ul class="compact toc ulBare ulEmpty">
+<li class="compact toc ulBare ulEmpty" id="section-toc.1-1.1.2.6.2.1">
+                    <p id="section-toc.1-1.1.2.6.2.1.1"><a href="#section-1.6.1" class="auto internal xref">1.6.1</a>.  <a href="#name-architectural-flaws-in-earl" class="internal xref">Architectural Flaws in Early Attestation</a></p>
+</li>
+                </ul>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.1.2.7">
+                <p id="section-toc.1-1.1.2.7.1"><a href="#section-1.7" class="auto internal xref">1.7</a>.  <a href="#name-earlyattestationtschuss-eat-2" class="internal xref">EarlyAttestationTschüss (EAT)</a></p>
 </li>
             </ul>
 </li>
@@ -1334,12 +1339,7 @@ If you are aware of any open-source implementation of early attestation that is 
             <p id="section-toc.1-1.8.1"><a href="#section-8" class="auto internal xref">8</a>.  <a href="#name-more-cves" class="internal xref">More CVEs</a></p>
 </li>
           <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.9">
-            <p id="section-toc.1-1.9.1"><a href="#section-9" class="auto internal xref">9</a>.  <a href="#name-vulnerable-implementations" class="internal xref">Vulnerable Implementations</a></p>
-<ul class="compact toc ulBare ulEmpty">
-<li class="compact toc ulBare ulEmpty" id="section-toc.1-1.9.2.1">
-                <p id="section-toc.1-1.9.2.1.1"><a href="#section-9.1" class="auto internal xref">9.1</a>.  <a href="#name-archived-mitigated-implemen" class="internal xref">Archived/Mitigated Implementations</a></p>
-</li>
-            </ul>
+            <p id="section-toc.1-1.9.1"><a href="#section-9" class="auto internal xref">9</a>.  <a href="#name-archived-mitigated-implemen" class="internal xref">Archived/Mitigated Implementations</a></p>
 </li>
           <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.10">
             <p id="section-toc.1-1.10.1"><a href="#section-10" class="auto internal xref">10</a>. <a href="#name-vulnerable-protocol-specifi" class="internal xref">Vulnerable Protocol Specifications</a></p>
@@ -1410,28 +1410,31 @@ If you are aware of any open-source implementation of early attestation that is 
                 <p id="section-toc.1-1.16.2.1.1"><a href="#section-16.1" class="auto internal xref">16.1</a>.  <a href="#name-earlyattestationtschuss-eat-3" class="internal xref">EarlyAttestationTschüss (EAT)</a></p>
 <ul class="compact toc ulBare ulEmpty">
 <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.16.2.1.2.1">
-                    <p id="section-toc.1-1.16.2.1.2.1.1"><a href="#section-16.1.1" class="auto internal xref">16.1.1</a>.  <a href="#name-cve-2026-100835" class="internal xref">CVE-2026-100835</a></p>
+                    <p id="section-toc.1-1.16.2.1.2.1.1"><a href="#section-16.1.1" class="auto internal xref">16.1.1</a>.  <a href="#name-cve-2026-145829" class="internal xref">CVE-2026-145829</a></p>
 </li>
                   <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.16.2.1.2.2">
-                    <p id="section-toc.1-1.16.2.1.2.2.1"><a href="#section-16.1.2" class="auto internal xref">16.1.2</a>.  <a href="#name-cve-2026-112377" class="internal xref">CVE-2026-112377</a></p>
+                    <p id="section-toc.1-1.16.2.1.2.2.1"><a href="#section-16.1.2" class="auto internal xref">16.1.2</a>.  <a href="#name-cve-2026-100835" class="internal xref">CVE-2026-100835</a></p>
 </li>
                   <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.16.2.1.2.3">
-                    <p id="section-toc.1-1.16.2.1.2.3.1"><a href="#section-16.1.3" class="auto internal xref">16.1.3</a>.  <a href="#name-cve-2026-108362" class="internal xref">CVE-2026-108362</a></p>
+                    <p id="section-toc.1-1.16.2.1.2.3.1"><a href="#section-16.1.3" class="auto internal xref">16.1.3</a>.  <a href="#name-cve-2026-112377" class="internal xref">CVE-2026-112377</a></p>
 </li>
                   <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.16.2.1.2.4">
-                    <p id="section-toc.1-1.16.2.1.2.4.1"><a href="#section-16.1.4" class="auto internal xref">16.1.4</a>.  <a href="#name-cve-2026-108265" class="internal xref">CVE-2026-108265</a></p>
+                    <p id="section-toc.1-1.16.2.1.2.4.1"><a href="#section-16.1.4" class="auto internal xref">16.1.4</a>.  <a href="#name-cve-2026-108362" class="internal xref">CVE-2026-108362</a></p>
 </li>
                   <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.16.2.1.2.5">
-                    <p id="section-toc.1-1.16.2.1.2.5.1"><a href="#section-16.1.5" class="auto internal xref">16.1.5</a>.  <a href="#name-cve-2026-108266" class="internal xref">CVE-2026-108266</a></p>
+                    <p id="section-toc.1-1.16.2.1.2.5.1"><a href="#section-16.1.5" class="auto internal xref">16.1.5</a>.  <a href="#name-cve-2026-108265" class="internal xref">CVE-2026-108265</a></p>
 </li>
                   <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.16.2.1.2.6">
-                    <p id="section-toc.1-1.16.2.1.2.6.1"><a href="#section-16.1.6" class="auto internal xref">16.1.6</a>.  <a href="#name-cve-2026-108267" class="internal xref">CVE-2026-108267</a></p>
+                    <p id="section-toc.1-1.16.2.1.2.6.1"><a href="#section-16.1.6" class="auto internal xref">16.1.6</a>.  <a href="#name-cve-2026-108266" class="internal xref">CVE-2026-108266</a></p>
 </li>
                   <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.16.2.1.2.7">
-                    <p id="section-toc.1-1.16.2.1.2.7.1"><a href="#section-16.1.7" class="auto internal xref">16.1.7</a>.  <a href="#name-cve-2026-108268" class="internal xref">CVE-2026-108268</a></p>
+                    <p id="section-toc.1-1.16.2.1.2.7.1"><a href="#section-16.1.7" class="auto internal xref">16.1.7</a>.  <a href="#name-cve-2026-108267" class="internal xref">CVE-2026-108267</a></p>
 </li>
                   <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.16.2.1.2.8">
-                    <p id="section-toc.1-1.16.2.1.2.8.1"><a href="#section-16.1.8" class="auto internal xref">16.1.8</a>.  <a href="#name-cve-2026-108269" class="internal xref">CVE-2026-108269</a></p>
+                    <p id="section-toc.1-1.16.2.1.2.8.1"><a href="#section-16.1.8" class="auto internal xref">16.1.8</a>.  <a href="#name-cve-2026-108268" class="internal xref">CVE-2026-108268</a></p>
+</li>
+                  <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.16.2.1.2.9">
+                    <p id="section-toc.1-1.16.2.1.2.9.1"><a href="#section-16.1.9" class="auto internal xref">16.1.9</a>.  <a href="#name-cve-2026-108269" class="internal xref">CVE-2026-108269</a></p>
 </li>
                 </ul>
 </li>
@@ -1495,7 +1498,7 @@ If you are aware of any open-source implementation of early attestation that is 
             </ul>
 </li>
           <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.21">
-            <p id="section-toc.1-1.21.1"><a href="#section-21" class="auto internal xref">21</a>. <a href="#name-contributions" class="internal xref">Contributions</a></p>
+            <p id="section-toc.1-1.21.1"><a href="#section-21" class="auto internal xref">21</a>. <a href="#name-contributions-corrections" class="internal xref">Contributions/Corrections</a></p>
 </li>
           <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.22">
             <p id="section-toc.1-1.22.1"><a href="#section-22" class="auto internal xref">22</a>. <a href="#name-iana-considerations" class="internal xref">IANA Considerations</a></p>
@@ -1526,20 +1529,30 @@ If you are aware of any open-source implementation of early attestation that is 
       <h2 id="name-introduction">
 <a href="#section-1" class="section-number selfRef">1. </a><a href="#name-introduction" class="section-name selfRef">Introduction</a>
       </h2>
-<p id="section-1-1">We first present the executive summary of published GHSAs/CVEs against early attestation and then an overview of the research works that led to those discoveries.<a href="#section-1-1" class="pilcrow">¶</a></p>
-<p id="section-1-2">The key words "<span class="bcp14">MUST</span>", "<span class="bcp14">MUST NOT</span>", "<span class="bcp14">REQUIRED</span>", "<span class="bcp14">SHALL</span>", "<span class="bcp14">SHALL NOT</span>", "<span class="bcp14">SHOULD</span>", "<span class="bcp14">SHOULD NOT</span>", "<span class="bcp14">RECOMMENDED</span>", "<span class="bcp14">NOT RECOMMENDED</span>",
+<p id="section-1-1">We first present the scope and executive summary of published GHSAs/CVEs against early attestation ecosystem and then an overview of the research works that led to those discoveries. The draft represents our current understanding. If you think something is not correct, please submit a minimal PR to fix the issue.<a href="#section-1-1" class="pilcrow">¶</a></p>
+<div id="scope">
+<section id="section-1.1">
+        <h3 id="name-scope">
+<a href="#section-1.1" class="section-number selfRef">1.1. </a><a href="#name-scope" class="section-name selfRef">Scope</a>
+        </h3>
+<p id="section-1.1-1">The vulnerabilities cover the broader ecosystem, including but not limited to attestation, authentication, authorization, key storage, parsing and resource handling inside the runtime. Any vulnerability in the whole system, and not just attestation, breaks security of the overall system. The key take away is that early attestation adds unnecessary complexity to an already complex system. Separating handshake protocol and attestation, such as <span>[<a href="#I-D.fossati-seat-expat" class="cite xref">I-D.fossati-seat-expat</a>]</span>, leads to a cleaner and secure design.<a href="#section-1.1-1" class="pilcrow">¶</a></p>
+<p id="section-1.1-2">For each of the discovered vulnerability, we proposed mitigations or patches. Most vendors applied those patches. We do not assert patch status in production in this draft. The draft only asserts the vulnerabilities in the protocol specifications or implementation. Future versions may add patch information.<a href="#section-1.1-2" class="pilcrow">¶</a></p>
+<p id="section-1.1-3">The draft presents the vulnerabilities at a relatively high level of abstraction. For fine technical details, please read the cited papers.<a href="#section-1.1-3" class="pilcrow">¶</a></p>
+<p id="section-1.1-4">The key words "<span class="bcp14">MUST</span>", "<span class="bcp14">MUST NOT</span>", "<span class="bcp14">REQUIRED</span>", "<span class="bcp14">SHALL</span>", "<span class="bcp14">SHALL NOT</span>", "<span class="bcp14">SHOULD</span>", "<span class="bcp14">SHOULD NOT</span>", "<span class="bcp14">RECOMMENDED</span>", "<span class="bcp14">NOT RECOMMENDED</span>",
 "<span class="bcp14">MAY</span>", and "<span class="bcp14">OPTIONAL</span>" in this document are to be interpreted as
 described in BCP 14 <span>[<a href="#RFC2119" class="cite xref">RFC2119</a>]</span> <span>[<a href="#RFC8174" class="cite xref">RFC8174</a>]</span> when, and only when, they
-appear in all capitals, as shown here.<a href="#section-1-2" class="pilcrow">¶</a></p>
+appear in all capitals, as shown here.<a href="#section-1.1-4" class="pilcrow">¶</a></p>
+</section>
+</div>
 <div id="executive-summary-of-current-status">
-<section id="section-1.1">
+<section id="section-1.2">
         <h3 id="name-executive-summary-of-curren">
-<a href="#section-1.1" class="section-number selfRef">1.1. </a><a href="#name-executive-summary-of-curren" class="section-name selfRef">Executive Summary of Current Status</a>
+<a href="#section-1.2" class="section-number selfRef">1.2. </a><a href="#name-executive-summary-of-curren" class="section-name selfRef">Executive Summary of Current Status</a>
         </h3>
-<span id="name-overall-status"></span><table class="center" id="table-1">
+<span id="name-overall-status-of-discovere"></span><table class="center" id="table-1">
           <caption>
 <a href="#table-1" class="selfRef">Table 1</a>:
-<a href="#name-overall-status" class="selfRef">Overall status</a>
+<a href="#name-overall-status-of-discovere" class="selfRef">Overall status of discovered vulnerabilities (AI-generated table)</a>
           </caption>
 <thead>
             <tr>
@@ -1557,51 +1570,51 @@ appear in all capitals, as shown here.<a href="#section-1-2" class="pilcrow">¶<
                 <strong>GHSAs Published</strong>
 </td>
               <td class="text-center" rowspan="1" colspan="1">
-                <strong>39</strong>
+                <strong>51</strong>
 </td>
-              <td class="text-center" rowspan="1" colspan="1">13</td>
               <td class="text-center" rowspan="1" colspan="1">14</td>
-              <td class="text-center" rowspan="1" colspan="1">11</td>
-              <td class="text-center" rowspan="1" colspan="1">1</td>
+              <td class="text-center" rowspan="1" colspan="1">18</td>
+              <td class="text-center" rowspan="1" colspan="1">16</td>
+              <td class="text-center" rowspan="1" colspan="1">3</td>
             </tr>
             <tr>
               <td class="text-left" rowspan="1" colspan="1">
                 <strong>CVEs Published</strong>
 </td>
               <td class="text-center" rowspan="1" colspan="1">
-                <strong>20</strong>
+                <strong>30</strong>
 </td>
-              <td class="text-center" rowspan="1" colspan="1">14</td>
-              <td class="text-center" rowspan="1" colspan="1">6</td>
-              <td class="text-center" rowspan="1" colspan="1">0</td>
-              <td class="text-center" rowspan="1" colspan="1">0</td>
+              <td class="text-center" rowspan="1" colspan="1">15</td>
+              <td class="text-center" rowspan="1" colspan="1">9</td>
+              <td class="text-center" rowspan="1" colspan="1">5</td>
+              <td class="text-center" rowspan="1" colspan="1">1</td>
             </tr>
             <tr>
               <td class="text-left" rowspan="1" colspan="1">
                 <strong>CVEs in Process</strong>
 </td>
               <td class="text-center" rowspan="1" colspan="1">
-                <strong>57+</strong>
+                <strong>45</strong>
 </td>
-              <td class="text-center" rowspan="1" colspan="1">5</td>
-              <td class="text-center" rowspan="1" colspan="1">26</td>
-              <td class="text-center" rowspan="1" colspan="1">25</td>
-              <td class="text-center" rowspan="1" colspan="1">1</td>
+              <td class="text-center" rowspan="1" colspan="1">3</td>
+              <td class="text-center" rowspan="1" colspan="1">22</td>
+              <td class="text-center" rowspan="1" colspan="1">20</td>
+              <td class="text-center" rowspan="1" colspan="1">0</td>
             </tr>
           </tbody>
         </table>
 </section>
 </div>
 <div id="earlyattestationtschss-eat-profiles">
-<section id="section-1.2">
+<section id="section-1.3">
         <h3 id="name-earlyattestationtschuss-eat">
-<a href="#section-1.2" class="section-number selfRef">1.2. </a><a href="#name-earlyattestationtschuss-eat" class="section-name selfRef">EarlyAttestationTschüss (EAT) Profiles</a>
+<a href="#section-1.3" class="section-number selfRef">1.3. </a><a href="#name-earlyattestationtschuss-eat" class="section-name selfRef">EarlyAttestationTschüss (EAT) Profiles</a>
         </h3>
-<p id="section-1.2-1">The paper <span>[<a href="#EarlyAttestationTschuess" class="cite xref">EarlyAttestationTschuess</a>]</span> summarizes the current EAT profiles:<a href="#section-1.2-1" class="pilcrow">¶</a></p>
+<p id="section-1.3-1">The paper <span>[<a href="#EarlyAttestationTschuess" class="cite xref">EarlyAttestationTschuess</a>]</span> summarizes the EAT profiles of major open-source early attestation providers:<a href="#section-1.3-1" class="pilcrow">¶</a></p>
 <span id="name-earlyattestationtschuss-eat-"></span><table class="center" id="table-2">
           <caption>
 <a href="#table-2" class="selfRef">Table 2</a>:
-<a href="#name-earlyattestationtschuss-eat-" class="selfRef">EarlyAttestationTschüss (EAT) Profiles of Major Service Providers</a>
+<a href="#name-earlyattestationtschuss-eat-" class="selfRef">EarlyAttestationTschüss (EAT) Profiles of Major Open-Source Early Attestation Providers</a>
           </caption>
 <thead>
             <tr>
@@ -1664,28 +1677,6 @@ appear in all capitals, as shown here.<a href="#section-1-2" class="pilcrow">¶<
             </tr>
             <tr>
               <td class="text-left" rowspan="1" colspan="1">
-                <strong>Edgeless Systems Contrast</strong>
-</td>
-              <td class="text-center" rowspan="1" colspan="1"> </td>
-              <td class="text-center" rowspan="1" colspan="1"> </td>
-              <td class="text-center" rowspan="1" colspan="1"> </td>
-              <td class="text-center" rowspan="1" colspan="1">
-                <strong>Follows withdrawn draft</strong>
-</td>
-            </tr>
-            <tr>
-              <td class="text-left" rowspan="1" colspan="1">
-                <strong>Meta Private Processing</strong>
-</td>
-              <td class="text-center" rowspan="1" colspan="1"> </td>
-              <td class="text-center" rowspan="1" colspan="1"> </td>
-              <td class="text-center" rowspan="1" colspan="1"> </td>
-              <td class="text-center" rowspan="1" colspan="1">
-                <strong>Follows withdrawn draft</strong>
-</td>
-            </tr>
-            <tr>
-              <td class="text-left" rowspan="1" colspan="1">
                 <strong>draft-fossati-seat-early-attestation-09</strong>
 </td>
               <td class="text-center" rowspan="1" colspan="1"> </td>
@@ -1698,16 +1689,16 @@ appear in all capitals, as shown here.<a href="#section-1-2" class="pilcrow">¶<
           </tbody>
         </table>
 <div id="published-ghsas-and-cves">
-<section id="section-1.2.1">
+<section id="section-1.3.1">
           <h4 id="name-published-ghsas-and-cves">
-<a href="#section-1.2.1" class="section-number selfRef">1.2.1. </a><a href="#name-published-ghsas-and-cves" class="section-name selfRef">Published GHSAs and CVEs</a>
+<a href="#section-1.3.1" class="section-number selfRef">1.3.1. </a><a href="#name-published-ghsas-and-cves" class="section-name selfRef">Published GHSAs and CVEs</a>
           </h4>
-<p id="section-1.2.1-1">The table below presents the current status of published GHSAs and CVEs against implementations of early attestation with confirmed scores.
-Severity is based on <a href="https://nvd.nist.gov/vuln-metrics/cvss">NIST standard metrics</a>, where 10.0 is the highest possible vulnerability score. <strong>For TLS reference, Heartbleed was CVSS 7.5</strong>.<a href="#section-1.2.1-1" class="pilcrow">¶</a></p>
+<p id="section-1.3.1-1">The table below presents the current status of published GHSAs and CVEs against implementations of early attestation with confirmed scores.
+Severity is based on <a href="https://nvd.nist.gov/vuln-metrics/cvss">NIST standard metrics</a>, where 10.0 is the highest possible vulnerability score. <strong>For TLS reference, Heartbleed was CVSS 7.5</strong>.<a href="#section-1.3.1-1" class="pilcrow">¶</a></p>
 <span id="name-published-cves-ghsas-for-in"></span><table class="center" id="table-3">
             <caption>
 <a href="#table-3" class="selfRef">Table 3</a>:
-<a href="#name-published-cves-ghsas-for-in" class="selfRef">Published CVEs/GHSAs for intra-handshake (aka early) attestation</a>
+<a href="#name-published-cves-ghsas-for-in" class="selfRef">Published CVEs/GHSAs for intra-handshake (aka early) attestation (AI-generated table)</a>
             </caption>
 <thead>
               <tr>
@@ -1721,14 +1712,14 @@ Severity is based on <a href="https://nvd.nist.gov/vuln-metrics/cvss">NIST stand
               <tr>
                 <td class="text-left" rowspan="1" colspan="1">9.0–10.0</td>
                 <td class="text-left" rowspan="1" colspan="1">Critical</td>
-                <td class="text-left" rowspan="1" colspan="1">2</td>
+                <td class="text-left" rowspan="1" colspan="1">1</td>
                 <td class="text-left" rowspan="1" colspan="1">—</td>
               </tr>
               <tr>
                 <td class="text-left" rowspan="1" colspan="1">9.8</td>
                 <td class="text-left" rowspan="1" colspan="1">Critical</td>
                 <td class="text-left" rowspan="1" colspan="1">1</td>
-                <td class="text-left" rowspan="1" colspan="1">—</td>
+                <td class="text-left" rowspan="1" colspan="1">1</td>
               </tr>
               <tr>
                 <td class="text-left" rowspan="1" colspan="1">9.6</td>
@@ -1737,15 +1728,33 @@ Severity is based on <a href="https://nvd.nist.gov/vuln-metrics/cvss">NIST stand
                 <td class="text-left" rowspan="1" colspan="1">1</td>
               </tr>
               <tr>
+                <td class="text-left" rowspan="1" colspan="1">9.4</td>
+                <td class="text-left" rowspan="1" colspan="1">Critical</td>
+                <td class="text-left" rowspan="1" colspan="1">1</td>
+                <td class="text-left" rowspan="1" colspan="1">—</td>
+              </tr>
+              <tr>
+                <td class="text-left" rowspan="1" colspan="1">9.2</td>
+                <td class="text-left" rowspan="1" colspan="1">Critical</td>
+                <td class="text-left" rowspan="1" colspan="1">2</td>
+                <td class="text-left" rowspan="1" colspan="1">—</td>
+              </tr>
+              <tr>
                 <td class="text-left" rowspan="1" colspan="1">9.1</td>
                 <td class="text-left" rowspan="1" colspan="1">Critical</td>
-                <td class="text-left" rowspan="1" colspan="1">10</td>
+                <td class="text-left" rowspan="1" colspan="1">9</td>
                 <td class="text-left" rowspan="1" colspan="1">13</td>
+              </tr>
+              <tr>
+                <td class="text-left" rowspan="1" colspan="1">8.3</td>
+                <td class="text-left" rowspan="1" colspan="1">High</td>
+                <td class="text-left" rowspan="1" colspan="1">1</td>
+                <td class="text-left" rowspan="1" colspan="1">—</td>
               </tr>
               <tr>
                 <td class="text-left" rowspan="1" colspan="1">8.2</td>
                 <td class="text-left" rowspan="1" colspan="1">High</td>
-                <td class="text-left" rowspan="1" colspan="1">1</td>
+                <td class="text-left" rowspan="1" colspan="1">3</td>
                 <td class="text-left" rowspan="1" colspan="1">1</td>
               </tr>
               <tr>
@@ -1758,7 +1767,7 @@ Severity is based on <a href="https://nvd.nist.gov/vuln-metrics/cvss">NIST stand
                 <td class="text-left" rowspan="1" colspan="1">7.7</td>
                 <td class="text-left" rowspan="1" colspan="1">High</td>
                 <td class="text-left" rowspan="1" colspan="1">2</td>
-                <td class="text-left" rowspan="1" colspan="1">—</td>
+                <td class="text-left" rowspan="1" colspan="1">1</td>
               </tr>
               <tr>
                 <td class="text-left" rowspan="1" colspan="1">7.6</td>
@@ -1769,37 +1778,49 @@ Severity is based on <a href="https://nvd.nist.gov/vuln-metrics/cvss">NIST stand
               <tr>
                 <td class="text-left" rowspan="1" colspan="1">7.5</td>
                 <td class="text-left" rowspan="1" colspan="1">High</td>
+                <td class="text-left" rowspan="1" colspan="1">5</td>
                 <td class="text-left" rowspan="1" colspan="1">3</td>
-                <td class="text-left" rowspan="1" colspan="1">1</td>
               </tr>
               <tr>
                 <td class="text-left" rowspan="1" colspan="1">7.4</td>
                 <td class="text-left" rowspan="1" colspan="1">High</td>
                 <td class="text-left" rowspan="1" colspan="1">4</td>
-                <td class="text-left" rowspan="1" colspan="1">—</td>
+                <td class="text-left" rowspan="1" colspan="1">1</td>
               </tr>
               <tr>
                 <td class="text-left" rowspan="1" colspan="1">7.2</td>
                 <td class="text-left" rowspan="1" colspan="1">High</td>
-                <td class="text-left" rowspan="1" colspan="1">1</td>
+                <td class="text-left" rowspan="1" colspan="1">—</td>
                 <td class="text-left" rowspan="1" colspan="1">2</td>
               </tr>
               <tr>
                 <td class="text-left" rowspan="1" colspan="1">7.0</td>
                 <td class="text-left" rowspan="1" colspan="1">High</td>
                 <td class="text-left" rowspan="1" colspan="1">—</td>
-                <td class="text-left" rowspan="1" colspan="1">2</td>
+                <td class="text-left" rowspan="1" colspan="1">1</td>
               </tr>
               <tr>
-                <td class="text-left" rowspan="1" colspan="1">6.5</td>
+                <td class="text-left" rowspan="1" colspan="1">6.9</td>
                 <td class="text-left" rowspan="1" colspan="1">Medium</td>
                 <td class="text-left" rowspan="1" colspan="1">3</td>
                 <td class="text-left" rowspan="1" colspan="1">—</td>
               </tr>
               <tr>
+                <td class="text-left" rowspan="1" colspan="1">6.5</td>
+                <td class="text-left" rowspan="1" colspan="1">Medium</td>
+                <td class="text-left" rowspan="1" colspan="1">3</td>
+                <td class="text-left" rowspan="1" colspan="1">1</td>
+              </tr>
+              <tr>
                 <td class="text-left" rowspan="1" colspan="1">6.3</td>
                 <td class="text-left" rowspan="1" colspan="1">Medium</td>
                 <td class="text-left" rowspan="1" colspan="1">3</td>
+                <td class="text-left" rowspan="1" colspan="1">1</td>
+              </tr>
+              <tr>
+                <td class="text-left" rowspan="1" colspan="1">5.9</td>
+                <td class="text-left" rowspan="1" colspan="1">Medium</td>
+                <td class="text-left" rowspan="1" colspan="1">2</td>
                 <td class="text-left" rowspan="1" colspan="1">—</td>
               </tr>
               <tr>
@@ -1812,13 +1833,13 @@ Severity is based on <a href="https://nvd.nist.gov/vuln-metrics/cvss">NIST stand
                 <td class="text-left" rowspan="1" colspan="1">5.3</td>
                 <td class="text-left" rowspan="1" colspan="1">Medium</td>
                 <td class="text-left" rowspan="1" colspan="1">1</td>
-                <td class="text-left" rowspan="1" colspan="1">—</td>
+                <td class="text-left" rowspan="1" colspan="1">1</td>
               </tr>
               <tr>
                 <td class="text-left" rowspan="1" colspan="1">4.4</td>
                 <td class="text-left" rowspan="1" colspan="1">Medium</td>
                 <td class="text-left" rowspan="1" colspan="1">1</td>
-                <td class="text-left" rowspan="1" colspan="1">—</td>
+                <td class="text-left" rowspan="1" colspan="1">1</td>
               </tr>
               <tr>
                 <td class="text-left" rowspan="1" colspan="1">4.3</td>
@@ -1830,10 +1851,16 @@ Severity is based on <a href="https://nvd.nist.gov/vuln-metrics/cvss">NIST stand
                 <td class="text-left" rowspan="1" colspan="1">4.2</td>
                 <td class="text-left" rowspan="1" colspan="1">Medium</td>
                 <td class="text-left" rowspan="1" colspan="1">1</td>
-                <td class="text-left" rowspan="1" colspan="1">—</td>
+                <td class="text-left" rowspan="1" colspan="1">1</td>
               </tr>
               <tr>
                 <td class="text-left" rowspan="1" colspan="1">3.7</td>
+                <td class="text-left" rowspan="1" colspan="1">Low</td>
+                <td class="text-left" rowspan="1" colspan="1">2</td>
+                <td class="text-left" rowspan="1" colspan="1">1</td>
+              </tr>
+              <tr>
+                <td class="text-left" rowspan="1" colspan="1">2.3</td>
                 <td class="text-left" rowspan="1" colspan="1">Low</td>
                 <td class="text-left" rowspan="1" colspan="1">1</td>
                 <td class="text-left" rowspan="1" colspan="1">—</td>
@@ -1845,62 +1872,70 @@ Severity is based on <a href="https://nvd.nist.gov/vuln-metrics/cvss">NIST stand
 </section>
 </div>
 <div id="intra-handshakefail">
-<section id="section-1.3">
+<section id="section-1.4">
         <h3 id="name-intra-handshakefail">
-<a href="#section-1.3" class="section-number selfRef">1.3. </a><a href="#name-intra-handshakefail" class="section-name selfRef">Intra-handshake.fail</a>
+<a href="#section-1.4" class="section-number selfRef">1.4. </a><a href="#name-intra-handshakefail" class="section-name selfRef">Intra-handshake.fail</a>
         </h3>
-<p id="section-1.3-1"><span>[<a href="#Intra-handshake.fail" class="cite xref">Intra-handshake.fail</a>]</span> presents a general approach to analyze the intra-handshake (aka early) attestation proposals, regardless of whether they are within the scope of SEAT charter or not. From a security perspective, one of the key decision factors is the candidate binding mechanism. Some binding mechanisms are within scope of SEAT charter and others are not. The artifacts are available in <span>[<a href="#Intra-handshake.fail-repo" class="cite xref">Intra-handshake.fail-repo</a>]</span> under Apache-2.0 license for reproducibility, extensibility, and further research.<a href="#section-1.3-1" class="pilcrow">¶</a></p>
+<p id="section-1.4-1"><span>[<a href="#Intra-handshake.fail" class="cite xref">Intra-handshake.fail</a>]</span> presents a general approach to analyze the intra-handshake (aka early) attestation proposals, regardless of whether they are within the scope of SEAT charter or not. From a security perspective, one of the key decision factors is the candidate binding mechanism. Some binding mechanisms are within scope of SEAT charter and others are not.<a href="#section-1.4-1" class="pilcrow">¶</a></p>
 <ul class="normal">
-<li class="normal" id="section-1.3-2.1">
-            <p id="section-1.3-2.1.1">This work resulted in <span>[<a href="#CVE-2026-33697" class="cite xref">CVE-2026-33697</a>]</span> of CVSS 7.5.<a href="#section-1.3-2.1.1" class="pilcrow">¶</a></p>
+<li class="normal" id="section-1.4-2.1">
+            <p id="section-1.4-2.1.1">The artifacts are available in <span>[<a href="#Intra-handshake.fail-repo" class="cite xref">Intra-handshake.fail-repo</a>]</span> under Apache-2.0 license for reproducibility, extensibility, and further research.<a href="#section-1.4-2.1.1" class="pilcrow">¶</a></p>
+</li>
+          <li class="normal" id="section-1.4-2.2">
+            <p id="section-1.4-2.2.1">This work resulted in <span>[<a href="#CVE-2026-33697" class="cite xref">CVE-2026-33697</a>]</span> of CVSS 7.5.<a href="#section-1.4-2.2.1" class="pilcrow">¶</a></p>
 </li>
         </ul>
 </section>
 </div>
 <div id="id-crisis">
-<section id="section-1.4">
+<section id="section-1.5">
         <h3 id="name-id-crisis">
-<a href="#section-1.4" class="section-number selfRef">1.4. </a><a href="#name-id-crisis" class="section-name selfRef">ID-Crisis</a>
+<a href="#section-1.5" class="section-number selfRef">1.5. </a><a href="#name-id-crisis" class="section-name selfRef">ID-Crisis</a>
         </h3>
-<p id="section-1.4-1">A <em>complementary</em> paper <span>[<a href="#ID-Crisis" class="cite xref">ID-Crisis</a>]</span> presents the identity crisis in pre- and intra-handshake attestation. The formal analysis is available in <span>[<a href="#ID-Crisis-repo" class="cite xref">ID-Crisis-repo</a>]</span> under Apache-2.0 license for reproducibility, extensibility, and further research.<a href="#section-1.4-1" class="pilcrow">¶</a></p>
+<p id="section-1.5-1">A <em>complementary</em> paper <span>[<a href="#ID-Crisis" class="cite xref">ID-Crisis</a>]</span> presents the identity crisis in pre- and intra-handshake attestation.<a href="#section-1.5-1" class="pilcrow">¶</a></p>
+<ul class="normal">
+<li class="normal" id="section-1.5-2.1">
+            <p id="section-1.5-2.1.1">The formal analysis is available in <span>[<a href="#ID-Crisis-repo" class="cite xref">ID-Crisis-repo</a>]</span> under Apache-2.0 license for reproducibility, extensibility, and further research.<a href="#section-1.5-2.1.1" class="pilcrow">¶</a></p>
+</li>
+        </ul>
 </section>
 </div>
 <div id="earlyattestationbleed">
-<section id="section-1.5">
+<section id="section-1.6">
         <h3 id="name-earlyattestationbleed">
-<a href="#section-1.5" class="section-number selfRef">1.5. </a><a href="#name-earlyattestationbleed" class="section-name selfRef">EarlyAttestationBleed</a>
+<a href="#section-1.6" class="section-number selfRef">1.6. </a><a href="#name-earlyattestationbleed" class="section-name selfRef">EarlyAttestationBleed</a>
         </h3>
-<p id="section-1.5-1"><span>[<a href="#EarlyAttestationBleed" class="cite xref">EarlyAttestationBleed</a>]</span> presents a formal analysis together with regression tests of the broader attestation ecosystem and discovered three critical-severity vulnerabilities in implementations of early attestation:<a href="#section-1.5-1" class="pilcrow">¶</a></p>
+<p id="section-1.6-1"><span>[<a href="#EarlyAttestationBleed" class="cite xref">EarlyAttestationBleed</a>]</span> presents a formal analysis together with regression tests of the broader attestation ecosystem and discovered three critical-severity vulnerabilities in implementations of early attestation:<a href="#section-1.6-1" class="pilcrow">¶</a></p>
 <ul class="normal">
-<li class="normal" id="section-1.5-2.1">
-            <p id="section-1.5-2.1.1">Ultraviolet Cocos AI in TDX path resulting in <span>[<a href="#CVE-2026-92701" class="cite xref">CVE-2026-92701</a>]</span> of CVSS 9.1.<a href="#section-1.5-2.1.1" class="pilcrow">¶</a></p>
+<li class="normal" id="section-1.6-2.1">
+            <p id="section-1.6-2.1.1">Ultraviolet Cocos AI in TDX path resulting in <span>[<a href="#CVE-2026-92701" class="cite xref">CVE-2026-92701</a>]</span> of CVSS 9.1.<a href="#section-1.6-2.1.1" class="pilcrow">¶</a></p>
 </li>
-          <li class="normal" id="section-1.5-2.2">
-            <p id="section-1.5-2.2.1">Ultraviolet Cocos AI in AMD SEV-SNP path resulting in <span>[<a href="#CVE-2026-92702" class="cite xref">CVE-2026-92702</a>]</span> of CVSS 9.1.<a href="#section-1.5-2.2.1" class="pilcrow">¶</a></p>
+          <li class="normal" id="section-1.6-2.2">
+            <p id="section-1.6-2.2.1">Ultraviolet Cocos AI in AMD SEV-SNP path resulting in <span>[<a href="#CVE-2026-92702" class="cite xref">CVE-2026-92702</a>]</span> of CVSS 9.1.<a href="#section-1.6-2.2.1" class="pilcrow">¶</a></p>
 </li>
-          <li class="normal" id="section-1.5-2.3">
-            <p id="section-1.5-2.3.1">Edgeless Systems Contrast in policies resulting in <span>[<a href="#GHSA-Edgeless-Systems2" class="cite xref">GHSA-Edgeless-Systems2</a>]</span> of CVSS 9.0-10.0 and <span>[<a href="#CVE-2026-100833" class="cite xref">CVE-2026-100833</a>]</span> of CVSS v3.1 of 9.6.<a href="#section-1.5-2.3.1" class="pilcrow">¶</a></p>
+          <li class="normal" id="section-1.6-2.3">
+            <p id="section-1.6-2.3.1">Edgeless Systems Contrast (v1.14.0..v1.23.0) in policies resulting in <span>[<a href="#GHSA-Edgeless-Systems2" class="cite xref">GHSA-Edgeless-Systems2</a>]</span> of CVSS 9.0-10.0 and <span>[<a href="#CVE-2026-100833" class="cite xref">CVE-2026-100833</a>]</span> of CVSS v3.1 of 9.6.<a href="#section-1.6-2.3.1" class="pilcrow">¶</a></p>
 </li>
         </ul>
 <div id="architectural-flaws-in-early-attestation">
-<section id="section-1.5.1">
+<section id="section-1.6.1">
           <h4 id="name-architectural-flaws-in-earl">
-<a href="#section-1.5.1" class="section-number selfRef">1.5.1. </a><a href="#name-architectural-flaws-in-earl" class="section-name selfRef">Architectural Flaws in Early Attestation</a>
+<a href="#section-1.6.1" class="section-number selfRef">1.6.1. </a><a href="#name-architectural-flaws-in-earl" class="section-name selfRef">Architectural Flaws in Early Attestation</a>
           </h4>
-<p id="section-1.5.1-1">Sec. 7 of <span>[<a href="#EarlyAttestationBleed" class="cite xref">EarlyAttestationBleed</a>]</span> presents four architectural flaws in early attestation:<a href="#section-1.5.1-1" class="pilcrow">¶</a></p>
+<p id="section-1.6.1-1">Sec. 7 of <span>[<a href="#EarlyAttestationBleed" class="cite xref">EarlyAttestationBleed</a>]</span> presents four architectural flaws in early attestation:<a href="#section-1.6.1-1" class="pilcrow">¶</a></p>
 <ul class="normal">
-<li class="normal" id="section-1.5.1-2.1">
-              <p id="section-1.5.1-2.1.1">A malicious TLS client retrieves sensitive hardware-level and firmware-level information from the server’s Evidence before the server has authenticated the client.<a href="#section-1.5.1-2.1.1" class="pilcrow">¶</a></p>
+<li class="normal" id="section-1.6.1-2.1">
+              <p id="section-1.6.1-2.1.1">A malicious TLS client retrieves sensitive hardware-level and firmware-level information from the server’s Evidence before the server has authenticated the client.<a href="#section-1.6.1-2.1.1" class="pilcrow">¶</a></p>
 </li>
-            <li class="normal" id="section-1.5.1-2.2">
-              <p id="section-1.5.1-2.2.1">Early attestation can typically provide information about only boot-time Claims, since
-most runtime Claims may not be available at the handshake time.<a href="#section-1.5.1-2.2.1" class="pilcrow">¶</a></p>
+            <li class="normal" id="section-1.6.1-2.2">
+              <p id="section-1.6.1-2.2.1">Early attestation can typically provide information about only boot-time Claims, since
+most runtime Claims may not be available at the handshake time.<a href="#section-1.6.1-2.2.1" class="pilcrow">¶</a></p>
 </li>
-            <li class="normal" id="section-1.5.1-2.3">
-              <p id="section-1.5.1-2.3.1">Re-attestation requires post-handshake attestation. Early attestation thus adds unnecessary complexity.<a href="#section-1.5.1-2.3.1" class="pilcrow">¶</a></p>
+            <li class="normal" id="section-1.6.1-2.3">
+              <p id="section-1.6.1-2.3.1">Re-attestation requires post-handshake attestation. Early attestation thus adds unnecessary complexity.<a href="#section-1.6.1-2.3.1" class="pilcrow">¶</a></p>
 </li>
-            <li class="normal" id="section-1.5.1-2.4">
-              <p id="section-1.5.1-2.4.1">Early attestation results in high handshake latency, timeouts, and even failures.<a href="#section-1.5.1-2.4.1" class="pilcrow">¶</a></p>
+            <li class="normal" id="section-1.6.1-2.4">
+              <p id="section-1.6.1-2.4.1">Early attestation results in high handshake latency, timeouts, and even failures.<a href="#section-1.6.1-2.4.1" class="pilcrow">¶</a></p>
 </li>
           </ul>
 </section>
@@ -1908,38 +1943,41 @@ most runtime Claims may not be available at the handshake time.<a href="#section
 </section>
 </div>
 <div id="earlyattestationtschss-eat">
-<section id="section-1.6">
+<section id="section-1.7">
         <h3 id="name-earlyattestationtschuss-eat-2">
-<a href="#section-1.6" class="section-number selfRef">1.6. </a><a href="#name-earlyattestationtschuss-eat-2" class="section-name selfRef">EarlyAttestationTschüss (EAT)</a>
+<a href="#section-1.7" class="section-number selfRef">1.7. </a><a href="#name-earlyattestationtschuss-eat-2" class="section-name selfRef">EarlyAttestationTschüss (EAT)</a>
         </h3>
-<p id="section-1.6-1"><span>[<a href="#EarlyAttestationTschuess" class="cite xref">EarlyAttestationTschuess</a>]</span> resulted in the following CVEs demonstrating relay and diversion attacks against early attestation implementations/deployments:<a href="#section-1.6-1" class="pilcrow">¶</a></p>
+<p id="section-1.7-1"><span>[<a href="#EarlyAttestationTschuess" class="cite xref">EarlyAttestationTschuess</a>]</span> resulted in the following CVEs demonstrating relay and diversion attacks against early attestation implementations/deployments:<a href="#section-1.7-1" class="pilcrow">¶</a></p>
 <ul class="normal">
-<li class="normal" id="section-1.6-2.1">
-            <p id="section-1.6-2.1.1"><span>[<a href="#CVE-2026-100835" class="cite xref">CVE-2026-100835</a>]</span> of CVSS 9.1 against Edgeless Systems Contrast<a href="#section-1.6-2.1.1" class="pilcrow">¶</a></p>
+<li class="normal" id="section-1.7-2.1">
+            <p id="section-1.7-2.1.1"><span>[<a href="#CVE-2026-100835" class="cite xref">CVE-2026-100835</a>]</span> of CVSS 9.1 against Edgeless Systems Contrast &lt; v1.16.0<a href="#section-1.7-2.1.1" class="pilcrow">¶</a></p>
 </li>
-          <li class="normal" id="section-1.6-2.2">
-            <p id="section-1.6-2.2.1"><span>[<a href="#CVE-2026-112377" class="cite xref">CVE-2026-112377</a>]</span> of CVSS 9.1 against CCC Attestation SIG<a href="#section-1.6-2.2.1" class="pilcrow">¶</a></p>
+          <li class="normal" id="section-1.7-2.2">
+            <p id="section-1.7-2.2.1"><span>[<a href="#CVE-2026-145829" class="cite xref">CVE-2026-145829</a>]</span> of CVSS 9.1 against Edgeless Systems Contrast &lt;= v1.28.1: see <span>[<a href="#ContrastMisbinding" class="cite xref">ContrastMisbinding</a>]</span><a href="#section-1.7-2.2.1" class="pilcrow">¶</a></p>
 </li>
-          <li class="normal" id="section-1.6-2.3">
-            <p id="section-1.6-2.3.1"><span>[<a href="#CVE-2026-108362" class="cite xref">CVE-2026-108362</a>]</span> of CVSS 9.1 against Privasys<a href="#section-1.6-2.3.1" class="pilcrow">¶</a></p>
+          <li class="normal" id="section-1.7-2.3">
+            <p id="section-1.7-2.3.1"><span>[<a href="#CVE-2026-112377" class="cite xref">CVE-2026-112377</a>]</span> of CVSS 9.1 against CCC Attestation SIG<a href="#section-1.7-2.3.1" class="pilcrow">¶</a></p>
 </li>
-          <li class="normal" id="section-1.6-2.4">
-            <p id="section-1.6-2.4.1"><span>[<a href="#CVE-2026-108265" class="cite xref">CVE-2026-108265</a>]</span> of CVSS 9.1 against Privasys<a href="#section-1.6-2.4.1" class="pilcrow">¶</a></p>
+          <li class="normal" id="section-1.7-2.4">
+            <p id="section-1.7-2.4.1"><span>[<a href="#CVE-2026-108362" class="cite xref">CVE-2026-108362</a>]</span> of CVSS 9.1 against Privasys<a href="#section-1.7-2.4.1" class="pilcrow">¶</a></p>
 </li>
-          <li class="normal" id="section-1.6-2.5">
-            <p id="section-1.6-2.5.1"><span>[<a href="#CVE-2026-108266" class="cite xref">CVE-2026-108266</a>]</span> of CVSS 9.1 against Privasys<a href="#section-1.6-2.5.1" class="pilcrow">¶</a></p>
+          <li class="normal" id="section-1.7-2.5">
+            <p id="section-1.7-2.5.1"><span>[<a href="#CVE-2026-108265" class="cite xref">CVE-2026-108265</a>]</span> of CVSS 9.1 against Privasys<a href="#section-1.7-2.5.1" class="pilcrow">¶</a></p>
 </li>
-          <li class="normal" id="section-1.6-2.6">
-            <p id="section-1.6-2.6.1"><span>[<a href="#CVE-2026-108267" class="cite xref">CVE-2026-108267</a>]</span> of CVSS 9.1 against Privasys<a href="#section-1.6-2.6.1" class="pilcrow">¶</a></p>
+          <li class="normal" id="section-1.7-2.6">
+            <p id="section-1.7-2.6.1"><span>[<a href="#CVE-2026-108266" class="cite xref">CVE-2026-108266</a>]</span> of CVSS 9.1 against Privasys<a href="#section-1.7-2.6.1" class="pilcrow">¶</a></p>
 </li>
-          <li class="normal" id="section-1.6-2.7">
-            <p id="section-1.6-2.7.1"><span>[<a href="#CVE-2026-108268" class="cite xref">CVE-2026-108268</a>]</span> of CVSS 9.1 against Privasys<a href="#section-1.6-2.7.1" class="pilcrow">¶</a></p>
+          <li class="normal" id="section-1.7-2.7">
+            <p id="section-1.7-2.7.1"><span>[<a href="#CVE-2026-108267" class="cite xref">CVE-2026-108267</a>]</span> of CVSS 9.1 against Privasys<a href="#section-1.7-2.7.1" class="pilcrow">¶</a></p>
 </li>
-          <li class="normal" id="section-1.6-2.8">
-            <p id="section-1.6-2.8.1"><span>[<a href="#CVE-2026-108269" class="cite xref">CVE-2026-108269</a>]</span> of CVSS 9.1 against Privasys<a href="#section-1.6-2.8.1" class="pilcrow">¶</a></p>
+          <li class="normal" id="section-1.7-2.8">
+            <p id="section-1.7-2.8.1"><span>[<a href="#CVE-2026-108268" class="cite xref">CVE-2026-108268</a>]</span> of CVSS 9.1 against Privasys<a href="#section-1.7-2.8.1" class="pilcrow">¶</a></p>
 </li>
-          <li class="normal" id="section-1.6-2.9">
-            <p id="section-1.6-2.9.1"><span>[<a href="#CVE-2026-119344" class="cite xref">CVE-2026-119344</a>]</span> of CVSS 9.1 against Cocos AI<a href="#section-1.6-2.9.1" class="pilcrow">¶</a></p>
+          <li class="normal" id="section-1.7-2.9">
+            <p id="section-1.7-2.9.1"><span>[<a href="#CVE-2026-108269" class="cite xref">CVE-2026-108269</a>]</span> of CVSS 9.1 against Privasys<a href="#section-1.7-2.9.1" class="pilcrow">¶</a></p>
+</li>
+          <li class="normal" id="section-1.7-2.10">
+            <p id="section-1.7-2.10.1"><span>[<a href="#CVE-2026-119344" class="cite xref">CVE-2026-119344</a>]</span> of CVSS 9.1 against Cocos AI<a href="#section-1.7-2.10.1" class="pilcrow">¶</a></p>
 </li>
         </ul>
 </section>
@@ -1951,11 +1989,10 @@ most runtime Claims may not be available at the handshake time.<a href="#section
       <h2 id="name-published-ghsas-cves">
 <a href="#section-2" class="section-number selfRef">2. </a><a href="#name-published-ghsas-cves" class="section-name selfRef">Published GHSAs/CVEs</a>
       </h2>
-<p id="section-2-1">The vulnerabilities cover the broader ecosystem, including but not limited to attestation, authentication, authorization, key storage, parsing and resource handling inside the runtime. Any vulnerability in the whole system, and not just attestation, breaks security of the overall system. The key take away is that early attestation adds unnecessary complexity to an already complex system.<a href="#section-2-1" class="pilcrow">¶</a></p>
 <span id="name-ghsas-cves-for-implementati"></span><table class="center" id="table-4">
         <caption>
 <a href="#table-4" class="selfRef">Table 4</a>:
-<a href="#name-ghsas-cves-for-implementati" class="selfRef">GHSAs/CVEs for implementations of early attestation and finders in (roughly) chronological order of publishing -- CVSS scores marked with * are preliminary</a>
+<a href="#name-ghsas-cves-for-implementati" class="selfRef">GHSAs/CVEs for implementations of early attestation and finders in (roughly) chronological order of publishing.  CVSS scores marked with * are preliminary</a>
         </caption>
 <thead>
           <tr>
@@ -2249,14 +2286,14 @@ most runtime Claims may not be available at the handshake time.<a href="#section
             <td class="text-left" rowspan="1" colspan="1">
               <a href="https://github.com/veraison/services/security/advisories/GHSA-q46g-34w4-vhmp">GHSA-q46g-34w4-vhmp</a>
 </td>
-            <td class="text-left" rowspan="1" colspan="1">Moderate</td>
+            <td class="text-left" rowspan="1" colspan="1">7.5</td>
             <td class="text-left" rowspan="1" colspan="1">Chengxin Huang, Songbo Bu, and Muhammad Usama Sardar; independently by XOR</td>
           </tr>
           <tr>
             <td class="text-left" rowspan="1" colspan="1">
               <a href="https://github.com/veraison/services/security/advisories/GHSA-jj9v-7353-35cv">GHSA-jj9v-7353-35cv</a>
 </td>
-            <td class="text-left" rowspan="1" colspan="1">9.0-10.0</td>
+            <td class="text-left" rowspan="1" colspan="1">7.5</td>
             <td class="text-left" rowspan="1" colspan="1">Chengxin Huang, Songbo Bu, and Muhammad Usama Sardar; independently by XOR</td>
           </tr>
           <tr>
@@ -2505,18 +2542,129 @@ most runtime Claims may not be available at the handshake time.<a href="#section
             <td class="text-left" rowspan="1" colspan="1">Muhammad Usama Sardar</td>
           </tr>
           <tr>
-            <td class="text-left" rowspan="1" colspan="1">TBA</td>
-            <td class="text-left" rowspan="1" colspan="1">9.1*</td>
+            <td class="text-left" rowspan="1" colspan="1">
+              <a href="https://www.cve.org/CVERecord?id=CVE-2026-137018">CVE-2026-137018</a>
+</td>
+            <td class="text-left" rowspan="1" colspan="1">9.8</td>
+            <td class="text-left" rowspan="1" colspan="1">Songbo Bu, Chengxin Huang, and Muhammad Usama Sardar</td>
+          </tr>
+          <tr>
+            <td class="text-left" rowspan="1" colspan="1">
+              <a href="https://www.cve.org/CVERecord?id=CVE-2026-137019">CVE-2026-137019</a>
+</td>
+            <td class="text-left" rowspan="1" colspan="1">9.1</td>
+            <td class="text-left" rowspan="1" colspan="1">Songbo Bu, Chengxin Huang, and Muhammad Usama Sardar</td>
+          </tr>
+          <tr>
+            <td class="text-left" rowspan="1" colspan="1">
+              <a href="https://www.cve.org/CVERecord?id=CVE-2026-137020">CVE-2026-137020</a>
+</td>
+            <td class="text-left" rowspan="1" colspan="1">6.5</td>
+            <td class="text-left" rowspan="1" colspan="1">Songbo Bu, Chengxin Huang, and Muhammad Usama Sardar</td>
+          </tr>
+          <tr>
+            <td class="text-left" rowspan="1" colspan="1">
+              <a href="https://www.cve.org/CVERecord?id=CVE-2026-137021">CVE-2026-137021</a>
+</td>
+            <td class="text-left" rowspan="1" colspan="1">8.2</td>
+            <td class="text-left" rowspan="1" colspan="1">Songbo Bu, Chengxin Huang, and Muhammad Usama Sardar</td>
+          </tr>
+          <tr>
+            <td class="text-left" rowspan="1" colspan="1">
+              <a href="https://www.cve.org/CVERecord?id=CVE-2026-137022">CVE-2026-137022</a>
+</td>
+            <td class="text-left" rowspan="1" colspan="1">7.4</td>
+            <td class="text-left" rowspan="1" colspan="1">Songbo Bu, Chengxin Huang, and Muhammad Usama Sardar</td>
+          </tr>
+          <tr>
+            <td class="text-left" rowspan="1" colspan="1">
+              <a href="https://www.cve.org/CVERecord?id=CVE-2026-137023">CVE-2026-137023</a>
+</td>
+            <td class="text-left" rowspan="1" colspan="1">6.3</td>
+            <td class="text-left" rowspan="1" colspan="1">Songbo Bu, Chengxin Huang, and Muhammad Usama Sardar</td>
+          </tr>
+          <tr>
+            <td class="text-left" rowspan="1" colspan="1">
+              <a href="https://www.cve.org/CVERecord?id=CVE-2026-137024">CVE-2026-137024</a>
+</td>
+            <td class="text-left" rowspan="1" colspan="1">7.5</td>
+            <td class="text-left" rowspan="1" colspan="1">Songbo Bu, Chengxin Huang, and Muhammad Usama Sardar</td>
+          </tr>
+          <tr>
+            <td class="text-left" rowspan="1" colspan="1">
+              <a href="https://www.cve.org/CVERecord?id=CVE-2026-137025">CVE-2026-137025</a>
+</td>
+            <td class="text-left" rowspan="1" colspan="1">7.5</td>
+            <td class="text-left" rowspan="1" colspan="1">Songbo Bu, Chengxin Huang, and Muhammad Usama Sardar</td>
+          </tr>
+          <tr>
+            <td class="text-left" rowspan="1" colspan="1">
+              <a href="https://www.cve.org/CVERecord?id=CVE-2026-137026">CVE-2026-137026</a>
+</td>
+            <td class="text-left" rowspan="1" colspan="1">7.7</td>
+            <td class="text-left" rowspan="1" colspan="1">Songbo Bu, Chengxin Huang, and Muhammad Usama Sardar</td>
+          </tr>
+          <tr>
+            <td class="text-left" rowspan="1" colspan="1">
+              <a href="https://www.cve.org/CVERecord?id=CVE-2026-137027">CVE-2026-137027</a>
+</td>
+            <td class="text-left" rowspan="1" colspan="1">5.3</td>
+            <td class="text-left" rowspan="1" colspan="1">Songbo Bu, Chengxin Huang, and Muhammad Usama Sardar</td>
+          </tr>
+          <tr>
+            <td class="text-left" rowspan="1" colspan="1">
+              <a href="https://www.cve.org/CVERecord?id=CVE-2026-137028">CVE-2026-137028</a>
+</td>
+            <td class="text-left" rowspan="1" colspan="1">4.4</td>
+            <td class="text-left" rowspan="1" colspan="1">Songbo Bu, Chengxin Huang, and Muhammad Usama Sardar</td>
+          </tr>
+          <tr>
+            <td class="text-left" rowspan="1" colspan="1">
+              <a href="https://www.cve.org/CVERecord?id=CVE-2026-137029">CVE-2026-137029</a>
+</td>
+            <td class="text-left" rowspan="1" colspan="1">3.7</td>
+            <td class="text-left" rowspan="1" colspan="1">Songbo Bu, Chengxin Huang, and Muhammad Usama Sardar</td>
+          </tr>
+          <tr>
+            <td class="text-left" rowspan="1" colspan="1">
+              <a href="https://www.cve.org/CVERecord?id=CVE-2026-137030">CVE-2026-137030</a>
+</td>
+            <td class="text-left" rowspan="1" colspan="1">4.2</td>
+            <td class="text-left" rowspan="1" colspan="1">Songbo Bu, Chengxin Huang, and Muhammad Usama Sardar</td>
+          </tr>
+          <tr>
+            <td class="text-left" rowspan="1" colspan="1">
+              <span>[<a href="#GHSA-fg4x-3qwj-v2w5" class="cite xref">GHSA-fg4x-3qwj-v2w5</a>]</span>
+</td>
+            <td class="text-left" rowspan="1" colspan="1">6.9</td>
+            <td class="text-left" rowspan="1" colspan="1">Muhammad Usama Sardar</td>
+          </tr>
+          <tr>
+            <td class="text-left" rowspan="1" colspan="1">
+              <span>[<a href="#CVE-2026-145829" class="cite xref">CVE-2026-145829</a>]</span>
+</td>
+            <td class="text-left" rowspan="1" colspan="1">9.1</td>
             <td class="text-left" rowspan="1" colspan="1">Muhammad Usama Sardar and Songbo Bu</td>
           </tr>
           <tr>
-            <td class="text-left" rowspan="1" colspan="1">TBA</td>
-            <td class="text-left" rowspan="1" colspan="1">9.1*</td>
+            <td class="text-left" rowspan="1" colspan="1">
+              <span>[<a href="#EUVD-2026-145953" class="cite xref">EUVD-2026-145953</a>]</span>
+</td>
+            <td class="text-left" rowspan="1" colspan="1">9.1</td>
             <td class="text-left" rowspan="1" colspan="1">Muhammad Usama Sardar and Songbo Bu</td>
           </tr>
           <tr>
-            <td class="text-left" rowspan="1" colspan="1">TBA</td>
-            <td class="text-left" rowspan="1" colspan="1">7.0*</td>
+            <td class="text-left" rowspan="1" colspan="1">
+              <span>[<a href="#ContrastMisbinding" class="cite xref">ContrastMisbinding</a>]</span>
+</td>
+            <td class="text-left" rowspan="1" colspan="1">9.1</td>
+            <td class="text-left" rowspan="1" colspan="1">Muhammad Usama Sardar and Songbo Bu</td>
+          </tr>
+          <tr>
+            <td class="text-left" rowspan="1" colspan="1">
+              <span>[<a href="#GHSA-cfr4-mrfp-44px" class="cite xref">GHSA-cfr4-mrfp-44px</a>]</span>
+</td>
+            <td class="text-left" rowspan="1" colspan="1">9.1</td>
             <td class="text-left" rowspan="1" colspan="1">Muhammad Usama Sardar and Songbo Bu</td>
           </tr>
         </tbody>
@@ -2533,7 +2681,7 @@ most runtime Claims may not be available at the handshake time.<a href="#section
         <h3 id="name-overview">
 <a href="#section-3.1" class="section-number selfRef">3.1. </a><a href="#name-overview" class="section-name selfRef">Overview</a>
         </h3>
-<p id="section-3.1-1"><span>[<a href="#Intra-handshake.fail" class="cite xref">Intra-handshake.fail</a>]</span> presents the formal specification and analysis of the candidate binding mechanisms for binding in intra-handshake attestation for standardization for attested TLS protocols:<a href="#section-3.1-1" class="pilcrow">¶</a></p>
+<p id="section-3.1-1"><span>[<a href="#Intra-handshake.fail" class="cite xref">Intra-handshake.fail</a>]</span> and <span>[<a href="#EarlyAttestationTschuess" class="cite xref">EarlyAttestationTschuess</a>]</span> present the formal specification and analysis of the candidate binding mechanisms for binding in early (intra-handshake) attestation for standardization for attested TLS protocols:<a href="#section-3.1-1" class="pilcrow">¶</a></p>
 <span id="name-binding-mechanisms-implemen"></span><table class="center" id="table-5">
           <caption>
 <a href="#table-5" class="selfRef">Table 5</a>:
@@ -2612,18 +2760,51 @@ most runtime Claims may not be available at the handshake time.<a href="#section
         </table>
 <div class="alignLeft art-text artwork" id="section-3.1-3">
 <pre>
-We provide a formal proof of insecurity of all the above candidate
+In {{Intra-handshake.fail}} and {{EarlyAttestationTschuess}},
+we provide a formal proof of insecurity of all the above candidate
 binding mechanisms of intra-handshake attestation using the
 state-of-the-art tool ProVerif and propose a mitigation for the
 discovered security vulnerabilities. Our study reveals that it may
 not be possible to achieve strong application-traffic (level 3)
-binding using intra-handshake attestation alone. This can be exploited
-for relay attacks, where an attacker makes a client accept an evidence
-from a different machine. So the client cannot be sure that it connects
-to its desired server.
+binding using intra-handshake attestation alone without additional
+assumptions. This can be exploited for relay attacks, where an attacker
+makes a client accept an evidence from a different machine.
+So the client cannot be sure that it connects to its desired server.
 </pre><a href="#section-3.1-3" class="pilcrow">¶</a>
 </div>
-<p id="section-3.1-4">We responsibly disclosed the vulnerability in intra-handshake attestation -- as noted in <span>[<a href="#GHSA-Cocos-AI" class="cite xref">GHSA-Cocos-AI</a>]</span> issued -- to the vendors, which resulted in  <span>[<a href="#CVE-2026-33697" class="cite xref">CVE-2026-33697</a>]</span> of CVSS 7.5.<a href="#section-3.1-4" class="pilcrow">¶</a></p>
+<p id="section-3.1-4">We responsibly disclosed the vulnerabilities in early attestation to the vendors, which resulted in:<a href="#section-3.1-4" class="pilcrow">¶</a></p>
+<ul class="normal">
+<li class="normal" id="section-3.1-5.1">
+            <p id="section-3.1-5.1.1"><span>[<a href="#CVE-2026-33697" class="cite xref">CVE-2026-33697</a>]</span> of CVSS 7.5 against Cocos AI<a href="#section-3.1-5.1.1" class="pilcrow">¶</a></p>
+</li>
+          <li class="normal" id="section-3.1-5.2">
+            <p id="section-3.1-5.2.1"><span>[<a href="#CVE-2026-100835" class="cite xref">CVE-2026-100835</a>]</span> of CVSS 9.1 against Edgeless Systems Contrast &lt;= v1.16.0<a href="#section-3.1-5.2.1" class="pilcrow">¶</a></p>
+</li>
+          <li class="normal" id="section-3.1-5.3">
+            <p id="section-3.1-5.3.1"><span>[<a href="#CVE-2026-112377" class="cite xref">CVE-2026-112377</a>]</span> of CVSS 9.1 against CCC Attestation SIG<a href="#section-3.1-5.3.1" class="pilcrow">¶</a></p>
+</li>
+          <li class="normal" id="section-3.1-5.4">
+            <p id="section-3.1-5.4.1"><span>[<a href="#CVE-2026-108362" class="cite xref">CVE-2026-108362</a>]</span> of CVSS 9.1 against Privasys<a href="#section-3.1-5.4.1" class="pilcrow">¶</a></p>
+</li>
+          <li class="normal" id="section-3.1-5.5">
+            <p id="section-3.1-5.5.1"><span>[<a href="#CVE-2026-108265" class="cite xref">CVE-2026-108265</a>]</span> of CVSS 9.1 against Privasys<a href="#section-3.1-5.5.1" class="pilcrow">¶</a></p>
+</li>
+          <li class="normal" id="section-3.1-5.6">
+            <p id="section-3.1-5.6.1"><span>[<a href="#CVE-2026-108266" class="cite xref">CVE-2026-108266</a>]</span> of CVSS 9.1 against Privasys<a href="#section-3.1-5.6.1" class="pilcrow">¶</a></p>
+</li>
+          <li class="normal" id="section-3.1-5.7">
+            <p id="section-3.1-5.7.1"><span>[<a href="#CVE-2026-108267" class="cite xref">CVE-2026-108267</a>]</span> of CVSS 9.1 against Privasys<a href="#section-3.1-5.7.1" class="pilcrow">¶</a></p>
+</li>
+          <li class="normal" id="section-3.1-5.8">
+            <p id="section-3.1-5.8.1"><span>[<a href="#CVE-2026-108268" class="cite xref">CVE-2026-108268</a>]</span> of CVSS 9.1 against Privasys<a href="#section-3.1-5.8.1" class="pilcrow">¶</a></p>
+</li>
+          <li class="normal" id="section-3.1-5.9">
+            <p id="section-3.1-5.9.1"><span>[<a href="#CVE-2026-108269" class="cite xref">CVE-2026-108269</a>]</span> of CVSS 9.1 against Privasys<a href="#section-3.1-5.9.1" class="pilcrow">¶</a></p>
+</li>
+          <li class="normal" id="section-3.1-5.10">
+            <p id="section-3.1-5.10.1"><span>[<a href="#CVE-2026-119344" class="cite xref">CVE-2026-119344</a>]</span> of CVSS 9.1 against Cocos AI<a href="#section-3.1-5.10.1" class="pilcrow">¶</a></p>
+</li>
+        </ul>
 </section>
 </div>
 <div id="modeling-other-binding-mechanisms">
@@ -2659,7 +2840,7 @@ to its desired server.
       <h2 id="name-threat-model">
 <a href="#section-4" class="section-number selfRef">4. </a><a href="#name-threat-model" class="section-name selfRef">Threat Model</a>
       </h2>
-<p id="section-4-1">The threat model is explained in Sec. 6.1 of <span>[<a href="#Intra-handshake.fail" class="cite xref">Intra-handshake.fail</a>]</span> and Sec. 4 of <span>[<a href="#ID-Crisis" class="cite xref">ID-Crisis</a>]</span>.<a href="#section-4-1" class="pilcrow">¶</a></p>
+<p id="section-4-1">Each paper has a dedicated section on threat model under which the analysis is done. For example, the threat model is explained in Sec. 6.1 of <span>[<a href="#Intra-handshake.fail" class="cite xref">Intra-handshake.fail</a>]</span> and Sec. 4 of <span>[<a href="#ID-Crisis" class="cite xref">ID-Crisis</a>]</span>. This section provides additional details.<a href="#section-4-1" class="pilcrow">¶</a></p>
 <p id="section-4-2">Beyond post-generation leakage of <code>privEK</code> considered in <span>[<a href="#Intra-handshake.fail" class="cite xref">Intra-handshake.fail</a>]</span>, the same adversary capability may arise from failures during key generation or entropy provisioning. Platform-attestation keys and workload-controlled TLS keys belong to distinct key-generation domains: for example, in AMD SEV-SNP the VCEK is derived by SNP firmware from chip-unique secrets and a TCB version, while several other platform secrets are specified as CSRNG-generated; by contrast, <code>privEK</code> and TLS (EC)DHE private values are typically generated by software executing inside the confidential VM using the guest OS or cryptographic-library random subsystem. Furthermore, SEV-SNP <code>REPORT_DATA</code> is supplied by the guest and incorporated into the signed attestation report without being interpreted by SNP firmware; consequently, valid Evidence can authenticate a binding value without attesting the entropy provenance, generation procedure, or exclusive possession of the corresponding private key. The <code>LEK(privEK)</code> capability should therefore also encompass predictable or repeated key generation caused by deficient entropy, cloned or rolled-back DRBG state, defective software or firmware, or malicious provisioning. <a href="https://www.amd.com/en/resources/product-security/bulletin/amd-sb-7055.html">CVE-2025-62626</a> provides a concrete manufacturer-layer fault model: affected AMD Zen 5 processors could return insufficiently random values from certain <code>RDSEED</code> forms while incorrectly signaling success. This does not establish compromise of the AMD-SP-internal CSRNG or of a specific attested-TLS implementation, but demonstrates that ideal-randomness assumptions can fail below the protocol layer; software dependencies such as OpenSSL's <code>--with-rand-seed=rdcpu</code> (<a href="https://github.com/openssl/openssl/blob/openssl-3.5.0/INSTALL.md">OpenSSL 3.5.0 INSTALL.md</a>), which can use <code>RDSEED</code> or <code>RDRAND</code> as CSPRNG seed input, illustrate a possible propagation path from hardware entropy interfaces to workload TLS key generation.<a href="#section-4-2" class="pilcrow">¶</a></p>
 <div id="low-level-mapping-of-the-system-model">
 <section id="section-4.1">
@@ -3174,6 +3355,96 @@ and trust domains. The following table provides a corresponding low-level view.<
               <span>[<a href="#CVE-2026-129092" class="cite xref">CVE-2026-129092</a>]</span> published [<strong>Severity = HIGH (CVSS 7.0)</strong>]</td>
             <td class="text-left" rowspan="1" colspan="1">13 November, 2026</td>
           </tr>
+          <tr>
+            <td class="text-left" rowspan="1" colspan="1">GitHub published <a href="https://www.cve.org/CVERecord?id=CVE-2026-137018">CVE-2026-137018</a>
+</td>
+            <td class="text-left" rowspan="1" colspan="1">30 November, 2026</td>
+          </tr>
+          <tr>
+            <td class="text-left" rowspan="1" colspan="1">GitHub published <a href="https://www.cve.org/CVERecord?id=CVE-2026-137019">CVE-2026-137019</a>
+</td>
+            <td class="text-left" rowspan="1" colspan="1">30 November, 2026</td>
+          </tr>
+          <tr>
+            <td class="text-left" rowspan="1" colspan="1">GitHub published <a href="https://www.cve.org/CVERecord?id=CVE-2026-137020">CVE-2026-137020</a>
+</td>
+            <td class="text-left" rowspan="1" colspan="1">30 November, 2026</td>
+          </tr>
+          <tr>
+            <td class="text-left" rowspan="1" colspan="1">GitHub published <a href="https://www.cve.org/CVERecord?id=CVE-2026-137021">CVE-2026-137021</a>
+</td>
+            <td class="text-left" rowspan="1" colspan="1">30 November, 2026</td>
+          </tr>
+          <tr>
+            <td class="text-left" rowspan="1" colspan="1">GitHub published <a href="https://www.cve.org/CVERecord?id=CVE-2026-137022">CVE-2026-137022</a>
+</td>
+            <td class="text-left" rowspan="1" colspan="1">30 November, 2026</td>
+          </tr>
+          <tr>
+            <td class="text-left" rowspan="1" colspan="1">GitHub published <a href="https://www.cve.org/CVERecord?id=CVE-2026-137023">CVE-2026-137023</a>
+</td>
+            <td class="text-left" rowspan="1" colspan="1">30 November, 2026</td>
+          </tr>
+          <tr>
+            <td class="text-left" rowspan="1" colspan="1">GitHub published <a href="https://www.cve.org/CVERecord?id=CVE-2026-137024">CVE-2026-137024</a>
+</td>
+            <td class="text-left" rowspan="1" colspan="1">30 November, 2026</td>
+          </tr>
+          <tr>
+            <td class="text-left" rowspan="1" colspan="1">GitHub published <a href="https://www.cve.org/CVERecord?id=CVE-2026-137025">CVE-2026-137025</a>
+</td>
+            <td class="text-left" rowspan="1" colspan="1">30 November, 2026</td>
+          </tr>
+          <tr>
+            <td class="text-left" rowspan="1" colspan="1">GitHub published <a href="https://www.cve.org/CVERecord?id=CVE-2026-137026">CVE-2026-137026</a>
+</td>
+            <td class="text-left" rowspan="1" colspan="1">30 November, 2026</td>
+          </tr>
+          <tr>
+            <td class="text-left" rowspan="1" colspan="1">GitHub published <a href="https://www.cve.org/CVERecord?id=CVE-2026-137027">CVE-2026-137027</a>
+</td>
+            <td class="text-left" rowspan="1" colspan="1">30 November, 2026</td>
+          </tr>
+          <tr>
+            <td class="text-left" rowspan="1" colspan="1">GitHub published <a href="https://www.cve.org/CVERecord?id=CVE-2026-137028">CVE-2026-137028</a>
+</td>
+            <td class="text-left" rowspan="1" colspan="1">30 November, 2026</td>
+          </tr>
+          <tr>
+            <td class="text-left" rowspan="1" colspan="1">GitHub published <a href="https://www.cve.org/CVERecord?id=CVE-2026-137029">CVE-2026-137029</a>
+</td>
+            <td class="text-left" rowspan="1" colspan="1">30 November, 2026</td>
+          </tr>
+          <tr>
+            <td class="text-left" rowspan="1" colspan="1">GitHub published <a href="https://www.cve.org/CVERecord?id=CVE-2026-137030">CVE-2026-137030</a>
+</td>
+            <td class="text-left" rowspan="1" colspan="1">30 November, 2026</td>
+          </tr>
+          <tr>
+            <td class="text-left" rowspan="1" colspan="1">Cocos AI published <span>[<a href="#GHSA-fg4x-3qwj-v2w5" class="cite xref">GHSA-fg4x-3qwj-v2w5</a>]</span>
+</td>
+            <td class="text-left" rowspan="1" colspan="1">30 November, 2026</td>
+          </tr>
+          <tr>
+            <td class="text-left" rowspan="1" colspan="1">VulnCheck published <span>[<a href="#ContrastMisbinding" class="cite xref">ContrastMisbinding</a>]</span>
+</td>
+            <td class="text-left" rowspan="1" colspan="1">6 December, 2026</td>
+          </tr>
+          <tr>
+            <td class="text-left" rowspan="1" colspan="1">GitHub published <span>[<a href="#GHSA-cfr4-mrfp-44px" class="cite xref">GHSA-cfr4-mrfp-44px</a>]</span>
+</td>
+            <td class="text-left" rowspan="1" colspan="1">6 December, 2026</td>
+          </tr>
+          <tr>
+            <td class="text-left" rowspan="1" colspan="1">
+              <span>[<a href="#CVE-2026-145829" class="cite xref">CVE-2026-145829</a>]</span> published</td>
+            <td class="text-left" rowspan="1" colspan="1">6 December, 2026</td>
+          </tr>
+          <tr>
+            <td class="text-left" rowspan="1" colspan="1">ENISA published <span>[<a href="#EUVD-2026-145953" class="cite xref">EUVD-2026-145953</a>]</span>
+</td>
+            <td class="text-left" rowspan="1" colspan="1">6 December, 2026</td>
+          </tr>
         </tbody>
       </table>
 <p id="section-5-2"><strong>Neither the GHSAs nor the CVEs have any dependency whatsoever on the considered threat model with <code>WeakHash</code>, <code>WeakDH</code>, or <code>BadElement</code>.</strong> They hold independent of those, i.e., with <code>StrongHash</code> and <code>StrongDH</code> and all good elements within a group.<a href="#section-5-2" class="pilcrow">¶</a></p>
@@ -3285,6 +3556,13 @@ and trust domains. The following table provides a corresponding low-level view.<
           <tr>
             <td class="text-left" rowspan="1" colspan="1">
               <span>[<a href="#EUVD-2026-104535" class="cite xref">EUVD-2026-104535</a>]</span>
+</td>
+            <td class="text-left" rowspan="1" colspan="1">9.1</td>
+            <td class="text-left" rowspan="1" colspan="1">Critical</td>
+          </tr>
+          <tr>
+            <td class="text-left" rowspan="1" colspan="1">
+              <span>[<a href="#EUVD-2026-145953" class="cite xref">EUVD-2026-145953</a>]</span>
 </td>
             <td class="text-left" rowspan="1" colspan="1">9.1</td>
             <td class="text-left" rowspan="1" colspan="1">Critical</td>
@@ -3511,7 +3789,7 @@ and trust domains. The following table provides a corresponding low-level view.<
           </tr>
         </tbody>
       </table>
-<p id="section-7-3">The comparison of the above with CVSS up to <strong>10.0</strong> for early attestation indicates that it is not mature yet compared to the rest of the confidential computing stack, and is currently one of the weakest links in the ecosystem.<a href="#section-7-3" class="pilcrow">¶</a></p>
+<p id="section-7-3">The comparison of the above with CVSS up to <strong>10.0</strong> for early attestation ecosystem indicates that it is not mature yet compared to the rest of the confidential computing stack, and is potentially one of the weakest links in the overall ecosystem.<a href="#section-7-3" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="more-cves">
@@ -3519,11 +3797,11 @@ and trust domains. The following table provides a corresponding low-level view.<
       <h2 id="name-more-cves">
 <a href="#section-8" class="section-number selfRef">8. </a><a href="#name-more-cves" class="section-name selfRef">More CVEs</a>
       </h2>
-<p id="section-8-1">Further code review and formal analysis has led to the following potential CVEs for intra-handshake (aka early) attestation (currently under review and disclosure):<a href="#section-8-1" class="pilcrow">¶</a></p>
-<span id="name-expected-cves-for-intra-han"></span><table class="center" id="table-11">
+<p id="section-8-1">Further code review and formal analysis has led to the following potential CVEs for early attestation ecosystem (currently under review and disclosure):<a href="#section-8-1" class="pilcrow">¶</a></p>
+<span id="name-expected-cves-for-early-att"></span><table class="center" id="table-11">
         <caption>
 <a href="#table-11" class="selfRef">Table 11</a>:
-<a href="#name-expected-cves-for-intra-han" class="selfRef">Expected CVEs for intra-handshake (aka early) attestation under review</a>
+<a href="#name-expected-cves-for-early-att" class="selfRef">Expected CVEs for early attestation ecosystem under review</a>
         </caption>
 <thead>
           <tr>
@@ -3541,7 +3819,7 @@ and trust domains. The following table provides a corresponding low-level view.<
           <tr>
             <td class="text-left" rowspan="1" colspan="1">9.8</td>
             <td class="text-left" rowspan="1" colspan="1">Critical</td>
-            <td class="text-left" rowspan="1" colspan="1">2</td>
+            <td class="text-left" rowspan="1" colspan="1">1</td>
           </tr>
           <tr>
             <td class="text-left" rowspan="1" colspan="1">8.7</td>
@@ -3556,7 +3834,7 @@ and trust domains. The following table provides a corresponding low-level view.<
           <tr>
             <td class="text-left" rowspan="1" colspan="1">7.7</td>
             <td class="text-left" rowspan="1" colspan="1">High</td>
-            <td class="text-left" rowspan="1" colspan="1">2</td>
+            <td class="text-left" rowspan="1" colspan="1">1</td>
           </tr>
           <tr>
             <td class="text-left" rowspan="1" colspan="1">7.6</td>
@@ -3566,35 +3844,25 @@ and trust domains. The following table provides a corresponding low-level view.<
           <tr>
             <td class="text-left" rowspan="1" colspan="1">7.5</td>
             <td class="text-left" rowspan="1" colspan="1">High</td>
-            <td class="text-left" rowspan="1" colspan="1">6</td>
+            <td class="text-left" rowspan="1" colspan="1">4</td>
           </tr>
           <tr>
             <td class="text-left" rowspan="1" colspan="1">7.4</td>
             <td class="text-left" rowspan="1" colspan="1">High</td>
-            <td class="text-left" rowspan="1" colspan="1">13</td>
+            <td class="text-left" rowspan="1" colspan="1">12</td>
           </tr>
           <tr>
             <td class="text-left" rowspan="1" colspan="1">6.5</td>
             <td class="text-left" rowspan="1" colspan="1">Medium</td>
-            <td class="text-left" rowspan="1" colspan="1">10</td>
+            <td class="text-left" rowspan="1" colspan="1">9</td>
           </tr>
           <tr>
             <td class="text-left" rowspan="1" colspan="1">6.3</td>
             <td class="text-left" rowspan="1" colspan="1">Medium</td>
-            <td class="text-left" rowspan="1" colspan="1">10</td>
+            <td class="text-left" rowspan="1" colspan="1">9</td>
           </tr>
           <tr>
             <td class="text-left" rowspan="1" colspan="1">5.5</td>
-            <td class="text-left" rowspan="1" colspan="1">Medium</td>
-            <td class="text-left" rowspan="1" colspan="1">1</td>
-          </tr>
-          <tr>
-            <td class="text-left" rowspan="1" colspan="1">5.3</td>
-            <td class="text-left" rowspan="1" colspan="1">Medium</td>
-            <td class="text-left" rowspan="1" colspan="1">1</td>
-          </tr>
-          <tr>
-            <td class="text-left" rowspan="1" colspan="1">4.4</td>
             <td class="text-left" rowspan="1" colspan="1">Medium</td>
             <td class="text-left" rowspan="1" colspan="1">1</td>
           </tr>
@@ -3603,60 +3871,35 @@ and trust domains. The following table provides a corresponding low-level view.<
             <td class="text-left" rowspan="1" colspan="1">Medium</td>
             <td class="text-left" rowspan="1" colspan="1">1</td>
           </tr>
-          <tr>
-            <td class="text-left" rowspan="1" colspan="1">4.2</td>
-            <td class="text-left" rowspan="1" colspan="1">Medium</td>
-            <td class="text-left" rowspan="1" colspan="1">1</td>
-          </tr>
-          <tr>
-            <td class="text-left" rowspan="1" colspan="1">3.7</td>
-            <td class="text-left" rowspan="1" colspan="1">Low</td>
-            <td class="text-left" rowspan="1" colspan="1">1</td>
-          </tr>
         </tbody>
       </table>
 <p id="section-8-3">These are preliminary estimates of scores, not final assigned score. They are still under review.<a href="#section-8-3" class="pilcrow">¶</a></p>
 </section>
 </div>
-<div id="vulnerable-implementations">
+<div id="archivedmitigated-implementations">
 <section id="section-9">
-      <h2 id="name-vulnerable-implementations">
-<a href="#section-9" class="section-number selfRef">9. </a><a href="#name-vulnerable-implementations" class="section-name selfRef">Vulnerable Implementations</a>
+      <h2 id="name-archived-mitigated-implemen">
+<a href="#section-9" class="section-number selfRef">9. </a><a href="#name-archived-mitigated-implemen" class="section-name selfRef">Archived/Mitigated Implementations</a>
       </h2>
-<p id="section-9-1">As demonstrated in <span>[<a href="#Intra-handshake.fail" class="cite xref">Intra-handshake.fail</a>]</span> and <span>[<a href="#Intra-handshake.fail-repo" class="cite xref">Intra-handshake.fail-repo</a>]</span>, at least the following intra-handshake implementations are vulnerable:<a href="#section-9-1" class="pilcrow">¶</a></p>
+<p id="section-9-1">The following early attestation implementations were vulnerable and have been <strong>archived</strong> or moved to <strong>post</strong>-handshake attestation:<a href="#section-9-1" class="pilcrow">¶</a></p>
 <ul class="normal">
 <li class="normal" id="section-9-2.1">
-          <p id="section-9-2.1.1"><a href="https://ai.meta.com/static-resource/private-processing-technical-whitepaper">Meta's AI</a>: <span>[<a href="#CVE-2026-33697" class="cite xref">CVE-2026-33697</a>]</span> and <span>[<a href="#EUVD-2026-16488" class="cite xref">EUVD-2026-16488</a>]</span> [<strong>Severity = HIGH (CVSS 7.5)</strong>]<a href="#section-9-2.1.1" class="pilcrow">¶</a></p>
+          <p id="section-9-2.1.1"><a href="https://github.com/CCC-Attestation">CCC Attestation SIG</a>'s adopted project <a href="https://github.com/ccc-attestation/attested-tls-poc">intra-handshake attestation</a>: declared <a href="https://github.com/CCC-Attestation/attested-tls-poc/pull/58">vulnerable to relay attacks</a> and <strong>archived</strong><a href="#section-9-2.1.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="section-9-2.2">
-          <p id="section-9-2.2.1"><a href="https://github.com/edgelesssys/contrast">Edgeless Systems Contrast</a>: <span>[<a href="#CVE-2026-33697" class="cite xref">CVE-2026-33697</a>]</span> and <span>[<a href="#EUVD-2026-16488" class="cite xref">EUVD-2026-16488</a>]</span> [<strong>Severity = HIGH (CVSS 7.5)</strong>]<a href="#section-9-2.2.1" class="pilcrow">¶</a></p>
+          <p id="section-9-2.2.1"><a href="https://github.com/ultravioletrs/cocos">Cocos AI &lt;= v0.8.2</a>: <span>[<a href="#GHSA-Cocos-AI" class="cite xref">GHSA-Cocos-AI</a>]</span>  [<strong>Severity = HIGH (CVSS 7.8)</strong>], <span>[<a href="#CVE-2026-33697" class="cite xref">CVE-2026-33697</a>]</span> and <span>[<a href="#EUVD-2026-16488" class="cite xref">EUVD-2026-16488</a>]</span> [<strong>Severity = HIGH (CVSS 7.5)</strong>]; <strong>migrated</strong> to post-handshake attestation since v0.9.0<a href="#section-9-2.2.1" class="pilcrow">¶</a></p>
+</li>
+        <li class="normal" id="section-9-2.3">
+          <p id="section-9-2.3.1"><a href="https://github.com/Privasys/rustls">Privasys rustls &lt;= privasys-v0.2.0</a>: <span>[<a href="#GHSA-Privasys-rustls" class="cite xref">GHSA-Privasys-rustls</a>]</span> and <span>[<a href="#CVE-2026-108266" class="cite xref">CVE-2026-108266</a>]</span> [<strong>Severity = CRITICAL (CVSS 9.1)</strong>], <strong>archived</strong> and Privasys migrated to post-handshake attestation<a href="#section-9-2.3.1" class="pilcrow">¶</a></p>
+</li>
+        <li class="normal" id="section-9-2.4">
+          <p id="section-9-2.4.1"><a href="https://github.com/Privasys/go">Privasys go &lt;= privasys-v0.3.0-go1.26.5</a>: <span>[<a href="#GHSA-Privasys-go" class="cite xref">GHSA-Privasys-go</a>]</span> and <span>[<a href="#CVE-2026-108267" class="cite xref">CVE-2026-108267</a>]</span> [<strong>Severity = CRITICAL (CVSS 9.1)</strong>], <strong>archived</strong> and Privasys migrated to post-handshake attestation<a href="#section-9-2.4.1" class="pilcrow">¶</a></p>
 </li>
       </ul>
-<p id="section-9-3">Both violate the fundamental requirement in SEAT charter of binding to connection.<a href="#section-9-3" class="pilcrow">¶</a></p>
-<p id="section-9-4">As presented in Section 9.2 of <span>[<a href="#EarlyAttestationTschuess" class="cite xref">EarlyAttestationTschuess</a>]</span>, while a workaround for <span>[<a href="#CVE-2026-100835" class="cite xref">CVE-2026-100835</a>]</span> and <span>[<a href="#GHSA-Edgeless-Systems5" class="cite xref">GHSA-Edgeless-Systems5</a>]</span> [<strong>Severity = CRITICAL (CVSS 9.1)</strong>] has been applied in Contrast v1.16.0 in an <strong>optional</strong> manner, <strong>users of Edgeless Systems Contrast need to blindly trust Edgeless Systems for the provided hardware identifiers</strong>. This keeps Edgeless Systems within the TCB.<a href="#section-9-4" class="pilcrow">¶</a></p>
-<p id="section-9-5">If you are aware of any other intra-handshake attestation implementation, please let us know so that we can check and responsibly disclose the vulnerabilities to them.<a href="#section-9-5" class="pilcrow">¶</a></p>
-<div id="archivedmitigated-implementations">
-<section id="section-9.1">
-        <h3 id="name-archived-mitigated-implemen">
-<a href="#section-9.1" class="section-number selfRef">9.1. </a><a href="#name-archived-mitigated-implemen" class="section-name selfRef">Archived/Mitigated Implementations</a>
-        </h3>
-<p id="section-9.1-1">The following intra-handshake implementations were vulnerable and have been <strong>archived</strong> or moved to <strong>post</strong>-handshake attestation:<a href="#section-9.1-1" class="pilcrow">¶</a></p>
-<ul class="normal">
-<li class="normal" id="section-9.1-2.1">
-            <p id="section-9.1-2.1.1"><a href="https://github.com/CCC-Attestation">CCC Attestation SIG</a>'s adopted project <a href="https://github.com/ccc-attestation/attested-tls-poc">intra-handshake attestation</a>: declared <a href="https://github.com/CCC-Attestation/attested-tls-poc/pull/58">vulnerable to relay attacks</a> and <strong>archived</strong><a href="#section-9.1-2.1.1" class="pilcrow">¶</a></p>
-</li>
-          <li class="normal" id="section-9.1-2.2">
-            <p id="section-9.1-2.2.1"><a href="https://github.com/ultravioletrs/cocos">Cocos AI &lt;= v0.8.2</a>: <span>[<a href="#GHSA-Cocos-AI" class="cite xref">GHSA-Cocos-AI</a>]</span>  [<strong>Severity = HIGH (CVSS 7.8)</strong>], <span>[<a href="#CVE-2026-33697" class="cite xref">CVE-2026-33697</a>]</span> and <span>[<a href="#EUVD-2026-16488" class="cite xref">EUVD-2026-16488</a>]</span> [<strong>Severity = HIGH (CVSS 7.5)</strong>]; <strong>migrated</strong> to post-handshake attestation since v0.9.0<a href="#section-9.1-2.2.1" class="pilcrow">¶</a></p>
-</li>
-          <li class="normal" id="section-9.1-2.3">
-            <p id="section-9.1-2.3.1"><a href="https://github.com/Privasys/rustls">Privasys rustls &lt;= privasys-v0.2.0</a>: <span>[<a href="#GHSA-Privasys-rustls" class="cite xref">GHSA-Privasys-rustls</a>]</span> [<strong>Severity = HIGH (CVSS 7.4)</strong>], <strong>archived</strong> and Privasys migrated to post-handshake attestation<a href="#section-9.1-2.3.1" class="pilcrow">¶</a></p>
-</li>
-          <li class="normal" id="section-9.1-2.4">
-            <p id="section-9.1-2.4.1"><a href="https://github.com/Privasys/go">Privasys go &lt;= privasys-v0.3.0-go1.26.5</a>: <span>[<a href="#GHSA-Privasys-go" class="cite xref">GHSA-Privasys-go</a>]</span> [<strong>Severity = HIGH (CVSS 7.4)</strong>], <strong>archived</strong> and Privasys migrated to post-handshake attestation<a href="#section-9.1-2.4.1" class="pilcrow">¶</a></p>
-</li>
-        </ul>
-</section>
-</div>
+<p id="section-9-3">If you are aware of any other early (intra-handshake) attestation implementation not covered in the papers <span>[<a href="#Intra-handshake.fail" class="cite xref">Intra-handshake.fail</a>]</span> and <span>[<a href="#EarlyAttestationTschuess" class="cite xref">EarlyAttestationTschuess</a>]</span>, please let us know so that we can check and responsibly disclose the vulnerabilities to them.<a href="#section-9-3" class="pilcrow">¶</a></p>
+<p id="section-9-4">See <span>[<a href="#CVE-2026-145829" class="cite xref">CVE-2026-145829</a>]</span>, <span>[<a href="#EUVD-2026-145953" class="cite xref">EUVD-2026-145953</a>]</span>, <span>[<a href="#ContrastMisbinding" class="cite xref">ContrastMisbinding</a>]</span>, <span>[<a href="#GHSA-cfr4-mrfp-44px" class="cite xref">GHSA-cfr4-mrfp-44px</a>]</span>, and <span>[<a href="#EarlyAttestationTschuess" class="cite xref">EarlyAttestationTschuess</a>]</span> for the details on implementations that we believe to be potentially vulnerable at the time of writing.
+Readers are encouraged to perform their own judgement.
+Any corrections to the draft are welcome at <a href="https://github.com/muhammad-usama-sardar/intra-handshake-fail">https://github.com/muhammad-usama-sardar/intra-handshake-fail</a>.<a href="#section-9-4" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="vulnerable-protocol-specifications">
@@ -3667,7 +3910,7 @@ and trust domains. The following table provides a corresponding low-level view.<
 <p id="section-10-1">At least the following protocol specifications with intra-handshake attestation <em>path</em> are vulnerable to <span>[<a href="#CVE-2026-33697" class="cite xref">CVE-2026-33697</a>]</span> and <span>[<a href="#EUVD-2026-16488" class="cite xref">EUVD-2026-16488</a>]</span>:<a href="#section-10-1" class="pilcrow">¶</a></p>
 <ul class="normal">
 <li class="normal" id="section-10-2.1">
-          <p id="section-10-2.1.1"><span>[<a href="#I-D.fossati-tls-attestation-09" class="cite xref">I-D.fossati-tls-attestation-09</a>]</span>: symbolic proof of insecurity; <span>[<a href="#I-D.fossati-tls-attestation-10" class="cite xref">I-D.fossati-tls-attestation-10</a>]</span> <strong>withdrawn</strong> after the CVE<a href="#section-10-2.1.1" class="pilcrow">¶</a></p>
+          <p id="section-10-2.1.1"><span>[<a href="#I-D.fossati-tls-attestation-09" class="cite xref">I-D.fossati-tls-attestation-09</a>]</span>: symbolic proof of insecurity <span>[<a href="#EarlyAttestationTschuess" class="cite xref">EarlyAttestationTschuess</a>]</span>; <span>[<a href="#I-D.fossati-tls-attestation-10" class="cite xref">I-D.fossati-tls-attestation-10</a>]</span> <strong>withdrawn</strong> after the CVE<a href="#section-10-2.1.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="section-10-2.2">
           <p id="section-10-2.2.1"><span>[<a href="#I-D.ritz-seat-facts" class="cite xref">I-D.ritz-seat-facts</a>]</span>: symbolic proof of insecurity; draft <strong>archived</strong><a href="#section-10-2.2.1" class="pilcrow">¶</a></p>
@@ -3748,8 +3991,8 @@ and trust domains. The following table provides a corresponding low-level view.<
           <p id="section-11-1.3.1">Application traffic key (<code>atsc</code>) used for encryption of application data<a href="#section-11-1.3.1" class="pilcrow">¶</a></p>
 </li>
       </ol>
-<p id="section-11-2">Please see Sec. 6.2 of <span>[<a href="#Intra-handshake.fail" class="cite xref">Intra-handshake.fail</a>]</span> for details.<a href="#section-11-2" class="pilcrow">¶</a></p>
-<p id="section-11-3">In early attestation, Evidence must be conveyed before the server Finished message, and no later carrier is available: SEAT charter precludes modification of the TLS protocol, so no new handshake message can be introduced to convey Evidence after server authentication. Level 3 is therefore unachievable in early attestation alone.<a href="#section-11-3" class="pilcrow">¶</a></p>
+<p id="section-11-2">Please see Sec. 6.2 of <span>[<a href="#Intra-handshake.fail" class="cite xref">Intra-handshake.fail</a>]</span> and <span>[<a href="#EarlyAttestationTschuess" class="cite xref">EarlyAttestationTschuess</a>]</span> for details.<a href="#section-11-2" class="pilcrow">¶</a></p>
+<p id="section-11-3">In early attestation, Evidence must be conveyed before the server Finished message, and no later carrier is available: SEAT charter precludes modification of the TLS protocol, so no new handshake message can be introduced to convey Evidence after server authentication. Hence, level 3 may not be achievable in early attestation alone without additional assumptions within the scope of SEAT charter.<a href="#section-11-3" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="sec-corr-goals">
@@ -3769,7 +4012,7 @@ and trust domains. The following table provides a corresponding low-level view.<
           <p id="section-12-2.3.1">Correlation of Evidence to Client’s Application Traffic Key (G3)<a href="#section-12-2.3.1" class="pilcrow">¶</a></p>
 </li>
       </ol>
-<p id="section-12-3">Please see Sec. 6.3 of <span>[<a href="#Intra-handshake.fail" class="cite xref">Intra-handshake.fail</a>]</span> for details.<a href="#section-12-3" class="pilcrow">¶</a></p>
+<p id="section-12-3">Please see Sec. 6.3 of <span>[<a href="#Intra-handshake.fail" class="cite xref">Intra-handshake.fail</a>]</span> and Sec. 6.2 <span>[<a href="#EarlyAttestationTschuess" class="cite xref">EarlyAttestationTschuess</a>]</span> for details.<a href="#section-12-3" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="main-results">
@@ -3779,7 +4022,7 @@ and trust domains. The following table provides a corresponding low-level view.<
       </h2>
 <ul class="normal">
 <li class="normal" id="section-13-1.1">
-          <p id="section-13-1.1.1">All analyzed binding mechanisms and the corresponding implementations of intra-handshake attestation are vulnerable to relay attacks.<a href="#section-13-1.1.1" class="pilcrow">¶</a></p>
+          <p id="section-13-1.1.1">The analyzed binding mechanisms and the corresponding implementations of intra-handshake attestation are vulnerable to relay attacks.<a href="#section-13-1.1.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="section-13-1.2">
           <p id="section-13-1.2.1">Early exporter helps achieve level 1 binding.<a href="#section-13-1.2.1" class="pilcrow">¶</a></p>
@@ -3944,18 +4187,19 @@ and trust domains. The following table provides a corresponding low-level view.<
         <h3 id="name-implications-of-findings-fo">
 <a href="#section-14.1" class="section-number selfRef">14.1. </a><a href="#name-implications-of-findings-fo" class="section-name selfRef">Implications of Findings for IETF SEAT WG</a>
         </h3>
+<p id="section-14.1-1">Our analysis suggests the following:<a href="#section-14.1-1" class="pilcrow">¶</a></p>
 <ul class="normal">
-<li class="normal" id="section-14.1-1.1">
-            <p id="section-14.1-1.1.1">We believe post-handshake attestation alone, such as <a href="https://datatracker.ietf.org/doc/draft-fossati-seat-expat/">draft-fossati-seat-expat</a>, can achieve level 3 binding.<a href="#section-14.1-1.1.1" class="pilcrow">¶</a></p>
+<li class="normal" id="section-14.1-2.1">
+            <p id="section-14.1-2.1.1">In our analysis, <span>[<a href="#I-D.fossati-seat-expat" class="cite xref">I-D.fossati-seat-expat</a>]</span> alone (without early attestation) can achieve level 3 binding.<a href="#section-14.1-2.1.1" class="pilcrow">¶</a></p>
 </li>
-          <li class="normal" id="section-14.1-1.2">
-            <p id="section-14.1-1.2.1">Post-handshake attestation requires one additional round trip, in which the Verifying Relying Party conveys the attestation nonce and receives Evidence in return. This is cheaper than re-establishing the connection for each attestation, and it is the only placement that correlates Evidence to an already authenticated peer.<a href="#section-14.1-1.2.1" class="pilcrow">¶</a></p>
+          <li class="normal" id="section-14.1-2.2">
+            <p id="section-14.1-2.2.1">Post-handshake attestation requires one additional round trip, in which the Verifying Relying Party conveys the attestation nonce and receives Evidence in return. This is cheaper than re-establishing the connection for each attestation, and it is the only placement that correlates Evidence to an already authenticated peer.<a href="#section-14.1-2.2.1" class="pilcrow">¶</a></p>
 </li>
-          <li class="normal" id="section-14.1-1.3">
-            <p id="section-14.1-1.3.1">The research suggests that recent hybrid proposals (combination of intra-handshake attestation and post-handshake attestation) <span>[<a href="#I-D.fossati-seat-early-attestation" class="cite xref">I-D.fossati-seat-early-attestation</a>]</span> and <span>[<a href="#I-D.ritz-seat-facts" class="cite xref">I-D.ritz-seat-facts</a>]</span> may add <strong>unnecessary complexity</strong> of intra-handshake attestation without adding any security benefit compared to post-handshake attestation alone, such as <a href="https://datatracker.ietf.org/doc/draft-fossati-seat-expat/">draft-fossati-seat-expat</a>. We are not aware of any <strong>security property</strong> that hybrid proposals can achieve that post-handshake attestation alone cannot achieve.<a href="#section-14.1-1.3.1" class="pilcrow">¶</a></p>
+          <li class="normal" id="section-14.1-2.3">
+            <p id="section-14.1-2.3.1">The research suggests that recent hybrid proposals (combination of intra-handshake attestation and post-handshake attestation) <span>[<a href="#I-D.fossati-seat-early-attestation" class="cite xref">I-D.fossati-seat-early-attestation</a>]</span> and <span>[<a href="#I-D.ritz-seat-facts" class="cite xref">I-D.ritz-seat-facts</a>]</span> may add <strong>unnecessary complexity</strong> of intra-handshake attestation without adding any security benefit compared to <span>[<a href="#I-D.fossati-seat-expat" class="cite xref">I-D.fossati-seat-expat</a>]</span>. From all the discussions at several forums, we are not aware of any <strong>security property</strong> that hybrid proposals can achieve that <span>[<a href="#I-D.fossati-seat-expat" class="cite xref">I-D.fossati-seat-expat</a>]</span> alone cannot achieve.<a href="#section-14.1-2.3.1" class="pilcrow">¶</a></p>
 </li>
-          <li class="normal" id="section-14.1-1.4">
-            <p id="section-14.1-1.4.1">As demonstrated by our symbolic analysis using ProVerif, the protocol specifications <span>[<a href="#I-D.fossati-seat-early-attestation" class="cite xref">I-D.fossati-seat-early-attestation</a>]</span> and <span>[<a href="#I-D.ritz-seat-facts" class="cite xref">I-D.ritz-seat-facts</a>]</span> remain vulnerable to CVE-2026-33697. We have also proved that <span>[<a href="#I-D.fossati-seat-early-attestation-04" class="cite xref">I-D.fossati-seat-early-attestation-04</a>]</span> and <span>[<a href="#I-D.fossati-seat-early-attestation" class="cite xref">I-D.fossati-seat-early-attestation</a>]</span> violate the security theorems in the computational model.<a href="#section-14.1-1.4.1" class="pilcrow">¶</a></p>
+          <li class="normal" id="section-14.1-2.4">
+            <p id="section-14.1-2.4.1">As demonstrated by our symbolic analysis using ProVerif, the protocol specifications <span>[<a href="#I-D.fossati-seat-early-attestation" class="cite xref">I-D.fossati-seat-early-attestation</a>]</span> and <span>[<a href="#I-D.ritz-seat-facts" class="cite xref">I-D.ritz-seat-facts</a>]</span> remain vulnerable to vulnerability class of <span>[<a href="#CVE-2026-33697" class="cite xref">CVE-2026-33697</a>]</span>. We have also proved that <span>[<a href="#I-D.fossati-seat-early-attestation-04" class="cite xref">I-D.fossati-seat-early-attestation-04</a>]</span> and <span>[<a href="#I-D.fossati-seat-early-attestation" class="cite xref">I-D.fossati-seat-early-attestation</a>]</span> violate the security theorems in the computational model.<a href="#section-14.1-2.4.1" class="pilcrow">¶</a></p>
 </li>
         </ul>
 </section>
@@ -3982,14 +4226,15 @@ and trust domains. The following table provides a corresponding low-level view.<
             <p id="section-14.3-1.1.1"><span>[<a href="#I-D.fossati-tls-attestation-09" class="cite xref">I-D.fossati-tls-attestation-09</a>]</span> is vulnerable to <span>[<a href="#CVE-2026-33697" class="cite xref">CVE-2026-33697</a>]</span>. Thankfully, the authors have withdrawn <span>[<a href="#I-D.fossati-tls-attestation-10" class="cite xref">I-D.fossati-tls-attestation-10</a>]</span>.<a href="#section-14.3-1.1.1" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="section-14.3-1.2">
-            <p id="section-14.3-1.2.1">Remote attestation <em>within</em> the handshake is very dangerous, since to our knowledge, it is one of the highest scored published vulnerabilities in confidential computing literature (see <a href="#sec-cvss-scores" class="auto internal xref">Section 7</a>). For reference, <strong>Heartbleed</strong> was <strong>7.5 CVSS</strong>.<a href="#section-14.3-1.2.1" class="pilcrow">¶</a></p>
+            <p id="section-14.3-1.2.1">Remote attestation <em>within</em> the handshake is very dangerous, since to our knowledge, it leads to some of the highest scored published vulnerabilities in confidential computing literature (see <a href="#sec-cvss-scores" class="auto internal xref">Section 7</a>). For reference, <strong>Heartbleed</strong> was <strong>7.5 CVSS</strong>.<a href="#section-14.3-1.2.1" class="pilcrow">¶</a></p>
 </li>
         </ul>
 <div class="alignLeft art-text artwork" id="section-14.3-2">
 <pre>
-Given the high- and critical-severity vulnerabilities, we recommend
-that the developers and maintainers of intra-handshake attestation MUST
-urgently move to post-handshake attestation.
+Given the high- and critical-severity vulnerabilities in the early
+attestation ecosystem, we recommend that the developers and
+maintainers of intra-handshake attestation urgently move to
+{{I-D.fossati-seat-expat}}.
 </pre><a href="#section-14.3-2" class="pilcrow">¶</a>
 </div>
 </section>
@@ -4069,7 +4314,7 @@ From <span>[<a href="#ID-Crisis" class="cite xref">ID-Crisis</a>]</span>:<a href
           <h4 id="name-vulnerabilities">
 <a href="#section-15.4.1" class="section-number selfRef">15.4.1. </a><a href="#name-vulnerabilities" class="section-name selfRef">Vulnerabilities</a>
           </h4>
-<p id="section-15.4.1-1">Sec. 7.1 of <span>[<a href="#Intra-handshake.fail" class="cite xref">Intra-handshake.fail</a>]</span> presents the technical details with abstract attack traces of the vulnerabilities.<a href="#section-15.4.1-1" class="pilcrow">¶</a></p>
+<p id="section-15.4.1-1">Sec. 7.1 of <span>[<a href="#Intra-handshake.fail" class="cite xref">Intra-handshake.fail</a>]</span> and Sec. 7 of <span>[<a href="#EarlyAttestationTschuess" class="cite xref">EarlyAttestationTschuess</a>]</span> present the technical details with abstract attack traces of the vulnerabilities.<a href="#section-15.4.1-1" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="mitigations">
@@ -4112,7 +4357,6 @@ From <span>[<a href="#ID-Crisis" class="cite xref">ID-Crisis</a>]</span>:<a href
 <a href="#section-16" class="section-number selfRef">16. </a><a href="#name-media-coverage" class="section-name selfRef">Media Coverage</a>
       </h2>
 <p id="section-16-1">Several cybersecurity and media professionals and bloggers have covered the vulnerabilities to protect the community from the harm of early attestation.<a href="#section-16-1" class="pilcrow">¶</a></p>
-<p id="section-16-2">If you have written an article on this and would like to be added here, please send us a PR at <a href="https://github.com/muhammad-usama-sardar/intra-handshake-fail">https://github.com/muhammad-usama-sardar/intra-handshake-fail</a> or an email with the subject "Media coverage of EarlyAttestationTschüss (EAT)/EarlyAttestationBleed/Intra-handshake.fail."<a href="#section-16-2" class="pilcrow">¶</a></p>
 <div id="earlyattestationtschss-eat-1">
 <section id="section-16.1">
         <h3 id="name-earlyattestationtschuss-eat-3">
@@ -4142,187 +4386,218 @@ From <span>[<a href="#ID-Crisis" class="cite xref">ID-Crisis</a>]</span>:<a href
             <p id="section-16.1-2.7.1"><a href="https://nhimg.org/community/nhi-breaches/attested-tls-relay-attacks-what-do-security-teams-need-to-change/">NHI Forum</a><a href="#section-16.1-2.7.1" class="pilcrow">¶</a></p>
 </li>
         </ul>
-<div id="cve-2026-100835">
+<div id="cve-2026-145829">
 <section id="section-16.1.1">
-          <h4 id="name-cve-2026-100835">
-<a href="#section-16.1.1" class="section-number selfRef">16.1.1. </a><a href="#name-cve-2026-100835" class="section-name selfRef">CVE-2026-100835</a>
+          <h4 id="name-cve-2026-145829">
+<a href="#section-16.1.1" class="section-number selfRef">16.1.1. </a><a href="#name-cve-2026-145829" class="section-name selfRef">CVE-2026-145829</a>
           </h4>
-<p id="section-16.1.1-1"><span>[<a href="#CVE-2026-100835" class="cite xref">CVE-2026-100835</a>]</span><a href="#section-16.1.1-1" class="pilcrow">¶</a></p>
+<p id="section-16.1.1-1"><span>[<a href="#CVE-2026-145829" class="cite xref">CVE-2026-145829</a>]</span><a href="#section-16.1.1-1" class="pilcrow">¶</a></p>
 <ul class="normal">
 <li class="normal" id="section-16.1.1-2.1">
-              <p id="section-16.1.1-2.1.1"><a href="https://radar.offseq.com/threat/contrast-before-1160-is-susceptible-to-remote-attestation-relay-attacks-cve-2026-100835-3833ee713219f7e3">Threat radar</a><a href="#section-16.1.1-2.1.1" class="pilcrow">¶</a></p>
+              <p id="section-16.1.1-2.1.1"><a href="https://avd.aliyun.com/detail?id=AVD-2026-145829">Alibaba Cloud Vulnerability Database</a><a href="#section-16.1.1-2.1.1" class="pilcrow">¶</a></p>
 </li>
             <li class="normal" id="section-16.1.1-2.2">
-              <p id="section-16.1.1-2.2.1"><a href="https://buttondown.com/vulnfeed/archive/vulnfeed-2-critical-cves-2026-09-27-0400-utc/">vulnfeed</a><a href="#section-16.1.1-2.2.1" class="pilcrow">¶</a></p>
+              <p id="section-16.1.1-2.2.1"><a href="https://www.thehackerwire.com/vulnerability/CVE-2026-145829/">Hackerwire</a><a href="#section-16.1.1-2.2.1" class="pilcrow">¶</a></p>
 </li>
             <li class="normal" id="section-16.1.1-2.3">
-              <p id="section-16.1.1-2.3.1"><a href="https://www.ervik.as/cves/CVE-2026-100835">ervik</a><a href="#section-16.1.1-2.3.1" class="pilcrow">¶</a></p>
+              <p id="section-16.1.1-2.3.1"><a href="https://securityonline.info/cve-watchtower/cve-2026-145829/">securityonline</a><a href="#section-16.1.1-2.3.1" class="pilcrow">¶</a></p>
 </li>
             <li class="normal" id="section-16.1.1-2.4">
-              <p id="section-16.1.1-2.4.1"><a href="https://securityvulnerability.io/vulnerability/CVE-2026-100835">securityvulnerability.io</a><a href="#section-16.1.1-2.4.1" class="pilcrow">¶</a></p>
+              <p id="section-16.1.1-2.4.1"><a href="https://feedly.com/cve/CVE-2026-145829">feedly</a><a href="#section-16.1.1-2.4.1" class="pilcrow">¶</a></p>
 </li>
             <li class="normal" id="section-16.1.1-2.5">
-              <p id="section-16.1.1-2.5.1">CIRCL's <a href="https://vulnerability.circl.lu/vuln/cve-2026-100835">vulnerability</a><a href="#section-16.1.1-2.5.1" class="pilcrow">¶</a></p>
+              <p id="section-16.1.1-2.5.1"><a href="https://avd.aliyun.com/detail?id=AVD-2026-145829">avd.aliyun</a><a href="#section-16.1.1-2.5.1" class="pilcrow">¶</a></p>
+</li>
+            <li class="normal" id="section-16.1.1-2.6">
+              <p id="section-16.1.1-2.6.1"><a href="https://ismalicious.com/cve/CVE-2026-145829">ismalicious</a><a href="#section-16.1.1-2.6.1" class="pilcrow">¶</a></p>
+</li>
+            <li class="normal" id="section-16.1.1-2.7">
+              <p id="section-16.1.1-2.7.1"><a href="https://vulnfox.ai/en/cve/CVE-2026-145829/">vulnfox</a><a href="#section-16.1.1-2.7.1" class="pilcrow">¶</a></p>
+</li>
+          </ul>
+</section>
+</div>
+<div id="cve-2026-100835">
+<section id="section-16.1.2">
+          <h4 id="name-cve-2026-100835">
+<a href="#section-16.1.2" class="section-number selfRef">16.1.2. </a><a href="#name-cve-2026-100835" class="section-name selfRef">CVE-2026-100835</a>
+          </h4>
+<p id="section-16.1.2-1"><span>[<a href="#CVE-2026-100835" class="cite xref">CVE-2026-100835</a>]</span><a href="#section-16.1.2-1" class="pilcrow">¶</a></p>
+<ul class="normal">
+<li class="normal" id="section-16.1.2-2.1">
+              <p id="section-16.1.2-2.1.1"><a href="https://radar.offseq.com/threat/contrast-before-1160-is-susceptible-to-remote-attestation-relay-attacks-cve-2026-100835-3833ee713219f7e3">Threat radar</a><a href="#section-16.1.2-2.1.1" class="pilcrow">¶</a></p>
+</li>
+            <li class="normal" id="section-16.1.2-2.2">
+              <p id="section-16.1.2-2.2.1"><a href="https://buttondown.com/vulnfeed/archive/vulnfeed-2-critical-cves-2026-09-27-0400-utc/">vulnfeed</a><a href="#section-16.1.2-2.2.1" class="pilcrow">¶</a></p>
+</li>
+            <li class="normal" id="section-16.1.2-2.3">
+              <p id="section-16.1.2-2.3.1"><a href="https://www.ervik.as/cves/CVE-2026-100835">ervik</a><a href="#section-16.1.2-2.3.1" class="pilcrow">¶</a></p>
+</li>
+            <li class="normal" id="section-16.1.2-2.4">
+              <p id="section-16.1.2-2.4.1"><a href="https://securityvulnerability.io/vulnerability/CVE-2026-100835">securityvulnerability.io</a><a href="#section-16.1.2-2.4.1" class="pilcrow">¶</a></p>
+</li>
+            <li class="normal" id="section-16.1.2-2.5">
+              <p id="section-16.1.2-2.5.1">CIRCL's <a href="https://vulnerability.circl.lu/vuln/cve-2026-100835">vulnerability</a><a href="#section-16.1.2-2.5.1" class="pilcrow">¶</a></p>
 </li>
           </ul>
 </section>
 </div>
 <div id="cve-2026-112377">
-<section id="section-16.1.2">
+<section id="section-16.1.3">
           <h4 id="name-cve-2026-112377">
-<a href="#section-16.1.2" class="section-number selfRef">16.1.2. </a><a href="#name-cve-2026-112377" class="section-name selfRef">CVE-2026-112377</a>
+<a href="#section-16.1.3" class="section-number selfRef">16.1.3. </a><a href="#name-cve-2026-112377" class="section-name selfRef">CVE-2026-112377</a>
           </h4>
-<p id="section-16.1.2-1"><span>[<a href="#CVE-2026-112377" class="cite xref">CVE-2026-112377</a>]</span><a href="#section-16.1.2-1" class="pilcrow">¶</a></p>
+<p id="section-16.1.3-1"><span>[<a href="#CVE-2026-112377" class="cite xref">CVE-2026-112377</a>]</span><a href="#section-16.1.3-1" class="pilcrow">¶</a></p>
 <ul class="normal">
-<li class="normal" id="section-16.1.2-2.1">
-              <p id="section-16.1.2-2.1.1"><a href="https://shellbulletin.com/section/vulnerabilities/shut-down-ccc-attestation-tls-poc-on-open/">shellbulletin</a><a href="#section-16.1.2-2.1.1" class="pilcrow">¶</a></p>
+<li class="normal" id="section-16.1.3-2.1">
+              <p id="section-16.1.3-2.1.1"><a href="https://shellbulletin.com/section/vulnerabilities/shut-down-ccc-attestation-tls-poc-on-open/">shellbulletin</a><a href="#section-16.1.3-2.1.1" class="pilcrow">¶</a></p>
 </li>
-            <li class="normal" id="section-16.1.2-2.2">
-              <p id="section-16.1.2-2.2.1"><a href="https://podcasts.apple.com/us/podcast/top-vulnerabilidades-cr%C3%ADticas-20-10-2026/id1877409819?i=1000797192823&amp;l=zh-Hans-CN">Apple podcast</a><a href="#section-16.1.2-2.2.1" class="pilcrow">¶</a></p>
+            <li class="normal" id="section-16.1.3-2.2">
+              <p id="section-16.1.3-2.2.1"><a href="https://podcasts.apple.com/us/podcast/top-vulnerabilidades-cr%C3%ADticas-20-10-2026/id1877409819?i=1000797192823&amp;l=zh-Hans-CN">Apple podcast</a><a href="#section-16.1.3-2.2.1" class="pilcrow">¶</a></p>
 </li>
-            <li class="normal" id="section-16.1.2-2.3">
-              <p id="section-16.1.2-2.3.1"><a href="https://www.hackerstorm.com/nvd/search/cveTestReport.php?id=CVE-2026-112377">Hackerstorm</a><a href="#section-16.1.2-2.3.1" class="pilcrow">¶</a></p>
+            <li class="normal" id="section-16.1.3-2.3">
+              <p id="section-16.1.3-2.3.1"><a href="https://www.hackerstorm.com/nvd/search/cveTestReport.php?id=CVE-2026-112377">Hackerstorm</a><a href="#section-16.1.3-2.3.1" class="pilcrow">¶</a></p>
 </li>
           </ul>
 </section>
 </div>
 <div id="cve-2026-108362">
-<section id="section-16.1.3">
+<section id="section-16.1.4">
           <h4 id="name-cve-2026-108362">
-<a href="#section-16.1.3" class="section-number selfRef">16.1.3. </a><a href="#name-cve-2026-108362" class="section-name selfRef">CVE-2026-108362</a>
+<a href="#section-16.1.4" class="section-number selfRef">16.1.4. </a><a href="#name-cve-2026-108362" class="section-name selfRef">CVE-2026-108362</a>
           </h4>
-<p id="section-16.1.3-1"><span>[<a href="#CVE-2026-108362" class="cite xref">CVE-2026-108362</a>]</span><a href="#section-16.1.3-1" class="pilcrow">¶</a></p>
+<p id="section-16.1.4-1"><span>[<a href="#CVE-2026-108362" class="cite xref">CVE-2026-108362</a>]</span><a href="#section-16.1.4-1" class="pilcrow">¶</a></p>
 <ul class="normal">
-<li class="normal" id="section-16.1.3-2.1">
-              <p id="section-16.1.3-2.1.1"><a href="https://datasafetimes.com/topic/vulnerabilities/cvss-9-1-privasys-ra-tls-clients-0-11-0-fixes/">datasafetimes</a><a href="#section-16.1.3-2.1.1" class="pilcrow">¶</a></p>
+<li class="normal" id="section-16.1.4-2.1">
+              <p id="section-16.1.4-2.1.1"><a href="https://datasafetimes.com/topic/vulnerabilities/cvss-9-1-privasys-ra-tls-clients-0-11-0-fixes/">datasafetimes</a><a href="#section-16.1.4-2.1.1" class="pilcrow">¶</a></p>
 </li>
-            <li class="normal" id="section-16.1.3-2.2">
-              <p id="section-16.1.3-2.2.1"><a href="https://firewallchronicle.com/topic/vulnerabilities/privasys-ra-tls-clients-identity-validation-flaw/">firewallchronicle</a><a href="#section-16.1.3-2.2.1" class="pilcrow">¶</a></p>
+            <li class="normal" id="section-16.1.4-2.2">
+              <p id="section-16.1.4-2.2.1"><a href="https://firewallchronicle.com/topic/vulnerabilities/privasys-ra-tls-clients-identity-validation-flaw/">firewallchronicle</a><a href="#section-16.1.4-2.2.1" class="pilcrow">¶</a></p>
 </li>
-            <li class="normal" id="section-16.1.3-2.3">
-              <p id="section-16.1.3-2.3.1"><a href="https://podcasts.apple.com/pl/podcast/top-vulnerabilidades-cr%C3%ADticas-13-10-2026/id1877409819?i=1000796060867&amp;l=pl">Apple podcast</a><a href="#section-16.1.3-2.3.1" class="pilcrow">¶</a></p>
+            <li class="normal" id="section-16.1.4-2.3">
+              <p id="section-16.1.4-2.3.1"><a href="https://podcasts.apple.com/pl/podcast/top-vulnerabilidades-cr%C3%ADticas-13-10-2026/id1877409819?i=1000796060867&amp;l=pl">Apple podcast</a><a href="#section-16.1.4-2.3.1" class="pilcrow">¶</a></p>
 </li>
-            <li class="normal" id="section-16.1.3-2.4">
-              <p id="section-16.1.3-2.4.1"><a href="https://phishherald.com/topic/vulnerabilities/orgs-face-impersonation-risk-privasys-ra-tls/">Phish Herald</a><a href="#section-16.1.3-2.4.1" class="pilcrow">¶</a></p>
+            <li class="normal" id="section-16.1.4-2.4">
+              <p id="section-16.1.4-2.4.1"><a href="https://phishherald.com/topic/vulnerabilities/orgs-face-impersonation-risk-privasys-ra-tls/">Phish Herald</a><a href="#section-16.1.4-2.4.1" class="pilcrow">¶</a></p>
 </li>
           </ul>
 </section>
 </div>
 <div id="cve-2026-108265">
-<section id="section-16.1.4">
+<section id="section-16.1.5">
           <h4 id="name-cve-2026-108265">
-<a href="#section-16.1.4" class="section-number selfRef">16.1.4. </a><a href="#name-cve-2026-108265" class="section-name selfRef">CVE-2026-108265</a>
+<a href="#section-16.1.5" class="section-number selfRef">16.1.5. </a><a href="#name-cve-2026-108265" class="section-name selfRef">CVE-2026-108265</a>
           </h4>
-<p id="section-16.1.4-1"><span>[<a href="#CVE-2026-108265" class="cite xref">CVE-2026-108265</a>]</span><a href="#section-16.1.4-1" class="pilcrow">¶</a></p>
+<p id="section-16.1.5-1"><span>[<a href="#CVE-2026-108265" class="cite xref">CVE-2026-108265</a>]</span><a href="#section-16.1.5-1" class="pilcrow">¶</a></p>
 <ul class="normal">
-<li class="normal" id="section-16.1.4-2.1">
-              <p id="section-16.1.4-2.1.1"><a href="https://circuitobserver.com/section/vulnerabilities/9-1-cve-allows-relay-attack-on-privasys-enclave/">circuitobserver</a><a href="#section-16.1.4-2.1.1" class="pilcrow">¶</a></p>
+<li class="normal" id="section-16.1.5-2.1">
+              <p id="section-16.1.5-2.1.1"><a href="https://circuitobserver.com/section/vulnerabilities/9-1-cve-allows-relay-attack-on-privasys-enclave/">circuitobserver</a><a href="#section-16.1.5-2.1.1" class="pilcrow">¶</a></p>
 </li>
-            <li class="normal" id="section-16.1.4-2.2">
-              <p id="section-16.1.4-2.2.1"><a href="https://techwirebeat.com/topic/vulnerabilities/organisations-at-risk-privasys-sgx-apps-face/">techwirebeat</a><a href="#section-16.1.4-2.2.1" class="pilcrow">¶</a></p>
+            <li class="normal" id="section-16.1.5-2.2">
+              <p id="section-16.1.5-2.2.1"><a href="https://techwirebeat.com/topic/vulnerabilities/organisations-at-risk-privasys-sgx-apps-face/">techwirebeat</a><a href="#section-16.1.5-2.2.1" class="pilcrow">¶</a></p>
 </li>
-            <li class="normal" id="section-16.1.4-2.3">
-              <p id="section-16.1.4-2.3.1"><a href="https://www.acidpeak.com/product/privasys-enclave-os-mini/">acidpeak</a><a href="#section-16.1.4-2.3.1" class="pilcrow">¶</a></p>
+            <li class="normal" id="section-16.1.5-2.3">
+              <p id="section-16.1.5-2.3.1"><a href="https://www.acidpeak.com/product/privasys-enclave-os-mini/">acidpeak</a><a href="#section-16.1.5-2.3.1" class="pilcrow">¶</a></p>
 </li>
           </ul>
 </section>
 </div>
 <div id="cve-2026-108266">
-<section id="section-16.1.5">
+<section id="section-16.1.6">
           <h4 id="name-cve-2026-108266">
-<a href="#section-16.1.5" class="section-number selfRef">16.1.5. </a><a href="#name-cve-2026-108266" class="section-name selfRef">CVE-2026-108266</a>
+<a href="#section-16.1.6" class="section-number selfRef">16.1.6. </a><a href="#name-cve-2026-108266" class="section-name selfRef">CVE-2026-108266</a>
           </h4>
-<p id="section-16.1.5-1"><span>[<a href="#CVE-2026-108266" class="cite xref">CVE-2026-108266</a>]</span><a href="#section-16.1.5-1" class="pilcrow">¶</a></p>
+<p id="section-16.1.6-1"><span>[<a href="#CVE-2026-108266" class="cite xref">CVE-2026-108266</a>]</span><a href="#section-16.1.6-1" class="pilcrow">¶</a></p>
 <ul class="normal">
-<li class="normal" id="section-16.1.5-2.1">
-              <p id="section-16.1.5-2.1.1"><a href="https://honeypotdaily.com/category/vulnerabilities/can-attackers-impersonate-privasys-rustls/">honeypotdaily</a><a href="#section-16.1.5-2.1.1" class="pilcrow">¶</a></p>
+<li class="normal" id="section-16.1.6-2.1">
+              <p id="section-16.1.6-2.1.1"><a href="https://honeypotdaily.com/category/vulnerabilities/can-attackers-impersonate-privasys-rustls/">honeypotdaily</a><a href="#section-16.1.6-2.1.1" class="pilcrow">¶</a></p>
 </li>
-            <li class="normal" id="section-16.1.5-2.2">
-              <p id="section-16.1.5-2.2.1"><a href="https://techsecobserver.com/section/vulnerabilities/privasys-rustls-v0-8-1-patches-cve-2026-108266-to/">techsecobserver</a><a href="#section-16.1.5-2.2.1" class="pilcrow">¶</a></p>
+            <li class="normal" id="section-16.1.6-2.2">
+              <p id="section-16.1.6-2.2.1"><a href="https://techsecobserver.com/section/vulnerabilities/privasys-rustls-v0-8-1-patches-cve-2026-108266-to/">techsecobserver</a><a href="#section-16.1.6-2.2.1" class="pilcrow">¶</a></p>
 </li>
-            <li class="normal" id="section-16.1.5-2.3">
-              <p id="section-16.1.5-2.3.1"><a href="https://techsecheadlines.com/section/vulnerabilities/privasys-rustls-ra-tls-binding-flaw-cve-2026/">techsecheadlines</a><a href="#section-16.1.5-2.3.1" class="pilcrow">¶</a></p>
+            <li class="normal" id="section-16.1.6-2.3">
+              <p id="section-16.1.6-2.3.1"><a href="https://techsecheadlines.com/section/vulnerabilities/privasys-rustls-ra-tls-binding-flaw-cve-2026/">techsecheadlines</a><a href="#section-16.1.6-2.3.1" class="pilcrow">¶</a></p>
 </li>
-            <li class="normal" id="section-16.1.5-2.4">
-              <p id="section-16.1.5-2.4.1"><a href="https://cloudsecpulse.com/c/vulnerabilities/orgs-at-risk-critical-privasys-rustls-bug/">cloudsecpulse</a><a href="#section-16.1.5-2.4.1" class="pilcrow">¶</a></p>
+            <li class="normal" id="section-16.1.6-2.4">
+              <p id="section-16.1.6-2.4.1"><a href="https://cloudsecpulse.com/c/vulnerabilities/orgs-at-risk-critical-privasys-rustls-bug/">cloudsecpulse</a><a href="#section-16.1.6-2.4.1" class="pilcrow">¶</a></p>
 </li>
-            <li class="normal" id="section-16.1.5-2.5">
-              <p id="section-16.1.5-2.5.1"><a href="https://datasaferadar.com/section/vulnerabilities/privasys-rustls-quote-relay-flaw-bypasses/">datasaferadar</a><a href="#section-16.1.5-2.5.1" class="pilcrow">¶</a></p>
+            <li class="normal" id="section-16.1.6-2.5">
+              <p id="section-16.1.6-2.5.1"><a href="https://datasaferadar.com/section/vulnerabilities/privasys-rustls-quote-relay-flaw-bypasses/">datasaferadar</a><a href="#section-16.1.6-2.5.1" class="pilcrow">¶</a></p>
 </li>
           </ul>
 </section>
 </div>
 <div id="cve-2026-108267">
-<section id="section-16.1.6">
+<section id="section-16.1.7">
           <h4 id="name-cve-2026-108267">
-<a href="#section-16.1.6" class="section-number selfRef">16.1.6. </a><a href="#name-cve-2026-108267" class="section-name selfRef">CVE-2026-108267</a>
+<a href="#section-16.1.7" class="section-number selfRef">16.1.7. </a><a href="#name-cve-2026-108267" class="section-name selfRef">CVE-2026-108267</a>
           </h4>
-<p id="section-16.1.6-1"><span>[<a href="#CVE-2026-108267" class="cite xref">CVE-2026-108267</a>]</span><a href="#section-16.1.6-1" class="pilcrow">¶</a></p>
+<p id="section-16.1.7-1"><span>[<a href="#CVE-2026-108267" class="cite xref">CVE-2026-108267</a>]</span><a href="#section-16.1.7-1" class="pilcrow">¶</a></p>
 <ul class="normal">
-<li class="normal" id="section-16.1.6-2.1">
-              <p id="section-16.1.6-2.1.1"><a href="https://vectorupdate.com/news/vulnerabilities/update-privasys-go-to-v0-5-1-to-stop-attackers/">vectorupdate</a><a href="#section-16.1.6-2.1.1" class="pilcrow">¶</a></p>
+<li class="normal" id="section-16.1.7-2.1">
+              <p id="section-16.1.7-2.1.1"><a href="https://vectorupdate.com/news/vulnerabilities/update-privasys-go-to-v0-5-1-to-stop-attackers/">vectorupdate</a><a href="#section-16.1.7-2.1.1" class="pilcrow">¶</a></p>
 </li>
-            <li class="normal" id="section-16.1.6-2.2">
-              <p id="section-16.1.6-2.2.1"><a href="https://cloudsecpulse.com/c/vulnerabilities/privasys-go-flaw-lets-attackers-relay-attestation/">cloudsecpulse</a><a href="#section-16.1.6-2.2.1" class="pilcrow">¶</a></p>
+            <li class="normal" id="section-16.1.7-2.2">
+              <p id="section-16.1.7-2.2.1"><a href="https://cloudsecpulse.com/c/vulnerabilities/privasys-go-flaw-lets-attackers-relay-attestation/">cloudsecpulse</a><a href="#section-16.1.7-2.2.1" class="pilcrow">¶</a></p>
 </li>
-            <li class="normal" id="section-16.1.6-2.3">
-              <p id="section-16.1.6-2.3.1"><a href="https://redteamtribune.com/topic/vulnerabilities/privasys-go-quote-relay-bug-bypasses-attestation/">redteamtribune</a><a href="#section-16.1.6-2.3.1" class="pilcrow">¶</a></p>
+            <li class="normal" id="section-16.1.7-2.3">
+              <p id="section-16.1.7-2.3.1"><a href="https://redteamtribune.com/topic/vulnerabilities/privasys-go-quote-relay-bug-bypasses-attestation/">redteamtribune</a><a href="#section-16.1.7-2.3.1" class="pilcrow">¶</a></p>
 </li>
-            <li class="normal" id="section-16.1.6-2.4">
-              <p id="section-16.1.6-2.4.1"><a href="https://darkwebdispatch.com/topic/vulnerabilities/patch-privasys-go-before-v0-5-1-to-block-critical/">darkwebdispatch</a><a href="#section-16.1.6-2.4.1" class="pilcrow">¶</a></p>
+            <li class="normal" id="section-16.1.7-2.4">
+              <p id="section-16.1.7-2.4.1"><a href="https://darkwebdispatch.com/topic/vulnerabilities/patch-privasys-go-before-v0-5-1-to-block-critical/">darkwebdispatch</a><a href="#section-16.1.7-2.4.1" class="pilcrow">¶</a></p>
 </li>
           </ul>
 </section>
 </div>
 <div id="cve-2026-108268">
-<section id="section-16.1.7">
+<section id="section-16.1.8">
           <h4 id="name-cve-2026-108268">
-<a href="#section-16.1.7" class="section-number selfRef">16.1.7. </a><a href="#name-cve-2026-108268" class="section-name selfRef">CVE-2026-108268</a>
+<a href="#section-16.1.8" class="section-number selfRef">16.1.8. </a><a href="#name-cve-2026-108268" class="section-name selfRef">CVE-2026-108268</a>
           </h4>
-<p id="section-16.1.7-1"><span>[<a href="#CVE-2026-108268" class="cite xref">CVE-2026-108268</a>]</span><a href="#section-16.1.7-1" class="pilcrow">¶</a></p>
+<p id="section-16.1.8-1"><span>[<a href="#CVE-2026-108268" class="cite xref">CVE-2026-108268</a>]</span><a href="#section-16.1.8-1" class="pilcrow">¶</a></p>
 <ul class="normal">
-<li class="normal" id="section-16.1.7-2.1">
-              <p id="section-16.1.7-2.1.1"><a href="https://vulnpost.com/news/vulnerabilities/privasys-enclave-os-tls-quote-relay-bug-bypasses/">vulnpost</a><a href="#section-16.1.7-2.1.1" class="pilcrow">¶</a></p>
+<li class="normal" id="section-16.1.8-2.1">
+              <p id="section-16.1.8-2.1.1"><a href="https://vulnpost.com/news/vulnerabilities/privasys-enclave-os-tls-quote-relay-bug-bypasses/">vulnpost</a><a href="#section-16.1.8-2.1.1" class="pilcrow">¶</a></p>
 </li>
-            <li class="normal" id="section-16.1.7-2.2">
-              <p id="section-16.1.7-2.2.1"><a href="https://malwarechronicle.com/category/vulnerabilities/update-privasys-enclave-os-now-to-block-critical/">malwarechronicle</a><a href="#section-16.1.7-2.2.1" class="pilcrow">¶</a></p>
+            <li class="normal" id="section-16.1.8-2.2">
+              <p id="section-16.1.8-2.2.1"><a href="https://malwarechronicle.com/category/vulnerabilities/update-privasys-enclave-os-now-to-block-critical/">malwarechronicle</a><a href="#section-16.1.8-2.2.1" class="pilcrow">¶</a></p>
 </li>
-            <li class="normal" id="section-16.1.7-2.3">
-              <p id="section-16.1.7-2.3.1"><a href="https://avd.aliyun.com/detail?id=AVD-2026-108268">avd</a><a href="#section-16.1.7-2.3.1" class="pilcrow">¶</a></p>
+            <li class="normal" id="section-16.1.8-2.3">
+              <p id="section-16.1.8-2.3.1"><a href="https://avd.aliyun.com/detail?id=AVD-2026-108268">avd</a><a href="#section-16.1.8-2.3.1" class="pilcrow">¶</a></p>
 </li>
-            <li class="normal" id="section-16.1.7-2.4">
-              <p id="section-16.1.7-2.4.1"><a href="https://bitshieldnews.com/section/vulnerabilities/9-1-cvss-privasys-enclave-os-critical-flaw/">bitshieldnews</a><a href="#section-16.1.7-2.4.1" class="pilcrow">¶</a></p>
+            <li class="normal" id="section-16.1.8-2.4">
+              <p id="section-16.1.8-2.4.1"><a href="https://bitshieldnews.com/section/vulnerabilities/9-1-cvss-privasys-enclave-os-critical-flaw/">bitshieldnews</a><a href="#section-16.1.8-2.4.1" class="pilcrow">¶</a></p>
 </li>
           </ul>
 </section>
 </div>
 <div id="cve-2026-108269">
-<section id="section-16.1.8">
+<section id="section-16.1.9">
           <h4 id="name-cve-2026-108269">
-<a href="#section-16.1.8" class="section-number selfRef">16.1.8. </a><a href="#name-cve-2026-108269" class="section-name selfRef">CVE-2026-108269</a>
+<a href="#section-16.1.9" class="section-number selfRef">16.1.9. </a><a href="#name-cve-2026-108269" class="section-name selfRef">CVE-2026-108269</a>
           </h4>
-<p id="section-16.1.8-1"><span>[<a href="#CVE-2026-108269" class="cite xref">CVE-2026-108269</a>]</span><a href="#section-16.1.8-1" class="pilcrow">¶</a></p>
+<p id="section-16.1.9-1"><span>[<a href="#CVE-2026-108269" class="cite xref">CVE-2026-108269</a>]</span><a href="#section-16.1.9-1" class="pilcrow">¶</a></p>
 <ul class="normal">
-<li class="normal" id="section-16.1.8-2.1">
-              <p id="section-16.1.8-2.1.1"><a href="https://cloudsecpulse.com/c/vulnerabilities/organizations-at-risk-critical-privasys-ra-tls/">cloudsecpulse</a><a href="#section-16.1.8-2.1.1" class="pilcrow">¶</a></p>
+<li class="normal" id="section-16.1.9-2.1">
+              <p id="section-16.1.9-2.1.1"><a href="https://cloudsecpulse.com/c/vulnerabilities/organizations-at-risk-critical-privasys-ra-tls/">cloudsecpulse</a><a href="#section-16.1.9-2.1.1" class="pilcrow">¶</a></p>
 </li>
-            <li class="normal" id="section-16.1.8-2.2">
-              <p id="section-16.1.8-2.2.1"><a href="https://vulnpost.com/news/vulnerabilities/privasys-ra-tls-relay-flaw-bypasses-security-in/">vulnpost</a><a href="#section-16.1.8-2.2.1" class="pilcrow">¶</a></p>
+            <li class="normal" id="section-16.1.9-2.2">
+              <p id="section-16.1.9-2.2.1"><a href="https://vulnpost.com/news/vulnerabilities/privasys-ra-tls-relay-flaw-bypasses-security-in/">vulnpost</a><a href="#section-16.1.9-2.2.1" class="pilcrow">¶</a></p>
 </li>
-            <li class="normal" id="section-16.1.8-2.3">
-              <p id="section-16.1.8-2.3.1"><a href="https://netsecobserver.com/news/vulnerabilities/privasys-ra-tls-critical-relay-vulnerability/">netsecobserver</a><a href="#section-16.1.8-2.3.1" class="pilcrow">¶</a></p>
+            <li class="normal" id="section-16.1.9-2.3">
+              <p id="section-16.1.9-2.3.1"><a href="https://netsecobserver.com/news/vulnerabilities/privasys-ra-tls-critical-relay-vulnerability/">netsecobserver</a><a href="#section-16.1.9-2.3.1" class="pilcrow">¶</a></p>
 </li>
-            <li class="normal" id="section-16.1.8-2.4">
-              <p id="section-16.1.8-2.4.1"><a href="https://datasafetimes.com/topic/vulnerabilities/cvss-9-1-privasys-ra-tls-clients-0-5-0-vulnerable/">datasafetimes</a><a href="#section-16.1.8-2.4.1" class="pilcrow">¶</a></p>
+            <li class="normal" id="section-16.1.9-2.4">
+              <p id="section-16.1.9-2.4.1"><a href="https://datasafetimes.com/topic/vulnerabilities/cvss-9-1-privasys-ra-tls-clients-0-5-0-vulnerable/">datasafetimes</a><a href="#section-16.1.9-2.4.1" class="pilcrow">¶</a></p>
 </li>
-            <li class="normal" id="section-16.1.8-2.5">
-              <p id="section-16.1.8-2.5.1"><a href="https://sandboxgazette.com/c/vulnerabilities/how-privasys-ra-tls-clients-let-attackers-spoof/">sandboxgazette</a><a href="#section-16.1.8-2.5.1" class="pilcrow">¶</a></p>
+            <li class="normal" id="section-16.1.9-2.5">
+              <p id="section-16.1.9-2.5.1"><a href="https://sandboxgazette.com/c/vulnerabilities/how-privasys-ra-tls-clients-let-attackers-spoof/">sandboxgazette</a><a href="#section-16.1.9-2.5.1" class="pilcrow">¶</a></p>
 </li>
-            <li class="normal" id="section-16.1.8-2.6">
-              <p id="section-16.1.8-2.6.1"><a href="https://cloudsecpulse.com/c/vulnerabilities/organizations-at-risk-critical-privasys-ra-tls/">cloudsecpulse</a><a href="#section-16.1.8-2.6.1" class="pilcrow">¶</a></p>
+            <li class="normal" id="section-16.1.9-2.6">
+              <p id="section-16.1.9-2.6.1"><a href="https://cloudsecpulse.com/c/vulnerabilities/organizations-at-risk-critical-privasys-ra-tls/">cloudsecpulse</a><a href="#section-16.1.9-2.6.1" class="pilcrow">¶</a></p>
 </li>
-            <li class="normal" id="section-16.1.8-2.7">
-              <p id="section-16.1.8-2.7.1"><a href="https://redteamlog.com/category/vulnerabilities/privasys-ra-tls-fixes-enclave-session-binding/">redteamlog</a><a href="#section-16.1.8-2.7.1" class="pilcrow">¶</a></p>
+            <li class="normal" id="section-16.1.9-2.7">
+              <p id="section-16.1.9-2.7.1"><a href="https://redteamlog.com/category/vulnerabilities/privasys-ra-tls-fixes-enclave-session-binding/">redteamlog</a><a href="#section-16.1.9-2.7.1" class="pilcrow">¶</a></p>
 </li>
           </ul>
 </section>
@@ -5034,7 +5309,7 @@ attacks <span>[<a href="#GHSA-Privasys-rustls" class="cite xref">GHSA-Privasys-r
 <a href="#section-19" class="section-number selfRef">19. </a><a href="#name-security-considerations" class="section-name selfRef">Security Considerations</a>
       </h2>
 <p id="section-19-1">All of this document is about the <strong>insecurity</strong> of <strong>intra</strong>-handshake (aka early) attestation.<a href="#section-19-1" class="pilcrow">¶</a></p>
-<p id="section-19-2">By no means should the vendors mentioned in this draft be considered less secure than any other vendors implementing intra-handshake attestation solutions. In particular, those who have closed-source implementations are most likely more vulnerable than the open-source ones, since the former cannot easily be reviewed by the security community. Even extensive security reviews -- of closed-source implementations -- by cybersecurity firms often do not perform formal analysis, and thus such reviews may miss corner cases and subtle vulnerabilities.<a href="#section-19-2" class="pilcrow">¶</a></p>
+<p id="section-19-2">By no means should the vendors mentioned in this draft be considered less secure than any other vendors implementing intra-handshake attestation solutions. In particular, those who have closed-source implementations are most likely more vulnerable than the open-source ones, since the former cannot easily be reviewed by the security community. Even extensive security reviews of closed-source implementations by cybersecurity firms often do not perform formal analysis, and thus such reviews may miss corner cases and subtle vulnerabilities.<a href="#section-19-2" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="ethical-considerations">
@@ -5043,9 +5318,10 @@ attacks <span>[<a href="#GHSA-Privasys-rustls" class="cite xref">GHSA-Privasys-r
 <a href="#section-20" class="section-number selfRef">20. </a><a href="#name-ethical-considerations" class="section-name selfRef">Ethical Considerations</a>
       </h2>
 <p id="section-20-1">Eva C. M. Willems contributed the discussion of AI-agent governability, distinguishing technical attestation from the broader conditions for effective governance.<a href="#section-20-1" class="pilcrow">¶</a></p>
-<p id="section-20-2">We (i.e., the super set of all authors involved in this research, including but not limited to Muhammad Usama Sardar, Mariam Moustafa, Tuomas Aura, Viacheslav Dubeyko, Jean-Marie Jacquet, Songbo Bu, Chengxin Huang, Haowen Song, Kaya Ercihan, Dr. Kubilay Ahmet Küçük, Sylvain Bellemare, Eva C. M. Willems, Justin DESSENNES SAINTEN, Massimiliano Brighindi, Mikerah Quintyne-Collins, and Iman Schrock) are ethical researchers aiming to protect the community from the potential harm caused by the exploitability of the vulnerabilities in early attestation. The finders of <a href="#sec-credits" class="auto internal xref">Section 2</a> have <strong>responsibly disclosed</strong> the vulnerabilities to the respective developers and maintainers following their respective disclosure processes and provided them the proposed mitigations and requested them to take rapid action.<a href="#section-20-2" class="pilcrow">¶</a></p>
-<p id="section-20-3">We have released only the formal analysis for published CVE-2026-33697. To minimize exploit in the wild, we have not publicly released the proof-of-concept exploit code.<a href="#section-20-3" class="pilcrow">¶</a></p>
-<p id="section-20-4">We have not retrieved any real data from any real system. We have not released any key to any public forum or to any person.<a href="#section-20-4" class="pilcrow">¶</a></p>
+<p id="section-20-2">We (i.e., the super set of all authors involved in this research, including but not limited to Muhammad Usama Sardar, Mariam Moustafa, Tuomas Aura, Viacheslav Dubeyko, Jean-Marie Jacquet, Songbo Bu, Chengxin Huang, Haowen Song, Kaya Ercihan, Dr. Kubilay Ahmet Küçük, Blake Morrison, Sylvain Bellemare, Eva C. M. Willems, Justin DESSENNES SAINTEN, Massimiliano Brighindi, Mikerah Quintyne-Collins, Iman Schrock, Islam Aboubakarov, Ammara Gul, and Venkat Malladi) are ethical researchers aiming to protect the community from the potential harm caused by the exploitability of the vulnerabilities in early attestation ecosystem.
+The finders of <a href="#sec-credits" class="auto internal xref">Section 2</a> have <strong>responsibly disclosed</strong> the vulnerabilities to the respective developers and maintainers following their respective disclosure processes and provided them our proposed mitigations and requested them to take rapid action.<a href="#section-20-2" class="pilcrow">¶</a></p>
+<p id="section-20-3">We have released only the formal analysis for <span>[<a href="#CVE-2026-33697" class="cite xref">CVE-2026-33697</a>]</span>. To minimize exploit in the wild, we have not publicly released the proof-of-concept exploit code.<a href="#section-20-3" class="pilcrow">¶</a></p>
+<p id="section-20-4">We have not retrieved any real data or key from any real system. We have not released any key to any public forum or to any person.<a href="#section-20-4" class="pilcrow">¶</a></p>
 <div id="evidence-of-explanation-of-vulnerabilities-to-the-authors-of-vulnerable-drafts">
 <section id="section-20.1">
         <h3 id="name-evidence-of-explanation-of-">
@@ -5665,13 +5941,13 @@ We also sincerely thank the author of <span>[<a href="#I-D.ritz-seat-facts" clas
 </div>
 </section>
 </div>
-<div id="contributions">
+<div id="contributionscorrections">
 <section id="section-21">
-      <h2 id="name-contributions">
-<a href="#section-21" class="section-number selfRef">21. </a><a href="#name-contributions" class="section-name selfRef">Contributions</a>
+      <h2 id="name-contributions-corrections">
+<a href="#section-21" class="section-number selfRef">21. </a><a href="#name-contributions-corrections" class="section-name selfRef">Contributions/Corrections</a>
       </h2>
-<p id="section-21-1">Contributions to the draft are welcome at <a href="https://github.com/muhammad-usama-sardar/intra-handshake-fail">https://github.com/muhammad-usama-sardar/intra-handshake-fail</a>.<a href="#section-21-1" class="pilcrow">¶</a></p>
-<p id="section-21-2">Wenn Sie nur Deutsch sprechen, können Sie sich gerne per E-Mail an den Erstautor wenden. Wir haben Mitglieder, die Ihnen bei der Übersetzung Ihres Beitrags helfen können.<a href="#section-21-2" class="pilcrow">¶</a></p>
+<p id="section-21-1">Contributions/corrections to the draft are welcome at <a href="https://github.com/muhammad-usama-sardar/intra-handshake-fail">https://github.com/muhammad-usama-sardar/intra-handshake-fail</a>.<a href="#section-21-1" class="pilcrow">¶</a></p>
+<p id="section-21-2">Auch wenn Sie nur Deutsch sprechen, können Sie gerne ein Ticket auf GitHub auf Deutsch einreichen: <a href="https://github.com/muhammad-usama-sardar/intra-handshake-fail/issues/new">https://github.com/muhammad-usama-sardar/intra-handshake-fail/issues/new</a>.<a href="#section-21-2" class="pilcrow">¶</a></p>
 <p id="section-21-3">如果您只会说中文，非常欢迎您通过电子邮件联系第四位作者。我们有成员可以协助翻译您的投稿。<a href="#section-21-3" class="pilcrow">¶</a></p>
 </section>
 </div>
@@ -5694,6 +5970,10 @@ We also sincerely thank the author of <span>[<a href="#I-D.ritz-seat-facts" clas
 <a href="#section-23.1" class="section-number selfRef">23.1. </a><a href="#name-normative-references" class="section-name selfRef">Normative References</a>
         </h3>
 <dl class="references">
+<dt id="ContrastMisbinding">[ContrastMisbinding]</dt>
+        <dd>
+<span class="refAuthor">VulnCheck</span>, <span class="refTitle">"Contrast through 1.28.1 Attestation Evidence Not Bound to TLS Handshake"</span>, <time datetime="2026-12" class="refDate">December 2026</time>, <span>&lt;<a href="https://www.vulncheck.com/advisories/contrast-through-1.28.1-attestation-evidence-not-bound-to-tls-handshake">https://www.vulncheck.com/advisories/contrast-through-1.28.1-attestation-evidence-not-bound-to-tls-handshake</a>&gt;</span>. </dd>
+<dd class="break"></dd>
 <dt id="CSA-eBPF">[CSA-eBPF]</dt>
         <dd>
 <span class="refAuthor">Cloud Security Alliance</span>, <span class="refTitle">"MITRE's New Framework: Securing the eBPF Layer Your AI Depends On"</span>, <time datetime="2026-09" class="refDate">September 2026</time>, <span>&lt;<a href="https://cloudsecurityalliance.org/blog/2026/09/09/mitre-s-new-framework-securing-the-ebpf-layer-your-ai-depends-on">https://cloudsecurityalliance.org/blog/2026/09/09/mitre-s-new-framework-securing-the-ebpf-layer-your-ai-depends-on</a>&gt;</span>. </dd>
@@ -5762,6 +6042,10 @@ We also sincerely thank the author of <span>[<a href="#I-D.ritz-seat-facts" clas
         <dd>
 <span class="refAuthor">CVE</span>, <span class="refTitle">"CVE-2026-129092"</span>, <time datetime="2026-11" class="refDate">November 2026</time>, <span>&lt;<a href="https://www.cve.org/CVERecord?id=CVE-2026-129092">https://www.cve.org/CVERecord?id=CVE-2026-129092</a>&gt;</span>. </dd>
 <dd class="break"></dd>
+<dt id="CVE-2026-145829">[CVE-2026-145829]</dt>
+        <dd>
+<span class="refAuthor">CVE</span>, <span class="refTitle">"CVE-2026-145829"</span>, <time datetime="2026-12" class="refDate">December 2026</time>, <span>&lt;<a href="https://www.cve.org/CVERecord?id=CVE-2026-145829">https://www.cve.org/CVERecord?id=CVE-2026-145829</a>&gt;</span>. </dd>
+<dd class="break"></dd>
 <dt id="EarlyAttestationBleed">[EarlyAttestationBleed]</dt>
         <dd>
 <span class="refAuthor">Sardar, M. U.</span> and <span class="refAuthor">Songbo Bu</span>, <span class="refTitle">"EarlyAttestationBleed: Three Critical-severity Vulnerabilities of CVSS ≥ 9.0 in Confidential Computing"</span>, <time datetime="2026-09" class="refDate">September 2026</time>, <span>&lt;<a href="https://www.researchgate.net/publication/414529199_EarlyAttestationBleed_Three_Critical-severity_Vulnerabilities_of_CVSS_90_in_Confidential_Computing">https://www.researchgate.net/publication/414529199_EarlyAttestationBleed_Three_Critical-severity_Vulnerabilities_of_CVSS_90_in_Confidential_Computing</a>&gt;</span>. </dd>
@@ -5822,6 +6106,14 @@ We also sincerely thank the author of <span>[<a href="#I-D.ritz-seat-facts" clas
         <dd>
 <span class="refAuthor">ENISA</span>, <span class="refTitle">"EUVD-2026-104535"</span>, <time datetime="2026-10" class="refDate">October 2026</time>, <span>&lt;<a href="https://euvd.enisa.europa.eu/enisa/EUVD-2026-104535">https://euvd.enisa.europa.eu/enisa/EUVD-2026-104535</a>&gt;</span>. </dd>
 <dd class="break"></dd>
+<dt id="EUVD-2026-145953">[EUVD-2026-145953]</dt>
+        <dd>
+<span class="refAuthor">ENISA</span>, <span class="refTitle">"EUVD-2026-145953"</span>, <time datetime="2026-12" class="refDate">December 2026</time>, <span>&lt;<a href="https://euvd.enisa.europa.eu/enisa/EUVD-2026-145953">https://euvd.enisa.europa.eu/enisa/EUVD-2026-145953</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="GHSA-cfr4-mrfp-44px">[GHSA-cfr4-mrfp-44px]</dt>
+        <dd>
+<span class="refAuthor">GitHub</span>, <span class="refTitle">"Edgeless Systems Contrast through 1.28.1 contains an attestation binding weakness in attested TLS that binds evidence to the TLS public key but not the handshake."</span>, <time datetime="2026-12" class="refDate">December 2026</time>, <span>&lt;<a href="https://github.com/advisories/GHSA-cfr4-mrfp-44px">https://github.com/advisories/GHSA-cfr4-mrfp-44px</a>&gt;</span>. </dd>
+<dd class="break"></dd>
 <dt id="GHSA-Cocos-AI">[GHSA-Cocos-AI]</dt>
         <dd>
 <span class="refAuthor">Ultraviolet Cocos AI</span>, <span class="refTitle">"CoCoS attested TLS is vulnerable to relay attacks via extracted ephemeral TLS keys"</span>, <time datetime="2026-03" class="refDate">March 2026</time>, <span>&lt;<a href="https://github.com/ultravioletrs/cocos/security/advisories/GHSA-vfgg-mvxx-mgg7">https://github.com/ultravioletrs/cocos/security/advisories/GHSA-vfgg-mvxx-mgg7</a>&gt;</span>. </dd>
@@ -5865,6 +6157,10 @@ We also sincerely thank the author of <span>[<a href="#I-D.ritz-seat-facts" clas
 <dt id="GHSA-Edgeless-Systems6">[GHSA-Edgeless-Systems6]</dt>
         <dd>
 <span class="refAuthor">Edgeless Systems</span>, <span class="refTitle">"Contrast (edgelesssys/contrast) versions 1.14.0 before 1.23.1 generate runtime policies that fail to detect all container image substitutions."</span>, <time datetime="2026-09" class="refDate">September 2026</time>, <span>&lt;<a href="https://github.com/advisories/GHSA-MJJ6-PX65-JQ92">https://github.com/advisories/GHSA-MJJ6-PX65-JQ92</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="GHSA-fg4x-3qwj-v2w5">[GHSA-fg4x-3qwj-v2w5]</dt>
+        <dd>
+<span class="refAuthor">Cocos AI</span>, <span class="refTitle">"Early attestation implementation of Cocos AI leaked hardware-level Claims including hardware identities"</span>, <time datetime="2026-11" class="refDate">November 2026</time>, <span>&lt;<a href="https://github.com/ultravioletrs/cocos/security/advisories/GHSA-fg4x-3qwj-v2w5">https://github.com/ultravioletrs/cocos/security/advisories/GHSA-fg4x-3qwj-v2w5</a>&gt;</span>. </dd>
 <dd class="break"></dd>
 <dt id="GHSA-Privasys-eom">[GHSA-Privasys-eom]</dt>
         <dd>
@@ -5951,6 +6247,10 @@ We also sincerely thank the author of <span>[<a href="#I-D.ritz-seat-facts" clas
         <dd>
 <span class="refAuthor">Sheffer, Y.</span>, <span class="refAuthor">Mihalcea, I.</span>, <span class="refAuthor">Deshpande, Y.</span>, <span class="refAuthor">Fossati, T.</span>, and <span class="refAuthor">T. Reddy.K</span>, <span class="refTitle">"Using Attestation in Transport Layer Security (TLS) and Datagram Transport Layer Security (DTLS)"</span>, <span class="refContent">Work in Progress</span>, <span class="seriesInfo">Internet-Draft, draft-fossati-seat-early-attestation-04</span>, <time datetime="2026-05-27" class="refDate">27 May 2026</time>, <span>&lt;<a href="https://datatracker.ietf.org/doc/html/draft-fossati-seat-early-attestation-04">https://datatracker.ietf.org/doc/html/draft-fossati-seat-early-attestation-04</a>&gt;</span>. </dd>
 <dd class="break"></dd>
+<dt id="I-D.fossati-seat-expat">[I-D.fossati-seat-expat]</dt>
+        <dd>
+<span class="refAuthor">Sardar, M. U.</span>, <span class="refAuthor">Fossati, T.</span>, <span class="refAuthor">Reddy.K, T.</span>, <span class="refAuthor">Sheffer, Y.</span>, <span class="refAuthor">Tschofenig, H.</span>, and <span class="refAuthor">I. Mihalcea</span>, <span class="refTitle">"Remote Attestation with Exported Authenticators"</span>, <span class="refContent">Work in Progress</span>, <span class="seriesInfo">Internet-Draft, draft-fossati-seat-expat-05</span>, <time datetime="2026-11-02" class="refDate">2 November 2026</time>, <span>&lt;<a href="https://datatracker.ietf.org/doc/html/draft-fossati-seat-expat-05">https://datatracker.ietf.org/doc/html/draft-fossati-seat-expat-05</a>&gt;</span>. </dd>
+<dd class="break"></dd>
 <dt id="I-D.fossati-tls-attestation-06">[I-D.fossati-tls-attestation-06]</dt>
         <dd>
 <span class="refAuthor">Tschofenig, H.</span>, <span class="refAuthor">Sheffer, Y.</span>, <span class="refAuthor">Howard, P.</span>, <span class="refAuthor">Mihalcea, I.</span>, <span class="refAuthor">Deshpande, Y.</span>, <span class="refAuthor">Niemi, A.</span>, and <span class="refAuthor">T. Fossati</span>, <span class="refTitle">"Using Attestation in Transport Layer Security (TLS) and Datagram Transport Layer Security (DTLS)"</span>, <span class="refContent">Work in Progress</span>, <span class="seriesInfo">Internet-Draft, draft-fossati-tls-attestation-06</span>, <time datetime="2024-03-19" class="refDate">19 March 2024</time>, <span>&lt;<a href="https://datatracker.ietf.org/doc/html/draft-fossati-tls-attestation-06">https://datatracker.ietf.org/doc/html/draft-fossati-tls-attestation-06</a>&gt;</span>. </dd>
@@ -6033,21 +6333,24 @@ We also sincerely thank the author of <span>[<a href="#I-D.ritz-seat-facts" clas
         <li class="normal" id="appendix-A-5.17">
           <p id="appendix-A-5.17.1">Marc Molas (MintID)<a href="#appendix-A-5.17.1" class="pilcrow">¶</a></p>
 </li>
+        <li class="normal" id="appendix-A-5.18">
+          <p id="appendix-A-5.18.1">Moe Mahhouk<a href="#appendix-A-5.18.1" class="pilcrow">¶</a></p>
+</li>
       </ul>
 <p id="appendix-A-6"><strong>EarlyAttestationBleed</strong> <span>[<a href="#EarlyAttestationBleed" class="cite xref">EarlyAttestationBleed</a>]</span><a href="#appendix-A-6" class="pilcrow">¶</a></p>
 <p id="appendix-A-7">We wish to express our sincere appreciation to the following for their review:<a href="#appendix-A-7" class="pilcrow">¶</a></p>
 <ul class="normal">
 <li class="normal" id="appendix-A-8.1">
-          <p id="appendix-A-8.1.1">Sammy Kerata Oina<a href="#appendix-A-8.1.1" class="pilcrow">¶</a></p>
+          <p id="appendix-A-8.1.1">Sammy Kerata Oina (Cocos AI maintainer)<a href="#appendix-A-8.1.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="appendix-A-8.2">
-          <p id="appendix-A-8.2.1">Drasko Draskovic<a href="#appendix-A-8.2.1" class="pilcrow">¶</a></p>
+          <p id="appendix-A-8.2.1">Drasko Draskovic (Cocos AI owner)<a href="#appendix-A-8.2.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="appendix-A-8.3">
-          <p id="appendix-A-8.3.1">Markus Rudy<a href="#appendix-A-8.3.1" class="pilcrow">¶</a></p>
+          <p id="appendix-A-8.3.1">Markus Rudy (Edgeless Systems maintainer)<a href="#appendix-A-8.3.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="appendix-A-8.4">
-          <p id="appendix-A-8.4.1">Kaya Ercihan<a href="#appendix-A-8.4.1" class="pilcrow">¶</a></p>
+          <p id="appendix-A-8.4.1">Kaya Ercihan (Switch)<a href="#appendix-A-8.4.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="appendix-A-8.5">
           <p id="appendix-A-8.5.1">Jan Kahmen<a href="#appendix-A-8.5.1" class="pilcrow">¶</a></p>
@@ -6252,7 +6555,7 @@ We also sincerely thank the author of <span>[<a href="#I-D.ritz-seat-facts" clas
 </li>
       </ul>
 <p id="appendix-A-20"><strong>General</strong><a href="#appendix-A-20" class="pilcrow">¶</a></p>
-<p id="appendix-A-21">Several others at the IETF, IRTF, CCC, and GA4GH have contributed by providing feedback over the years. A non-exhaustive list of contributors is <a href="https://datatracker.ietf.org/meeting/126/materials/slides-126-iepg-sessa-05-intra-handshakefail-cve-2026-33697-00#page=17">here</a>.<a href="#appendix-A-21" class="pilcrow">¶</a></p>
+<p id="appendix-A-21">Several others at the IETF, IRTF, CCC, GA4GH, and AAIF have contributed by providing feedback over the years. A non-exhaustive list of contributors is <a href="https://datatracker.ietf.org/meeting/126/materials/slides-126-iepg-sessa-05-intra-handshakefail-cve-2026-33697-00#page=17">here</a>.<a href="#appendix-A-21" class="pilcrow">¶</a></p>
 <p id="appendix-A-22">Muhammad Usama Sardar is funded by German Research Foundation ("Deutsche Forschungsgemeinschaft.")<a href="#appendix-A-22" class="pilcrow">¶</a></p>
 </section>
 </div>
