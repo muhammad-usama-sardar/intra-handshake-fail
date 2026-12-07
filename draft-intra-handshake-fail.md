@@ -1052,7 +1052,7 @@ The following early attestation implementations were vulnerable and have been **
 
 If you are aware of any other early (intra-handshake) attestation implementation not covered in the papers {{Intra-handshake.fail}} and {{EarlyAttestationTschuess}}, please let us know so that we can check and responsibly disclose the vulnerabilities to them.
 
-See {{CVE-2026-145829}}, {{EUVD-2026-145953}}, {{ContrastMisbinding}}, {{GHSA-fg4x-3qwj-v2w5}}, and {{EarlyAttestationTschuess}} for the details on implementations that we believe to be potentially vulnerable at the time of writing.
+See {{CVE-2026-145829}}, {{EUVD-2026-145953}}, {{ContrastMisbinding}}, {{GHSA-cfr4-mrfp-44px}}, and {{EarlyAttestationTschuess}} for the details on implementations that we believe to be potentially vulnerable at the time of writing.
 Readers are encouraged to perform their own judgement.
 Any corrections to the draft are welcome at [https://github.com/muhammad-usama-sardar/intra-handshake-fail](https://github.com/muhammad-usama-sardar/intra-handshake-fail).
 
