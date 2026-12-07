@@ -488,14 +488,26 @@ normative:
      author:
         org: CVE
      title: CVE-2026-145829
+     date: 6 December 2026
      target: https://www.cve.org/CVERecord?id=CVE-2026-145829
   ContrastMisbinding:
     title: "Contrast through 1.28.1 Attestation Evidence Not Bound to TLS Handshake"
     date: 6 December 2026
     target: https://www.vulncheck.com/advisories/contrast-through-1.28.1-attestation-evidence-not-bound-to-tls-handshake
     author:
-      - ins: Cocos AI
-
+      - ins: VulnCheck
+  GHSA-fg4x-3qwj-v2w5:
+    title: "Edgeless Systems Contrast through 1.28.1 contains an attestation binding weakness in attested TLS that binds evidence to the TLS public key but not the handshake."
+    date: 6 December 2026
+    target: https://github.com/advisories/GHSA-cfr4-mrfp-44px
+    author:
+      - ins: GitHub
+  EUVD-2026-145953:
+     author:
+        org: ENISA
+     title: EUVD-2026-145953
+     target: https://euvd.enisa.europa.eu/enisa/EUVD-2026-145953
+     date: 6 December 2026
 
 informative:
   I-D.fossati-seat-early-attestation:
@@ -538,7 +550,9 @@ We first present the scope and executive summary of published GHSAs/CVEs against
 
 The vulnerabilities cover the broader ecosystem, including but not limited to attestation, authentication, authorization, key storage, parsing and resource handling inside the runtime. Any vulnerability in the whole system, and not just attestation, breaks security of the overall system. The key take away is that early attestation adds unnecessary complexity to an already complex system. Separating handshake protocol and attestation, such as {{I-D.fossati-seat-expat}}, leads to a cleaner and secure design.
 
-For each of the proposed vulnerability, we proposed mitigations or patches. Most vendors applied those patches. We do not assert patch status in this draft. The draft only asserts the vulnerabilities. Future versions may add patch information.
+For each of the discovered vulnerability, we proposed mitigations or patches. Most vendors applied those patches. We do not assert patch status in production in this draft. The draft only asserts the vulnerabilities in the protocol specifications or implementation. Future versions may add patch information.
+
+The draft presents the vulnerabilities at a relatively high level of abstraction. For fine technical details, please read the cited papers.
 
 {::boilerplate bcp14-tagged}
 
@@ -547,7 +561,7 @@ For each of the proposed vulnerability, we proposed mitigations or patches. Most
 | Category | Total | Critical | High | Medium | Low |
 | :--- | :---: | :---: | :---: | :---: | :---: |
 | **GHSAs Published** | **51** | 14 | 18 | 16 | 3 |
-| **CVEs Published** | **29** | 14 | 9 | 5 | 1 |
+| **CVEs Published** | **30** | 15 | 9 | 5 | 1 |
 | **CVEs in Process** | **45** | 3 | 22 | 20 | 0 |
 {: title="Overall status of discovered vulnerabilities (AI-generated table)"}
 
@@ -577,7 +591,7 @@ Severity is based on [NIST standard metrics](https://nvd.nist.gov/vuln-metrics/c
 | 9.6 | Critical | — | 1 |
 | 9.4 | Critical | 1 | — |
 | 9.2 | Critical | 2 | — |
-| 9.1 | Critical | 9 | 12 |
+| 9.1 | Critical | 9 | 13 |
 | 8.3 | High | 1 | — |
 | 8.2 | High | 3 | 1 |
 | 7.8 | High | 2 | — |
@@ -633,8 +647,8 @@ most runtime Claims may not be available at the handshake time.
 
 {{EarlyAttestationTschuess}} resulted in the following CVEs demonstrating relay and diversion attacks against early attestation implementations/deployments:
 
-- {{CVE-2026-100835}} of CVSS 9.1 against Edgeless Systems Contrast < v1.16.0: see {{ContrastMisbinding}}
-- {{CVE-2026-145829}} of CVSS 9.1 against Edgeless Systems Contrast <= v1.28.1
+- {{CVE-2026-100835}} of CVSS 9.1 against Edgeless Systems Contrast < v1.16.0
+- {{CVE-2026-145829}} of CVSS 9.1 against Edgeless Systems Contrast <= v1.28.1: see {{ContrastMisbinding}}
 - {{CVE-2026-112377}} of CVSS 9.1 against CCC Attestation SIG
 - {{CVE-2026-108362}} of CVSS 9.1 against Privasys
 - {{CVE-2026-108265}} of CVSS 9.1 against Privasys
@@ -741,8 +755,9 @@ most runtime Claims may not be available at the handshake time.
 | [CVE-2026-137030](https://www.cve.org/CVERecord?id=CVE-2026-137030) | 4.2 | Songbo Bu, Chengxin Huang, and Muhammad Usama Sardar  |
 | {{GHSA-fg4x-3qwj-v2w5}} | 6.9 | Muhammad Usama Sardar  |
 | {{CVE-2026-145829}} | 9.1 | Muhammad Usama Sardar and Songbo Bu |
+| {{EUVD-2026-145953}} | 9.1 | Muhammad Usama Sardar and Songbo Bu |
 | {{ContrastMisbinding}} | 9.1 | Muhammad Usama Sardar and Songbo Bu |
-| TBA | 7.0* | Muhammad Usama Sardar and Songbo Bu |
+| {{GHSA-fg4x-3qwj-v2w5}} | 9.1 | Muhammad Usama Sardar and Songbo Bu |
 {: title="GHSAs/CVEs for implementations of early attestation and finders in (roughly) chronological order of publishing.  CVSS scores marked with * are preliminary"}
 
 # Intra-handshake.fail
@@ -943,7 +958,9 @@ Per-VM memory-encryption key is used to encrypt confidential VM's RAM.
 | GitHub published [CVE-2026-137030](https://www.cve.org/CVERecord?id=CVE-2026-137030) | 30 November, 2026 |
 | Cocos AI published {{GHSA-fg4x-3qwj-v2w5}} | 30 November, 2026 |
 | VulnCheck published {{ContrastMisbinding}} | 6 December, 2026 |
+| GitHub published {{GHSA-fg4x-3qwj-v2w5}} | 6 December, 2026 |
 | {{CVE-2026-145829}} published | 6 December, 2026 |
+| ENISA published {{EUVD-2026-145953}} published | 6 December, 2026 |
 {: title="Detailed vulnerability disclosure timeline and acknowledgements"}
 
 **Neither the GHSAs nor the CVEs have any dependency whatsoever on the considered threat model with `WeakHash`, `WeakDH`, or `BadElement`.** They hold independent of those, i.e., with `StrongHash` and `StrongDH` and all good elements within a group.
@@ -967,6 +984,7 @@ European Union's [ENISA](https://euvd.enisa.europa.eu/homepage) has independentl
 | {{EUVD-2026-97782}} | 7.2 | High |
 | {{EUVD-2026-97781}} | 9.1 | Critical |
 | {{EUVD-2026-104535}} | 9.1 | Critical |
+| {{EUVD-2026-145953}} | 9.1 | Critical |
 {: title="ENISA's issued EUVDs"}
 
 # Comparison with Other Vulnerabilities in Confidential Computing Literature
@@ -999,7 +1017,7 @@ Severity is based on [NIST metrics](https://nvd.nist.gov/vuln-metrics/cvss).
 | {{EarlyAttestationTschuess}} (EAT) | {{CVE-2026-108269}} | 9.1 | Critical |
 {: title="Comparison with other vulnerabilities in confidential computing literature"}
 
-The comparison of the above with CVSS up to **10.0** for early attestation ecosystem indicates that it is not mature yet compared to the rest of the confidential computing stack, and is currently one of the weakest links in the overall ecosystem.
+The comparison of the above with CVSS up to **10.0** for early attestation ecosystem indicates that it is not mature yet compared to the rest of the confidential computing stack, and is potentially one of the weakest links in the overall ecosystem.
 
 # More CVEs
 
@@ -1034,7 +1052,7 @@ The following early attestation implementations were vulnerable and have been **
 
 If you are aware of any other early (intra-handshake) attestation implementation not covered in the papers {{Intra-handshake.fail}} and {{EarlyAttestationTschuess}}, please let us know so that we can check and responsibly disclose the vulnerabilities to them.
 
-See {{CVE-2026-145829}}, {{ContrastMisbinding}}, and {{EarlyAttestationTschuess}} for the details on implementations that we believe to be still vulnerable at the time of writing.
+See {{CVE-2026-145829}}, {{EUVD-2026-145953}}, {{ContrastMisbinding}}, {{GHSA-fg4x-3qwj-v2w5}}, and {{EarlyAttestationTschuess}} for the details on implementations that we believe to be potentially vulnerable at the time of writing.
 Readers are encouraged to perform their own judgement.
 Any corrections to the draft are welcome at [https://github.com/muhammad-usama-sardar/intra-handshake-fail](https://github.com/muhammad-usama-sardar/intra-handshake-fail).
 
@@ -1080,7 +1098,7 @@ Please see Sec. 6.3 of {{Intra-handshake.fail}} and Sec. 6.2 {{EarlyAttestationT
 
 # Main Results
 
-- All analyzed binding mechanisms and the corresponding implementations of intra-handshake attestation are vulnerable to relay attacks.
+- The analyzed binding mechanisms and the corresponding implementations of intra-handshake attestation are vulnerable to relay attacks.
 - Early exporter helps achieve level 1 binding.
 - Our proposed mechanism helps achieve level 2 binding.
 - It may not be possible to achieve level 3 in intra-handshake attestation alone without additional assumptions.
@@ -1118,7 +1136,7 @@ Our analysis suggests the following:
 - In our analysis, {{I-D.fossati-seat-expat}} alone (without early attestation) can achieve level 3 binding.
 - Post-handshake attestation requires one additional round trip, in which the Verifying Relying Party conveys the attestation nonce and receives Evidence in return. This is cheaper than re-establishing the connection for each attestation, and it is the only placement that correlates Evidence to an already authenticated peer.
 - The research suggests that recent hybrid proposals (combination of intra-handshake attestation and post-handshake attestation) {{I-D.fossati-seat-early-attestation}} and {{I-D.ritz-seat-facts}} may add **unnecessary complexity** of intra-handshake attestation without adding any security benefit compared to {{I-D.fossati-seat-expat}}. From all the discussions at several forums, we are not aware of any **security property** that hybrid proposals can achieve that {{I-D.fossati-seat-expat}} alone cannot achieve.
-- As demonstrated by our symbolic analysis using ProVerif, the protocol specifications {{I-D.fossati-seat-early-attestation}} and {{I-D.ritz-seat-facts}} remain vulnerable to CVE-2026-33697. We have also proved that {{I-D.fossati-seat-early-attestation-04}} and {{I-D.fossati-seat-early-attestation}} violate the security theorems in the computational model.
+- As demonstrated by our symbolic analysis using ProVerif, the protocol specifications {{I-D.fossati-seat-early-attestation}} and {{I-D.ritz-seat-facts}} remain vulnerable to vulnerability class of {{CVE-2026-33697}}. We have also proved that {{I-D.fossati-seat-early-attestation-04}} and {{I-D.fossati-seat-early-attestation}} violate the security theorems in the computational model.
 
 ## Implications of Findings for IETF LAKE WG
 - Similar problems occur for protocol specification [lake-ra](https://datatracker.ietf.org/doc/draft-ietf-lake-ra/).
@@ -1214,9 +1232,13 @@ Several cybersecurity and media professionals and bloggers have covered the vuln
 
 {{CVE-2026-145829}}
 
+- [Alibaba Cloud Vvulnerability Database](https://avd.aliyun.com/detail?id=AVD-2026-145829)
 - [Hackerwire](https://www.thehackerwire.com/vulnerability/CVE-2026-145829/)
 - [securityonline](https://securityonline.info/cve-watchtower/cve-2026-145829/)
 - [feedly](https://feedly.com/cve/CVE-2026-145829)
+- [avd.aliyun](https://avd.aliyun.com/detail?id=AVD-2026-145829)
+- [ismalicious](https://ismalicious.com/cve/CVE-2026-145829)
+- [vulnfox](https://vulnfox.ai/en/cve/CVE-2026-145829/)
 
 ### CVE-2026-100835
 
@@ -1556,7 +1578,7 @@ Eva C. M. Willems contributed the discussion of AI-agent governability, distingu
 We (i.e., the super set of all authors involved in this research, including but not limited to Muhammad Usama Sardar, Mariam Moustafa, Tuomas Aura, Viacheslav Dubeyko, Jean-Marie Jacquet, Songbo Bu, Chengxin Huang, Haowen Song, Kaya Ercihan, Dr. Kubilay Ahmet Küçük, Blake Morrison, Sylvain Bellemare, Eva C. M. Willems, Justin DESSENNES SAINTEN, Massimiliano Brighindi, Mikerah Quintyne-Collins, Iman Schrock, Islam Aboubakarov, Ammara Gul, and Venkat Malladi) are ethical researchers aiming to protect the community from the potential harm caused by the exploitability of the vulnerabilities in early attestation ecosystem.
 The finders of {{sec-credits}} have **responsibly disclosed** the vulnerabilities to the respective developers and maintainers following their respective disclosure processes and provided them our proposed mitigations and requested them to take rapid action.
 
-We have released only the formal analysis for CVE-2026-33697. To minimize exploit in the wild, we have not publicly released the proof-of-concept exploit code.
+We have released only the formal analysis for {{CVE-2026-33697}}. To minimize exploit in the wild, we have not publicly released the proof-of-concept exploit code.
 
 We have not retrieved any real data or key from any real system. We have not released any key to any public forum or to any person.
 
