@@ -5,7 +5,7 @@
 SEAT                                                        M. U. Sardar
 Internet-Draft                                                     GA4GH
 Intended status: Informational                                V. Dubeyko
-Expires: 9 June 2027                                           CoreWeave
+Expires: 10 June 2027                                          CoreWeave
                                                               J. Jacquet
                                                      University of Namur
                                                                    S. Bu
@@ -38,7 +38,7 @@ Expires: 9 June 2027                                           CoreWeave
                                               Birmingham City University
                                                               V. Malladi
                                                                   Verily
-                                                         6 December 2026
+                                                         7 December 2026
 
 
  Early Attestation Ecosystem Considered Very Harmful (CVE-2026-100833,
@@ -168,7 +168,7 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 9 June 2027.
+   This Internet-Draft will expire on 10 June 2027.
 
 Copyright Notice
 
@@ -282,10 +282,15 @@ Table of Contents
    handshake protocol and attestation, such as [I-D.fossati-seat-expat],
    leads to a cleaner and secure design.
 
-   For each of the proposed vulnerability, we proposed mitigations or
+   For each of the discovered vulnerability, we proposed mitigations or
    patches.  Most vendors applied those patches.  We do not assert patch
-   status in this draft.  The draft only asserts the vulnerabilities.
+   status in production in this draft.  The draft only asserts the
+   vulnerabilities in the protocol specifications or implementation.
    Future versions may add patch information.
+
+   The draft presents the vulnerabilities at a relatively high level of
+   abstraction.  For fine technical details, please read the cited
+   papers.
 
    The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT",
    "SHOULD", "SHOULD NOT", "RECOMMENDED", "NOT RECOMMENDED", "MAY", and
@@ -300,7 +305,7 @@ Table of Contents
       +===================+=======+==========+======+========+=====+
       | *GHSAs Published* |  *51* |    14    |  18  |   16   |  3  |
       +-------------------+-------+----------+------+--------+-----+
-      | *CVEs Published*  |  *29* |    14    |  9   |   5    |  1  |
+      | *CVEs Published*  |  *30* |    15    |  9   |   5    |  1  |
       +-------------------+-------+----------+------+--------+-----+
       | *CVEs in Process* |  *45* |    3     |  22  |   20   |  0  |
       +-------------------+-------+----------+------+--------+-----+
@@ -365,7 +370,7 @@ Table of Contents
    +----------+----------+---------------------------+----------------+
    | 9.2      | Critical | 2                         | —              |
    +----------+----------+---------------------------+----------------+
-   | 9.1      | Critical | 9                         | 12             |
+   | 9.1      | Critical | 9                         | 13             |
    +----------+----------+---------------------------+----------------+
    | 8.3      | High     | 1                         | —              |
    +----------+----------+---------------------------+----------------+
@@ -478,10 +483,10 @@ Table of Contents
    implementations/deployments:
 
    *  [CVE-2026-100835] of CVSS 9.1 against Edgeless Systems Contrast <
-      v1.16.0: see [ContrastMisbinding]
+      v1.16.0
 
    *  [CVE-2026-145829] of CVSS 9.1 against Edgeless Systems Contrast <=
-      v1.28.1
+      v1.28.1: see [ContrastMisbinding]
 
    *  [CVE-2026-112377] of CVSS 9.1 against CCC Attestation SIG
 
@@ -1025,11 +1030,15 @@ Table of Contents
    |                                                          |        |Usama Sardar |
    |                                                          |        |and Songbo Bu|
    +----------------------------------------------------------+--------+-------------+
+   |[EUVD-2026-145953]                                        |9.1     |Muhammad     |
+   |                                                          |        |Usama Sardar |
+   |                                                          |        |and Songbo Bu|
+   +----------------------------------------------------------+--------+-------------+
    |[ContrastMisbinding]                                      |9.1     |Muhammad     |
    |                                                          |        |Usama Sardar |
    |                                                          |        |and Songbo Bu|
    +----------------------------------------------------------+--------+-------------+
-   |TBA                                                       |7.0*    |Muhammad     |
+   |[GHSA-fg4x-3qwj-v2w5]                                     |9.1     |Muhammad     |
    |                                                          |        |Usama Sardar |
    |                                                          |        |and Songbo Bu|
    +----------------------------------------------------------+--------+-------------+
@@ -1673,7 +1682,15 @@ Table of Contents
    |                                                                            |December, |
    |                                                                            |2026      |
    +----------------------------------------------------------------------------+----------+
+   |GitHub published [GHSA-fg4x-3qwj-v2w5]                                      |6         |
+   |                                                                            |December, |
+   |                                                                            |2026      |
+   +----------------------------------------------------------------------------+----------+
    |[CVE-2026-145829] published                                                 |6         |
+   |                                                                            |December, |
+   |                                                                            |2026      |
+   +----------------------------------------------------------------------------+----------+
+   |ENISA published [EUVD-2026-145953] published                                |6         |
    |                                                                            |December, |
    |                                                                            |2026      |
    +----------------------------------------------------------------------------+----------+
@@ -1720,6 +1737,8 @@ Table of Contents
                  | [EUVD-2026-97781]  | 9.1  | Critical |
                  +--------------------+------+----------+
                  | [EUVD-2026-104535] | 9.1  | Critical |
+                 +--------------------+------+----------+
+                 | [EUVD-2026-145953] | 9.1  | Critical |
                  +--------------------+------+----------+
 
                       Table 9: ENISA's issued EUVDs
@@ -1820,8 +1839,8 @@ Table of Contents
 
    The comparison of the above with CVSS up to *10.0* for early
    attestation ecosystem indicates that it is not mature yet compared to
-   the rest of the confidential computing stack, and is currently one of
-   the weakest links in the overall ecosystem.
+   the rest of the confidential computing stack, and is potentially one
+   of the weakest links in the overall ecosystem.
 
 8.  More CVEs
 
@@ -1894,13 +1913,13 @@ Table of Contents
    [EarlyAttestationTschuess], please let us know so that we can check
    and responsibly disclose the vulnerabilities to them.
 
-   See [CVE-2026-145829], [ContrastMisbinding], and
-   [EarlyAttestationTschuess] for the details on implementations that we
-   believe to be still vulnerable at the time of writing.  Readers are
-   encouraged to perform their own judgement.  Any corrections to the
-   draft are welcome at https://github.com/muhammad-usama-sardar/intra-
-   handshake-fail (https://github.com/muhammad-usama-sardar/intra-
-   handshake-fail).
+   See [CVE-2026-145829], [EUVD-2026-145953], [ContrastMisbinding],
+   [GHSA-fg4x-3qwj-v2w5], and [EarlyAttestationTschuess] for the details
+   on implementations that we believe to be potentially vulnerable at
+   the time of writing.  Readers are encouraged to perform their own
+   judgement.  Any corrections to the draft are welcome at
+   https://github.com/muhammad-usama-sardar/intra-handshake-fail
+   (https://github.com/muhammad-usama-sardar/intra-handshake-fail).
 
 10.  Vulnerable Protocol Specifications
 
@@ -1990,7 +2009,7 @@ Table of Contents
 
 13.  Main Results
 
-   *  All analyzed binding mechanisms and the corresponding
+   *  The analyzed binding mechanisms and the corresponding
       implementations of intra-handshake attestation are vulnerable to
       relay attacks.
 
@@ -2113,8 +2132,9 @@ Table of Contents
 
    *  As demonstrated by our symbolic analysis using ProVerif, the
       protocol specifications [I-D.fossati-seat-early-attestation] and
-      [I-D.ritz-seat-facts] remain vulnerable to CVE-2026-33697.  We
-      have also proved that [I-D.fossati-seat-early-attestation-04] and
+      [I-D.ritz-seat-facts] remain vulnerable to vulnerability class of
+      [CVE-2026-33697].  We have also proved that
+      [I-D.fossati-seat-early-attestation-04] and
       [I-D.fossati-seat-early-attestation] violate the security theorems
       in the computational model.
 
@@ -2301,6 +2321,9 @@ Table of Contents
 
    [CVE-2026-145829]
 
+   *  Alibaba Cloud Vvulnerability Database (https://avd.aliyun.com/
+      detail?id=AVD-2026-145829)
+
    *  Hackerwire (https://www.thehackerwire.com/vulnerability/CVE-
       2026-145829/)
 
@@ -2308,6 +2331,12 @@ Table of Contents
       2026-145829/)
 
    *  feedly (https://feedly.com/cve/CVE-2026-145829)
+
+   *  avd.aliyun (https://avd.aliyun.com/detail?id=AVD-2026-145829)
+
+   *  ismalicious (https://ismalicious.com/cve/CVE-2026-145829)
+
+   *  vulnfox (https://vulnfox.ai/en/cve/CVE-2026-145829/)
 
 16.1.2.  CVE-2026-100835
 
@@ -3365,7 +3394,7 @@ Table of Contents
    processes and provided them our proposed mitigations and requested
    them to take rapid action.
 
-   We have released only the formal analysis for CVE-2026-33697.  To
+   We have released only the formal analysis for [CVE-2026-33697].  To
    minimize exploit in the wild, we have not publicly released the
    proof-of-concept exploit code.
 
@@ -3763,7 +3792,7 @@ Table of Contents
 23.1.  Normative References
 
    [ContrastMisbinding]
-              Cocos AI, "Contrast through 1.28.1 Attestation Evidence
+              VulnCheck, "Contrast through 1.28.1 Attestation Evidence
               Not Bound to TLS Handshake", December 2026,
               <https://www.vulncheck.com/advisories/contrast-through-
               1.28.1-attestation-evidence-not-bound-to-tls-handshake>.
@@ -3846,7 +3875,7 @@ Table of Contents
               <https://www.cve.org/CVERecord?id=CVE-2026-129092>.
 
    [CVE-2026-145829]
-              CVE, "CVE-2026-145829", n.d.,
+              CVE, "CVE-2026-145829", December 2026,
               <https://www.cve.org/CVERecord?id=CVE-2026-145829>.
 
    [EarlyAttestationBleed]
@@ -3916,6 +3945,10 @@ Table of Contents
    [EUVD-2026-104535]
               ENISA, "EUVD-2026-104535", October 2026,
               <https://euvd.enisa.europa.eu/enisa/EUVD-2026-104535>.
+
+   [EUVD-2026-145953]
+              ENISA, "EUVD-2026-145953", December 2026,
+              <https://euvd.enisa.europa.eu/enisa/EUVD-2026-145953>.
 
    [GHSA-Cocos-AI]
               Ultraviolet Cocos AI, "CoCoS attested TLS is vulnerable to
@@ -3989,11 +4022,11 @@ Table of Contents
               <https://github.com/advisories/GHSA-MJJ6-PX65-JQ92>.
 
    [GHSA-fg4x-3qwj-v2w5]
-              Cocos AI, "Early attestation implementation of Cocos AI
-              leaked hardware-level Claims including hardware
-              identities", November 2026,
-              <https://github.com/ultravioletrs/cocos/security/
-              advisories/GHSA-fg4x-3qwj-v2w5>.
+              GitHub, "Edgeless Systems Contrast through 1.28.1 contains
+              an attestation binding weakness in attested TLS that binds
+              evidence to the TLS public key but not the handshake.",
+              December 2026,
+              <https://github.com/advisories/GHSA-cfr4-mrfp-44px>.
 
    [GHSA-Privasys-eom]
               Privasys, "enclave-os-mini: RA-TLS challenge certificates
