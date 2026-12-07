@@ -1038,7 +1038,7 @@ Table of Contents
    |                                                          |        |Usama Sardar |
    |                                                          |        |and Songbo Bu|
    +----------------------------------------------------------+--------+-------------+
-   |[GHSA-fg4x-3qwj-v2w5]                                     |9.1     |Muhammad     |
+   |[GHSA-cfr4-mrfp-44px]                                     |9.1     |Muhammad     |
    |                                                          |        |Usama Sardar |
    |                                                          |        |and Songbo Bu|
    +----------------------------------------------------------+--------+-------------+
@@ -1682,7 +1682,7 @@ Table of Contents
    |                                                                            |December, |
    |                                                                            |2026      |
    +----------------------------------------------------------------------------+----------+
-   |GitHub published [GHSA-fg4x-3qwj-v2w5]                                      |6         |
+   |GitHub published [GHSA-cfr4-mrfp-44px]                                      |6         |
    |                                                                            |December, |
    |                                                                            |2026      |
    +----------------------------------------------------------------------------+----------+
@@ -3950,6 +3950,13 @@ Table of Contents
               ENISA, "EUVD-2026-145953", December 2026,
               <https://euvd.enisa.europa.eu/enisa/EUVD-2026-145953>.
 
+   [GHSA-cfr4-mrfp-44px]
+              GitHub, "Edgeless Systems Contrast through 1.28.1 contains
+              an attestation binding weakness in attested TLS that binds
+              evidence to the TLS public key but not the handshake.",
+              December 2026,
+              <https://github.com/advisories/GHSA-cfr4-mrfp-44px>.
+
    [GHSA-Cocos-AI]
               Ultraviolet Cocos AI, "CoCoS attested TLS is vulnerable to
               relay attacks via extracted ephemeral TLS keys", March
@@ -4022,11 +4029,11 @@ Table of Contents
               <https://github.com/advisories/GHSA-MJJ6-PX65-JQ92>.
 
    [GHSA-fg4x-3qwj-v2w5]
-              GitHub, "Edgeless Systems Contrast through 1.28.1 contains
-              an attestation binding weakness in attested TLS that binds
-              evidence to the TLS public key but not the handshake.",
-              December 2026,
-              <https://github.com/advisories/GHSA-cfr4-mrfp-44px>.
+              Cocos AI, "Early attestation implementation of Cocos AI
+              leaked hardware-level Claims including hardware
+              identities", November 2026,
+              <https://github.com/ultravioletrs/cocos/security/
+              advisories/GHSA-fg4x-3qwj-v2w5>.
 
    [GHSA-Privasys-eom]
               Privasys, "enclave-os-mini: RA-TLS challenge certificates
