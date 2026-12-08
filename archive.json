@@ -1,6 +1,6 @@
 {
   "magic": "E!vIA5L86J2I",
-  "timestamp": "2026-12-06T04:51:37.090049+00:00",
+  "timestamp": "2026-12-08T09:00:29.642900+00:00",
   "repo": "muhammad-usama-sardar/intra-handshake-fail",
   "labels": [
     {
@@ -2450,24 +2450,26 @@
       "id": "PR_kwDOTPsy-c8AAAABSC2K0A",
       "title": "Add AI agent identity to Section 14.4",
       "url": "https://github.com/muhammad-usama-sardar/intra-handshake-fail/pull/43",
-      "state": "OPEN",
+      "state": "MERGED",
       "author": "maxchop",
       "authorAssociation": "COLLABORATOR",
       "assignees": [],
       "labels": [],
       "body": "@muhammad-usama-sardar here's a subsection for the end of 14.4 on who the agent acts for and what it's allowed to do. Attestation Evidence covers neither and 14.4 leaves both open. Machine identity, the other half of your gap 1, stays with your attestation work. Eva's three paragraphs are untouched.\n\nI've used draft-morrison-acts-for-04 as the one worked example and kept to what that draft already says (Sections 6.2 to 6.4). The last paragraph says the profile is single-hop, doesn't cover A2A chains and makes no use of platform attestation.\n\nCheers",
       "createdAt": "2026-11-26T07:34:48Z",
-      "updatedAt": "2026-11-30T15:13:28Z",
+      "updatedAt": "2026-12-07T13:41:03Z",
       "baseRepository": "muhammad-usama-sardar/intra-handshake-fail",
       "baseRefName": "main",
-      "baseRefOid": "9a3e767f2dfb1a555e87cea6a553cfb2d313a2d1",
+      "baseRefOid": "c1048bb35fe3d62477b79b72dc15e3d691daa9bb",
       "headRepository": "maxchop/intra-handshake-fail",
       "headRefName": "patch-1",
-      "headRefOid": "eda92baeefa75f5c150e416c81c470d818e84f6b",
-      "closedAt": null,
-      "mergedAt": null,
-      "mergedBy": null,
-      "mergeCommit": null,
+      "headRefOid": "d460711af10ab6d40017f5958478bb66d7de9b15",
+      "closedAt": "2026-12-07T13:41:03Z",
+      "mergedAt": "2026-12-07T13:41:03Z",
+      "mergedBy": "muhammad-usama-sardar",
+      "mergeCommit": {
+        "oid": "4ab4d2157f78309915f0ba69745bc313a8e454a1"
+      },
       "comments": [
         {
           "author": "maxchop",
@@ -2496,6 +2498,20 @@
           "body": "@phiomegaruntime-rgb\r\n\r\nGood catch, thanks Massimiliano. Both changes are updated per your revised wording.\r\n\r\nCheers",
           "createdAt": "2026-11-30T15:13:28Z",
           "updatedAt": "2026-11-30T15:13:28Z"
+        },
+        {
+          "author": "muhammad-usama-sardar",
+          "authorAssociation": "OWNER",
+          "body": "@ECMW and @phiomegaruntime-rgb If there any leftover concerns, please raise them. If you think your comments have been addressed and you support this text, please approve the PR, so that we can proceed with merging it. ",
+          "createdAt": "2026-12-07T12:43:29Z",
+          "updatedAt": "2026-12-07T12:43:29Z"
+        },
+        {
+          "author": "muhammad-usama-sardar",
+          "authorAssociation": "OWNER",
+          "body": "Thank you, Blake, for the contribution. \r\nThank you, Eva and Massimiliano, for the review. \r\nMerging based on the two approvals and no objection. ",
+          "createdAt": "2026-12-07T13:40:47Z",
+          "updatedAt": "2026-12-07T13:40:47Z"
         }
       ],
       "reviews": [
@@ -2523,6 +2539,32 @@
           "body": "Thanks, Blake. The revised opening makes the timing clear. I would make two small wording changes to keep the claims aligned with the cited sources.\n\n- In the RFC 9334 sentence, consider \u201cdo not by themselves establish the principal\u2019s delegation for this action.\u201d Under RFC 9334 \u00a73, a relying party can use Attestation Results as an input to its own authorization decision.\n- In the Acts-For example, consider \u201cOnce the issuer records withdrawal, it stops issuing passes for that grant. A pass already issued can remain valid until its expiry, at most 300 seconds after withdrawal was recorded.\u201d That distinguishes the status of the grant from what the site can infer from a still-valid pass (\u00a7\u00a76.3\u20136.4).\n\nI reviewed the wording and cited sections at 677183f. This is a document review only.\n\nMassimiliano Brighindi (AI-assisted review)",
           "createdAt": "2026-11-30T07:55:46Z",
           "updatedAt": "2026-11-30T07:55:46Z",
+          "comments": []
+        },
+        {
+          "id": "PRR_kwDOTPsy-c8AAAABctyeLQ",
+          "commit": {
+            "abbreviatedOid": "eda92ba"
+          },
+          "author": "ECMW",
+          "authorAssociation": "COLLABORATOR",
+          "state": "APPROVED",
+          "body": "",
+          "createdAt": "2026-12-07T13:24:37Z",
+          "updatedAt": "2026-12-07T13:24:37Z",
+          "comments": []
+        },
+        {
+          "id": "PRR_kwDOTPsy-c8AAAABct8bOA",
+          "commit": {
+            "abbreviatedOid": "eda92ba"
+          },
+          "author": "phiomegaruntime-rgb",
+          "authorAssociation": "COLLABORATOR",
+          "state": "APPROVED",
+          "body": "Thanks, Usama and Blake. I rechecked \u00a714.4 at `eda92ba` using my M method. The revised wording addresses both points from my earlier review. It makes clear that the relying party still has to establish the principal\u2019s delegation for the specific action. In the Acts-For example, the issuer stops issuing new passes once it records withdrawal. A pass issued earlier can remain valid until it expires, at most 300 seconds after withdrawal was recorded.\n\nI approve the revised text and have no further wording changes to request.\n\nMassimiliano Brighindi (AI-assisted document review)",
+          "createdAt": "2026-12-07T13:34:43Z",
+          "updatedAt": "2026-12-07T13:34:43Z",
           "comments": []
         }
       ]
@@ -2828,7 +2870,7 @@
       "labels": [],
       "body": "This contribution extends Section 14.4 with an implementation-backed distinction between revocation, completion rejection and execution termination.\n\nThe proposed text references existing EAIwork source code and regression tests executed on 21 November 2026.\n\nCI evidence: https://github.com/E-AI-MODEL/EAIwork-/actions/runs/44886536388/job/136792920265\n\nThe contribution complements PRs #43 and #46 without modifying their proposals or claiming additional formal security properties.\n\nH.V. (AI-assisted drafting)",
       "createdAt": "2026-12-02T20:51:13Z",
-      "updatedAt": "2026-12-03T18:44:01Z",
+      "updatedAt": "2026-12-07T23:59:01Z",
       "baseRepository": "muhammad-usama-sardar/intra-handshake-fail",
       "baseRefName": "main",
       "baseRefOid": "a302ec53de038e3dbe0c9cc51f807bca8552a619",
@@ -2860,6 +2902,20 @@
           "body": "Thank you all for the review, and for checking the pinned source and tests.\n\nI have updated the PR in 903e421. The enforcement-point paragraph and the closing sentence concerning G3 remain in Section 14.4. The EAIwork example is now in a separate Implementation Status section, with a removal note for the RFC Editor, and is explicitly distinguished from an implementation of the handshake protocol itself.\n\nI agree with the distinction between scheduler restart reconciliation and process restart. The revised text describes the retained lease, rejection of completion (HTTP 409), absence of a new claim (HTTP 204), and completion under explicitly authorized continuation (HTTP 200) without an additional task start.\n\nI rechecked the pinned sources and the original CI logs from 21 November 2026. All four cited tests passed in that run; I did not rerun them.\n\nA few other parts of the public EAIwork repository may be relevant to the broader discussion in Section 14.4:\n\n* Worker input authorization: execution is denied when a principal can read a worker target but cannot read its declared inputs.\n* Result acceptance after input changes: a result from a controlled test provider is discarded if a declared input changes during generation.\n* Recovery after an interrupted local code change: an unexpected file state after a simulated interruption leaves recovery blocked rather than overwriting the file.\n\nThese tests also passed in the same CI run. They illustrate application-level enforcement boundaries, rather than cryptographic identity binding or cross-domain revocation.\n\nThe security model documents the trust assumptions and limitations.\n\nH.V. (AI-assisted drafting)\n\n[Worker input authorization](https://github.com/E-AI-MODEL/EAIwork-/blob/8754936ffe594766339e8f8493c963c41a0b4206/tests/server.test.ts#L431-L441)\n\n[Result acceptance after input changes](https://github.com/E-AI-MODEL/EAIwork-/blob/8754936ffe594766339e8f8493c963c41a0b4206/tests/server.test.ts#L627-L692)\n\n[Recovery after an interrupted local code change](https://github.com/E-AI-MODEL/EAIwork-/blob/8754936ffe594766339e8f8493c963c41a0b4206/tests/local-code-recovery.test.ts#L128-L151)\n\n[Security model and trust boundaries](https://github.com/E-AI-MODEL/EAIwork-/blob/8754936ffe594766339e8f8493c963c41a0b4206/SECURITY.md)\n\n[CI execution and test results](https://github.com/E-AI-MODEL/EAIwork-/actions/runs/44886536388/job/136792920265)",
           "createdAt": "2026-12-03T07:55:37Z",
           "updatedAt": "2026-12-03T07:56:35Z"
+        },
+        {
+          "author": "muhammad-usama-sardar",
+          "authorAssociation": "OWNER",
+          "body": "@E-AI-MODEL Thanks for your contribution. Please share your full name for acknowledgements. \r\n\r\nPlease clarify the connection of your implementation and early attestation. Do you use early attestation in your implementation? \r\n\r\nThanks.",
+          "createdAt": "2026-12-07T10:07:04Z",
+          "updatedAt": "2026-12-07T10:07:04Z"
+        },
+        {
+          "author": "E-AI-MODEL",
+          "authorAssociation": "NONE",
+          "body": "@muhammad-usama-sardar \r\nThanks, \r\nFullname:,\r\nHans Visser (Rotterdam) \r\n\r\nRegarding your question: No, EAIwork does not use early attestation. The example in the PR is about authorization after a task has started: before accepting a result, the coordinator checks that the worker is still authorized and that its lease is still valid. The connection to \u00a714.4 is that even if a system uses attestation during the handshake, that evidence does not establish whether the worker is still authorized when the result comes back.",
+          "createdAt": "2026-12-07T10:29:01Z",
+          "updatedAt": "2026-12-07T10:30:59Z"
         }
       ],
       "reviews": [
@@ -2888,6 +2944,32 @@
           "createdAt": "2026-12-03T18:44:01Z",
           "updatedAt": "2026-12-03T18:44:01Z",
           "comments": []
+        },
+        {
+          "id": "PRR_kwDOTPsy-c8AAAABctnQ2A",
+          "commit": {
+            "abbreviatedOid": "903e421"
+          },
+          "author": "muhammad-usama-sardar",
+          "authorAssociation": "OWNER",
+          "state": "CHANGES_REQUESTED",
+          "body": "Thank you, Hans, for the contribution and the clarification. \n\n> No, EAIwork does not use early attestation.\n\nSince the implementation is not directly relevant to early attestation, I suggest that you remove the \"Implementation Status\" section from the PR. We can think of other places to keep it. What do you think?\n\nOn the proposed paragraph, I welcome further discussion on the value the proposed paragraph adds in 14.4 in the latest release: https://www.ietf.org/archive/id/draft-intra-handshake-fail-68.html#section-14.4. Please make sure the added value of this proposed text is clear for the readers.\n\nIn a separate PR, I will add you to acknowledgements of the draft.",
+          "createdAt": "2026-12-07T13:12:20Z",
+          "updatedAt": "2026-12-07T13:12:20Z",
+          "comments": []
+        },
+        {
+          "id": "PRR_kwDOTPsy-c8AAAABc3E0Og",
+          "commit": {
+            "abbreviatedOid": "903e421"
+          },
+          "author": "maxchop",
+          "authorAssociation": "COLLABORATOR",
+          "state": "APPROVED",
+          "body": "@E-AI-MODEL thanks for moving the EAIwork example, 903e421 looks good to me.",
+          "createdAt": "2026-12-07T23:59:01Z",
+          "updatedAt": "2026-12-07T23:59:01Z",
+          "comments": []
         }
       ]
     },
@@ -2896,25 +2978,56 @@
       "id": "PR_kwDOTPsy-c8AAAABUSFPNw",
       "title": "Updated status (big update)",
       "url": "https://github.com/muhammad-usama-sardar/intra-handshake-fail/pull/48",
-      "state": "OPEN",
+      "state": "MERGED",
       "author": "muhammad-usama-sardar",
       "authorAssociation": "OWNER",
       "assignees": [],
       "labels": [],
       "body": "- Restructuring\n- Added 13 new issued CVEs\n- Added new GHSAs\n- Patch status not covered; refer to papers\n- Naming vulnerable vendors was not well-received by a vendor; refer to papers for vulnerabilities",
       "createdAt": "2026-12-04T23:32:50Z",
-      "updatedAt": "2026-12-05T02:17:53Z",
+      "updatedAt": "2026-12-07T09:28:11Z",
       "baseRepository": "muhammad-usama-sardar/intra-handshake-fail",
       "baseRefName": "main",
       "baseRefOid": "a302ec53de038e3dbe0c9cc51f807bca8552a619",
       "headRepository": "muhammad-usama-sardar/intra-handshake-fail",
       "headRefName": "update-cves",
-      "headRefOid": "aafdf830f8eaa8d250b8687aa09c03fdd1d7d152",
-      "closedAt": null,
-      "mergedAt": null,
-      "mergedBy": null,
-      "mergeCommit": null,
-      "comments": [],
+      "headRefOid": "d73c115fbf0e17953ebb518b2b2050d33807b997",
+      "closedAt": "2026-12-07T09:28:11Z",
+      "mergedAt": "2026-12-07T09:28:11Z",
+      "mergedBy": "muhammad-usama-sardar",
+      "mergeCommit": {
+        "oid": "c1048bb35fe3d62477b79b72dc15e3d691daa9bb"
+      },
+      "comments": [
+        {
+          "author": "muhammad-usama-sardar",
+          "authorAssociation": "OWNER",
+          "body": "Thanks, Massimiliano. Fixed both points. Please recheck. \r\n\r\n",
+          "createdAt": "2026-12-07T07:55:41Z",
+          "updatedAt": "2026-12-07T07:55:41Z"
+        },
+        {
+          "author": "phiomegaruntime-rgb",
+          "authorAssociation": "COLLABORATOR",
+          "body": "Thanks, Usama. I rechecked e8550f5. The updated table shows 30 CVEs, including 15 critical and 13 scored 9.1. The Contrast reference now appears alongside CVE-2026-145829. Both points from my earlier review are fixed.\r\n\r\nI found one remaining citation issue. The 30 November Cocos entry and the 6 December Contrast entry both use the key `GHSA-fg4x-3qwj-v2w5`, but the Contrast entry links to `GHSA-cfr4-mrfp-44px`. Could you rename the Contrast key to `GHSA-cfr4-mrfp-44px` and update its citations in the 9.1 row, the 6 December timeline entry, and the paragraph citing CVE-2026-145829? That would give each advisory its own reference and preserve the existing Cocos citations.",
+          "createdAt": "2026-12-07T08:26:35Z",
+          "updatedAt": "2026-12-07T08:26:35Z"
+        },
+        {
+          "author": "muhammad-usama-sardar",
+          "authorAssociation": "OWNER",
+          "body": "Sure, it was copy and paste error. I fixed it. Please recheck and confirm to merge and publish. ",
+          "createdAt": "2026-12-07T08:57:55Z",
+          "updatedAt": "2026-12-07T08:57:55Z"
+        },
+        {
+          "author": "phiomegaruntime-rgb",
+          "authorAssociation": "COLLABORATOR",
+          "body": "Thanks, Usama. I verified the correction in `d73c115` using my M method. The 9.1 score row, the 6 December timeline entry, and the paragraph on CVE-2026-145829 all point to the Contrast advisory, `GHSA-cfr4-mrfp-44px`. The Cocos citations still point to their own advisory, `GHSA-fg4x-3qwj-v2w5`.\r\n\r\nThat resolves my review comment. Please go ahead and merge PR #48 and publish the updated draft.",
+          "createdAt": "2026-12-07T09:25:27Z",
+          "updatedAt": "2026-12-07T09:25:27Z"
+        }
+      ],
       "reviews": [
         {
           "id": "PRR_kwDOTPsy-c8AAAABcYjI8g",
@@ -2927,6 +3040,45 @@
           "body": "",
           "createdAt": "2026-12-05T02:17:53Z",
           "updatedAt": "2026-12-05T02:17:53Z",
+          "comments": []
+        },
+        {
+          "id": "PRR_kwDOTPsy-c8AAAABcih0rg",
+          "commit": {
+            "abbreviatedOid": "aafdf83"
+          },
+          "author": "B1ueD0g",
+          "authorAssociation": "COLLABORATOR",
+          "state": "APPROVED",
+          "body": "",
+          "createdAt": "2026-12-06T11:04:07Z",
+          "updatedAt": "2026-12-06T11:04:07Z",
+          "comments": []
+        },
+        {
+          "id": "PRR_kwDOTPsy-c8AAAABcimkGw",
+          "commit": {
+            "abbreviatedOid": "aafdf83"
+          },
+          "author": "ercihan",
+          "authorAssociation": "COLLABORATOR",
+          "state": "APPROVED",
+          "body": "",
+          "createdAt": "2026-12-06T11:21:43Z",
+          "updatedAt": "2026-12-06T11:21:43Z",
+          "comments": []
+        },
+        {
+          "id": "PRR_kwDOTPsy-c8AAAABcolTOQ",
+          "commit": {
+            "abbreviatedOid": "9930794"
+          },
+          "author": "phiomegaruntime-rgb",
+          "authorAssociation": "COLLABORATOR",
+          "state": "COMMENTED",
+          "body": "Thanks for the update, Usama. I used my M method to trace the new entry from the published CVE record into the draft and its summary tables. I found two corrections in `9930794`.\n\n1. **The counts disagree.** Counting each CVE ID once in the abstract gives 30 IDs. Using the scores printed there, 15 are critical and 13 are scored 9.1. The executive summary lists 29 published CVEs and 14 critical, and the 9.1 row lists 12 published CVEs. This commit increments the GHSA column in that row. If both tables cover the abstract's list, the CVE figures should be **30 / 15 / 13** respectively. If the GHSA increment is intentional as well, please cite the corresponding GHSA ID so readers can verify it separately.\n2. **The new advisory is cited beside the older CVE.** In the two Contrast bullets, `{{ContrastMisbinding}}` is attached to CVE-2026-100835. The published record for CVE-2026-145829 lists that advisory, while the older record lists a different one. Please move the citation to the new entry and link the older entry to its own advisory. It would also help to label the new entry's 9.1 as **CVSS 4.0**. The same record gives **7.4 under CVSS 3.1**.\n\n[New CVE record](https://github.com/CVEProject/cvelistV5/blob/main/cves/2026/145xxx/CVE-2026-145829.json) \u00b7 [Earlier CVE record](https://github.com/CVEProject/cvelistV5/blob/main/cves/2026/100xxx/CVE-2026-100835.json)\n\nMassimiliano Brighindi",
+          "createdAt": "2026-12-07T06:26:56Z",
+          "updatedAt": "2026-12-07T06:26:56Z",
           "comments": []
         }
       ]
