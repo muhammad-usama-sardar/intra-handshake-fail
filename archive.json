@@ -1,6 +1,6 @@
 {
   "magic": "E!vIA5L86J2I",
-  "timestamp": "2026-12-08T09:00:29.642900+00:00",
+  "timestamp": "2026-12-10T12:02:24.670260+00:00",
   "repo": "muhammad-usama-sardar/intra-handshake-fail",
   "labels": [
     {
@@ -2863,21 +2863,21 @@
       "id": "PR_kwDOTPsy-c8AAAABTqZQng",
       "title": "Execution authority after suspension and recovery (Section 14.4)",
       "url": "https://github.com/muhammad-usama-sardar/intra-handshake-fail/pull/47",
-      "state": "OPEN",
+      "state": "CLOSED",
       "author": "E-AI-MODEL",
       "authorAssociation": "NONE",
       "assignees": [],
       "labels": [],
       "body": "This contribution extends Section 14.4 with an implementation-backed distinction between revocation, completion rejection and execution termination.\n\nThe proposed text references existing EAIwork source code and regression tests executed on 21 November 2026.\n\nCI evidence: https://github.com/E-AI-MODEL/EAIwork-/actions/runs/44886536388/job/136792920265\n\nThe contribution complements PRs #43 and #46 without modifying their proposals or claiming additional formal security properties.\n\nH.V. (AI-assisted drafting)",
       "createdAt": "2026-12-02T20:51:13Z",
-      "updatedAt": "2026-12-07T23:59:01Z",
+      "updatedAt": "2026-12-08T19:27:45Z",
       "baseRepository": "muhammad-usama-sardar/intra-handshake-fail",
       "baseRefName": "main",
       "baseRefOid": "a302ec53de038e3dbe0c9cc51f807bca8552a619",
       "headRepository": "E-AI-MODEL/intra-handshake-fail",
       "headRefName": "execution-authority-recovery",
       "headRefOid": "903e4211525dfed2cdc33ff5ab56f5fa276527eb",
-      "closedAt": null,
+      "closedAt": "2026-12-08T19:27:45Z",
       "mergedAt": null,
       "mergedBy": null,
       "mergeCommit": null,
@@ -2916,6 +2916,13 @@
           "body": "@muhammad-usama-sardar \r\nThanks, \r\nFullname:,\r\nHans Visser (Rotterdam) \r\n\r\nRegarding your question: No, EAIwork does not use early attestation. The example in the PR is about authorization after a task has started: before accepting a result, the coordinator checks that the worker is still authorized and that its lease is still valid. The connection to \u00a714.4 is that even if a system uses attestation during the handshake, that evidence does not establish whether the worker is still authorized when the result comes back.",
           "createdAt": "2026-12-07T10:29:01Z",
           "updatedAt": "2026-12-07T10:30:59Z"
+        },
+        {
+          "author": "E-AI-MODEL",
+          "authorAssociation": "NONE",
+          "body": "Due to a misunderstanding, I will close this PR. My apologies for any confusion, and thank you all for your time and feedback.\n\n",
+          "createdAt": "2026-12-08T19:25:15Z",
+          "updatedAt": "2026-12-08T19:25:15Z"
         }
       ],
       "reviews": [
