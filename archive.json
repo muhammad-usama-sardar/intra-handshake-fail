@@ -1,6 +1,6 @@
 {
   "magic": "E!vIA5L86J2I",
-  "timestamp": "2026-12-10T12:02:24.670260+00:00",
+  "timestamp": "2026-12-13T10:48:14.425675+00:00",
   "repo": "muhammad-usama-sardar/intra-handshake-fail",
   "labels": [
     {
@@ -187,6 +187,30 @@
           "body": "Thank you for your contribution. Could you please summarize your contribution in 2-3 sentences? We are trying to keep the draft as short as possible. ",
           "createdAt": "2026-10-28T12:21:35Z",
           "updatedAt": "2026-10-28T12:21:35Z"
+        }
+      ]
+    },
+    {
+      "number": 49,
+      "id": "I_kwDOTPsy-c8AAAABneGyCg",
+      "title": "Proposed Addition: Section 14.4.1, Verifiable Execution as Defense in Depth for Agent Relying Parties",
+      "url": "https://github.com/muhammad-usama-sardar/intra-handshake-fail/issues/49",
+      "state": "OPEN",
+      "author": "RealAdii",
+      "authorAssociation": "COLLABORATOR",
+      "assignees": [],
+      "labels": [],
+      "body": "<img width=\"1600\" height=\"900\" alt=\"tee-zk-diagram\" src=\"https://github.com/user-attachments/assets/1cbb2e39-f676-402f-8353-e5526c1a7861\" />\n\nSection 14.4 concludes that successful attestation \"should be treated as one input into governance\" for AI agents. This proposal adds a short subsection on a second, independent input: a proof of correct execution that the relying party can check without trusting the attestation path. It targets the gap your findings expose. When binding fails (relay, diversion) or a verifier fails open, the relying party loses confidentiality and also has no way to check the result it receives.\n\n---\n\n### Proposed Text: 14.4.1. Verifiable Execution as Defense in Depth\n\nAttestation evidence, even when correctly bound to the connection and to the hardware, establishes the state of the platform. It does not by itself establish that a specific output was produced by a specific program from a specific input. Where the integrity of an agent's output matters to the relying party, deployments can complement attestation with a proof of correct execution.\n\nIn this pattern, the relying party commits to its input with fresh randomness (for example, `c = H(x || r)`) before sending `x` and `r` over the attested channel. The service running in the TEE computes `y = P(x)` and returns `y` together with a succinct proof that `y` is the output of program `P` on an input opening `c`, with a fresh session challenge bound as a public input. The relying party verifies the proof against the program identifier, `c`, `y`, and the challenge.\n\nThe two mechanisms provide different properties:\n\n* **Attestation**, with the binding rules discussed in this draft, protects the confidentiality of `x` by ensuring it is only released to the intended TEE.\n* **The execution proof** protects the integrity of `y`. Its verification does not depend on the hardware vendor's attestation infrastructure or on the party supplying reference values, which this draft shows can remain inside the relying party's TCB (Section 9).\n\nIf attestation fails open, confidentiality of `x` is lost, and the mitigations in this draft remain necessary. However, a forged or altered `y` fails proof verification, so the relying party does not act on it. Proof systems based only on hash functions (for example, STARKs) are also plausibly post-quantum secure, which matters for evidence that must remain checkable over long periods.\n\n**Limitations:** Generating proofs adds latency and cost. It is practical today for tools, policy checks, and verifier logic, but proving full model inference remains expensive. The proof shows that `P` was executed correctly, not that `P` is the right program; program identity still has to be agreed out of band. These are deployment considerations and not additional security properties established by the formal analysis in this draft.\n\n---\n\n**Offer:** I am happy to refine this text, add references, and maintain this subsection through future revisions. I am at StarkWare, which builds STARK proof systems, and I raised this pattern in the AAIF Identity & Trust WG after your early attestation presentation on 2026-12-11 (aaif/wg-identity-and-trust#29).",
+      "createdAt": "2026-12-11T11:47:03Z",
+      "updatedAt": "2026-12-11T13:35:38Z",
+      "closedAt": null,
+      "comments": [
+        {
+          "author": "muhammad-usama-sardar",
+          "authorAssociation": "OWNER",
+          "body": "> I am happy to refine this text, add references, and maintain this subsection through future revisions.\n\n@RealAdii Thanks, Adithya. You are welcome to submit this as PR and add yourself as co-author. ",
+          "createdAt": "2026-12-11T13:35:38Z",
+          "updatedAt": "2026-12-11T13:35:38Z"
         }
       ]
     }
@@ -2457,7 +2481,7 @@
       "labels": [],
       "body": "@muhammad-usama-sardar here's a subsection for the end of 14.4 on who the agent acts for and what it's allowed to do. Attestation Evidence covers neither and 14.4 leaves both open. Machine identity, the other half of your gap 1, stays with your attestation work. Eva's three paragraphs are untouched.\n\nI've used draft-morrison-acts-for-04 as the one worked example and kept to what that draft already says (Sections 6.2 to 6.4). The last paragraph says the profile is single-hop, doesn't cover A2A chains and makes no use of platform attestation.\n\nCheers",
       "createdAt": "2026-11-26T07:34:48Z",
-      "updatedAt": "2026-12-07T13:41:03Z",
+      "updatedAt": "2026-12-11T12:57:42Z",
       "baseRepository": "muhammad-usama-sardar/intra-handshake-fail",
       "baseRefName": "main",
       "baseRefOid": "c1048bb35fe3d62477b79b72dc15e3d691daa9bb",
