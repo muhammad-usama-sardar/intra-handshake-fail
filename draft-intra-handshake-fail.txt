@@ -5,7 +5,7 @@
 SEAT                                                        M. U. Sardar
 Internet-Draft                                                     GA4GH
 Intended status: Informational                                V. Dubeyko
-Expires: 10 June 2027                                          CoreWeave
+Expires: 18 June 2027                                          CoreWeave
                                                               J. Jacquet
                                                      University of Namur
                                                                    S. Bu
@@ -38,7 +38,9 @@ Expires: 10 June 2027                                          CoreWeave
                                               Birmingham City University
                                                               V. Malladi
                                                                   Verily
-                                                         7 December 2026
+                                                               A. Dinesh
+                                                               StarkWare
+                                                        15 December 2026
 
 
  Early Attestation Ecosystem Considered Very Harmful (CVE-2026-100833,
@@ -168,7 +170,7 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 10 June 2027.
+   This Internet-Draft will expire on 18 June 2027.
 
 Copyright Notice
 
@@ -221,6 +223,7 @@ Table of Contents
      14.3.  Implications of Findings for IETF TLS WG
      14.4.  Implications of Findings for Agent2Agent
        14.4.1.  Identity of the AI Agent
+       14.4.2.  Verifiable Execution as Defense in Depth
    15. Technical Details
      15.1.  Tool
      15.2.  Modeling
@@ -2223,6 +2226,80 @@ Table of Contents
    grants authority to the agent and makes no use of platform
    attestation.  The profile adds no security property to the formal
    analysis in this draft.
+
+14.4.2.  Verifiable Execution as Defense in Depth
+
+   Attestation Evidence, even when correctly bound to the connection and
+   to the hardware, establishes the state of the platform at attestation
+   time; any inference that a specific output came from a specific
+   program and input still rests on trusting that platform and its
+   attestation chain.  Where the integrity of a deterministic output
+   matters to the relying party, deployments can complement attested
+   channels with a succinct proof of correct execution, such as a STARK
+   proof [STARK].  Such proofs can also be used without a TEE when
+   confidentiality of the input against the executor is not required, or
+   when the party that holds the input generates the proof itself.
+
+   In the paired pattern, the relying party commits to its input with
+   fresh randomness r of fixed length, c = H(x || r), before sending x
+   and r over the attested channel together with a fresh challenge.  The
+   remote service computes y = P(x) and returns y together with a proof
+   that y is the output of program P on an input opening c, bound to the
+   identifier of P, c, y, and the challenge.  The relying party verifies
+   the proof against these values and acts on y only if verification
+   succeeds.  Proof verification establishes only that P produced y on
+   the committed input, not that acting on y is authorized; where the
+   action relies on an agent's authority or delegation, the relying
+   party still has to check at that point that the authority covers the
+   action and has not been withdrawn (see Section 14.4 and
+   Section 14.4.1).
+
+   The two mechanisms cover different properties:
+
+   *  Attested TLS, with the binding rules discussed in this draft, aims
+      to protect the confidentiality of x and y by releasing x only over
+      an encrypted channel bound to the intended TEE, conditional on TEE
+      isolation and the attestation TCB.
+
+   *  The execution proof protects the integrity of y.  Verification
+      does not depend on the hardware vendor's attestation
+      infrastructure or on the party supplying reference values, which
+      otherwise remain inside the relying party's TCB.  For integrity,
+      the trusted base shifts to the agreed identifier of P and the
+      proof verifier.
+
+   If attestation fails open, for example through a relay, a diversion,
+   or a verifier that accepts invalid Evidence, confidentiality of x and
+   y is lost and the mitigations in this draft remain necessary.
+   However, a forged or altered y fails proof verification, so the
+   relying party does not act on it.  STARK proofs rely on symmetric
+   hash-based assumptions rather than algebraic hardness assumptions,
+   require no trusted setup, and are considered plausibly post-quantum
+   secure, which matters for evidence that must remain checkable over
+   long periods.  Where a proof travels over a channel that may be
+   compromised, or is checked later by a third party, a zero-knowledge
+   STARK proof reveals no additional information about x beyond what can
+   already be inferred from y and the other public inputs (such as c,
+   the identifier of P, and the challenge).
+
+   This pattern has preconditions.  It applies to deterministic programs
+   over committed inputs; a program that reads server-side state needs
+   that state committed and bound into the proof, or an attacker outside
+   the TEE can supply false state and still produce a valid proof.  For
+   stateful programs, binding the state commitment into the proof is not
+   sufficient on its own: the relying party also needs an expected
+   commitment, or a rule for accepting one, that is authenticated
+   independently of the prover.  Where state freshness matters, the
+   relying party checks the commitment against that rule (for example,
+   signed commitments with version or expiry bounds, or a transparency
+   log), since a fresh challenge establishes freshness of the request,
+   not of the state.  Proof generation adds latency and cost: it is
+   practical today for tools, policy checks, and verifier logic, while
+   proving full model inference remains expensive.  The proof shows that
+   P was executed faithfully, not that P is the right or bug-free
+   program, so the identifier of P still has to be agreed out of band.
+   These are deployment considerations, not additional security
+   properties established by the formal analysis in this draft.
 
 15.  Technical Details
 
@@ -4242,6 +4319,11 @@ Table of Contents
               Architecture", RFC 9334, DOI 10.17487/RFC9334, January
               2023, <https://www.rfc-editor.org/rfc/rfc9334>.
 
+   [STARK]    Ben-Sasson, E., Bentov, I., Horesh, Y., and M. Riabzev,
+              "Scalable, transparent, and post-quantum secure
+              computational integrity", 2018,
+              <https://eprint.iacr.org/2018/046>.
+
 Acknowledgments
 
    Acknowledgment does not necessarily imply attestation.  It implies
@@ -4568,3 +4650,8 @@ Authors' Addresses
    Dallas, TX,  75019
    United States of America
    Email: vmalladi@verily.com
+
+
+   Adithya Dinesh
+   StarkWare
+   Email: adithya@starkware.co

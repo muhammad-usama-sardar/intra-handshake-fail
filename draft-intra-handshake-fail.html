@@ -23,6 +23,7 @@
 <meta content="Islam Aboubakarov" name="author">
 <meta content="Ammara Gul" name="author">
 <meta content="Venkat Malladi" name="author">
+<meta content="Adithya Dinesh" name="author">
 <meta content="
        This Internet-Draft is a work-in-progress based on several research papers, such as  ,  ,  ,  ,   (EAT), and some ongoing research.
 As presented in   (EAT), many major open-source early attestation implementations have declared end of life of early attestation, because of our responsibly disclosed vulnerabilities.
@@ -1087,7 +1088,7 @@ svg {
 </tr></thead>
 <tfoot><tr>
 <td class="left">Sardar, et al.</td>
-<td class="center">Expires 10 June 2027</td>
+<td class="center">Expires 18 June 2027</td>
 <td class="right">[Page]</td>
 </tr></tfoot>
 </table>
@@ -1100,12 +1101,12 @@ svg {
 <dd class="internet-draft">draft-intra-handshake-fail-latest</dd>
 <dt class="label-published">Published:</dt>
 <dd class="published">
-<time datetime="2026-12-07" class="published">7 December 2026</time>
+<time datetime="2026-12-15" class="published">15 December 2026</time>
     </dd>
 <dt class="label-intended-status">Intended Status:</dt>
 <dd class="intended-status">Informational</dd>
 <dt class="label-expires">Expires:</dt>
-<dd class="expires"><time datetime="2027-06-10">10 June 2027</time></dd>
+<dd class="expires"><time datetime="2027-06-18">18 June 2027</time></dd>
 <dt class="label-authors">Authors:</dt>
 <dd class="authors">
 <div class="author">
@@ -1180,6 +1181,10 @@ svg {
       <div class="author-name">V. Malladi</div>
 <div class="org">Verily</div>
 </div>
+<div class="author">
+      <div class="author-name">A. Dinesh</div>
+<div class="org">StarkWare</div>
+</div>
 </dd>
 </dl>
 </div>
@@ -1236,7 +1241,7 @@ If you are aware of any open-source implementation of early attestation that is 
         time. It is inappropriate to use Internet-Drafts as reference
         material or to cite them other than as "work in progress."<a href="#section-boilerplate.1-3" class="pilcrow">¶</a></p>
 <p id="section-boilerplate.1-4">
-        This Internet-Draft will expire on 10 June 2027.<a href="#section-boilerplate.1-4" class="pilcrow">¶</a></p>
+        This Internet-Draft will expire on 18 June 2027.<a href="#section-boilerplate.1-4" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="copyright">
@@ -1375,6 +1380,9 @@ If you are aware of any open-source implementation of early attestation that is 
 <ul class="compact toc ulBare ulEmpty">
 <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.14.2.4.2.1">
                     <p id="section-toc.1-1.14.2.4.2.1.1"><a href="#section-14.4.1" class="auto internal xref">14.4.1</a>.  <a href="#name-identity-of-the-ai-agent" class="internal xref">Identity of the AI Agent</a></p>
+</li>
+                  <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.14.2.4.2.2">
+                    <p id="section-toc.1-1.14.2.4.2.2.1"><a href="#section-14.4.2" class="auto internal xref">14.4.2</a>.  <a href="#name-verifiable-execution-as-def" class="internal xref">Verifiable Execution as Defense in Depth</a></p>
 </li>
                 </ul>
 </li>
@@ -4266,6 +4274,26 @@ These are operational governance considerations, not additional security propert
 <p id="section-14.4.1-1">A relying party that can identify an agent still has to establish who authorised the agent to act, whether that authority covers the specific action, and whether the authority still holds when the action is performed. Attestation Evidence and the Attestation Results a Verifier produces from it <span>[<a href="#RFC9334" class="cite xref">RFC9334</a>]</span> describe the platform and workload the agent runs on and do not by themselves establish the principal's delegation for this action. Early attestation can leave a relying party holding valid Evidence from a genuine platform for an agent its principal never authorised, one that has gone beyond the authority granted, or one whose authority was withdrawn after attestation. <span>[<a href="#I-D.morrison-acts-for-04" class="cite xref">I-D.morrison-acts-for-04</a>]</span> covers those questions for an agent signing in to a website on behalf of a person: its pass names the person by an identifier specific to that website and the agent as actor in the sense of Section 4.1 of <span>[<a href="#RFC8693" class="cite xref">RFC8693</a>]</span> and carries the limits the person set. Once the issuer records withdrawal, it stops issuing passes for that grant. A pass already issued can remain valid until its expiry, at most 300 seconds after withdrawal was recorded. The profile is single-hop, leaves out how the person grants authority to the agent and makes no use of platform attestation. The profile adds no security property to the formal analysis in this draft.<a href="#section-14.4.1-1" class="pilcrow">¶</a></p>
 </section>
 </div>
+<div id="verifiable-execution-as-defense-in-depth">
+<section id="section-14.4.2">
+          <h4 id="name-verifiable-execution-as-def">
+<a href="#section-14.4.2" class="section-number selfRef">14.4.2. </a><a href="#name-verifiable-execution-as-def" class="section-name selfRef">Verifiable Execution as Defense in Depth</a>
+          </h4>
+<p id="section-14.4.2-1">Attestation Evidence, even when correctly bound to the connection and to the hardware, establishes the state of the platform at attestation time; any inference that a specific output came from a specific program and input still rests on trusting that platform and its attestation chain. Where the integrity of a deterministic output matters to the relying party, deployments can complement attested channels with a succinct proof of correct execution, such as a STARK proof <span>[<a href="#STARK" class="cite xref">STARK</a>]</span>. Such proofs can also be used without a TEE when confidentiality of the input against the executor is not required, or when the party that holds the input generates the proof itself.<a href="#section-14.4.2-1" class="pilcrow">¶</a></p>
+<p id="section-14.4.2-2">In the paired pattern, the relying party commits to its input with fresh randomness r of fixed length, c = H(x || r), before sending x and r over the attested channel together with a fresh challenge. The remote service computes y = P(x) and returns y together with a proof that y is the output of program P on an input opening c, bound to the identifier of P, c, y, and the challenge. The relying party verifies the proof against these values and acts on y only if verification succeeds. Proof verification establishes only that P produced y on the committed input, not that acting on y is authorized; where the action relies on an agent's authority or delegation, the relying party still has to check at that point that the authority covers the action and has not been withdrawn (see <a href="#implications-of-findings-for-agent2agent" class="auto internal xref">Section 14.4</a> and <a href="#identity-of-the-ai-agent" class="auto internal xref">Section 14.4.1</a>).<a href="#section-14.4.2-2" class="pilcrow">¶</a></p>
+<p id="section-14.4.2-3">The two mechanisms cover different properties:<a href="#section-14.4.2-3" class="pilcrow">¶</a></p>
+<ul class="normal">
+<li class="normal" id="section-14.4.2-4.1">
+              <p id="section-14.4.2-4.1.1">Attested TLS, with the binding rules discussed in this draft, aims to protect the confidentiality of x and y by releasing x only over an encrypted channel bound to the intended TEE, conditional on TEE isolation and the attestation TCB.<a href="#section-14.4.2-4.1.1" class="pilcrow">¶</a></p>
+</li>
+            <li class="normal" id="section-14.4.2-4.2">
+              <p id="section-14.4.2-4.2.1">The execution proof protects the integrity of y. Verification does not depend on the hardware vendor's attestation infrastructure or on the party supplying reference values, which otherwise remain inside the relying party's TCB. For integrity, the trusted base shifts to the agreed identifier of P and the proof verifier.<a href="#section-14.4.2-4.2.1" class="pilcrow">¶</a></p>
+</li>
+          </ul>
+<p id="section-14.4.2-5">If attestation fails open, for example through a relay, a diversion, or a verifier that accepts invalid Evidence, confidentiality of x and y is lost and the mitigations in this draft remain necessary. However, a forged or altered y fails proof verification, so the relying party does not act on it. STARK proofs rely on symmetric hash-based assumptions rather than algebraic hardness assumptions, require no trusted setup, and are considered plausibly post-quantum secure, which matters for evidence that must remain checkable over long periods. Where a proof travels over a channel that may be compromised, or is checked later by a third party, a zero-knowledge STARK proof reveals no additional information about x beyond what can already be inferred from y and the other public inputs (such as c, the identifier of P, and the challenge).<a href="#section-14.4.2-5" class="pilcrow">¶</a></p>
+<p id="section-14.4.2-6">This pattern has preconditions. It applies to deterministic programs over committed inputs; a program that reads server-side state needs that state committed and bound into the proof, or an attacker outside the TEE can supply false state and still produce a valid proof. For stateful programs, binding the state commitment into the proof is not sufficient on its own: the relying party also needs an expected commitment, or a rule for accepting one, that is authenticated independently of the prover. Where state freshness matters, the relying party checks the commitment against that rule (for example, signed commitments with version or expiry bounds, or a transparency log), since a fresh challenge establishes freshness of the request, not of the state. Proof generation adds latency and cost: it is practical today for tools, policy checks, and verifier logic, while proving full model inference remains expensive. The proof shows that P was executed faithfully, not that P is the right or bug-free program, so the identifier of P still has to be agreed out of band. These are deployment considerations, not additional security properties established by the formal analysis in this draft.<a href="#section-14.4.2-6" class="pilcrow">¶</a></p>
+</section>
+</div>
 </section>
 </div>
 </section>
@@ -6289,8 +6317,12 @@ We also sincerely thank the author of <span>[<a href="#I-D.ritz-seat-facts" clas
 <span class="refAuthor">Jones, M.</span>, <span class="refAuthor">Nadalin, A.</span>, <span class="refAuthor">Campbell, B., Ed.</span>, <span class="refAuthor">Bradley, J.</span>, and <span class="refAuthor">C. Mortimore</span>, <span class="refTitle">"OAuth 2.0 Token Exchange"</span>, <span class="seriesInfo">RFC 8693</span>, <span class="seriesInfo">DOI 10.17487/RFC8693</span>, <time datetime="2020-01" class="refDate">January 2020</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc8693">https://www.rfc-editor.org/rfc/rfc8693</a>&gt;</span>. </dd>
 <dd class="break"></dd>
 <dt id="RFC9334">[RFC9334]</dt>
-      <dd>
+        <dd>
 <span class="refAuthor">Birkholz, H.</span>, <span class="refAuthor">Thaler, D.</span>, <span class="refAuthor">Richardson, M.</span>, <span class="refAuthor">Smith, N.</span>, and <span class="refAuthor">W. Pan</span>, <span class="refTitle">"Remote ATtestation procedureS (RATS) Architecture"</span>, <span class="seriesInfo">RFC 9334</span>, <span class="seriesInfo">DOI 10.17487/RFC9334</span>, <time datetime="2023-01" class="refDate">January 2023</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc9334">https://www.rfc-editor.org/rfc/rfc9334</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="STARK">[STARK]</dt>
+      <dd>
+<span class="refAuthor">Ben-Sasson, E.</span>, <span class="refAuthor">Bentov, I.</span>, <span class="refAuthor">Horesh, Y.</span>, and <span class="refAuthor">M. Riabzev</span>, <span class="refTitle">"Scalable, transparent, and post-quantum secure computational integrity"</span>, <time datetime="2018" class="refDate">2018</time>, <span>&lt;<a href="https://eprint.iacr.org/2018/046">https://eprint.iacr.org/2018/046</a>&gt;</span>. </dd>
 <dd class="break"></dd>
 </dl>
 </section>
@@ -6754,6 +6786,14 @@ We also sincerely thank the author of <span>[<a href="#I-D.ritz-seat-facts" clas
 <div class="email">
 <span>Email:</span>
 <a href="mailto:vmalladi@verily.com" class="email">vmalladi@verily.com</a>
+</div>
+</address>
+<address class="vcard">
+        <div dir="auto" class="left"><span class="fn nameRole">Adithya Dinesh</span></div>
+<div dir="auto" class="left"><span class="org">StarkWare</span></div>
+<div class="email">
+<span>Email:</span>
+<a href="mailto:adithya@starkware.co" class="email">adithya@starkware.co</a>
 </div>
 </address>
 </section>
