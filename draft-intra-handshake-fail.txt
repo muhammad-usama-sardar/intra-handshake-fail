@@ -2199,9 +2199,11 @@ Table of Contents
    revocation, when each applied it, and where confirmation is still
    pending.  The record could also indicate whether work already
    accepted or passed on to another service can still proceed, and flag
-   any cases where this is unknown.  These are operational governance
-   considerations, not additional security properties established by the
-   formal analysis in this draft.
+   any cases where this is unknown.  If confirmation is overdue, the
+   deployment should specify who follows up and which dependent actions,
+   if any, must wait until enforcement status is known.  These are
+   operational governance considerations, not additional security
+   properties established by the formal analysis in this draft.
 
 14.4.1.  Identity of the AI Agent
 
