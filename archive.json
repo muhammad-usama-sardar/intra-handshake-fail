@@ -1,6 +1,6 @@
 {
   "magic": "E!vIA5L86J2I",
-  "timestamp": "2026-12-13T10:48:14.425675+00:00",
+  "timestamp": "2026-12-15T17:38:16.118807+00:00",
   "repo": "muhammad-usama-sardar/intra-handshake-fail",
   "labels": [
     {
@@ -126,11 +126,13 @@
       "state": "OPEN",
       "author": "muhammad-usama-sardar",
       "authorAssociation": "OWNER",
-      "assignees": [],
+      "assignees": [
+        "muhammad-usama-sardar"
+      ],
       "labels": [],
       "body": "https://mailarchive.ietf.org/arch/msg/seat/UsIj6o7wf4hX_uCL51TCTv-wFxU/\n\n- Protocol designer?\n- Implementer?\n- Formal analyst?\n- Formal verifier?\n- Auditor?\n\nInstead of going into two TLS connections, I am reducing the \"Verifier\" to \"Verifying RP\" as in the formal model. Would this make any difference for the target audience?\n\nThe same sentence is repeated 4 times. Can't this repetition be reduced?",
       "createdAt": "2026-09-08T22:50:46Z",
-      "updatedAt": "2026-09-24T13:00:29Z",
+      "updatedAt": "2026-12-15T12:16:26Z",
       "closedAt": null,
       "comments": [
         {
@@ -139,6 +141,20 @@
           "body": "Updated text but none of the above issues are resolved: https://mailarchive.ietf.org/arch/msg/seat/5uos1xo5lkLisK-9RGJWLJaAnmk/",
           "createdAt": "2026-09-24T13:00:29Z",
           "updatedAt": "2026-09-24T13:00:29Z"
+        },
+        {
+          "author": "ECMW",
+          "authorAssociation": "COLLABORATOR",
+          "body": "I wonder whether it might help to distinguish between who designs a safeguard, who implements it and who needs to verify that it works in practice. These responsibilities may sit with different parties. Making the intended audience explicit for each recommendation could also help reduce repetition.",
+          "createdAt": "2026-12-15T10:54:10Z",
+          "updatedAt": "2026-12-15T10:54:10Z"
+        },
+        {
+          "author": "muhammad-usama-sardar",
+          "authorAssociation": "OWNER",
+          "body": "Thanks, Eva. I can give it a try.",
+          "createdAt": "2026-12-15T12:16:26Z",
+          "updatedAt": "2026-12-15T12:16:26Z"
         }
       ]
     },
@@ -195,15 +211,15 @@
       "id": "I_kwDOTPsy-c8AAAABneGyCg",
       "title": "Proposed Addition: Section 14.4.1, Verifiable Execution as Defense in Depth for Agent Relying Parties",
       "url": "https://github.com/muhammad-usama-sardar/intra-handshake-fail/issues/49",
-      "state": "OPEN",
+      "state": "CLOSED",
       "author": "RealAdii",
       "authorAssociation": "COLLABORATOR",
       "assignees": [],
       "labels": [],
       "body": "<img width=\"1600\" height=\"900\" alt=\"tee-zk-diagram\" src=\"https://github.com/user-attachments/assets/1cbb2e39-f676-402f-8353-e5526c1a7861\" />\n\nSection 14.4 concludes that successful attestation \"should be treated as one input into governance\" for AI agents. This proposal adds a short subsection on a second, independent input: a proof of correct execution that the relying party can check without trusting the attestation path. It targets the gap your findings expose. When binding fails (relay, diversion) or a verifier fails open, the relying party loses confidentiality and also has no way to check the result it receives.\n\n---\n\n### Proposed Text: 14.4.1. Verifiable Execution as Defense in Depth\n\nAttestation evidence, even when correctly bound to the connection and to the hardware, establishes the state of the platform. It does not by itself establish that a specific output was produced by a specific program from a specific input. Where the integrity of an agent's output matters to the relying party, deployments can complement attestation with a proof of correct execution.\n\nIn this pattern, the relying party commits to its input with fresh randomness (for example, `c = H(x || r)`) before sending `x` and `r` over the attested channel. The service running in the TEE computes `y = P(x)` and returns `y` together with a succinct proof that `y` is the output of program `P` on an input opening `c`, with a fresh session challenge bound as a public input. The relying party verifies the proof against the program identifier, `c`, `y`, and the challenge.\n\nThe two mechanisms provide different properties:\n\n* **Attestation**, with the binding rules discussed in this draft, protects the confidentiality of `x` by ensuring it is only released to the intended TEE.\n* **The execution proof** protects the integrity of `y`. Its verification does not depend on the hardware vendor's attestation infrastructure or on the party supplying reference values, which this draft shows can remain inside the relying party's TCB (Section 9).\n\nIf attestation fails open, confidentiality of `x` is lost, and the mitigations in this draft remain necessary. However, a forged or altered `y` fails proof verification, so the relying party does not act on it. Proof systems based only on hash functions (for example, STARKs) are also plausibly post-quantum secure, which matters for evidence that must remain checkable over long periods.\n\n**Limitations:** Generating proofs adds latency and cost. It is practical today for tools, policy checks, and verifier logic, but proving full model inference remains expensive. The proof shows that `P` was executed correctly, not that `P` is the right program; program identity still has to be agreed out of band. These are deployment considerations and not additional security properties established by the formal analysis in this draft.\n\n---\n\n**Offer:** I am happy to refine this text, add references, and maintain this subsection through future revisions. I am at StarkWare, which builds STARK proof systems, and I raised this pattern in the AAIF Identity & Trust WG after your early attestation presentation on 2026-12-11 (aaif/wg-identity-and-trust#29).",
       "createdAt": "2026-12-11T11:47:03Z",
-      "updatedAt": "2026-12-11T13:35:38Z",
-      "closedAt": null,
+      "updatedAt": "2026-12-15T12:11:17Z",
+      "closedAt": "2026-12-15T12:11:17Z",
       "comments": [
         {
           "author": "muhammad-usama-sardar",
@@ -211,8 +227,57 @@
           "body": "> I am happy to refine this text, add references, and maintain this subsection through future revisions.\n\n@RealAdii Thanks, Adithya. You are welcome to submit this as PR and add yourself as co-author. ",
           "createdAt": "2026-12-11T13:35:38Z",
           "updatedAt": "2026-12-11T13:35:38Z"
+        },
+        {
+          "author": "muhammad-usama-sardar",
+          "authorAssociation": "OWNER",
+          "body": "#50 ",
+          "createdAt": "2026-12-15T12:11:17Z",
+          "updatedAt": "2026-12-15T12:11:17Z"
         }
       ]
+    },
+    {
+      "number": 52,
+      "id": "I_kwDOTPsy-c8AAAABotbaSw",
+      "title": "Clarifying the count of CVEs in process in Tables 1 and 11",
+      "url": "https://github.com/muhammad-usama-sardar/intra-handshake-fail/issues/52",
+      "state": "OPEN",
+      "author": "ECMW",
+      "authorAssociation": "COLLABORATOR",
+      "assignees": [
+        "muhammad-usama-sardar"
+      ],
+      "labels": [],
+      "body": "Hi Usama,\n\nCould you help me check one detail in [draft-68](https://www.ietf.org/archive/id/draft-intra-handshake-fail-68.html)? [Table 1](https://www.ietf.org/archive/id/draft-intra-handshake-fail-68.html#table-1) lists 45 CVEs in process, including 3 critical. I get 46 when I add up the rows in [Table 11](https://www.ietf.org/archive/id/draft-intra-handshake-fail-68.html#table-11).\n\nIs the 9.8 entry already included in the three listed under 9.0\u201310.0? If so, a short note might help readers see how the totals line up.\n\nThanks for taking a look! \ud83d\ude0a\n\nEva",
+      "createdAt": "2026-12-15T12:57:27Z",
+      "updatedAt": "2026-12-15T14:39:47Z",
+      "closedAt": null,
+      "comments": [
+        {
+          "author": "muhammad-usama-sardar",
+          "authorAssociation": "OWNER",
+          "body": "Hi Eva, \nMany thanks for reporting this mismatch. Table 1 is AI-generated. So it is likely wrong. I'll fix it. ",
+          "createdAt": "2026-12-15T14:39:47Z",
+          "updatedAt": "2026-12-15T14:39:47Z"
+        }
+      ]
+    },
+    {
+      "number": 54,
+      "id": "I_kwDOTPsy-c8AAAABoybOVw",
+      "title": "\u00a714.4 \u2014 When should an agent pause before an irreversible action?",
+      "url": "https://github.com/muhammad-usama-sardar/intra-handshake-fail/issues/54",
+      "state": "OPEN",
+      "author": "ECMW",
+      "authorAssociation": "COLLABORATOR",
+      "assignees": [],
+      "labels": [],
+      "body": "Hi Usama and all,\n\nI wonder if we could make \u201cin time\u201d a little more concrete in \u00a714.4. Even if revocation takes effect within the agreed time, it may come too late to prevent an irreversible consequence.\n\nPerhaps the key question is what could be lost by acting now, and what could be lost by waiting. An agent about to share confidential data with another party may need to pause for human review. For an agent authorised to permanently revoke a compromised credential, waiting for a person could leave time for further misuse.\n\nWould a short clarification like this help, just after the sentence on work already accepted?\n\n> Where an action may have irreversible consequences, deployments should specify in advance, for each type of action, whether the agent must pause for human review or may proceed within defined limits, taking into account the risks of both acting and waiting. In either case, required checks should be completed while the action can still be prevented.\n\nI\u2019d be interested to hear whether you think this adds something to the existing wording.\n\nWarm wishes,  \nEva\r\n",
+      "createdAt": "2026-12-15T16:56:19Z",
+      "updatedAt": "2026-12-15T16:56:19Z",
+      "closedAt": null,
+      "comments": []
     }
   ],
   "pulls": [
@@ -3113,6 +3178,255 @@
           "comments": []
         }
       ]
+    },
+    {
+      "number": 50,
+      "id": "PR_kwDOTPsy-c8AAAABWssRHQ",
+      "title": "Add Section 14.4.2: Verifiable Execution as Defense in Depth",
+      "url": "https://github.com/muhammad-usama-sardar/intra-handshake-fail/pull/50",
+      "state": "MERGED",
+      "author": "RealAdii",
+      "authorAssociation": "COLLABORATOR",
+      "assignees": [],
+      "labels": [],
+      "body": "Addresses #49.\n\nThanks for the invitation on #49 and in the AAIF I&T channel. This adds the proposed subsection under Implications of Findings for Agent2Agent, after \"Identity of the AI Agent\". It lands as 14.4.2 rather than 14.4.1 as written in the issue, because 14.4.1 is now \"Identity of the AI Agent\" (commit 4ab4d21).\n\nChanges:\n- New subsection 14.4.2 on pairing attested channels with a STARK proof of correct execution, so output integrity does not depend solely on hardware attestation or reference-value suppliers. It notes such proofs can also be used without a TEE when input confidentiality against the executor is not needed, states the preconditions (deterministic programs, committed server-side state, proving cost for model inference, out-of-band agreement on program identity), and, like the neighbouring sections, says these are deployment considerations rather than properties established by the formal analysis.\n- Informative reference [STARK] (Ben-Sasson et al., 2018).\n- Adds Adithya Dinesh (StarkWare) to the author list, as invited on #49.\n\nContributed under BCP 78, BCP 79 and the IETF Trust Legal Provisions (TLP), per CONTRIBUTING.md. Happy to adjust wording, length or placement.\n",
+      "createdAt": "2026-12-14T09:20:27Z",
+      "updatedAt": "2026-12-15T14:44:25Z",
+      "baseRepository": "muhammad-usama-sardar/intra-handshake-fail",
+      "baseRefName": "main",
+      "baseRefOid": "4ab4d2157f78309915f0ba69745bc313a8e454a1",
+      "headRepository": "RealAdii/intra-handshake-fail",
+      "headRefName": "verifiable-execution-14-4",
+      "headRefOid": "fcbca94ada982e812fc76c3bd99c3ec8f76cf0be",
+      "closedAt": "2026-12-15T12:06:23Z",
+      "mergedAt": "2026-12-15T12:06:23Z",
+      "mergedBy": "muhammad-usama-sardar",
+      "mergeCommit": {
+        "oid": "19539e7ae7d9428788aa31946faad1446b96af88"
+      },
+      "comments": [
+        {
+          "author": "phiomegaruntime-rgb",
+          "authorAssociation": "COLLABORATOR",
+          "body": "Thanks for inviting me to review Section 14.4.2. One clarification on\nthe server-side state precondition: who determines which state\ncommitment is acceptable?\n\nUsing M to trace that dependency, I would distinguish freshness of the\nrequest from freshness of the state. Suppose the policy has advanced\nfrom v7 to v8. A proof for a fresh challenge can still correctly\nestablish the result under v7 if the verifier accepts whichever state\ncommitment the prover supplies. The proof can be valid while the\ndecision uses an outdated policy.\n\nSuggested addition after the sentence on server-side state:\n\n\"The relying party also needs an independently authenticated reference\nfor the expected state commitment, or a rule for accepting it. Where\nfreshness matters, the relying party checks the state version against\nthat rule. A fresh challenge alone does not establish that the state\nis current.\"\n\nThis keeps the requirement conditional and leaves the stateless case unchanged.\n\nOn Mon, 14 Dec 2026 01:53:58 -0800, Muhammad Usama Sardar\n***@***.***> wrote:\n> @muhammad-usama-sardar requested your review on: muhammad-usama-sardar/intra-handshake-fail#50 Add Section 14.4.2: Verifiable Execution as Defense in Depth.\n>\n> --\n> Reply to this email directly or view it on GitHub: https://github.com/muhammad-usama-sardar/intra-handshake-fail/pull/50#event-39279324322\n> Unsubscribe from this thread: https://github.com/notifications/unsubscribe-auth/CJYZ2DTFIIHAYPRZCX4QWUD5562DPBFGORXXA2LDOOJYFJLWMFWHKZNKGEZDSMJVGMYTAMBRUR2HS4DFVJZGK4DPONUXI33SPGBKK5TBNR2WLKRWHE4TMOBQG44TMOFEOR4XAZNFNFZXG5LFQKSXMYLMOVS2UNJYGE4DEMRUHEZDLJDUPFYGLLDQOVWGYX3SMVYXKZLTOSVGC5DUOJUWE5LUMVZZNAVFOZQWY5LFUR2HE5LFURXGC3LFXN2GQ4TFMFSF64DBOJ2GSY3JOBQW45C7MFRXI2LWNF2HTAVFOZQWY5LFXNEXG43VMVCXMZLOOQ5HEZLWNFSXOX3SMVYXKZLTORSWJJDOMFWWLWQAEBRXK43UN5WV65DIOJSWCZC7ON2WE43DOJUXA5DJN5XF6ZLWMVXHJAVFOZQWY5LFVA2TMMZVGU2TSMVENZQW2ZNIMFRXI33SL5UWJAVFOZQWY5LFUVTGC3DTMWSG4YLNMW2GCY3UN5ZF62LTL5QWOZLOORUWGX3BOBYIFJLWMFWHKZNMOB2WY3C7OJSXC5LFON2KI3TBNVS2W5DIOJSWCZC7OR4XAZMCUV3GC3DVMWSHI4TVMWSG4YLNMWXHOYLUMNUF6YLDORUXM2LUPGWHG5LCNJSWG5C7OR4XAZNKJFZXG5LFIV3GK3TUU52HE2LHM5SXFMDSMV3GSZLXL5ZGK4LVMVZXIZLE\n> You are receiving this because your review was requested\n>\n> Message ID: ***@***.***>\n",
+          "createdAt": "2026-12-14T11:13:26Z",
+          "updatedAt": "2026-12-14T11:13:26Z"
+        },
+        {
+          "author": "RealAdii",
+          "authorAssociation": "COLLABORATOR",
+          "body": "thanks @phiomegaruntime-rgb, good catch. you're right that binding a state commitment into the proof only shows which state was used, not that it's authentic or current, and a fresh challenge only covers request freshness.\n\nfolded it into the preconditions paragraph right after the server-side state sentence (2569ec9): for stateful programs the relying party needs an expected commitment or acceptance rule authenticated independently of the prover, and checks the state against that rule where freshness matters. the stateless case is unchanged.\n\nalso tightened the commitment to use a fixed-length r so x || r can't be re-split. thanks for the review.\n",
+          "createdAt": "2026-12-14T12:32:31Z",
+          "updatedAt": "2026-12-14T12:32:31Z"
+        },
+        {
+          "author": "RealAdii",
+          "authorAssociation": "COLLABORATOR",
+          "body": "thanks @ECMW, good point. proof verification only shows P produced y on the committed input, not that acting on it is authorized, and authority can be withdrawn between dispatch and action.\n\nadded a sentence right after \"acts on y only if verification succeeds.\" (f87cf7c): where the action relies on an agent's authority or delegation, the relying party still has to check at that point that the authority covers the action and has not been withdrawn, with links to 14.4 and 14.4.1.\n\nalso fixed the build (3870b0d): the pipes in H(x || r) were being parsed as a table. editor's copy builds cleanly now.\n",
+          "createdAt": "2026-12-14T13:06:50Z",
+          "updatedAt": "2026-12-14T13:06:50Z"
+        },
+        {
+          "author": "ECMW",
+          "authorAssociation": "COLLABORATOR",
+          "body": "Thanks for adding the clarification on authority, Adithya. One small wording question on privacy: could you clarify that the proof itself reveals no additional information about x beyond what can already be inferred from y and the other public inputs?",
+          "createdAt": "2026-12-14T14:09:38Z",
+          "updatedAt": "2026-12-14T14:09:38Z"
+        },
+        {
+          "author": "RealAdii",
+          "authorAssociation": "COLLABORATOR",
+          "body": "thanks @ECMW, good catch. updated that sentence in fcbca94 to clarify that a zero-knowledge STARK proof reveals no additional information about x beyond what can already be inferred from y and the other public inputs (such as c, the identifier of P, and the challenge).\n",
+          "createdAt": "2026-12-14T17:38:11Z",
+          "updatedAt": "2026-12-14T17:38:11Z"
+        },
+        {
+          "author": "muhammad-usama-sardar",
+          "authorAssociation": "OWNER",
+          "body": "Merging based on the two approvals, in particular Eva who is leading this section.",
+          "createdAt": "2026-12-15T12:06:13Z",
+          "updatedAt": "2026-12-15T12:06:13Z"
+        },
+        {
+          "author": "phiomegaruntime-rgb",
+          "authorAssociation": "COLLABORATOR",
+          "body": "@muhammad-usama-sardar Thanks for the updates to \u00a714.4. One small editorial suggestion for the next revision, following up on the action-time check in \u00a714.4.2.\r\n\r\nUsing M to trace what the relying party can establish, I found a distinction that matters even if the delegation is current. In [\u00a714.4.1](https://github.com/muhammad-usama-sardar/intra-handshake-fail/blob/54c90413aebc9a07eac060f7bd2b1f6d6a891746/draft-intra-handshake-fail.md#L1187), \u201ccovers those questions\u201d may suggest more than the example establishes. [Acts-For-04 \u00a76.2](https://www.ietf.org/archive/id/draft-morrison-acts-for-04.html#section-6.2) distinguishes delegated limits from evidence that the person acknowledged a particular operation.\r\n\r\nCould we replace \u201ccovers those questions\u201d with \u201cillustrates some of these checks\u201d and add this after \u201cthe limits the person set\u201d?\r\n\r\n> Where policy also requires the person\u2019s acknowledgement of a specific operation, the relying party needs separate evidence of that acknowledgement.\r\n\r\nThis leaves standing delegations intact where they suffice. No change to the proof or the formal analysis is needed.\r\n\r\nMassimiliano Brighindi \u00b7 AI-assisted review",
+          "createdAt": "2026-12-15T14:42:26Z",
+          "updatedAt": "2026-12-15T14:42:26Z"
+        },
+        {
+          "author": "muhammad-usama-sardar",
+          "authorAssociation": "OWNER",
+          "body": "I merged the PR and published the updated version -69. Can you please submit this change as a new PR?",
+          "createdAt": "2026-12-15T14:44:25Z",
+          "updatedAt": "2026-12-15T14:44:25Z"
+        }
+      ],
+      "reviews": [
+        {
+          "id": "PRR_kwDOTPsy-c8AAAABeVn-tA",
+          "commit": {
+            "abbreviatedOid": "2569ec9"
+          },
+          "author": "ECMW",
+          "authorAssociation": "COLLABORATOR",
+          "state": "COMMENTED",
+          "body": "Thanks, Adithya. I think the distinction between trusting the platform and checking a particular result adds something useful here. Could you clarify the step from verifying the result to acting on it? A result can remain correct even if the agent\u2019s authority has been withdrawn in the meantime. A sentence next to \u201cacts on y\u201d making clear that the relying party still needs to check whether the action is authorised at that point would connect this directly to \u00a7\u00a714.4 and 14.4.1.",
+          "createdAt": "2026-12-14T12:53:25Z",
+          "updatedAt": "2026-12-14T12:53:25Z",
+          "comments": []
+        },
+        {
+          "id": "PRR_kwDOTPsy-c8AAAABem7xVA",
+          "commit": {
+            "abbreviatedOid": "fcbca94"
+          },
+          "author": "ECMW",
+          "authorAssociation": "COLLABORATOR",
+          "state": "APPROVED",
+          "body": "Thank you, Adithya! I really appreciate the way you\u2019ve incorporated our discussion into the text. I think our contributions complement each other nicely. It\u2019s been a pleasure working together on this. \ud83d\ude0a",
+          "createdAt": "2026-12-15T10:29:59Z",
+          "updatedAt": "2026-12-15T10:29:59Z",
+          "comments": []
+        },
+        {
+          "id": "PRR_kwDOTPsy-c8AAAABen6JGw",
+          "commit": {
+            "abbreviatedOid": "fcbca94"
+          },
+          "author": "phiomegaruntime-rgb",
+          "authorAssociation": "COLLABORATOR",
+          "state": "APPROVED",
+          "body": "Thanks, Adithya. The revised preconditions in Section 14.4.2 address the point I raised using M. In the v7/v8 example, the relying party now has an independently authenticated rule for deciding whether v7 is still acceptable, even when the request is fresh. The separate check of authority at the time of action also reads consistently with Section 14.4.1. I\u2019m satisfied with these clarifications.",
+          "createdAt": "2026-12-15T11:33:20Z",
+          "updatedAt": "2026-12-15T11:33:20Z",
+          "comments": []
+        }
+      ]
+    },
+    {
+      "number": 51,
+      "id": "PR_kwDOTPsy-c8AAAABWxb_kQ",
+      "title": "Clarify who follows up when revocation confirmation is overdue (\u00a714.4)",
+      "url": "https://github.com/muhammad-usama-sardar/intra-handshake-fail/pull/51",
+      "state": "MERGED",
+      "author": "ECMW",
+      "authorAssociation": "COLLABORATOR",
+      "assignees": [],
+      "labels": [],
+      "body": "Section 14.4 already describes how to track which enforcement points have confirmed revocation and where confirmation is still pending. What should happen if the stated deadline passes while confirmation is outstanding?\n\nI propose adding one sentence to identify who follows up and which dependent actions, if any, need to wait. This leaves the choice of actions to each deployment.",
+      "createdAt": "2026-12-14T14:12:12Z",
+      "updatedAt": "2026-12-15T12:07:35Z",
+      "baseRepository": "muhammad-usama-sardar/intra-handshake-fail",
+      "baseRefName": "main",
+      "baseRefOid": "4ab4d2157f78309915f0ba69745bc313a8e454a1",
+      "headRepository": "muhammad-usama-sardar/intra-handshake-fail",
+      "headRefName": "ecmw/section-14-4-overdue-confirmation",
+      "headRefOid": "c3d6105d17639fe4391703565a17a396bcef6c4f",
+      "closedAt": "2026-12-15T12:07:35Z",
+      "mergedAt": "2026-12-15T12:07:35Z",
+      "mergedBy": "muhammad-usama-sardar",
+      "mergeCommit": {
+        "oid": "54c90413aebc9a07eac060f7bd2b1f6d6a891746"
+      },
+      "comments": [
+        {
+          "author": "muhammad-usama-sardar",
+          "authorAssociation": "OWNER",
+          "body": "Thanks Eva. I'm adding other contributors working on this section to review it.",
+          "createdAt": "2026-12-14T14:45:33Z",
+          "updatedAt": "2026-12-14T14:45:33Z"
+        },
+        {
+          "author": "phiomegaruntime-rgb",
+          "authorAssociation": "COLLABORATOR",
+          "body": "Thanks, Eva and Usama. I reviewed this addition using M, my method for tracing dependencies.\nI support the proposed clarification. One distinction may be worth making explicit. An overdue confirmation does not necessarily mean that revocation has failed. The enforcement point may already have applied it while the confirmation itself is delayed.\nThe decision to suspend dependent actions should therefore account for what remains unknown and which actions depend on resolving that uncertainty.\nSuggested addition:\n\u201cAn overdue confirmation indicates uncertainty about enforcement status and does not, by itself, establish that revocation has failed.\u201d\nThis would complement Eva\u2019s proposal without changing its scope.\nMassimiliano Brighindi",
+          "createdAt": "2026-12-14T15:00:17Z",
+          "updatedAt": "2026-12-14T15:00:17Z"
+        },
+        {
+          "author": "ECMW",
+          "authorAssociation": "COLLABORATOR",
+          "body": "Thanks, Massimiliano. I agree that revocation may already have taken effect while confirmation is still pending. I\u2019ve changed the end of the sentence to \u201cuntil enforcement status is known\u201d to make that uncertainty clearer. I appreciate you pointing this out.",
+          "createdAt": "2026-12-14T15:12:39Z",
+          "updatedAt": "2026-12-14T15:12:39Z"
+        },
+        {
+          "author": "phiomegaruntime-rgb",
+          "authorAssociation": "COLLABORATOR",
+          "body": "Thanks, Eva. I checked the revised wording in c3d6105. \u201cUntil\r\nenforcement status is known\u201d makes the distinction clear. It leaves\r\nroom for revocation to have taken effect even when confirmation is\r\nlate. That addresses my point.\r\n",
+          "createdAt": "2026-12-14T17:05:30Z",
+          "updatedAt": "2026-12-14T17:05:30Z"
+        },
+        {
+          "author": "muhammad-usama-sardar",
+          "authorAssociation": "OWNER",
+          "body": "> That addresses my point.\r\n\r\nThanks, Massimiliano. Please approve the PR if your comment has been addressed. ",
+          "createdAt": "2026-12-14T18:33:57Z",
+          "updatedAt": "2026-12-14T18:33:57Z"
+        },
+        {
+          "author": "muhammad-usama-sardar",
+          "authorAssociation": "OWNER",
+          "body": "Merging based on two approvals.",
+          "createdAt": "2026-12-15T12:07:26Z",
+          "updatedAt": "2026-12-15T12:07:26Z"
+        }
+      ],
+      "reviews": [
+        {
+          "id": "PRR_kwDOTPsy-c8AAAABeXdC2Q",
+          "commit": {
+            "abbreviatedOid": "60298e6"
+          },
+          "author": "muhammad-usama-sardar",
+          "authorAssociation": "OWNER",
+          "state": "APPROVED",
+          "body": "",
+          "createdAt": "2026-12-14T14:44:45Z",
+          "updatedAt": "2026-12-14T14:44:45Z",
+          "comments": []
+        },
+        {
+          "id": "PRR_kwDOTPsy-c8AAAABejGDsg",
+          "commit": {
+            "abbreviatedOid": "c3d6105"
+          },
+          "author": "phiomegaruntime-rgb",
+          "authorAssociation": "COLLABORATOR",
+          "state": "APPROVED",
+          "body": "",
+          "createdAt": "2026-12-15T05:30:50Z",
+          "updatedAt": "2026-12-15T05:30:50Z",
+          "comments": []
+        }
+      ]
+    },
+    {
+      "number": 53,
+      "id": "PR_kwDOTPsy-c8AAAABXIzNIQ",
+      "title": "Clarify delegated limits and acknowledgement of a specific operation (\u00a714.4.1)",
+      "url": "https://github.com/muhammad-usama-sardar/intra-handshake-fail/pull/53",
+      "state": "OPEN",
+      "author": "phiomegaruntime-rgb",
+      "authorAssociation": "COLLABORATOR",
+      "assignees": [],
+      "labels": [],
+      "body": "Following [Usama\u2019s request on #50](https://github.com/muhammad-usama-sardar/intra-handshake-fail/pull/50#issuecomment-7738779568), this clarifies what a relying party can establish from an Acts-For pass.\n\n[Acts-For-04 \u00a76.2](https://www.ietf.org/archive/id/draft-morrison-acts-for-04.html#section-6.2) distinguishes the limits of a delegation from evidence that the person acknowledged a particular operation. The added sentence applies only where policy requires that separate acknowledgement. Standing delegations remain sufficient where policy allows them.\n\nI used M to trace this distinction from the action-time check in \u00a714.4.2 back to the example in \u00a714.4.1. The change is confined to one paragraph and leaves the formal analysis unchanged.\n\nMassimiliano Brighindi \u00b7 AI-assisted review",
+      "createdAt": "2026-12-15T16:30:09Z",
+      "updatedAt": "2026-12-15T16:43:48Z",
+      "baseRepository": "muhammad-usama-sardar/intra-handshake-fail",
+      "baseRefName": "main",
+      "baseRefOid": "54c90413aebc9a07eac060f7bd2b1f6d6a891746",
+      "headRepository": "phiomegaruntime-rgb/intra-handshake-fail",
+      "headRefName": "clarify-acts-for-acknowledgement",
+      "headRefOid": "cb2cd7cc976e73b63aae5fa3e5b369ebad66d965",
+      "closedAt": null,
+      "mergedAt": null,
+      "mergedBy": null,
+      "mergeCommit": null,
+      "comments": [],
+      "reviews": []
     }
   ]
 }
