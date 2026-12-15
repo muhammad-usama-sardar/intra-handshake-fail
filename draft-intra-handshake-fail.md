@@ -1183,7 +1183,8 @@ If confirmation is overdue, the deployment should specify who follows up and whi
 
 Even if revocation takes effect within the stated time, it may come too late to prevent an irreversible action.
 Deployments should specify in advance when an agent may act immediately within its authority and when human review is required, weighing the risk of acting against the risk of delay.
-While review is pending, the agent should pause the task except for reversible steps explicitly permitted by policy.
+While review is pending, the agent should pause the task.
+The agent may take a step only if it is reversible, policy explicitly permits it, and the reviewer can still prevent the proposed action and its irreversible effects.
 If handing the task to another service would leave no further opportunity to prevent the action, the handoff should proceed only after the required checks have passed.
 These are operational governance considerations, not additional security properties established by the formal analysis in this draft.
 
