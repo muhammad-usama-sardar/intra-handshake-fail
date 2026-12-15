@@ -123,6 +123,10 @@ author:
     country: United States of America
     code: 75019
     email: vmalladi@verily.com
+ -
+    fullname: "Adithya Dinesh"
+    organization: StarkWare
+    email: "adithya@starkware.co"
 
 normative:
   Intra-handshake.fail:
@@ -519,6 +523,15 @@ informative:
   I-D.morrison-acts-for-04:
   RFC8693:
   RFC9334:
+  STARK:
+    title: "Scalable, transparent, and post-quantum secure computational integrity"
+    date: 2018
+    target: https://eprint.iacr.org/2018/046
+    author:
+      - ins: E. Ben-Sasson
+      - ins: I. Bentov
+      - ins: Y. Horesh
+      - ins: M. Riabzev
   I-D.fossati-seat-expat:
 ...
 
@@ -1171,6 +1184,22 @@ These are operational governance considerations, not additional security propert
 ### Identity of the AI Agent
 
 A relying party that can identify an agent still has to establish who authorised the agent to act, whether that authority covers the specific action, and whether the authority still holds when the action is performed. Attestation Evidence and the Attestation Results a Verifier produces from it {{RFC9334}} describe the platform and workload the agent runs on and do not by themselves establish the principal's delegation for this action. Early attestation can leave a relying party holding valid Evidence from a genuine platform for an agent its principal never authorised, one that has gone beyond the authority granted, or one whose authority was withdrawn after attestation. {{I-D.morrison-acts-for-04}} covers those questions for an agent signing in to a website on behalf of a person: its pass names the person by an identifier specific to that website and the agent as actor in the sense of Section 4.1 of {{RFC8693}} and carries the limits the person set. Once the issuer records withdrawal, it stops issuing passes for that grant. A pass already issued can remain valid until its expiry, at most 300 seconds after withdrawal was recorded. The profile is single-hop, leaves out how the person grants authority to the agent and makes no use of platform attestation. The profile adds no security property to the formal analysis in this draft.
+
+### Verifiable Execution as Defense in Depth
+
+Attestation Evidence, even when correctly bound to the connection and to the hardware, establishes the state of the platform at attestation time; any inference that a specific output came from a specific program and input still rests on trusting that platform and its attestation chain. Where the integrity of a deterministic output matters to the relying party, deployments can complement attested channels with a succinct proof of correct execution, such as a STARK proof {{STARK}}. Such proofs can also be used without a TEE when confidentiality of the input against the executor is not required, or when the party that holds the input generates the proof itself.
+
+In the paired pattern, the relying party commits to its input with fresh randomness r of fixed length, c = H(x \|\| r), before sending x and r over the attested channel together with a fresh challenge. The remote service computes y = P(x) and returns y together with a proof that y is the output of program P on an input opening c, bound to the identifier of P, c, y, and the challenge. The relying party verifies the proof against these values and acts on y only if verification succeeds. Proof verification establishes only that P produced y on the committed input, not that acting on y is authorized; where the action relies on an agent's authority or delegation, the relying party still has to check at that point that the authority covers the action and has not been withdrawn (see {{implications-of-findings-for-agent2agent}} and {{identity-of-the-ai-agent}}).
+
+The two mechanisms cover different properties:
+
+* Attested TLS, with the binding rules discussed in this draft, aims to protect the confidentiality of x and y by releasing x only over an encrypted channel bound to the intended TEE, conditional on TEE isolation and the attestation TCB.
+
+* The execution proof protects the integrity of y. Verification does not depend on the hardware vendor's attestation infrastructure or on the party supplying reference values, which otherwise remain inside the relying party's TCB. For integrity, the trusted base shifts to the agreed identifier of P and the proof verifier.
+
+If attestation fails open, for example through a relay, a diversion, or a verifier that accepts invalid Evidence, confidentiality of x and y is lost and the mitigations in this draft remain necessary. However, a forged or altered y fails proof verification, so the relying party does not act on it. STARK proofs rely on symmetric hash-based assumptions rather than algebraic hardness assumptions, require no trusted setup, and are considered plausibly post-quantum secure, which matters for evidence that must remain checkable over long periods. Where a proof travels over a channel that may be compromised, or is checked later by a third party, a zero-knowledge STARK proof reveals no additional information about x beyond what can already be inferred from y and the other public inputs (such as c, the identifier of P, and the challenge).
+
+This pattern has preconditions. It applies to deterministic programs over committed inputs; a program that reads server-side state needs that state committed and bound into the proof, or an attacker outside the TEE can supply false state and still produce a valid proof. For stateful programs, binding the state commitment into the proof is not sufficient on its own: the relying party also needs an expected commitment, or a rule for accepting one, that is authenticated independently of the prover. Where state freshness matters, the relying party checks the commitment against that rule (for example, signed commitments with version or expiry bounds, or a transparency log), since a fresh challenge establishes freshness of the request, not of the state. Proof generation adds latency and cost: it is practical today for tools, policy checks, and verifier logic, while proving full model inference remains expensive. The proof shows that P was executed faithfully, not that P is the right or bug-free program, so the identifier of P still has to be agreed out of band. These are deployment considerations, not additional security properties established by the formal analysis in this draft.
 
 # Technical Details
 
