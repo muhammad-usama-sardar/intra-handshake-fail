@@ -127,6 +127,10 @@ author:
     fullname: "Adithya Dinesh"
     organization: StarkWare
     email: "adithya@starkware.co"
+ -
+    fullname: "Pavan Kumar Dubasi"
+    organization: LASR Labs
+    email: "pavan.dubasi2024@gmail.com"
 
 normative:
   Intra-handshake.fail:
