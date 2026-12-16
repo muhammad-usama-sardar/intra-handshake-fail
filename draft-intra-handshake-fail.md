@@ -129,8 +129,9 @@ author:
     email: "adithya@starkware.co"
  -
     fullname: "Ruth Jo. Scheier"
-    organization:
-    email:
+    organization: "Global Brain"
+    country: Switzerland
+    email: "jo.scheier.rjs@gmail.com"
 
 normative:
   Intra-handshake.fail:
