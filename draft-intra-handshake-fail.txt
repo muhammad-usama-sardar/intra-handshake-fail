@@ -40,6 +40,8 @@ Expires: 19 June 2027                                          CoreWeave
                                                                   Verily
                                                                A. Dinesh
                                                                StarkWare
+                                                           R. J. Scheier
+                                                            Global Brain
                                                         16 December 2026
 
 
@@ -4829,3 +4831,9 @@ Authors' Addresses
    Adithya Dinesh
    StarkWare
    Email: adithya@starkware.co
+
+
+   Ruth Jo. Scheier
+   Global Brain
+   Switzerland
+   Email: jo.scheier.rjs@gmail.com
