@@ -5,7 +5,7 @@
 SEAT                                                        M. U. Sardar
 Internet-Draft                                                     GA4GH
 Intended status: Informational                                V. Dubeyko
-Expires: 18 June 2027                                          CoreWeave
+Expires: 19 June 2027                                          CoreWeave
                                                               J. Jacquet
                                                      University of Namur
                                                                    S. Bu
@@ -40,12 +40,12 @@ Expires: 18 June 2027                                          CoreWeave
                                                                   Verily
                                                                A. Dinesh
                                                                StarkWare
-                                                        15 December 2026
+                                                        16 December 2026
 
 
  Early Attestation Ecosystem Considered Very Harmful (CVE-2026-100833,
 CVE-2026-100835, CVE-2026-108265, CVE-2026-112377, CVE-2026-119344, CVE-
-   2026-92701, CVE-2026-92702, CVE-2026-108362, CVE-2026-145829, CVE-
+   2026-92701, CVE-2026-92702, CVE-2026-108362, CVE-2026-109359, CVE-
                 2026-33697, CVE-2026-108361 and others)
                    draft-intra-handshake-fail-latest
 
@@ -86,7 +86,8 @@ Abstract
    [CVE-2026-92701] of CVSS 9.1, [CVE-2026-92702] of CVSS 9.1,
    [CVE-2026-108362] of CVSS 9.1, [CVE-2026-119344] of CVSS 9.1,
    [CVE-2026-145829] of CVSS 9.1, CVE-2026-137019 (https://www.cve.org/
-   CVERecord?id=CVE-2026-137019) of CVSS 9.1, CVE-2026-137021
+   CVERecord?id=CVE-2026-137019) of CVSS 9.1, [CVE-2026-109359] of CVSS
+   8.7, [CVE-2026-109358] of CVSS 8.5, CVE-2026-137021
    (https://www.cve.org/CVERecord?id=CVE-2026-137021) of CVSS 8.2, CVE-
    2026-137026 (https://www.cve.org/CVERecord?id=CVE-2026-137026) of
    CVSS 7.7, [CVE-2026-33697] of CVSS 7.5, CVE-2026-137024
@@ -105,11 +106,10 @@ Abstract
    2026-137028) of CVSS 4.4, [CVE-2026-152003] of CVSS 4.3, CVE-
    2026-137030 (https://www.cve.org/CVERecord?id=CVE-2026-137030) of
    CVSS 4.2, CVE-2026-137029 (https://www.cve.org/CVERecord?id=CVE-
-   2026-137029) of CVSS 3.7 and out of 52 published GHSAs, 15 GitHub
-   Security Advisories (GHSAs) against early attestation ecosystem in
-   the process of getting CVE IDs, which provide substantial technical
-   evidence of how the broader early attestation ecosystem, including
-   [I-D.fossati-tls-attestation-10] and
+   2026-137029) of CVSS 3.7 and 38 more expected CVEs in process against
+   early attestation ecosystem in the process of getting CVE IDs, which
+   provide substantial technical evidence of how the broader early
+   attestation ecosystem, including [I-D.fossati-tls-attestation-10] and
    [I-D.fossati-seat-early-attestation], fails in practice, even
    *without physical access* to the *desired* machine in our formal
    security analysis.  Moreover, since continuous attestation is
@@ -122,30 +122,30 @@ Abstract
    reproducibility, extensibility, and review, and have been
    acknowledged by many relevant stakeholders.  Currently, there is *one
    CVE of CVSS 9.8, one CVE of CVSS 9.6, 13 CVEs of CVSS 9.1, one CVE of
-   CVSS 8.2, one CVE of CVSS 7.7, six CVEs of CVSS 7.5, one CVE of CVSS
-   7.4, two CVEs of CVSS 7.2, one CVE of CVSS 7.0, two CVEs of CVSS 6.5,
-   one CVE of CVSS 6.3, one CVE of CVSS 5.5, one CVE of CVSS 5.3, one
-   CVE of CVSS 4.4, one CVE of CVSS 4.3, one CVE of CVSS 4.2, one CVE of
-   CVSS 3.7, and out of 52 published GHSAs, 15 GHSAs awaiting CVE IDs
-   against the broader early attestation covering all layers of the
-   ecosystem up to the application*. The research papers on these are
-   currently either under submission or being prepared for submission.
-   The artifacts of these papers will be shared with the community under
-   Apache-2.0 license for reproducibility, extensibility, and review.
-   Based on our work, as noted above, most implementations of early
-   attestation have been archived, withdrawn, or moved to post-handshake
-   attestation.  In our analysis [Intra-handshake.fail-repo],
-   [ID-Crisis-repo], and [EarlyAttestationTschuess] (EAT) and based on
-   discussions in the CCC Attestation SIG, IETF SEAT WG, IRTF UFMRG,
-   IRTF CFRG, and several other forums, the two other implementations of
-   early attestation using the binding mechanism proposed in the
-   withdrawn [I-D.fossati-tls-attestation-10] remain vulnerable due to
-   lack of binding to the underlying connection.  We recommend users of
-   these implementations to carefully evaluate their systems and
-   understand the risks.  If you are aware of any open-source
-   implementation of early attestation that is not yet covered in this
-   draft, please let us know to responsibly disclose the vulnerabilities
-   to them.
+   CVSS 8.7, one CVE of CVSS 8.5, one CVE of CVSS 8.2, one CVE of CVSS
+   7.7, six CVEs of CVSS 7.5, one CVE of CVSS 7.4, two CVEs of CVSS 7.2,
+   one CVE of CVSS 7.0, two CVEs of CVSS 6.5, one CVE of CVSS 6.3, one
+   CVE of CVSS 5.5, one CVE of CVSS 5.3, one CVE of CVSS 4.4, one CVE of
+   CVSS 4.3, one CVE of CVSS 4.2, one CVE of CVSS 3.7, and 38 more
+   expected CVEs in process against the broader early attestation
+   covering all layers of the ecosystem up to the application*. The
+   research papers on these are currently either under submission or
+   being prepared for submission.  The artifacts of these papers will be
+   shared with the community under Apache-2.0 license for
+   reproducibility, extensibility, and review.  Based on our work, as
+   noted above, most implementations of early attestation have been
+   archived, withdrawn, or moved to post-handshake attestation.  In our
+   analysis [Intra-handshake.fail-repo], [ID-Crisis-repo], and
+   [EarlyAttestationTschuess] (EAT) and based on discussions in the CCC
+   Attestation SIG, IETF SEAT WG, IRTF UFMRG, IRTF CFRG, and several
+   other forums, the two other implementations of early attestation
+   using the binding mechanism proposed in the withdrawn
+   [I-D.fossati-tls-attestation-10] remain vulnerable due to lack of
+   binding to the underlying connection.  We recommend users of these
+   implementations to carefully evaluate their systems and understand
+   the risks.  If you are aware of any open-source implementation of
+   early attestation that is not yet covered in this draft, please let
+   us know to responsibly disclose the vulnerabilities to them.
 
 About This Document
 
@@ -174,7 +174,7 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 18 June 2027.
+   This Internet-Draft will expire on 19 June 2027.
 
 Copyright Notice
 
@@ -313,9 +313,9 @@ Table of Contents
       +===================+=======+==========+======+========+=====+
       | *GHSAs Published* |  *52* |    15    |  18  |   16   |  3  |
       +-------------------+-------+----------+------+--------+-----+
-      | *CVEs Published*  |  *36* |    15    |  12  |   8    |  1  |
+      | *CVEs Published*  |  *38* |    15    |  14  |   8    |  1  |
       +-------------------+-------+----------+------+--------+-----+
-      | *CVEs in Process* |  *40* |    4     |  19  |   17   |  0  |
+      | *CVEs in Process* |  *38* |    4     |  17  |   17   |  0  |
       +-------------------+-------+----------+------+--------+-----+
 
         Table 1: Overall status of discovered vulnerabilities (AI-
@@ -379,6 +379,10 @@ Table of Contents
    | 9.2      | Critical | 2                         | —              |
    +----------+----------+---------------------------+----------------+
    | 9.1      | Critical | 10                        | 13             |
+   +----------+----------+---------------------------+----------------+
+   | 8.7      | High     | —                         | 1              |
+   +----------+----------+---------------------------+----------------+
+   | 8.5      | High     | —                         | 1              |
    +----------+----------+---------------------------+----------------+
    | 8.3      | High     | 1                         | —              |
    +----------+----------+---------------------------+----------------+
@@ -874,6 +878,15 @@ Table of Contents
    +----------------------------------------------------------+--------+-------------+
    |[EUVD-2026-97781]                                         |9.1     |Muhammad     |
    |                                                          |        |Usama Sardar |
+   +----------------------------------------------------------+--------+-------------+
+   |[CVE-2026-109358]                                         |8.5     |Chengxin     |
+   |                                                          |        |Huang, Songbo|
+   |                                                          |        |Bu, and      |
+   |                                                          |        |Muhammad     |
+   |                                                          |        |Usama Sardar |
+   +----------------------------------------------------------+--------+-------------+
+   |[CVE-2026-109359]                                         |8.7     |Sebastian    |
+   |                                                          |        |Jylanki      |
    +----------------------------------------------------------+--------+-------------+
    |[CVE-2026-112377]                                         |9.1     |Muhammad     |
    |                                                          |        |Usama Sardar |
@@ -1637,6 +1650,14 @@ Table of Contents
    |                                                                            |October,  |
    |                                                                            |2026      |
    +----------------------------------------------------------------------------+----------+
+   |CVE [CVE-2026-109358] published  [*Severity = HIGH (CVSS 8.5)*]             |12        |
+   |                                                                            |October,  |
+   |                                                                            |2026      |
+   +----------------------------------------------------------------------------+----------+
+   |CVE [CVE-2026-109359] published  [*Severity = HIGH (CVSS 8.7)*]             |12        |
+   |                                                                            |October,  |
+   |                                                                            |2026      |
+   +----------------------------------------------------------------------------+----------+
    |Veraison published GHSA-86rg-3pxr-6h8c                                      |16        |
    |(https://github.com/veraison/services/security/advisories/GHSA-86rg-3pxr-   |October,  |
    |6h8c) [*Severity = LOW (CVSS 3.7)*]                                         |2026      |
@@ -1964,9 +1985,7 @@ Table of Contents
                  +----------+----------+----------------+
                  | 8.7      | High     | 1              |
                  +----------+----------+----------------+
-                 | 7.8      | High     | 3              |
-                 +----------+----------+----------------+
-                 | 7.7      | High     | 1              |
+                 | 7.8      | High     | 2              |
                  +----------+----------+----------------+
                  | 7.6      | High     | 1              |
                  +----------+----------+----------------+
@@ -4061,6 +4080,14 @@ Table of Contents
               CVE, "CVE-2026-108362", October 2026,
               <https://www.cve.org/CVERecord?id=CVE-2026-108362>.
 
+   [CVE-2026-109358]
+              CVE, "CVE-2026-109358", October 2026,
+              <https://www.cve.org/CVERecord?id=CVE-2026-109358>.
+
+   [CVE-2026-109359]
+              CVE, "CVE-2026-109359", October 2026,
+              <https://www.cve.org/CVERecord?id=CVE-2026-109359>.
+
    [CVE-2026-112377]
               CVE, "CVE-2026-112377", October 2026,
               <https://www.cve.org/CVERecord?id=CVE-2026-112377>.
@@ -4079,7 +4106,7 @@ Table of Contents
 
    [CVE-2026-145829]
               CVE, "CVE-2026-145829", December 2026,
-              <https://www.cve.org/CVERecord?id=CVE-2026-145829>.
+              <https://avd.aliyun.com/vuln/AVD-2026-145829>.
 
    [CVE-2026-151949]
               CVE, "CVE-2026-151949", December 2026,
@@ -4368,71 +4395,28 @@ Table of Contents
 23.2.  Informative References
 
    [I-D.fossati-seat-early-attestation]
-              Sheffer, Y., Mihalcea, I., Deshpande, Y., Fossati, T., and
-              T. Reddy.K, "Using Attestation in Transport Layer Security
-              (TLS) and Datagram Transport Layer Security (DTLS)", Work
-              in Progress, Internet-Draft, draft-fossati-seat-early-
-              attestation-09, 1 November 2026,
-              <https://datatracker.ietf.org/doc/html/draft-fossati-seat-
-              early-attestation-09>.
+              "*** BROKEN REFERENCE ***".
 
    [I-D.fossati-seat-early-attestation-04]
-              Sheffer, Y., Mihalcea, I., Deshpande, Y., Fossati, T., and
-              T. Reddy.K, "Using Attestation in Transport Layer Security
-              (TLS) and Datagram Transport Layer Security (DTLS)", Work
-              in Progress, Internet-Draft, draft-fossati-seat-early-
-              attestation-04, 27 May 2026,
-              <https://datatracker.ietf.org/doc/html/draft-fossati-seat-
-              early-attestation-04>.
+              "*** BROKEN REFERENCE ***".
 
    [I-D.fossati-seat-expat]
-              Sardar, M. U., Fossati, T., Reddy.K, T., Sheffer, Y.,
-              Tschofenig, H., and I. Mihalcea, "Remote Attestation with
-              Exported Authenticators", Work in Progress, Internet-
-              Draft, draft-fossati-seat-expat-05, 2 November 2026,
-              <https://datatracker.ietf.org/doc/html/draft-fossati-seat-
-              expat-05>.
+              "*** BROKEN REFERENCE ***".
 
    [I-D.fossati-tls-attestation-06]
-              Tschofenig, H., Sheffer, Y., Howard, P., Mihalcea, I.,
-              Deshpande, Y., Niemi, A., and T. Fossati, "Using
-              Attestation in Transport Layer Security (TLS) and Datagram
-              Transport Layer Security (DTLS)", Work in Progress,
-              Internet-Draft, draft-fossati-tls-attestation-06, 19 March
-              2024, <https://datatracker.ietf.org/doc/html/draft-
-              fossati-tls-attestation-06>.
+              "*** BROKEN REFERENCE ***".
 
    [I-D.fossati-tls-attestation-09]
-              Tschofenig, H., Sheffer, Y., Howard, P., Mihalcea, I.,
-              Deshpande, Y., Niemi, A., and T. Fossati, "Using
-              Attestation in Transport Layer Security (TLS) and Datagram
-              Transport Layer Security (DTLS)", Work in Progress,
-              Internet-Draft, draft-fossati-tls-attestation-09, 30 April
-              2025, <https://datatracker.ietf.org/doc/html/draft-
-              fossati-tls-attestation-09>.
+              "*** BROKEN REFERENCE ***".
 
    [I-D.fossati-tls-attestation-10]
-              Tschofenig, H., Sheffer, Y., Howard, P., Mihalcea, I.,
-              Deshpande, Y., Niemi, A., and T. Fossati, "Using
-              Attestation in Transport Layer Security (TLS) and Datagram
-              Transport Layer Security (DTLS)", Work in Progress,
-              Internet-Draft, draft-fossati-tls-attestation-10, 23 July
-              2026, <https://datatracker.ietf.org/doc/html/draft-
-              fossati-tls-attestation-10>.
+              "*** BROKEN REFERENCE ***".
 
    [I-D.morrison-acts-for-04]
-              Morrison, B., "Acts-For: Signing In to a Website with a
-              ~handle, for a Person or an Agent Acting for One", Work in
-              Progress, Internet-Draft, draft-morrison-acts-for-04, 19
-              November 2026, <https://datatracker.ietf.org/doc/html/
-              draft-morrison-acts-for-04>.
+              "*** BROKEN REFERENCE ***".
 
    [I-D.ritz-seat-facts]
-              Ritz, N., "Factor-based Attestation and Credential
-              Transport Scheme (FACTS) over TLS 1.3", Work in Progress,
-              Internet-Draft, draft-ritz-seat-facts-00, 1 March 2026,
-              <https://datatracker.ietf.org/doc/html/draft-ritz-seat-
-              facts-00>.
+              "*** BROKEN REFERENCE ***".
 
    [RFC8693]  Jones, M., Nadalin, A., Campbell, B., Ed., Bradley, J.,
               and C. Mortimore, "OAuth 2.0 Token Exchange", RFC 8693,

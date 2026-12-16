@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta content="Common,Han,Latin" name="scripts">
 <meta content="initial-scale=1.0" name="viewport">
-<title>Early Attestation Ecosystem Considered Very Harmful (CVE-2026-100833, CVE-2026-100835, CVE-2026-108265, CVE-2026-112377, CVE-2026-119344, CVE-2026-92701, CVE-2026-92702, CVE-2026-108362, CVE-2026-145829, CVE-2026-33697, CVE-2026-108361 and others)</title>
+<title>Early Attestation Ecosystem Considered Very Harmful (CVE-2026-100833, CVE-2026-100835, CVE-2026-108265, CVE-2026-112377, CVE-2026-119344, CVE-2026-92701, CVE-2026-92702, CVE-2026-108362, CVE-2026-109359, CVE-2026-33697, CVE-2026-108361 and others)</title>
 <meta content="Muhammad Usama Sardar" name="author">
 <meta content="Viacheslav Dubeyko" name="author">
 <meta content="Jean-Marie Jacquet" name="author">
@@ -34,10 +34,10 @@ Confidential Computing Consortium (CCC) Attestation Special Interest Group (SIG)
 Moreover, authors of   have  withdrawn their vulnerable draft  because of our discovered vulnerabilities.
 Finally,   has been archived.
 This draft aims to provide technical details of these vulnerabilities.
-Vulnerabilities include  CVE-2026-137018  of CVSS 9.8,   of CVSS 9.6,   of CVSS 9.1,   of CVSS 9.1,   of CVSS 9.1,   of CVSS 9.1,   of CVSS 9.1,   of CVSS 9.1,   of CVSS 9.1,   of CVSS 9.1,   of CVSS 9.1,   of CVSS 9.1,   of CVSS 9.1,   of CVSS 9.1,  CVE-2026-137019  of CVSS 9.1,  CVE-2026-137021  of CVSS 8.2,  CVE-2026-137026  of CVSS 7.7,   of CVSS 7.5,  CVE-2026-137024  of CVSS 7.5,  CVE-2026-137025  of CVSS 7.5,   of CVSS 7.5,   of CVSS 7.5,   of CVSS 7.5,  CVE-2026-137022  of CVSS 7.4,   of CVSS 7.2,   of CVSS 7.2,   of CVSS 7.0,  CVE-2026-137020  of CVSS 6.5,    of CVSS 6.5,  CVE-2026-137023  of CVSS 6.3,   of CVSS 5.5,  CVE-2026-137027  of CVSS 5.3,  CVE-2026-137028  of CVSS 4.4,    of CVSS 4.3,  CVE-2026-137030  of CVSS 4.2,  CVE-2026-137029  of CVSS 3.7 and out of 52 published GHSAs, 15 GitHub Security Advisories (GHSAs) against early attestation ecosystem in the process of getting CVE IDs, which provide substantial technical evidence of how the broader early attestation ecosystem, including   and  , fails in practice, even  without physical access  to the  desired  machine in our formal security analysis.
+Vulnerabilities include  CVE-2026-137018  of CVSS 9.8,   of CVSS 9.6,   of CVSS 9.1,   of CVSS 9.1,   of CVSS 9.1,   of CVSS 9.1,   of CVSS 9.1,   of CVSS 9.1,   of CVSS 9.1,   of CVSS 9.1,   of CVSS 9.1,   of CVSS 9.1,   of CVSS 9.1,   of CVSS 9.1,  CVE-2026-137019  of CVSS 9.1,   of CVSS 8.7,   of CVSS 8.5,  CVE-2026-137021  of CVSS 8.2,  CVE-2026-137026  of CVSS 7.7,   of CVSS 7.5,  CVE-2026-137024  of CVSS 7.5,  CVE-2026-137025  of CVSS 7.5,   of CVSS 7.5,   of CVSS 7.5,   of CVSS 7.5,  CVE-2026-137022  of CVSS 7.4,   of CVSS 7.2,   of CVSS 7.2,   of CVSS 7.0,  CVE-2026-137020  of CVSS 6.5,    of CVSS 6.5,  CVE-2026-137023  of CVSS 6.3,   of CVSS 5.5,  CVE-2026-137027  of CVSS 5.3,  CVE-2026-137028  of CVSS 4.4,    of CVSS 4.3,  CVE-2026-137030  of CVSS 4.2,  CVE-2026-137029  of CVSS 3.7 and 38 more expected CVEs in process against early attestation ecosystem in the process of getting CVE IDs, which provide substantial technical evidence of how the broader early attestation ecosystem, including   and  , fails in practice, even  without physical access  to the  desired  machine in our formal security analysis.
 Moreover, since continuous attestation is generally required    , early attestation adds  unnecessary complexity .
 The results are backed by the research  ,  ,  ,  ,   and the artifacts  ,   in state-of-the-art formal analysis tool, ProVerif, under Apache-2.0 license for reproducibility, extensibility, and review, and have been acknowledged by many relevant stakeholders.
-Currently, there is  one CVE of CVSS 9.8, one CVE of CVSS 9.6, 13 CVEs of CVSS 9.1, one CVE of CVSS 8.2, one CVE of CVSS 7.7, six CVEs of CVSS 7.5, one CVE of CVSS 7.4, two CVEs of CVSS 7.2, one CVE of CVSS 7.0, two CVEs of CVSS 6.5, one CVE of CVSS 6.3, one CVE of CVSS 5.5, one CVE of CVSS 5.3, one CVE of CVSS 4.4, one CVE of CVSS 4.3, one CVE of CVSS 4.2, one CVE of CVSS 3.7, and out of 52 published GHSAs, 15 GHSAs awaiting CVE IDs against the broader early attestation covering all layers of the ecosystem up to the application .
+Currently, there is  one CVE of CVSS 9.8, one CVE of CVSS 9.6, 13 CVEs of CVSS 9.1, one CVE of CVSS 8.7, one CVE of CVSS 8.5, one CVE of CVSS 8.2, one CVE of CVSS 7.7, six CVEs of CVSS 7.5, one CVE of CVSS 7.4, two CVEs of CVSS 7.2, one CVE of CVSS 7.0, two CVEs of CVSS 6.5, one CVE of CVSS 6.3, one CVE of CVSS 5.5, one CVE of CVSS 5.3, one CVE of CVSS 4.4, one CVE of CVSS 4.3, one CVE of CVSS 4.2, one CVE of CVSS 3.7, and 38 more expected CVEs in process against the broader early attestation covering all layers of the ecosystem up to the application .
 The research papers on these are currently either under submission or being prepared for submission.
 The artifacts of these papers will be shared with the community under Apache-2.0 license for reproducibility, extensibility, and review.
 Based on our work, as noted above, most implementations of early attestation have been archived, withdrawn, or moved to post-handshake attestation.
@@ -1088,7 +1088,7 @@ svg {
 </tr></thead>
 <tfoot><tr>
 <td class="left">Sardar, et al.</td>
-<td class="center">Expires 18 June 2027</td>
+<td class="center">Expires 19 June 2027</td>
 <td class="right">[Page]</td>
 </tr></tfoot>
 </table>
@@ -1101,12 +1101,12 @@ svg {
 <dd class="internet-draft">draft-intra-handshake-fail-latest</dd>
 <dt class="label-published">Published:</dt>
 <dd class="published">
-<time datetime="2026-12-15" class="published">15 December 2026</time>
+<time datetime="2026-12-16" class="published">16 December 2026</time>
     </dd>
 <dt class="label-intended-status">Intended Status:</dt>
 <dd class="intended-status">Informational</dd>
 <dt class="label-expires">Expires:</dt>
-<dd class="expires"><time datetime="2027-06-18">18 June 2027</time></dd>
+<dd class="expires"><time datetime="2027-06-19">19 June 2027</time></dd>
 <dt class="label-authors">Authors:</dt>
 <dd class="authors">
 <div class="author">
@@ -1188,7 +1188,7 @@ svg {
 </dd>
 </dl>
 </div>
-<h1 id="title">Early Attestation Ecosystem Considered Very Harmful (CVE-2026-100833, CVE-2026-100835, CVE-2026-108265, CVE-2026-112377, CVE-2026-119344, CVE-2026-92701, CVE-2026-92702, CVE-2026-108362, CVE-2026-145829, CVE-2026-33697, CVE-2026-108361 and others)</h1>
+<h1 id="title">Early Attestation Ecosystem Considered Very Harmful (CVE-2026-100833, CVE-2026-100835, CVE-2026-108265, CVE-2026-112377, CVE-2026-119344, CVE-2026-92701, CVE-2026-92702, CVE-2026-108362, CVE-2026-109359, CVE-2026-33697, CVE-2026-108361 and others)</h1>
 <section id="section-abstract">
       <h2 id="abstract"><a href="#abstract" class="selfRef">Abstract</a></h2>
 <p id="section-abstract-1">This Internet-Draft is a work-in-progress based on several research papers, such as <span>[<a href="#ID-Crisis" class="cite xref">ID-Crisis</a>]</span>, <span>[<a href="#Intra-handshake.fail" class="cite xref">Intra-handshake.fail</a>]</span>, <span>[<a href="#TLS-RA" class="cite xref">TLS-RA</a>]</span>, <span>[<a href="#EarlyAttestationBleed" class="cite xref">EarlyAttestationBleed</a>]</span>, <span>[<a href="#EarlyAttestationTschuess" class="cite xref">EarlyAttestationTschuess</a>]</span> (EAT), and some ongoing research.
@@ -1200,10 +1200,10 @@ Confidential Computing Consortium (CCC) Attestation Special Interest Group (SIG)
 Moreover, authors of <span>[<a href="#I-D.fossati-tls-attestation-10" class="cite xref">I-D.fossati-tls-attestation-10</a>]</span> have <a href="https://mailarchive.ietf.org/arch/msg/i-d-announce/4QeQmyBwZpZ69MRry4wGzkGyU0o/">withdrawn their vulnerable draft</a> because of our discovered vulnerabilities.
 Finally, <span>[<a href="#I-D.ritz-seat-facts" class="cite xref">I-D.ritz-seat-facts</a>]</span> has been archived.
 This draft aims to provide technical details of these vulnerabilities.
-Vulnerabilities include <a href="https://www.cve.org/CVERecord?id=CVE-2026-137018">CVE-2026-137018</a> of CVSS 9.8, <span>[<a href="#CVE-2026-100833" class="cite xref">CVE-2026-100833</a>]</span> of CVSS 9.6, <span>[<a href="#CVE-2026-112377" class="cite xref">CVE-2026-112377</a>]</span> of CVSS 9.1, <span>[<a href="#CVE-2026-108265" class="cite xref">CVE-2026-108265</a>]</span> of CVSS 9.1, <span>[<a href="#CVE-2026-108266" class="cite xref">CVE-2026-108266</a>]</span> of CVSS 9.1, <span>[<a href="#CVE-2026-108267" class="cite xref">CVE-2026-108267</a>]</span> of CVSS 9.1, <span>[<a href="#CVE-2026-108268" class="cite xref">CVE-2026-108268</a>]</span> of CVSS 9.1, <span>[<a href="#CVE-2026-108269" class="cite xref">CVE-2026-108269</a>]</span> of CVSS 9.1, <span>[<a href="#CVE-2026-100835" class="cite xref">CVE-2026-100835</a>]</span> of CVSS 9.1, <span>[<a href="#CVE-2026-92701" class="cite xref">CVE-2026-92701</a>]</span> of CVSS 9.1, <span>[<a href="#CVE-2026-92702" class="cite xref">CVE-2026-92702</a>]</span> of CVSS 9.1, <span>[<a href="#CVE-2026-108362" class="cite xref">CVE-2026-108362</a>]</span> of CVSS 9.1, <span>[<a href="#CVE-2026-119344" class="cite xref">CVE-2026-119344</a>]</span> of CVSS 9.1, <span>[<a href="#CVE-2026-145829" class="cite xref">CVE-2026-145829</a>]</span> of CVSS 9.1, <a href="https://www.cve.org/CVERecord?id=CVE-2026-137019">CVE-2026-137019</a> of CVSS 9.1, <a href="https://www.cve.org/CVERecord?id=CVE-2026-137021">CVE-2026-137021</a> of CVSS 8.2, <a href="https://www.cve.org/CVERecord?id=CVE-2026-137026">CVE-2026-137026</a> of CVSS 7.7, <span>[<a href="#CVE-2026-33697" class="cite xref">CVE-2026-33697</a>]</span> of CVSS 7.5, <a href="https://www.cve.org/CVERecord?id=CVE-2026-137024">CVE-2026-137024</a> of CVSS 7.5, <a href="https://www.cve.org/CVERecord?id=CVE-2026-137025">CVE-2026-137025</a> of CVSS 7.5, <span>[<a href="#CVE-2026-151949" class="cite xref">CVE-2026-151949</a>]</span> of CVSS 7.5, <span>[<a href="#CVE-2026-152000" class="cite xref">CVE-2026-152000</a>]</span> of CVSS 7.5, <span>[<a href="#CVE-2026-152001" class="cite xref">CVE-2026-152001</a>]</span> of CVSS 7.5, <a href="https://www.cve.org/CVERecord?id=CVE-2026-137022">CVE-2026-137022</a> of CVSS 7.4, <span>[<a href="#CVE-2026-108361" class="cite xref">CVE-2026-108361</a>]</span> of CVSS 7.2, <span>[<a href="#CVE-2026-119345" class="cite xref">CVE-2026-119345</a>]</span> of CVSS 7.2, <span>[<a href="#CVE-2026-129092" class="cite xref">CVE-2026-129092</a>]</span> of CVSS 7.0, <a href="https://www.cve.org/CVERecord?id=CVE-2026-137020">CVE-2026-137020</a> of CVSS 6.5,  <span>[<a href="#CVE-2026-152004" class="cite xref">CVE-2026-152004</a>]</span> of CVSS 6.5, <a href="https://www.cve.org/CVERecord?id=CVE-2026-137023">CVE-2026-137023</a> of CVSS 6.3, <span>[<a href="#CVE-2026-152002" class="cite xref">CVE-2026-152002</a>]</span> of CVSS 5.5, <a href="https://www.cve.org/CVERecord?id=CVE-2026-137027">CVE-2026-137027</a> of CVSS 5.3, <a href="https://www.cve.org/CVERecord?id=CVE-2026-137028">CVE-2026-137028</a> of CVSS 4.4,  <span>[<a href="#CVE-2026-152003" class="cite xref">CVE-2026-152003</a>]</span> of CVSS 4.3, <a href="https://www.cve.org/CVERecord?id=CVE-2026-137030">CVE-2026-137030</a> of CVSS 4.2, <a href="https://www.cve.org/CVERecord?id=CVE-2026-137029">CVE-2026-137029</a> of CVSS 3.7 and out of 52 published GHSAs, 15 GitHub Security Advisories (GHSAs) against early attestation ecosystem in the process of getting CVE IDs, which provide substantial technical evidence of how the broader early attestation ecosystem, including <span>[<a href="#I-D.fossati-tls-attestation-10" class="cite xref">I-D.fossati-tls-attestation-10</a>]</span> and <span>[<a href="#I-D.fossati-seat-early-attestation" class="cite xref">I-D.fossati-seat-early-attestation</a>]</span>, fails in practice, even <strong>without physical access</strong> to the <strong>desired</strong> machine in our formal security analysis.
+Vulnerabilities include <a href="https://www.cve.org/CVERecord?id=CVE-2026-137018">CVE-2026-137018</a> of CVSS 9.8, <span>[<a href="#CVE-2026-100833" class="cite xref">CVE-2026-100833</a>]</span> of CVSS 9.6, <span>[<a href="#CVE-2026-112377" class="cite xref">CVE-2026-112377</a>]</span> of CVSS 9.1, <span>[<a href="#CVE-2026-108265" class="cite xref">CVE-2026-108265</a>]</span> of CVSS 9.1, <span>[<a href="#CVE-2026-108266" class="cite xref">CVE-2026-108266</a>]</span> of CVSS 9.1, <span>[<a href="#CVE-2026-108267" class="cite xref">CVE-2026-108267</a>]</span> of CVSS 9.1, <span>[<a href="#CVE-2026-108268" class="cite xref">CVE-2026-108268</a>]</span> of CVSS 9.1, <span>[<a href="#CVE-2026-108269" class="cite xref">CVE-2026-108269</a>]</span> of CVSS 9.1, <span>[<a href="#CVE-2026-100835" class="cite xref">CVE-2026-100835</a>]</span> of CVSS 9.1, <span>[<a href="#CVE-2026-92701" class="cite xref">CVE-2026-92701</a>]</span> of CVSS 9.1, <span>[<a href="#CVE-2026-92702" class="cite xref">CVE-2026-92702</a>]</span> of CVSS 9.1, <span>[<a href="#CVE-2026-108362" class="cite xref">CVE-2026-108362</a>]</span> of CVSS 9.1, <span>[<a href="#CVE-2026-119344" class="cite xref">CVE-2026-119344</a>]</span> of CVSS 9.1, <span>[<a href="#CVE-2026-145829" class="cite xref">CVE-2026-145829</a>]</span> of CVSS 9.1, <a href="https://www.cve.org/CVERecord?id=CVE-2026-137019">CVE-2026-137019</a> of CVSS 9.1, <span>[<a href="#CVE-2026-109359" class="cite xref">CVE-2026-109359</a>]</span> of CVSS 8.7, <span>[<a href="#CVE-2026-109358" class="cite xref">CVE-2026-109358</a>]</span> of CVSS 8.5, <a href="https://www.cve.org/CVERecord?id=CVE-2026-137021">CVE-2026-137021</a> of CVSS 8.2, <a href="https://www.cve.org/CVERecord?id=CVE-2026-137026">CVE-2026-137026</a> of CVSS 7.7, <span>[<a href="#CVE-2026-33697" class="cite xref">CVE-2026-33697</a>]</span> of CVSS 7.5, <a href="https://www.cve.org/CVERecord?id=CVE-2026-137024">CVE-2026-137024</a> of CVSS 7.5, <a href="https://www.cve.org/CVERecord?id=CVE-2026-137025">CVE-2026-137025</a> of CVSS 7.5, <span>[<a href="#CVE-2026-151949" class="cite xref">CVE-2026-151949</a>]</span> of CVSS 7.5, <span>[<a href="#CVE-2026-152000" class="cite xref">CVE-2026-152000</a>]</span> of CVSS 7.5, <span>[<a href="#CVE-2026-152001" class="cite xref">CVE-2026-152001</a>]</span> of CVSS 7.5, <a href="https://www.cve.org/CVERecord?id=CVE-2026-137022">CVE-2026-137022</a> of CVSS 7.4, <span>[<a href="#CVE-2026-108361" class="cite xref">CVE-2026-108361</a>]</span> of CVSS 7.2, <span>[<a href="#CVE-2026-119345" class="cite xref">CVE-2026-119345</a>]</span> of CVSS 7.2, <span>[<a href="#CVE-2026-129092" class="cite xref">CVE-2026-129092</a>]</span> of CVSS 7.0, <a href="https://www.cve.org/CVERecord?id=CVE-2026-137020">CVE-2026-137020</a> of CVSS 6.5,  <span>[<a href="#CVE-2026-152004" class="cite xref">CVE-2026-152004</a>]</span> of CVSS 6.5, <a href="https://www.cve.org/CVERecord?id=CVE-2026-137023">CVE-2026-137023</a> of CVSS 6.3, <span>[<a href="#CVE-2026-152002" class="cite xref">CVE-2026-152002</a>]</span> of CVSS 5.5, <a href="https://www.cve.org/CVERecord?id=CVE-2026-137027">CVE-2026-137027</a> of CVSS 5.3, <a href="https://www.cve.org/CVERecord?id=CVE-2026-137028">CVE-2026-137028</a> of CVSS 4.4,  <span>[<a href="#CVE-2026-152003" class="cite xref">CVE-2026-152003</a>]</span> of CVSS 4.3, <a href="https://www.cve.org/CVERecord?id=CVE-2026-137030">CVE-2026-137030</a> of CVSS 4.2, <a href="https://www.cve.org/CVERecord?id=CVE-2026-137029">CVE-2026-137029</a> of CVSS 3.7 and 38 more expected CVEs in process against early attestation ecosystem in the process of getting CVE IDs, which provide substantial technical evidence of how the broader early attestation ecosystem, including <span>[<a href="#I-D.fossati-tls-attestation-10" class="cite xref">I-D.fossati-tls-attestation-10</a>]</span> and <span>[<a href="#I-D.fossati-seat-early-attestation" class="cite xref">I-D.fossati-seat-early-attestation</a>]</span>, fails in practice, even <strong>without physical access</strong> to the <strong>desired</strong> machine in our formal security analysis.
 Moreover, since continuous attestation is generally required <span>[<a href="#CSA-eBPF" class="cite xref">CSA-eBPF</a>]</span> <span>[<a href="#MITRE-Continuous-Attestation" class="cite xref">MITRE-Continuous-Attestation</a>]</span>, early attestation adds <strong>unnecessary complexity</strong>.
 The results are backed by the research <span>[<a href="#ID-Crisis" class="cite xref">ID-Crisis</a>]</span>, <span>[<a href="#Intra-handshake.fail" class="cite xref">Intra-handshake.fail</a>]</span>, <span>[<a href="#TLS-RA" class="cite xref">TLS-RA</a>]</span>, <span>[<a href="#EarlyAttestationBleed" class="cite xref">EarlyAttestationBleed</a>]</span>, <span>[<a href="#EarlyAttestationTschuess" class="cite xref">EarlyAttestationTschuess</a>]</span> and the artifacts <span>[<a href="#ID-Crisis-repo" class="cite xref">ID-Crisis-repo</a>]</span>, <span>[<a href="#Intra-handshake.fail-repo" class="cite xref">Intra-handshake.fail-repo</a>]</span> in state-of-the-art formal analysis tool, ProVerif, under Apache-2.0 license for reproducibility, extensibility, and review, and have been acknowledged by many relevant stakeholders.
-Currently, there is <strong>one CVE of CVSS 9.8, one CVE of CVSS 9.6, 13 CVEs of CVSS 9.1, one CVE of CVSS 8.2, one CVE of CVSS 7.7, six CVEs of CVSS 7.5, one CVE of CVSS 7.4, two CVEs of CVSS 7.2, one CVE of CVSS 7.0, two CVEs of CVSS 6.5, one CVE of CVSS 6.3, one CVE of CVSS 5.5, one CVE of CVSS 5.3, one CVE of CVSS 4.4, one CVE of CVSS 4.3, one CVE of CVSS 4.2, one CVE of CVSS 3.7, and out of 52 published GHSAs, 15 GHSAs awaiting CVE IDs against the broader early attestation covering all layers of the ecosystem up to the application</strong>.
+Currently, there is <strong>one CVE of CVSS 9.8, one CVE of CVSS 9.6, 13 CVEs of CVSS 9.1, one CVE of CVSS 8.7, one CVE of CVSS 8.5, one CVE of CVSS 8.2, one CVE of CVSS 7.7, six CVEs of CVSS 7.5, one CVE of CVSS 7.4, two CVEs of CVSS 7.2, one CVE of CVSS 7.0, two CVEs of CVSS 6.5, one CVE of CVSS 6.3, one CVE of CVSS 5.5, one CVE of CVSS 5.3, one CVE of CVSS 4.4, one CVE of CVSS 4.3, one CVE of CVSS 4.2, one CVE of CVSS 3.7, and 38 more expected CVEs in process against the broader early attestation covering all layers of the ecosystem up to the application</strong>.
 The research papers on these are currently either under submission or being prepared for submission.
 The artifacts of these papers will be shared with the community under Apache-2.0 license for reproducibility, extensibility, and review.
 Based on our work, as noted above, most implementations of early attestation have been archived, withdrawn, or moved to post-handshake attestation.
@@ -1241,7 +1241,7 @@ If you are aware of any open-source implementation of early attestation that is 
         time. It is inappropriate to use Internet-Drafts as reference
         material or to cite them other than as "work in progress."<a href="#section-boilerplate.1-3" class="pilcrow">¶</a></p>
 <p id="section-boilerplate.1-4">
-        This Internet-Draft will expire on 18 June 2027.<a href="#section-boilerplate.1-4" class="pilcrow">¶</a></p>
+        This Internet-Draft will expire on 19 June 2027.<a href="#section-boilerplate.1-4" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="copyright">
@@ -1595,10 +1595,10 @@ appear in all capitals, as shown here.<a href="#section-1.1-4" class="pilcrow">�
                 <strong>CVEs Published</strong>
 </td>
               <td class="text-center" rowspan="1" colspan="1">
-                <strong>36</strong>
+                <strong>38</strong>
 </td>
               <td class="text-center" rowspan="1" colspan="1">15</td>
-              <td class="text-center" rowspan="1" colspan="1">12</td>
+              <td class="text-center" rowspan="1" colspan="1">14</td>
               <td class="text-center" rowspan="1" colspan="1">8</td>
               <td class="text-center" rowspan="1" colspan="1">1</td>
             </tr>
@@ -1607,10 +1607,10 @@ appear in all capitals, as shown here.<a href="#section-1.1-4" class="pilcrow">�
                 <strong>CVEs in Process</strong>
 </td>
               <td class="text-center" rowspan="1" colspan="1">
-                <strong>40</strong>
+                <strong>38</strong>
 </td>
               <td class="text-center" rowspan="1" colspan="1">4</td>
-              <td class="text-center" rowspan="1" colspan="1">19</td>
+              <td class="text-center" rowspan="1" colspan="1">17</td>
               <td class="text-center" rowspan="1" colspan="1">17</td>
               <td class="text-center" rowspan="1" colspan="1">0</td>
             </tr>
@@ -1757,6 +1757,18 @@ Severity is based on <a href="https://nvd.nist.gov/vuln-metrics/cvss">NIST stand
                 <td class="text-left" rowspan="1" colspan="1">Critical</td>
                 <td class="text-left" rowspan="1" colspan="1">10</td>
                 <td class="text-left" rowspan="1" colspan="1">13</td>
+              </tr>
+              <tr>
+                <td class="text-left" rowspan="1" colspan="1">8.7</td>
+                <td class="text-left" rowspan="1" colspan="1">High</td>
+                <td class="text-left" rowspan="1" colspan="1">—</td>
+                <td class="text-left" rowspan="1" colspan="1">1</td>
+              </tr>
+              <tr>
+                <td class="text-left" rowspan="1" colspan="1">8.5</td>
+                <td class="text-left" rowspan="1" colspan="1">High</td>
+                <td class="text-left" rowspan="1" colspan="1">—</td>
+                <td class="text-left" rowspan="1" colspan="1">1</td>
               </tr>
               <tr>
                 <td class="text-left" rowspan="1" colspan="1">8.3</td>
@@ -2448,6 +2460,20 @@ most runtime Claims may not be available at the handshake time.<a href="#section
 </td>
             <td class="text-left" rowspan="1" colspan="1">9.1</td>
             <td class="text-left" rowspan="1" colspan="1">Muhammad Usama Sardar</td>
+          </tr>
+          <tr>
+            <td class="text-left" rowspan="1" colspan="1">
+              <span>[<a href="#CVE-2026-109358" class="cite xref">CVE-2026-109358</a>]</span>
+</td>
+            <td class="text-left" rowspan="1" colspan="1">8.5</td>
+            <td class="text-left" rowspan="1" colspan="1">Chengxin Huang, Songbo Bu, and Muhammad Usama Sardar</td>
+          </tr>
+          <tr>
+            <td class="text-left" rowspan="1" colspan="1">
+              <span>[<a href="#CVE-2026-109359" class="cite xref">CVE-2026-109359</a>]</span>
+</td>
+            <td class="text-left" rowspan="1" colspan="1">8.7</td>
+            <td class="text-left" rowspan="1" colspan="1">Sebastian Jylanki</td>
           </tr>
           <tr>
             <td class="text-left" rowspan="1" colspan="1">
@@ -3387,6 +3413,14 @@ and trust domains. The following table provides a corresponding low-level view.<
             <td class="text-left" rowspan="1" colspan="1">12 October, 2026</td>
           </tr>
           <tr>
+            <td class="text-left" rowspan="1" colspan="1">CVE <span>[<a href="#CVE-2026-109358" class="cite xref">CVE-2026-109358</a>]</span> published  [<strong>Severity = HIGH (CVSS 8.5)</strong>]</td>
+            <td class="text-left" rowspan="1" colspan="1">12 October, 2026</td>
+          </tr>
+          <tr>
+            <td class="text-left" rowspan="1" colspan="1">CVE <span>[<a href="#CVE-2026-109359" class="cite xref">CVE-2026-109359</a>]</span> published  [<strong>Severity = HIGH (CVSS 8.7)</strong>]</td>
+            <td class="text-left" rowspan="1" colspan="1">12 October, 2026</td>
+          </tr>
+          <tr>
             <td class="text-left" rowspan="1" colspan="1">Veraison published <a href="https://github.com/veraison/services/security/advisories/GHSA-86rg-3pxr-6h8c">GHSA-86rg-3pxr-6h8c</a> [<strong>Severity = LOW (CVSS 3.7)</strong>]</td>
             <td class="text-left" rowspan="1" colspan="1">16 October, 2026</td>
           </tr>
@@ -3961,12 +3995,7 @@ and trust domains. The following table provides a corresponding low-level view.<
           <tr>
             <td class="text-left" rowspan="1" colspan="1">7.8</td>
             <td class="text-left" rowspan="1" colspan="1">High</td>
-            <td class="text-left" rowspan="1" colspan="1">3</td>
-          </tr>
-          <tr>
-            <td class="text-left" rowspan="1" colspan="1">7.7</td>
-            <td class="text-left" rowspan="1" colspan="1">High</td>
-            <td class="text-left" rowspan="1" colspan="1">1</td>
+            <td class="text-left" rowspan="1" colspan="1">2</td>
           </tr>
           <tr>
             <td class="text-left" rowspan="1" colspan="1">7.6</td>
@@ -6177,6 +6206,14 @@ We also sincerely thank the author of <span>[<a href="#I-D.ritz-seat-facts" clas
         <dd>
 <span class="refAuthor">CVE</span>, <span class="refTitle">"CVE-2026-108362"</span>, <time datetime="2026-10" class="refDate">October 2026</time>, <span>&lt;<a href="https://www.cve.org/CVERecord?id=CVE-2026-108362">https://www.cve.org/CVERecord?id=CVE-2026-108362</a>&gt;</span>. </dd>
 <dd class="break"></dd>
+<dt id="CVE-2026-109358">[CVE-2026-109358]</dt>
+        <dd>
+<span class="refAuthor">CVE</span>, <span class="refTitle">"CVE-2026-109358"</span>, <time datetime="2026-10" class="refDate">October 2026</time>, <span>&lt;<a href="https://www.cve.org/CVERecord?id=CVE-2026-109358">https://www.cve.org/CVERecord?id=CVE-2026-109358</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="CVE-2026-109359">[CVE-2026-109359]</dt>
+        <dd>
+<span class="refAuthor">CVE</span>, <span class="refTitle">"CVE-2026-109359"</span>, <time datetime="2026-10" class="refDate">October 2026</time>, <span>&lt;<a href="https://www.cve.org/CVERecord?id=CVE-2026-109359">https://www.cve.org/CVERecord?id=CVE-2026-109359</a>&gt;</span>. </dd>
+<dd class="break"></dd>
 <dt id="CVE-2026-112377">[CVE-2026-112377]</dt>
         <dd>
 <span class="refAuthor">CVE</span>, <span class="refTitle">"CVE-2026-112377"</span>, <time datetime="2026-10" class="refDate">October 2026</time>, <span>&lt;<a href="https://www.cve.org/CVERecord?id=CVE-2026-112377">https://www.cve.org/CVERecord?id=CVE-2026-112377</a>&gt;</span>. </dd>
@@ -6195,7 +6232,7 @@ We also sincerely thank the author of <span>[<a href="#I-D.ritz-seat-facts" clas
 <dd class="break"></dd>
 <dt id="CVE-2026-145829">[CVE-2026-145829]</dt>
         <dd>
-<span class="refAuthor">CVE</span>, <span class="refTitle">"CVE-2026-145829"</span>, <time datetime="2026-12" class="refDate">December 2026</time>, <span>&lt;<a href="https://www.cve.org/CVERecord?id=CVE-2026-145829">https://www.cve.org/CVERecord?id=CVE-2026-145829</a>&gt;</span>. </dd>
+<span class="refAuthor">CVE</span>, <span class="refTitle">"CVE-2026-145829"</span>, <time datetime="2026-12" class="refDate">December 2026</time>, <span>&lt;<a href="https://avd.aliyun.com/vuln/AVD-2026-145829">https://avd.aliyun.com/vuln/AVD-2026-145829</a>&gt;</span>. </dd>
 <dd class="break"></dd>
 <dt id="CVE-2026-151949">[CVE-2026-151949]</dt>
         <dd>
@@ -6416,35 +6453,35 @@ We also sincerely thank the author of <span>[<a href="#I-D.ritz-seat-facts" clas
 <dl class="references">
 <dt id="I-D.fossati-seat-early-attestation">[I-D.fossati-seat-early-attestation]</dt>
         <dd>
-<span class="refAuthor">Sheffer, Y.</span>, <span class="refAuthor">Mihalcea, I.</span>, <span class="refAuthor">Deshpande, Y.</span>, <span class="refAuthor">Fossati, T.</span>, and <span class="refAuthor">T. Reddy.K</span>, <span class="refTitle">"Using Attestation in Transport Layer Security (TLS) and Datagram Transport Layer Security (DTLS)"</span>, <span class="refContent">Work in Progress</span>, <span class="seriesInfo">Internet-Draft, draft-fossati-seat-early-attestation-09</span>, <time datetime="2026-11-01" class="refDate">1 November 2026</time>, <span>&lt;<a href="https://datatracker.ietf.org/doc/html/draft-fossati-seat-early-attestation-09">https://datatracker.ietf.org/doc/html/draft-fossati-seat-early-attestation-09</a>&gt;</span>. </dd>
+<span class="refTitle">"*** BROKEN REFERENCE ***"</span>. </dd>
 <dd class="break"></dd>
 <dt id="I-D.fossati-seat-early-attestation-04">[I-D.fossati-seat-early-attestation-04]</dt>
         <dd>
-<span class="refAuthor">Sheffer, Y.</span>, <span class="refAuthor">Mihalcea, I.</span>, <span class="refAuthor">Deshpande, Y.</span>, <span class="refAuthor">Fossati, T.</span>, and <span class="refAuthor">T. Reddy.K</span>, <span class="refTitle">"Using Attestation in Transport Layer Security (TLS) and Datagram Transport Layer Security (DTLS)"</span>, <span class="refContent">Work in Progress</span>, <span class="seriesInfo">Internet-Draft, draft-fossati-seat-early-attestation-04</span>, <time datetime="2026-05-27" class="refDate">27 May 2026</time>, <span>&lt;<a href="https://datatracker.ietf.org/doc/html/draft-fossati-seat-early-attestation-04">https://datatracker.ietf.org/doc/html/draft-fossati-seat-early-attestation-04</a>&gt;</span>. </dd>
+<span class="refTitle">"*** BROKEN REFERENCE ***"</span>. </dd>
 <dd class="break"></dd>
 <dt id="I-D.fossati-seat-expat">[I-D.fossati-seat-expat]</dt>
         <dd>
-<span class="refAuthor">Sardar, M. U.</span>, <span class="refAuthor">Fossati, T.</span>, <span class="refAuthor">Reddy.K, T.</span>, <span class="refAuthor">Sheffer, Y.</span>, <span class="refAuthor">Tschofenig, H.</span>, and <span class="refAuthor">I. Mihalcea</span>, <span class="refTitle">"Remote Attestation with Exported Authenticators"</span>, <span class="refContent">Work in Progress</span>, <span class="seriesInfo">Internet-Draft, draft-fossati-seat-expat-05</span>, <time datetime="2026-11-02" class="refDate">2 November 2026</time>, <span>&lt;<a href="https://datatracker.ietf.org/doc/html/draft-fossati-seat-expat-05">https://datatracker.ietf.org/doc/html/draft-fossati-seat-expat-05</a>&gt;</span>. </dd>
+<span class="refTitle">"*** BROKEN REFERENCE ***"</span>. </dd>
 <dd class="break"></dd>
 <dt id="I-D.fossati-tls-attestation-06">[I-D.fossati-tls-attestation-06]</dt>
         <dd>
-<span class="refAuthor">Tschofenig, H.</span>, <span class="refAuthor">Sheffer, Y.</span>, <span class="refAuthor">Howard, P.</span>, <span class="refAuthor">Mihalcea, I.</span>, <span class="refAuthor">Deshpande, Y.</span>, <span class="refAuthor">Niemi, A.</span>, and <span class="refAuthor">T. Fossati</span>, <span class="refTitle">"Using Attestation in Transport Layer Security (TLS) and Datagram Transport Layer Security (DTLS)"</span>, <span class="refContent">Work in Progress</span>, <span class="seriesInfo">Internet-Draft, draft-fossati-tls-attestation-06</span>, <time datetime="2024-03-19" class="refDate">19 March 2024</time>, <span>&lt;<a href="https://datatracker.ietf.org/doc/html/draft-fossati-tls-attestation-06">https://datatracker.ietf.org/doc/html/draft-fossati-tls-attestation-06</a>&gt;</span>. </dd>
+<span class="refTitle">"*** BROKEN REFERENCE ***"</span>. </dd>
 <dd class="break"></dd>
 <dt id="I-D.fossati-tls-attestation-09">[I-D.fossati-tls-attestation-09]</dt>
         <dd>
-<span class="refAuthor">Tschofenig, H.</span>, <span class="refAuthor">Sheffer, Y.</span>, <span class="refAuthor">Howard, P.</span>, <span class="refAuthor">Mihalcea, I.</span>, <span class="refAuthor">Deshpande, Y.</span>, <span class="refAuthor">Niemi, A.</span>, and <span class="refAuthor">T. Fossati</span>, <span class="refTitle">"Using Attestation in Transport Layer Security (TLS) and Datagram Transport Layer Security (DTLS)"</span>, <span class="refContent">Work in Progress</span>, <span class="seriesInfo">Internet-Draft, draft-fossati-tls-attestation-09</span>, <time datetime="2025-04-30" class="refDate">30 April 2025</time>, <span>&lt;<a href="https://datatracker.ietf.org/doc/html/draft-fossati-tls-attestation-09">https://datatracker.ietf.org/doc/html/draft-fossati-tls-attestation-09</a>&gt;</span>. </dd>
+<span class="refTitle">"*** BROKEN REFERENCE ***"</span>. </dd>
 <dd class="break"></dd>
 <dt id="I-D.fossati-tls-attestation-10">[I-D.fossati-tls-attestation-10]</dt>
         <dd>
-<span class="refAuthor">Tschofenig, H.</span>, <span class="refAuthor">Sheffer, Y.</span>, <span class="refAuthor">Howard, P.</span>, <span class="refAuthor">Mihalcea, I.</span>, <span class="refAuthor">Deshpande, Y.</span>, <span class="refAuthor">Niemi, A.</span>, and <span class="refAuthor">T. Fossati</span>, <span class="refTitle">"Using Attestation in Transport Layer Security (TLS) and Datagram Transport Layer Security (DTLS)"</span>, <span class="refContent">Work in Progress</span>, <span class="seriesInfo">Internet-Draft, draft-fossati-tls-attestation-10</span>, <time datetime="2026-07-23" class="refDate">23 July 2026</time>, <span>&lt;<a href="https://datatracker.ietf.org/doc/html/draft-fossati-tls-attestation-10">https://datatracker.ietf.org/doc/html/draft-fossati-tls-attestation-10</a>&gt;</span>. </dd>
+<span class="refTitle">"*** BROKEN REFERENCE ***"</span>. </dd>
 <dd class="break"></dd>
 <dt id="I-D.morrison-acts-for-04">[I-D.morrison-acts-for-04]</dt>
         <dd>
-<span class="refAuthor">Morrison, B.</span>, <span class="refTitle">"Acts-For: Signing In to a Website with a ~handle, for a Person or an Agent Acting for One"</span>, <span class="refContent">Work in Progress</span>, <span class="seriesInfo">Internet-Draft, draft-morrison-acts-for-04</span>, <time datetime="2026-11-19" class="refDate">19 November 2026</time>, <span>&lt;<a href="https://datatracker.ietf.org/doc/html/draft-morrison-acts-for-04">https://datatracker.ietf.org/doc/html/draft-morrison-acts-for-04</a>&gt;</span>. </dd>
+<span class="refTitle">"*** BROKEN REFERENCE ***"</span>. </dd>
 <dd class="break"></dd>
 <dt id="I-D.ritz-seat-facts">[I-D.ritz-seat-facts]</dt>
         <dd>
-<span class="refAuthor">Ritz, N.</span>, <span class="refTitle">"Factor-based Attestation and Credential Transport Scheme (FACTS) over TLS 1.3"</span>, <span class="refContent">Work in Progress</span>, <span class="seriesInfo">Internet-Draft, draft-ritz-seat-facts-00</span>, <time datetime="2026-03-01" class="refDate">1 March 2026</time>, <span>&lt;<a href="https://datatracker.ietf.org/doc/html/draft-ritz-seat-facts-00">https://datatracker.ietf.org/doc/html/draft-ritz-seat-facts-00</a>&gt;</span>. </dd>
+<span class="refTitle">"*** BROKEN REFERENCE ***"</span>. </dd>
 <dd class="break"></dd>
 <dt id="RFC8693">[RFC8693]</dt>
         <dd>
