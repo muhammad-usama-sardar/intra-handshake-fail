@@ -127,6 +127,11 @@ author:
     fullname: "Adithya Dinesh"
     organization: StarkWare
     email: "adithya@starkware.co"
+ -
+    fullname: "Ruth Jo. Scheier"
+    organization: "Global Brain"
+    country: Switzerland
+    email: "jo.scheier.rjs@gmail.com"
 
 normative:
   Intra-handshake.fail:
