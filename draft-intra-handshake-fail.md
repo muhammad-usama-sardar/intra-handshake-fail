@@ -127,6 +127,10 @@ author:
     fullname: "Adithya Dinesh"
     organization: StarkWare
     email: "adithya@starkware.co"
+ -
+    fullname: "Ruth Jo. Scheier"
+    organization:
+    email:
 
 normative:
   Intra-handshake.fail:
