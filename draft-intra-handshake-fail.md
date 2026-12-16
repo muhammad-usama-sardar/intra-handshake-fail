@@ -1256,6 +1256,12 @@ For delegated operations, deployments should state where and by when revocation 
 For example, the party authorized to intervene could check a status record for the delegated authority showing which enforcement points have confirmed revocation, when each applied it, and where confirmation is still pending.
 The record could also indicate whether work already accepted or passed on to another service can still proceed, and flag any cases where this is unknown.
 If confirmation is overdue, the deployment should specify who follows up and which dependent actions, if any, must wait until enforcement status is known.
+
+Even if revocation takes effect within the stated time, it may come too late to prevent an irreversible action.
+Deployments should specify in advance when an agent may act immediately within its authority and when human review is required, weighing the risk of acting against the risk of delay.
+While review is pending, the agent should pause the task.
+The agent may take a step only if it is reversible, policy explicitly permits it, and the reviewer can still prevent the proposed action and its irreversible effects.
+If handing the task to another service would leave no further opportunity to prevent the action, the handoff should proceed only after the required checks have passed.
 These are operational governance considerations, not additional security properties established by the formal analysis in this draft.
 
 ### Identity of the AI Agent
