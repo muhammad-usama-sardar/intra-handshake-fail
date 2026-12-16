@@ -42,6 +42,8 @@ Expires: 19 June 2027                                          CoreWeave
                                                                StarkWare
                                                            R. J. Scheier
                                                             Global Brain
+                                                            T. Chekrouba
+                                                             Independent
                                                         16 December 2026
 
 
@@ -4837,3 +4839,8 @@ Authors' Addresses
    Global Brain
    Switzerland
    Email: jo.scheier.rjs@gmail.com
+
+
+   Tinhinane Chekrouba
+   Independent
+   Email: t_chekrouba@estin.dz
