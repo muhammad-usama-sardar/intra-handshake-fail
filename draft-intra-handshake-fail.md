@@ -129,8 +129,8 @@ author:
     email: "adithya@starkware.co"
  -
     fullname: "Tinhinane Chekrouba"
-    organization:
-    email:
+    organization: Independent
+    email: "t_chekrouba@estin.dz"
 
 normative:
   Intra-handshake.fail:
