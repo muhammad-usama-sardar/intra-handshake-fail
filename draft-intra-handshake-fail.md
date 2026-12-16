@@ -127,6 +127,10 @@ author:
     fullname: "Adithya Dinesh"
     organization: StarkWare
     email: "adithya@starkware.co"
+ -
+    fullname: "Melihcan Kara"
+    organization: Ankara Yildirim Beyazit University
+    email: "melihcankara26@aybu.edu.tr"
 
 normative:
   Intra-handshake.fail:
