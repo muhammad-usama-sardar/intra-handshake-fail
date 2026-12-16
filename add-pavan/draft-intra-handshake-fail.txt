@@ -40,8 +40,12 @@ Expires: 19 June 2027                                          CoreWeave
                                                                   Verily
                                                                A. Dinesh
                                                                StarkWare
+                                                           R. J. Scheier
+                                                            Global Brain
                                                             P. K. Dubasi
                                                                LASR Labs
+                                                            T. Chekrouba
+                                                             Independent
                                                         16 December 2026
 
 
@@ -4661,6 +4665,17 @@ Authors' Addresses
    Email: adithya@starkware.co
 
 
+   Ruth Jo. Scheier
+   Global Brain
+   Switzerland
+   Email: jo.scheier.rjs@gmail.com
+
+
    Pavan Kumar Dubasi
    LASR Labs
    Email: pavan.dubasi2024@gmail.com
+
+
+   Tinhinane Chekrouba
+   Independent
+   Email: t_chekrouba@estin.dz
