@@ -680,6 +680,8 @@ Severity is based on [NIST standard metrics](https://nvd.nist.gov/vuln-metrics/c
 | 2.3 | Low | 1 | — |
 {: title="Published CVEs/GHSAs for intra-handshake (aka early) attestation (AI-generated table)"}
 
+Note that within each column, the 9.0–10.0 row excludes entries listed separately with exact scores. Each record is counted once per column.
+
 ## Intra-handshake.fail
 {{Intra-handshake.fail}} presents a general approach to analyze the intra-handshake (aka early) attestation proposals, regardless of whether they are within the scope of SEAT charter or not. From a security perspective, one of the key decision factors is the candidate binding mechanism. Some binding mechanisms are within scope of SEAT charter and others are not.
 
@@ -1128,6 +1130,8 @@ Further code review and formal analysis has led to the following potential CVEs 
 {: title="Expected CVEs for early attestation ecosystem under review"}
 
 These are preliminary estimates of scores, not final assigned score. They are still under review.
+
+Note that within each column, the 9.0–10.0 row excludes entries listed separately with exact scores. Each record is counted once per column.
 
 # Archived/Mitigated Implementations
 
