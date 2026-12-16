@@ -128,9 +128,18 @@ author:
     organization: StarkWare
     email: "adithya@starkware.co"
  -
+    fullname: "Ruth Jo. Scheier"
+    organization: "Global Brain"
+    country: Switzerland
+    email: "jo.scheier.rjs@gmail.com"
+ -
     fullname: "Pavan Kumar Dubasi"
     organization: LASR Labs
     email: "pavan.dubasi2024@gmail.com"
+ -
+    fullname: "Tinhinane Chekrouba"
+    organization: Independent
+    email: "t_chekrouba@estin.dz"
 
 normative:
   Intra-handshake.fail:
