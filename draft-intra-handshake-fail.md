@@ -127,6 +127,10 @@ author:
     fullname: "Adithya Dinesh"
     organization: StarkWare
     email: "adithya@starkware.co"
+ -
+    fullname: "Tinhinane Chekrouba"
+    organization:
+    email:
 
 normative:
   Intra-handshake.fail:
