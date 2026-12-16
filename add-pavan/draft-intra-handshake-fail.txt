@@ -46,6 +46,8 @@ Expires: 19 June 2027                                          CoreWeave
                                                                LASR Labs
                                                             T. Chekrouba
                                                              Independent
+                                                                 M. Kara
+                                      Ankara Yildirim Beyazit University
                                                         16 December 2026
 
 
@@ -4851,3 +4853,10 @@ Authors' Addresses
    Tinhinane Chekrouba
    Independent
    Email: t_chekrouba@estin.dz
+
+
+   Melihcan Kara
+   Ankara Yildirim Beyazit University
+   06000 Ankara/
+   Türkiye
+   Email: melihcankara26@aybu.edu.tr
