@@ -130,6 +130,9 @@ author:
  -
     fullname: "Melihcan Kara"
     organization: Ankara Yildirim Beyazit University
+    city: Ankara
+    country: Turkey
+    code: 06000
     email: "melihcankara26@aybu.edu.tr"
 
 normative:
