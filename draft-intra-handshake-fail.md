@@ -136,7 +136,13 @@ author:
     fullname: "Tinhinane Chekrouba"
     organization: Independent
     email: "t_chekrouba@estin.dz"
-
+ -
+    fullname: "Melihcan Kara"
+    organization: Ankara Yildirim Beyazit University
+    city: Ankara
+    country: TR
+    code: "06000"
+    email: "melihcankara26@aybu.edu.tr"
 
 normative:
   Intra-handshake.fail:
