@@ -1279,8 +1279,15 @@ While review is pending, the agent should pause the task.
 The agent may take a step only if it is reversible, policy explicitly permits it, and the reviewer can still prevent the proposed action and its irreversible effects.
 If handing the task to another service would leave no further opportunity to prevent the action, the handoff should proceed only after the required checks have passed.
 Where human approval is required, the relying party should check before execution or irreversible handoff that the approval still covers the proposed action in light of any material changes since review.
-For example, approval to send a document to the reviewed members of a group may no longer cover delivery to the group if new members have joined.
 If the relying party cannot establish that the approval still applies, it should pause the action for reassessment.
+
+For example, approval to send a document only to the members of a group at review time does not cover a new member, even if that member is authorized to receive it.
+If the reviewer explicitly approved delivery to whoever belongs to the group at delivery time, a membership change alone need not trigger another review.
+An existing member can also lose authorization to receive the document without leaving the group.
+At the last opportunity to stop delivery, the service controlling release should check that the approval covers the actual recipients and that each is still authorized to receive the document.
+If it cannot establish both conditions at the point of disclosure, it should withhold the document.
+The relying party should pause any irreversible handoff to another service unless it can establish that the service will enforce both conditions, taking account of changes up to the point of disclosure.
+
 These are operational governance considerations, not additional security properties established by the formal analysis in this draft.
 
 ### Identity of the AI Agent
