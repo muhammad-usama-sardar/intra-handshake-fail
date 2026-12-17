@@ -1,6 +1,6 @@
 {
   "magic": "E!vIA5L86J2I",
-  "timestamp": "2026-12-15T17:38:16.118807+00:00",
+  "timestamp": "2026-12-17T03:54:26.038823+00:00",
   "repo": "muhammad-usama-sardar/intra-handshake-fail",
   "labels": [
     {
@@ -52,6 +52,11 @@
       "name": "Contribution to draft awaited",
       "description": "",
       "color": "a0b171"
+    },
+    {
+      "name": "awaiting Massimiliano confirmation",
+      "description": "",
+      "color": "1579d2"
     }
   ],
   "issues": [
@@ -242,7 +247,7 @@
       "id": "I_kwDOTPsy-c8AAAABotbaSw",
       "title": "Clarifying the count of CVEs in process in Tables 1 and 11",
       "url": "https://github.com/muhammad-usama-sardar/intra-handshake-fail/issues/52",
-      "state": "OPEN",
+      "state": "CLOSED",
       "author": "ECMW",
       "authorAssociation": "COLLABORATOR",
       "assignees": [
@@ -251,8 +256,8 @@
       "labels": [],
       "body": "Hi Usama,\n\nCould you help me check one detail in [draft-68](https://www.ietf.org/archive/id/draft-intra-handshake-fail-68.html)? [Table 1](https://www.ietf.org/archive/id/draft-intra-handshake-fail-68.html#table-1) lists 45 CVEs in process, including 3 critical. I get 46 when I add up the rows in [Table 11](https://www.ietf.org/archive/id/draft-intra-handshake-fail-68.html#table-11).\n\nIs the 9.8 entry already included in the three listed under 9.0\u201310.0? If so, a short note might help readers see how the totals line up.\n\nThanks for taking a look! \ud83d\ude0a\n\nEva",
       "createdAt": "2026-12-15T12:57:27Z",
-      "updatedAt": "2026-12-15T14:39:47Z",
-      "closedAt": null,
+      "updatedAt": "2026-12-16T11:43:38Z",
+      "closedAt": "2026-12-16T11:43:38Z",
       "comments": [
         {
           "author": "muhammad-usama-sardar",
@@ -260,6 +265,13 @@
           "body": "Hi Eva, \nMany thanks for reporting this mismatch. Table 1 is AI-generated. So it is likely wrong. I'll fix it. ",
           "createdAt": "2026-12-15T14:39:47Z",
           "updatedAt": "2026-12-15T14:39:47Z"
+        },
+        {
+          "author": "phiomegaruntime-rgb",
+          "authorAssociation": "COLLABORATOR",
+          "body": "Hi Usama and Eva, I used M to trace how a change in one entry affects the score breakdown, severity totals and summary. I built a small read-only Python check and ran it on two versions of the draft.\n\n* At c1048bb (#48), adding the pending rows gives 46 versus 45 in the summary. The difference is in Critical (4 vs 3).\n* At 8060b39 (#56), the totals reconcile under additive counting. The introductory list also contains 38 distinct published CVE IDs.\n\nThe check flags overlapping score labels separately for human review, since matching sums alone cannot establish that the groups are disjoint. It also caught a duplicate ID in a test copy where all totals stayed unchanged.\n\nWould a small, non-blocking check on draft changes be useful? I can submit the script and regression tests in a separate PR. It uses only the Python standard library and leaves the draft untouched.\n\nMassimiliano Brighindi \u00b7 AI-assisted implementation and review",
+          "createdAt": "2026-12-16T04:57:57Z",
+          "updatedAt": "2026-12-16T04:57:57Z"
         }
       ]
     },
@@ -268,14 +280,38 @@
       "id": "I_kwDOTPsy-c8AAAABoybOVw",
       "title": "\u00a714.4 \u2014 When should an agent pause before an irreversible action?",
       "url": "https://github.com/muhammad-usama-sardar/intra-handshake-fail/issues/54",
-      "state": "OPEN",
+      "state": "CLOSED",
       "author": "ECMW",
       "authorAssociation": "COLLABORATOR",
       "assignees": [],
       "labels": [],
       "body": "Hi Usama and all,\n\nI wonder if we could make \u201cin time\u201d a little more concrete in \u00a714.4. Even if revocation takes effect within the agreed time, it may come too late to prevent an irreversible consequence.\n\nPerhaps the key question is what could be lost by acting now, and what could be lost by waiting. An agent about to share confidential data with another party may need to pause for human review. For an agent authorised to permanently revoke a compromised credential, waiting for a person could leave time for further misuse.\n\nWould a short clarification like this help, just after the sentence on work already accepted?\n\n> Where an action may have irreversible consequences, deployments should specify in advance, for each type of action, whether the agent must pause for human review or may proceed within defined limits, taking into account the risks of both acting and waiting. In either case, required checks should be completed while the action can still be prevented.\n\nI\u2019d be interested to hear whether you think this adds something to the existing wording.\n\nWarm wishes,  \nEva\r\n",
       "createdAt": "2026-12-15T16:56:19Z",
-      "updatedAt": "2026-12-15T16:56:19Z",
+      "updatedAt": "2026-12-16T13:16:10Z",
+      "closedAt": "2026-12-16T13:16:10Z",
+      "comments": [
+        {
+          "author": "muhammad-usama-sardar",
+          "authorAssociation": "OWNER",
+          "body": "My personal opinion is that the clarification would be helpful. Please go ahead and propose as a PR, and I would add the relevant contributors to the PR for review. ",
+          "createdAt": "2026-12-15T18:43:44Z",
+          "updatedAt": "2026-12-15T18:43:44Z"
+        }
+      ]
+    },
+    {
+      "number": 61,
+      "id": "I_kwDOTPsy-c8AAAABpE6qIw",
+      "title": "Add remaining EUVDs",
+      "url": "https://github.com/muhammad-usama-sardar/intra-handshake-fail/issues/61",
+      "state": "OPEN",
+      "author": "muhammad-usama-sardar",
+      "authorAssociation": "OWNER",
+      "assignees": [],
+      "labels": [],
+      "body": "https://www.ietf.org/archive/id/draft-intra-handshake-fail-70.html#name-eu-enisa",
+      "createdAt": "2026-12-16T12:03:44Z",
+      "updatedAt": "2026-12-16T12:03:44Z",
       "closedAt": null,
       "comments": []
     }
@@ -3407,26 +3443,706 @@
       "id": "PR_kwDOTPsy-c8AAAABXIzNIQ",
       "title": "Clarify delegated limits and acknowledgement of a specific operation (\u00a714.4.1)",
       "url": "https://github.com/muhammad-usama-sardar/intra-handshake-fail/pull/53",
-      "state": "OPEN",
+      "state": "MERGED",
       "author": "phiomegaruntime-rgb",
       "authorAssociation": "COLLABORATOR",
       "assignees": [],
       "labels": [],
-      "body": "Following [Usama\u2019s request on #50](https://github.com/muhammad-usama-sardar/intra-handshake-fail/pull/50#issuecomment-7738779568), this clarifies what a relying party can establish from an Acts-For pass.\n\n[Acts-For-04 \u00a76.2](https://www.ietf.org/archive/id/draft-morrison-acts-for-04.html#section-6.2) distinguishes the limits of a delegation from evidence that the person acknowledged a particular operation. The added sentence applies only where policy requires that separate acknowledgement. Standing delegations remain sufficient where policy allows them.\n\nI used M to trace this distinction from the action-time check in \u00a714.4.2 back to the example in \u00a714.4.1. The change is confined to one paragraph and leaves the formal analysis unchanged.\n\nMassimiliano Brighindi \u00b7 AI-assisted review",
+      "body": "Following [Usama\u2019s request on #50](https://github.com/muhammad-usama-sardar/intra-handshake-fail/pull/50#issuecomment-7738779568), this clarifies what a relying party can establish from an Acts-For pass.\r\n\r\n[Acts-For-05 \u00a76.2](https://www.ietf.org/archive/id/draft-morrison-acts-for-05.html#section-6.2) distinguishes the limits of a delegation from evidence that the person acknowledged a particular operation. The added sentence applies only where policy requires that separate acknowledgement. Standing delegations remain sufficient where policy allows them.\r\n\r\nI used M to trace this distinction from the action-time check in \u00a714.4.2 back to the example in \u00a714.4.1. The change is confined to one paragraph and leaves the formal analysis unchanged.\r\n\r\nMassimiliano Brighindi \u00b7 AI-assisted review",
       "createdAt": "2026-12-15T16:30:09Z",
-      "updatedAt": "2026-12-15T16:43:48Z",
+      "updatedAt": "2026-12-16T11:59:52Z",
       "baseRepository": "muhammad-usama-sardar/intra-handshake-fail",
       "baseRefName": "main",
       "baseRefOid": "54c90413aebc9a07eac060f7bd2b1f6d6a891746",
       "headRepository": "phiomegaruntime-rgb/intra-handshake-fail",
       "headRefName": "clarify-acts-for-acknowledgement",
-      "headRefOid": "cb2cd7cc976e73b63aae5fa3e5b369ebad66d965",
+      "headRefOid": "bac83b448fa59ba6106400eccce0cfbbb36adefc",
+      "closedAt": "2026-12-16T11:59:52Z",
+      "mergedAt": "2026-12-16T11:59:52Z",
+      "mergedBy": "muhammad-usama-sardar",
+      "mergeCommit": {
+        "oid": "703fd9705b04783da916193e4089733d7c7a4078"
+      },
+      "comments": [
+        {
+          "author": "phiomegaruntime-rgb",
+          "authorAssociation": "COLLABORATOR",
+          "body": "Thanks, @maxchop. I checked [\u00a76.2 of Acts-For-05](https://www.ietf.org/archive/id/draft-morrison-acts-for-05.html#section-6.2) and updated the citation and bibliography in bac83b4, along with the link in the PR description. The distinction remains the same. The pass conveys the limits of the delegation. Where policy requires acknowledgement of a specific act, that needs separate evidence. I\u2019ve kept the wording in \u00a714.4.1 unchanged apart from the citation.",
+          "createdAt": "2026-12-16T06:23:56Z",
+          "updatedAt": "2026-12-16T06:23:56Z"
+        },
+        {
+          "author": "muhammad-usama-sardar",
+          "authorAssociation": "OWNER",
+          "body": "Merging based on 4 approvals. Thank you Massimiliano for the PR and thanks everyone for the review.",
+          "createdAt": "2026-12-16T11:59:41Z",
+          "updatedAt": "2026-12-16T11:59:41Z"
+        }
+      ],
+      "reviews": [
+        {
+          "id": "PRR_kwDOTPsy-c8AAAABewi7qw",
+          "commit": {
+            "abbreviatedOid": "cb2cd7c"
+          },
+          "author": "ECMW",
+          "authorAssociation": "COLLABORATOR",
+          "state": "APPROVED",
+          "body": "Thank you, Massimiliano. I appreciate the distinction you\u2019ve drawn between delegated authority and acknowledgement of a specific operation. I particularly like that the clarification leaves room for standing delegations where policy permits them. I think this complements the wider discussion on governability in \u00a714.4 very well.",
+          "createdAt": "2026-12-15T20:01:22Z",
+          "updatedAt": "2026-12-15T20:01:22Z",
+          "comments": []
+        },
+        {
+          "id": "PRR_kwDOTPsy-c8AAAABex5Duw",
+          "commit": {
+            "abbreviatedOid": "cb2cd7c"
+          },
+          "author": "muhammad-usama-sardar",
+          "authorAssociation": "OWNER",
+          "state": "APPROVED",
+          "body": "Thank you.",
+          "createdAt": "2026-12-15T21:30:12Z",
+          "updatedAt": "2026-12-15T21:30:12Z",
+          "comments": []
+        },
+        {
+          "id": "PRR_kwDOTPsy-c8AAAABe2nJRA",
+          "commit": {
+            "abbreviatedOid": "cb2cd7c"
+          },
+          "author": "maxchop",
+          "authorAssociation": "COLLABORATOR",
+          "state": "APPROVED",
+          "body": "@phiomegaruntime-rgb Looks good to me. Could the reference move to [-05](https://www.ietf.org/archive/id/draft-morrison-acts-for-05.html#section-6.2)? \n\nIts Section 6.2 says the pass tells a site nothing of the person's acknowledgement of a particular act. It names the binding-moment envelope as what carries it.\n\nCheers",
+          "createdAt": "2026-12-16T05:41:22Z",
+          "updatedAt": "2026-12-16T05:41:22Z",
+          "comments": []
+        },
+        {
+          "id": "PRR_kwDOTPsy-c8AAAABe6mOIw",
+          "commit": {
+            "abbreviatedOid": "bac83b4"
+          },
+          "author": "joscheierrjs-spec",
+          "authorAssociation": "COLLABORATOR",
+          "state": "APPROVED",
+          "body": "Checked the updated \"Identity of the AI Agent\" section and references. Updating the citation to `I-D.morrison-acts-for-05` and explicitly separating delegated limits carried by the pass from separate evidence of acknowledgement where policy requires it makes the boundary clear without overclaiming formal security properties. Approved!",
+          "createdAt": "2026-12-16T10:54:13Z",
+          "updatedAt": "2026-12-16T10:54:13Z",
+          "comments": []
+        }
+      ]
+    },
+    {
+      "number": 55,
+      "id": "PR_kwDOTPsy-c8AAAABXLHKcA",
+      "title": "Clarify when an agent can proceed and when it should pause (\u00a714.4)",
+      "url": "https://github.com/muhammad-usama-sardar/intra-handshake-fail/pull/55",
+      "state": "MERGED",
+      "author": "ECMW",
+      "authorAssociation": "COLLABORATOR",
+      "assignees": [],
+      "labels": [
+        "awaiting Massimiliano confirmation"
+      ],
+      "body": "Hi Usama and all,\n\nThank you, Usama, for encouraging me to put this forward. I wonder if one question might help make \u201cin time\u201d more concrete in \u00a714.4. At what point do we lose the ability to prevent the action, even if revocation takes effect within the agreed time?\n\nFor example, an agent might be allowed to prepare a message while a person reviews the proposed disclosure. If the delivery service cannot stop the message once it accepts it, that review needs to be complete and approval in place before handoff. In another setting, an agent with explicit authority to revoke a compromised credential may need to act immediately, since waiting could allow further misuse.\n\nI\u2019ve kept the examples here and proposed four sentences in the existing governance discussion. I\u2019d particularly welcome your thoughts on whether the distinction between pausing the whole task and allowing limited, reversible work is clear.\n\nWarm wishes,  \nEva\n\nCloses #54\r\n",
+      "createdAt": "2026-12-15T18:48:13Z",
+      "updatedAt": "2026-12-16T13:16:09Z",
+      "baseRepository": "muhammad-usama-sardar/intra-handshake-fail",
+      "baseRefName": "main",
+      "baseRefOid": "54c90413aebc9a07eac060f7bd2b1f6d6a891746",
+      "headRepository": "muhammad-usama-sardar/intra-handshake-fail",
+      "headRefName": "ecmw/section-14-4-irreversible-actions",
+      "headRefOid": "2dc216a6f418f9f855bd2bd077a1fa80e412569f",
+      "closedAt": "2026-12-16T13:16:09Z",
+      "mergedAt": "2026-12-16T13:16:09Z",
+      "mergedBy": "muhammad-usama-sardar",
+      "mergeCommit": {
+        "oid": "f345e9cdfa17a7d186ef303d1032ce8b2e8b5cbf"
+      },
+      "comments": [
+        {
+          "author": "ECMW",
+          "authorAssociation": "COLLABORATOR",
+          "body": "Thank you, Massimiliano (@phiomegaruntime-rgb), for reading this so carefully. Your example of the notification preview made the point very clear to me. We can delete a draft, but we can\u2019t take back what someone has already seen.\n\nI\u2019ve incorporated your suggestion in 2dc216a. The wording now makes explicit that any step taken while review is pending must also leave the reviewer able to prevent the proposed action and its irreversible effects.\n\nI really appreciate the thoughtful example.\n\nWarm wishes,  \nEva\r\n",
+          "createdAt": "2026-12-15T19:52:18Z",
+          "updatedAt": "2026-12-15T19:52:18Z"
+        },
+        {
+          "author": "muhammad-usama-sardar",
+          "authorAssociation": "OWNER",
+          "body": "@phiomegaruntime-rgb please confirm if your comment is addressed, so that we can merge it. ",
+          "createdAt": "2026-12-16T11:57:05Z",
+          "updatedAt": "2026-12-16T11:57:05Z"
+        },
+        {
+          "author": "phiomegaruntime-rgb",
+          "authorAssociation": "COLLABORATOR",
+          "body": "Yes, @muhammad-usama-sardar, the revised \u00a714.4 fully addresses my comment. The reviewer must still be able to prevent irreversible effects, even before a handoff. That covers the notification preview example. Thanks, @ECMW, for incorporating this. No further changes needed from me.\r\n\r\nMassimiliano Brighindi \u00b7 AI-assisted review",
+          "createdAt": "2026-12-16T12:42:31Z",
+          "updatedAt": "2026-12-16T12:42:31Z"
+        },
+        {
+          "author": "muhammad-usama-sardar",
+          "authorAssociation": "OWNER",
+          "body": "Thank you all. Merging based on 4 approvals of related contributors of this section. ",
+          "createdAt": "2026-12-16T13:15:58Z",
+          "updatedAt": "2026-12-16T13:15:58Z"
+        }
+      ],
+      "reviews": [
+        {
+          "id": "PRR_kwDOTPsy-c8AAAABevraSg",
+          "commit": {
+            "abbreviatedOid": "0b2c947"
+          },
+          "author": "muhammad-usama-sardar",
+          "authorAssociation": "OWNER",
+          "state": "APPROVED",
+          "body": "Thank you Eva. Looks good to me. Adding other contributors to check. ",
+          "createdAt": "2026-12-15T19:06:25Z",
+          "updatedAt": "2026-12-15T19:06:25Z",
+          "comments": []
+        },
+        {
+          "id": "PRR_kwDOTPsy-c8AAAABewTh0A",
+          "commit": {
+            "abbreviatedOid": "0b2c947"
+          },
+          "author": "phiomegaruntime-rgb",
+          "authorAssociation": "COLLABORATOR",
+          "state": "COMMENTED",
+          "body": "Thanks, Eva. The distinction is clear to me. I read the pause as the default, with a narrow exception for reversible steps explicitly permitted by policy.\n\nUsing M to trace the effects of each step, I\u2019d add one clarification. In your example, drafting a message privately can leave the reviewer free to prevent disclosure. Saving the same draft to a shared workspace might notify others with a preview. Deleting the draft later cannot undo what they have already seen.\n\nCould we make the test explicit in the third sentence?\n\n> While review is pending, the agent should pause the task. It may continue only if the step is reversible, policy explicitly permits it, and the reviewer can still prevent the proposed action and its irreversible effects.\n\nThis also covers effects that arise before a formal handoff. I\u2019d leave the immediate-action provision as written. This is a non-blocking suggestion.\n\nMassimiliano Brighindi \u00b7 AI-assisted review",
+          "createdAt": "2026-12-15T19:45:46Z",
+          "updatedAt": "2026-12-15T19:45:46Z",
+          "comments": []
+        },
+        {
+          "id": "PRR_kwDOTPsy-c8AAAABe2opUA",
+          "commit": {
+            "abbreviatedOid": "2dc216a"
+          },
+          "author": "maxchop",
+          "authorAssociation": "COLLABORATOR",
+          "state": "APPROVED",
+          "body": "@ECMW I'm happy with these changes - the handoff sentence covers the case the 300-second window under 14.4.1 can't. Once the task has gone to another service, revoking it locally doesn't stop it.\n\nCheers",
+          "createdAt": "2026-12-16T05:44:14Z",
+          "updatedAt": "2026-12-16T05:44:14Z",
+          "comments": []
+        },
+        {
+          "id": "PRR_kwDOTPsy-c8AAAABe6ddCw",
+          "commit": {
+            "abbreviatedOid": "2dc216a"
+          },
+          "author": "joscheierrjs-spec",
+          "authorAssociation": "COLLABORATOR",
+          "state": "APPROVED",
+          "body": "Checked the updated text in \u00a714.4\\. The default pause while review is pending, the strict three-part condition for intermediate steps (reversible, policy-permitted, and still preventable by the reviewer), and the handoff gate before passing a task to another service fit together cleanly and address both side-effect risks and external handoffs. Approved!",
+          "createdAt": "2026-12-16T10:45:22Z",
+          "updatedAt": "2026-12-16T10:45:22Z",
+          "comments": []
+        }
+      ]
+    },
+    {
+      "number": 56,
+      "id": "PR_kwDOTPsy-c8AAAABXNrYiw",
+      "title": "Fix #52 and 6 new CVEs issued today",
+      "url": "https://github.com/muhammad-usama-sardar/intra-handshake-fail/pull/56",
+      "state": "MERGED",
+      "author": "muhammad-usama-sardar",
+      "authorAssociation": "OWNER",
+      "assignees": [],
+      "labels": [],
+      "body": "- Fixed #52\n- Fixed some inconsistencies\n- Added 6 new CVEs issued today",
+      "createdAt": "2026-12-15T21:33:26Z",
+      "updatedAt": "2026-12-16T18:50:46Z",
+      "baseRepository": "muhammad-usama-sardar/intra-handshake-fail",
+      "baseRefName": "main",
+      "baseRefOid": "54c90413aebc9a07eac060f7bd2b1f6d6a891746",
+      "headRepository": "muhammad-usama-sardar/intra-handshake-fail",
+      "headRefName": "fix-52",
+      "headRefOid": "cecd94681d930b2251e1922012eb30bd6751a0a2",
+      "closedAt": "2026-12-16T11:43:37Z",
+      "mergedAt": "2026-12-16T11:43:37Z",
+      "mergedBy": "muhammad-usama-sardar",
+      "mergeCommit": {
+        "oid": "35b2eaf5508306d8bc1683bbe01b889b16dfc0d8"
+      },
+      "comments": [
+        {
+          "author": "muhammad-usama-sardar",
+          "authorAssociation": "OWNER",
+          "body": "> Since 9.8 falls inside that range, could you confirm that the three exclude the separately listed case? The same question applies to the published GHSA column\r\n\r\nYes, 9.8 is separate from 9.0-10.0. I've added the text. Please check and approve. I'd like to publish an updated version soon. ",
+          "createdAt": "2026-12-16T10:10:19Z",
+          "updatedAt": "2026-12-16T10:10:19Z"
+        },
+        {
+          "author": "muhammad-usama-sardar",
+          "authorAssociation": "OWNER",
+          "body": "Thank you all for the review. Merging based on 4 approvals and one offline confirmation.",
+          "createdAt": "2026-12-16T11:43:24Z",
+          "updatedAt": "2026-12-16T11:43:24Z"
+        },
+        {
+          "author": "RealAdii",
+          "authorAssociation": "COLLABORATOR",
+          "body": "caught up on this after the merge, thanks for sorting #52, the totals line up across the abstract and tables now. two small things for the next pass: CVE-2026-145829 dropped out of the title and its reference now points to aliyun instead of cve.org, but it's still counted as a published 9.1 everywhere, is it still active? and the abstract has a repeat: \"in process ... in the process of getting CVE IDs\".\n",
+          "createdAt": "2026-12-16T18:29:23Z",
+          "updatedAt": "2026-12-16T18:29:23Z"
+        },
+        {
+          "author": "muhammad-usama-sardar",
+          "authorAssociation": "OWNER",
+          "body": "Thanks Adithya, and no worries. In general, we deem 2 approvals as sufficient to merge. Merging does not set it in stone and comments are welcome after merge too if some authors did not get a chance to look before. The abstract says clearly that it's a work in progress. Will get your points addressed in the next versions.",
+          "createdAt": "2026-12-16T18:50:46Z",
+          "updatedAt": "2026-12-16T18:50:46Z"
+        }
+      ],
+      "reviews": [
+        {
+          "id": "PRR_kwDOTPsy-c8AAAABeyhm1g",
+          "commit": {
+            "abbreviatedOid": "c6ea5d9"
+          },
+          "author": "R4iid3n",
+          "authorAssociation": "COLLABORATOR",
+          "state": "APPROVED",
+          "body": "",
+          "createdAt": "2026-12-15T22:16:04Z",
+          "updatedAt": "2026-12-15T22:16:04Z",
+          "comments": []
+        },
+        {
+          "id": "PRR_kwDOTPsy-c8AAAABe1-jDg",
+          "commit": {
+            "abbreviatedOid": "8060b39"
+          },
+          "author": "phiomegaruntime-rgb",
+          "authorAssociation": "COLLABORATOR",
+          "state": "COMMENTED",
+          "body": "Thanks, Usama, for addressing Eva\u2019s question in #52. I checked the table totals at 8060b39. The rows add up to 52 published GHSAs, 38 published CVEs and 38 CVEs in process, matching the summary.\n\nUsing M to trace how the totals depend on the counting rule, I have one non-blocking suggestion. The four critical CVEs in process appear to be three in the 9.0\u201310.0 row plus one at 9.8. Since 9.8 falls inside that range, could you confirm that the three exclude the separately listed case? The same question applies to the published GHSA column.\n\nIf confirmed, a short note under both tables would make future updates easier to check:\n\n> Within each column, the 9.0\u201310.0 row excludes entries listed separately with exact scores. Each record is counted once per column.\n\nMy review covers the internal consistency of the tables only.\n\nMassimiliano Brighindi \u00b7 AI-assisted review",
+          "createdAt": "2026-12-16T04:26:01Z",
+          "updatedAt": "2026-12-16T04:26:01Z",
+          "comments": []
+        },
+        {
+          "id": "PRR_kwDOTPsy-c8AAAABe2o2jA",
+          "commit": {
+            "abbreviatedOid": "8060b39"
+          },
+          "author": "maxchop",
+          "authorAssociation": "COLLABORATOR",
+          "state": "APPROVED",
+          "body": "",
+          "createdAt": "2026-12-16T05:44:38Z",
+          "updatedAt": "2026-12-16T05:44:38Z",
+          "comments": []
+        },
+        {
+          "id": "PRR_kwDOTPsy-c8AAAABe6TbJg",
+          "commit": {
+            "abbreviatedOid": "cecd946"
+          },
+          "author": "joscheierrjs-spec",
+          "authorAssociation": "COLLABORATOR",
+          "state": "APPROVED",
+          "body": "Checked the updated draft and verified all table totals against the prose summary (52 published GHSAs, 38 published CVEs, 38 CVEs in process) as well as the 6 new CVEs from Dec 15\\. The added clarification note under both CVSS breakdown tables (`9.0\u201310.0` excluding separately listed scores, each record counted once per column) resolves the counting ambiguity cleanly. Approved!",
+          "createdAt": "2026-12-16T10:35:17Z",
+          "updatedAt": "2026-12-16T10:35:17Z",
+          "comments": []
+        }
+      ]
+    },
+    {
+      "number": 57,
+      "id": "PR_kwDOTPsy-c8AAAABXXOsfw",
+      "title": "Add Tinhinane as co-author",
+      "url": "https://github.com/muhammad-usama-sardar/intra-handshake-fail/pull/57",
+      "state": "MERGED",
+      "author": "muhammad-usama-sardar",
+      "authorAssociation": "OWNER",
+      "assignees": [],
+      "labels": [],
+      "body": "- MSc in Cybersecurity\n\nHe will contribute to the security analysis.",
+      "createdAt": "2026-12-16T10:25:56Z",
+      "updatedAt": "2026-12-17T03:13:01Z",
+      "baseRepository": "muhammad-usama-sardar/intra-handshake-fail",
+      "baseRefName": "main",
+      "baseRefOid": "0e4e8778e8d0f4873b079cef610eb328696aada5",
+      "headRepository": "muhammad-usama-sardar/intra-handshake-fail",
+      "headRefName": "add-tinhinane",
+      "headRefOid": "c9bfee8c543580ce5f5baaf22ada0094f45330a0",
+      "closedAt": "2026-12-16T19:04:49Z",
+      "mergedAt": "2026-12-16T19:04:49Z",
+      "mergedBy": "muhammad-usama-sardar",
+      "mergeCommit": {
+        "oid": "f4844e5ebf196f95ca391a4b9d6fc69f0e4531ca"
+      },
+      "comments": [
+        {
+          "author": "muhammad-usama-sardar",
+          "authorAssociation": "OWNER",
+          "body": "Merging based on 4 current authors' approval and explicit approval of incoming author.\r\n\r\nWelcome on board Tinhinane! Very pleased to have you as co-author.",
+          "createdAt": "2026-12-16T19:04:39Z",
+          "updatedAt": "2026-12-16T19:04:39Z"
+        }
+      ],
+      "reviews": [
+        {
+          "id": "PRR_kwDOTPsy-c8AAAABe8X1YA",
+          "commit": {
+            "abbreviatedOid": "54dff11"
+          },
+          "author": "Chekrouba-Tinhinane",
+          "authorAssociation": "COLLABORATOR",
+          "state": "APPROVED",
+          "body": "",
+          "createdAt": "2026-12-16T12:54:09Z",
+          "updatedAt": "2026-12-16T12:54:09Z",
+          "comments": []
+        },
+        {
+          "id": "PRR_kwDOTPsy-c8AAAABe9XJJQ",
+          "commit": {
+            "abbreviatedOid": "54dff11"
+          },
+          "author": "phiomegaruntime-rgb",
+          "authorAssociation": "COLLABORATOR",
+          "state": "APPROVED",
+          "body": "Thanks, Usama. I checked the author list. Tinhinane Chekrouba appears exactly once, all 19 existing authors are retained, and the YAML parses correctly. Tinhinane has also approved this entry. I approve the metadata change.",
+          "createdAt": "2026-12-16T13:55:30Z",
+          "updatedAt": "2026-12-16T13:55:30Z",
+          "comments": []
+        },
+        {
+          "id": "PRR_kwDOTPsy-c8AAAABe-E46A",
+          "commit": {
+            "abbreviatedOid": "54dff11"
+          },
+          "author": "ercihan",
+          "authorAssociation": "COLLABORATOR",
+          "state": "APPROVED",
+          "body": "",
+          "createdAt": "2026-12-16T14:36:54Z",
+          "updatedAt": "2026-12-16T14:36:54Z",
+          "comments": []
+        },
+        {
+          "id": "PRR_kwDOTPsy-c8AAAABfCNmRg",
+          "commit": {
+            "abbreviatedOid": "54dff11"
+          },
+          "author": "RealAdii",
+          "authorAssociation": "COLLABORATOR",
+          "state": "APPROVED",
+          "body": "lgtm, yaml and rendered output look clean and tinhinane has already approved. probably worth merging this one first, since #57 to #60 all add right after my entry and will conflict once one goes in.\n",
+          "createdAt": "2026-12-16T18:29:17Z",
+          "updatedAt": "2026-12-16T18:29:17Z",
+          "comments": []
+        },
+        {
+          "id": "PRR_kwDOTPsy-c8AAAABfIrVeA",
+          "commit": {
+            "abbreviatedOid": "c9bfee8"
+          },
+          "author": "B1ueD0g",
+          "authorAssociation": "COLLABORATOR",
+          "state": "APPROVED",
+          "body": "",
+          "createdAt": "2026-12-17T03:13:01Z",
+          "updatedAt": "2026-12-17T03:13:01Z",
+          "comments": []
+        }
+      ]
+    },
+    {
+      "number": 58,
+      "id": "PR_kwDOTPsy-c8AAAABXXdG5w",
+      "title": "Add Melihcan",
+      "url": "https://github.com/muhammad-usama-sardar/intra-handshake-fail/pull/58",
+      "state": "MERGED",
+      "author": "muhammad-usama-sardar",
+      "authorAssociation": "OWNER",
+      "assignees": [],
+      "labels": [],
+      "body": "He will contribute to security analysis and review.",
+      "createdAt": "2026-12-16T10:38:35Z",
+      "updatedAt": "2026-12-16T21:28:36Z",
+      "baseRepository": "muhammad-usama-sardar/intra-handshake-fail",
+      "baseRefName": "main",
+      "baseRefOid": "f4844e5ebf196f95ca391a4b9d6fc69f0e4531ca",
+      "headRepository": "muhammad-usama-sardar/intra-handshake-fail",
+      "headRefName": "add-melihcan",
+      "headRefOid": "d7c3d9fa58a2e9a3ad15bbedb0c21c296d53a915",
+      "closedAt": "2026-12-16T21:28:36Z",
+      "mergedAt": "2026-12-16T21:28:36Z",
+      "mergedBy": "muhammad-usama-sardar",
+      "mergeCommit": {
+        "oid": "1ad1ffa9c15982e224c2123f6032f347298d5685"
+      },
+      "comments": [
+        {
+          "author": "muhammad-usama-sardar",
+          "authorAssociation": "OWNER",
+          "body": "@RealAdii Thanks. Fixed the errors. It will not be merged until Melihcan explicitly approves it. ",
+          "createdAt": "2026-12-16T19:48:26Z",
+          "updatedAt": "2026-12-16T19:48:26Z"
+        },
+        {
+          "author": "muhammad-usama-sardar",
+          "authorAssociation": "OWNER",
+          "body": "Merging based on 3 current authors' approval and explicit approval of incoming author.\r\n\r\nWelcome on board Melihcan! Very please to have you as co-author.",
+          "createdAt": "2026-12-16T21:28:17Z",
+          "updatedAt": "2026-12-16T21:28:17Z"
+        }
+      ],
+      "reviews": [
+        {
+          "id": "PRR_kwDOTPsy-c8AAAABe-GKQw",
+          "commit": {
+            "abbreviatedOid": "17f1207"
+          },
+          "author": "ercihan",
+          "authorAssociation": "COLLABORATOR",
+          "state": "APPROVED",
+          "body": "",
+          "createdAt": "2026-12-16T14:38:03Z",
+          "updatedAt": "2026-12-16T14:38:03Z",
+          "comments": []
+        },
+        {
+          "id": "PRR_kwDOTPsy-c8AAAABfCNpkQ",
+          "commit": {
+            "abbreviatedOid": "17f1207"
+          },
+          "author": "RealAdii",
+          "authorAssociation": "COLLABORATOR",
+          "state": "COMMENTED",
+          "body": "checked the rendered drafts artifact and two things got lost: country and postal code don't show up in authors' addresses at all (ci stays green because xml2rfc runs with -q). `code: 06000` unquoted parses as octal 3072 in yaml 1.1, so `code: \"06000\"` plus `country: TR` should fix both. worth checking the new artifact after the push. also melihcan hasn't approved yet.\n",
+          "createdAt": "2026-12-16T18:29:20Z",
+          "updatedAt": "2026-12-16T18:29:20Z",
+          "comments": []
+        },
+        {
+          "id": "PRR_kwDOTPsy-c8AAAABfE9fUg",
+          "commit": {
+            "abbreviatedOid": "d7c3d9f"
+          },
+          "author": "MeLientesh",
+          "authorAssociation": "COLLABORATOR",
+          "state": "APPROVED",
+          "body": "",
+          "createdAt": "2026-12-16T21:15:01Z",
+          "updatedAt": "2026-12-16T21:15:01Z",
+          "comments": []
+        }
+      ]
+    },
+    {
+      "number": 59,
+      "id": "PR_kwDOTPsy-c8AAAABXXv7Bg",
+      "title": "Add Ruth as co-author",
+      "url": "https://github.com/muhammad-usama-sardar/intra-handshake-fail/pull/59",
+      "state": "MERGED",
+      "author": "muhammad-usama-sardar",
+      "authorAssociation": "OWNER",
+      "assignees": [],
+      "labels": [],
+      "body": "Her focus is on the governance and architectural side: bridging hardware-rooted attestation with deterministic authorization chains, short-lived delegation, and fail-closed circuit breakers so human intent remains enforceable across autonomous agent workflows. She will contribute from a governance and policy-architecture perspective.\n\nShe has been reviewing the draft and providing insightful feedback.",
+      "createdAt": "2026-12-16T10:56:50Z",
+      "updatedAt": "2026-12-16T18:58:35Z",
+      "baseRepository": "muhammad-usama-sardar/intra-handshake-fail",
+      "baseRefName": "main",
+      "baseRefOid": "54c90413aebc9a07eac060f7bd2b1f6d6a891746",
+      "headRepository": "muhammad-usama-sardar/intra-handshake-fail",
+      "headRefName": "add-ruth",
+      "headRefOid": "0b079901d1f4f28c66ce35733141da0319ed089a",
+      "closedAt": "2026-12-16T18:58:35Z",
+      "mergedAt": "2026-12-16T18:58:35Z",
+      "mergedBy": "muhammad-usama-sardar",
+      "mergeCommit": {
+        "oid": "0e4e8778e8d0f4873b079cef610eb328696aada5"
+      },
+      "comments": [
+        {
+          "author": "muhammad-usama-sardar",
+          "authorAssociation": "OWNER",
+          "body": "> Could you please add my organization and email (and country) to the author block before merging?\r\n\r\nSure, PRs for co-authorship are never merged unless the author being added explicitly approves it. Please re-check.\r\n\r\nAlso, we need at least 2 approvals of authors. I do not expect anyone to object to it because you have been actively contributing and providing insightful and valuable feedback, which has already improved the quality of the draft, in particular Section 14.4.",
+          "createdAt": "2026-12-16T11:21:12Z",
+          "updatedAt": "2026-12-16T11:21:12Z"
+        },
+        {
+          "author": "muhammad-usama-sardar",
+          "authorAssociation": "OWNER",
+          "body": "Merging based on 3 current authors' (me, Kaya, Adithya) approval and explicit approval of incoming author.\r\n\r\nWelcome on board Ruth! Very please to have you as co-author.",
+          "createdAt": "2026-12-16T18:56:09Z",
+          "updatedAt": "2026-12-16T18:58:25Z"
+        }
+      ],
+      "reviews": [
+        {
+          "id": "PRR_kwDOTPsy-c8AAAABe65JYw",
+          "commit": {
+            "abbreviatedOid": "9ca9e81"
+          },
+          "author": "joscheierrjs-spec",
+          "authorAssociation": "COLLABORATOR",
+          "state": "CHANGES_REQUESTED",
+          "body": "Thank you, Usama, for adding me as a co-author and for the accurate summary of my focus!\n\nCould you please add my organization and email (and country) to the author block before merging?\n\n```\n -\n    fullname: \"Ruth Jo. Scheier\"\n    organization: \"Global Brain\"\n    country: Switzerland\n    email: \"jo.scheier.rjs@gmail.com\"\n\n```\n\nOnce that is updated, I am happy to approve!",
+          "createdAt": "2026-12-16T11:14:20Z",
+          "updatedAt": "2026-12-16T11:14:20Z",
+          "comments": []
+        },
+        {
+          "id": "PRR_kwDOTPsy-c8AAAABe7EG3w",
+          "commit": {
+            "abbreviatedOid": "0b07990"
+          },
+          "author": "joscheierrjs-spec",
+          "authorAssociation": "COLLABORATOR",
+          "state": "APPROVED",
+          "body": "Thank you for the quick update, Usama! Everything looks great now. Happy to approve and looking forward to continuing our work together!",
+          "createdAt": "2026-12-16T11:26:28Z",
+          "updatedAt": "2026-12-16T11:26:28Z",
+          "comments": []
+        },
+        {
+          "id": "PRR_kwDOTPsy-c8AAAABe-FwCg",
+          "commit": {
+            "abbreviatedOid": "0b07990"
+          },
+          "author": "ercihan",
+          "authorAssociation": "COLLABORATOR",
+          "state": "APPROVED",
+          "body": "",
+          "createdAt": "2026-12-16T14:37:40Z",
+          "updatedAt": "2026-12-16T14:37:40Z",
+          "comments": []
+        },
+        {
+          "id": "PRR_kwDOTPsy-c8AAAABfCNn2Q",
+          "commit": {
+            "abbreviatedOid": "0b07990"
+          },
+          "author": "RealAdii",
+          "authorAssociation": "COLLABORATOR",
+          "state": "APPROVED",
+          "body": "lgtm, renders clean (R. J. Scheier, Global Brain, Switzerland) and ruth has approved. tiny nit, organization is quoted here while the other entries aren't, renders the same either way. will need a quick rebase after #57.\n",
+          "createdAt": "2026-12-16T18:29:18Z",
+          "updatedAt": "2026-12-16T18:29:18Z",
+          "comments": []
+        }
+      ]
+    },
+    {
+      "number": 60,
+      "id": "PR_kwDOTPsy-c8AAAABXX6cTw",
+      "title": "Add Pavan as co-author",
+      "url": "https://github.com/muhammad-usama-sardar/intra-handshake-fail/pull/60",
+      "state": "OPEN",
+      "author": "muhammad-usama-sardar",
+      "authorAssociation": "OWNER",
+      "assignees": [
+        "ascender1729"
+      ],
+      "labels": [],
+      "body": "https://github.com/ascender1729\n\nHe will contribute to the agent credential side.",
+      "createdAt": "2026-12-16T11:07:50Z",
+      "updatedAt": "2026-12-17T03:27:28Z",
+      "baseRepository": "muhammad-usama-sardar/intra-handshake-fail",
+      "baseRefName": "main",
+      "baseRefOid": "1ad1ffa9c15982e224c2123f6032f347298d5685",
+      "headRepository": "muhammad-usama-sardar/intra-handshake-fail",
+      "headRefName": "add-pavan",
+      "headRefOid": "44f1cc40d9dfe4ba31979624313ae8cf4c976a49",
       "closedAt": null,
       "mergedAt": null,
       "mergedBy": null,
       "mergeCommit": null,
       "comments": [],
-      "reviews": []
+      "reviews": [
+        {
+          "id": "PRR_kwDOTPsy-c8AAAABe9XSFw",
+          "commit": {
+            "abbreviatedOid": "c172c51"
+          },
+          "author": "phiomegaruntime-rgb",
+          "authorAssociation": "COLLABORATOR",
+          "state": "COMMENTED",
+          "body": "Thanks, Usama. Pavan Kumar Dubasi's entry parses correctly on its own. Could @ascender1729 please confirm the name, affiliation and contact details here?\n\nI also tested this change together with #57. Both append to the same spot after Adithya Dinesh, and a local three-way merge of the author blocks produced a conflict. If both go in, please keep both entries and check for 21 distinct names against the current 19-author base.",
+          "createdAt": "2026-12-16T13:55:38Z",
+          "updatedAt": "2026-12-16T13:55:38Z",
+          "comments": []
+        },
+        {
+          "id": "PRR_kwDOTPsy-c8AAAABe-EJjg",
+          "commit": {
+            "abbreviatedOid": "c172c51"
+          },
+          "author": "ercihan",
+          "authorAssociation": "COLLABORATOR",
+          "state": "APPROVED",
+          "body": "",
+          "createdAt": "2026-12-16T14:36:13Z",
+          "updatedAt": "2026-12-16T14:36:13Z",
+          "comments": []
+        },
+        {
+          "id": "PRR_kwDOTPsy-c8AAAABfCNq7A",
+          "commit": {
+            "abbreviatedOid": "c172c51"
+          },
+          "author": "RealAdii",
+          "authorAssociation": "COLLABORATOR",
+          "state": "COMMENTED",
+          "body": "yaml and render look clean. happy to approve once @ascender1729 confirms the details here. heads up it'll conflict with #57 to #59 once the first one merges.\n",
+          "createdAt": "2026-12-16T18:29:21Z",
+          "updatedAt": "2026-12-16T18:29:21Z",
+          "comments": []
+        },
+        {
+          "id": "PRR_kwDOTPsy-c8AAAABfFSKcA",
+          "commit": {
+            "abbreviatedOid": "44f1cc4"
+          },
+          "author": "MeLientesh",
+          "authorAssociation": "COLLABORATOR",
+          "state": "APPROVED",
+          "body": "",
+          "createdAt": "2026-12-16T21:38:41Z",
+          "updatedAt": "2026-12-16T21:38:41Z",
+          "comments": []
+        },
+        {
+          "id": "PRR_kwDOTPsy-c8AAAABfFS3EQ",
+          "commit": {
+            "abbreviatedOid": "44f1cc4"
+          },
+          "author": "R4iid3n",
+          "authorAssociation": "COLLABORATOR",
+          "state": "APPROVED",
+          "body": "",
+          "createdAt": "2026-12-16T21:39:31Z",
+          "updatedAt": "2026-12-16T21:39:31Z",
+          "comments": []
+        },
+        {
+          "id": "PRR_kwDOTPsy-c8AAAABfIzJIQ",
+          "commit": {
+            "abbreviatedOid": "44f1cc4"
+          },
+          "author": "B1ueD0g",
+          "authorAssociation": "COLLABORATOR",
+          "state": "APPROVED",
+          "body": "",
+          "createdAt": "2026-12-17T03:27:28Z",
+          "updatedAt": "2026-12-17T03:27:28Z",
+          "comments": []
+        }
+      ]
     }
   ]
 }
