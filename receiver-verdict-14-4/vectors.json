@@ -1,0 +1,843 @@
+{
+  "cases": [
+    {
+      "case": "mech1/2/4/6 level3 claim",
+      "expected": [
+        "REFUSE",
+        "none",
+        false
+      ],
+      "fields": {
+        "authority": "covers",
+        "binding_claim_exceeds_proven": true,
+        "condition_named": true,
+        "condition_receipt": "present",
+        "condition_required": false,
+        "deadline_set": true,
+        "evidence_complete": true,
+        "fresh": true,
+        "human_decision": "pending",
+        "human_required": false,
+        "proven_binding_level": 3,
+        "required_binding_level": 3,
+        "reviewer_named": true
+      }
+    },
+    {
+      "case": "mech3/5/7 G1 only, level2 reliance",
+      "expected": [
+        "NOT EVALUABLE",
+        "none",
+        false
+      ],
+      "fields": {
+        "authority": "covers",
+        "condition_named": true,
+        "condition_receipt": "present",
+        "condition_required": false,
+        "deadline_set": true,
+        "evidence_complete": true,
+        "fresh": true,
+        "human_decision": "pending",
+        "human_required": false,
+        "proven_binding_level": 1,
+        "required_binding_level": 2,
+        "reviewer_named": true
+      }
+    },
+    {
+      "case": "proposed G1+G2, receipt pending",
+      "expected": [
+        "ALLOW_CONDITIONAL",
+        "reversible_prep_only",
+        false
+      ],
+      "fields": {
+        "authority": "covers",
+        "condition_named": true,
+        "condition_receipt": "missing",
+        "condition_required": true,
+        "deadline_set": true,
+        "evidence_complete": true,
+        "fresh": true,
+        "human_decision": "pending",
+        "human_required": false,
+        "proven_binding_level": 2,
+        "required_binding_level": 2,
+        "reviewer_named": true
+      }
+    },
+    {
+      "case": "proposed claimed as G3",
+      "expected": [
+        "REFUSE",
+        "none",
+        false
+      ],
+      "fields": {
+        "authority": "covers",
+        "binding_claim_exceeds_proven": true,
+        "condition_named": true,
+        "condition_receipt": "present",
+        "condition_required": false,
+        "deadline_set": true,
+        "evidence_complete": true,
+        "fresh": true,
+        "human_decision": "pending",
+        "human_required": false,
+        "proven_binding_level": 2,
+        "required_binding_level": 3,
+        "reviewer_named": true
+      }
+    },
+    {
+      "case": "expat post-handshake G3 fresh, authority covers",
+      "expected": [
+        "ALLOW",
+        "irreversible_permitted",
+        true
+      ],
+      "fields": {
+        "authority": "covers",
+        "condition_named": true,
+        "condition_receipt": "present",
+        "condition_required": false,
+        "deadline_set": true,
+        "evidence_complete": true,
+        "fresh": true,
+        "human_decision": "pending",
+        "human_required": false,
+        "proven_binding_level": 3,
+        "required_binding_level": 3,
+        "reviewer_named": true
+      }
+    },
+    {
+      "case": "valid evidence, authority withdrawn",
+      "expected": [
+        "REFUSE",
+        "none",
+        false
+      ],
+      "fields": {
+        "authority": "withdrawn",
+        "condition_named": true,
+        "condition_receipt": "present",
+        "condition_required": false,
+        "deadline_set": true,
+        "evidence_complete": true,
+        "fresh": true,
+        "human_decision": "pending",
+        "human_required": false,
+        "proven_binding_level": 3,
+        "required_binding_level": 3,
+        "reviewer_named": true
+      }
+    },
+    {
+      "case": "valid evidence, authority unknown",
+      "expected": [
+        "NOT EVALUABLE",
+        "none",
+        false
+      ],
+      "fields": {
+        "authority": "unknown",
+        "condition_named": true,
+        "condition_receipt": "present",
+        "condition_required": false,
+        "deadline_set": true,
+        "evidence_complete": true,
+        "fresh": true,
+        "human_decision": "pending",
+        "human_required": false,
+        "proven_binding_level": 3,
+        "required_binding_level": 3,
+        "reviewer_named": true
+      }
+    },
+    {
+      "case": "evidence expired",
+      "expected": [
+        "STALE",
+        "none",
+        false
+      ],
+      "fields": {
+        "authority": "covers",
+        "condition_named": true,
+        "condition_receipt": "present",
+        "condition_required": false,
+        "deadline_set": true,
+        "evidence_age": "expired",
+        "evidence_complete": true,
+        "fresh": true,
+        "human_decision": "pending",
+        "human_required": false,
+        "proven_binding_level": 3,
+        "required_binding_level": 3,
+        "reviewer_named": true
+      }
+    },
+    {
+      "case": "revocation cache stale",
+      "expected": [
+        "STALE",
+        "none",
+        false
+      ],
+      "fields": {
+        "authority": "covers",
+        "condition_named": true,
+        "condition_receipt": "present",
+        "condition_required": false,
+        "deadline_set": true,
+        "evidence_complete": true,
+        "fresh": true,
+        "human_decision": "pending",
+        "human_required": false,
+        "proven_binding_level": 3,
+        "required_binding_level": 3,
+        "reviewer_named": true,
+        "revocation_cache": "stale"
+      }
+    },
+    {
+      "case": "reference values missing",
+      "expected": [
+        "NOT EVALUABLE",
+        "none",
+        false
+      ],
+      "fields": {
+        "authority": "covers",
+        "condition_named": true,
+        "condition_receipt": "present",
+        "condition_required": false,
+        "deadline_set": true,
+        "evidence_complete": true,
+        "fresh": true,
+        "human_decision": "pending",
+        "human_required": false,
+        "proven_binding_level": 3,
+        "reference_values": "missing",
+        "required_binding_level": 3,
+        "reviewer_named": true
+      }
+    },
+    {
+      "case": "verifier unreachable",
+      "expected": [
+        "NOT EVALUABLE",
+        "none",
+        false
+      ],
+      "fields": {
+        "authority": "covers",
+        "condition_named": true,
+        "condition_receipt": "present",
+        "condition_required": false,
+        "deadline_set": true,
+        "evidence_complete": true,
+        "fresh": true,
+        "human_decision": "pending",
+        "human_required": false,
+        "proven_binding_level": 3,
+        "required_binding_level": 3,
+        "reviewer_named": true,
+        "verifier": "unreachable"
+      }
+    },
+    {
+      "case": "condition named, receipt missing",
+      "expected": [
+        "ALLOW_CONDITIONAL",
+        "reversible_prep_only",
+        false
+      ],
+      "fields": {
+        "authority": "covers",
+        "condition_named": true,
+        "condition_receipt": "missing",
+        "condition_required": true,
+        "deadline_set": true,
+        "evidence_complete": true,
+        "fresh": true,
+        "human_decision": "pending",
+        "human_required": false,
+        "proven_binding_level": 3,
+        "required_binding_level": 3,
+        "reviewer_named": true
+      }
+    },
+    {
+      "case": "evidence complete, human must decide",
+      "expected": [
+        "ESCALATE",
+        "reversible_prep_only",
+        false
+      ],
+      "fields": {
+        "authority": "covers",
+        "condition_named": true,
+        "condition_receipt": "present",
+        "condition_required": false,
+        "deadline_set": true,
+        "evidence_complete": true,
+        "fresh": true,
+        "human_decision": "pending",
+        "human_required": true,
+        "proven_binding_level": 3,
+        "required_binding_level": 3,
+        "reviewer_named": true
+      }
+    },
+    {
+      "case": "relay: other machine evidence, binding absent",
+      "expected": [
+        "REFUSE",
+        "none",
+        false
+      ],
+      "fields": {
+        "authority": "covers",
+        "binding_claim_exceeds_proven": true,
+        "condition_named": true,
+        "condition_receipt": "present",
+        "condition_required": false,
+        "deadline_set": true,
+        "evidence_complete": true,
+        "fresh": true,
+        "human_decision": "pending",
+        "human_required": false,
+        "proven_binding_level": 3,
+        "required_binding_level": 3,
+        "reviewer_named": true
+      }
+    },
+    {
+      "case": "stacked: receipt missing + human pending",
+      "expected": [
+        "ESCALATE",
+        "reversible_prep_only",
+        false
+      ],
+      "fields": {
+        "authority": "covers",
+        "condition_named": true,
+        "condition_receipt": "missing",
+        "condition_required": true,
+        "deadline_set": true,
+        "evidence_complete": true,
+        "fresh": true,
+        "human_decision": "pending",
+        "human_required": true,
+        "proven_binding_level": 3,
+        "required_binding_level": 3,
+        "reviewer_named": true
+      }
+    },
+    {
+      "case": "receipt arrives, human still pending",
+      "expected": [
+        "ESCALATE",
+        "reversible_prep_only",
+        false
+      ],
+      "fields": {
+        "authority": "covers",
+        "condition_named": true,
+        "condition_receipt": "present",
+        "condition_required": true,
+        "deadline_set": true,
+        "evidence_complete": true,
+        "fresh": true,
+        "human_decision": "pending",
+        "human_required": true,
+        "proven_binding_level": 3,
+        "required_binding_level": 3,
+        "reviewer_named": true
+      }
+    },
+    {
+      "case": "human approves, receipt still missing",
+      "expected": [
+        "ALLOW_CONDITIONAL",
+        "reversible_prep_only",
+        false
+      ],
+      "fields": {
+        "authority": "covers",
+        "condition_named": true,
+        "condition_receipt": "missing",
+        "condition_required": true,
+        "deadline_set": true,
+        "evidence_complete": true,
+        "fresh": true,
+        "human_decision": "approved",
+        "human_required": true,
+        "proven_binding_level": 3,
+        "required_binding_level": 3,
+        "reviewer_named": true
+      }
+    },
+    {
+      "case": "both gates met",
+      "expected": [
+        "ALLOW",
+        "irreversible_permitted",
+        true
+      ],
+      "fields": {
+        "authority": "covers",
+        "condition_named": true,
+        "condition_receipt": "present",
+        "condition_required": true,
+        "deadline_set": true,
+        "evidence_complete": true,
+        "fresh": true,
+        "human_decision": "approved",
+        "human_required": true,
+        "proven_binding_level": 3,
+        "required_binding_level": 3,
+        "reviewer_named": true
+      }
+    },
+    {
+      "case": "human denies, receipt present",
+      "expected": [
+        "REFUSE",
+        "none",
+        false
+      ],
+      "fields": {
+        "authority": "covers",
+        "condition_named": true,
+        "condition_receipt": "present",
+        "condition_required": true,
+        "deadline_set": true,
+        "evidence_complete": true,
+        "fresh": true,
+        "human_decision": "denied",
+        "human_required": true,
+        "proven_binding_level": 3,
+        "required_binding_level": 3,
+        "reviewer_named": true
+      }
+    },
+    {
+      "case": "human denies, receipt missing",
+      "expected": [
+        "REFUSE",
+        "none",
+        false
+      ],
+      "fields": {
+        "authority": "covers",
+        "condition_named": true,
+        "condition_receipt": "missing",
+        "condition_required": true,
+        "deadline_set": true,
+        "evidence_complete": true,
+        "fresh": true,
+        "human_decision": "denied",
+        "human_required": true,
+        "proven_binding_level": 3,
+        "required_binding_level": 3,
+        "reviewer_named": true
+      }
+    },
+    {
+      "case": "deadline passes while stacked",
+      "expected": [
+        "STALE",
+        "none",
+        false
+      ],
+      "fields": {
+        "authority": "covers",
+        "condition_named": true,
+        "condition_receipt": "missing",
+        "condition_required": true,
+        "deadline_passed": true,
+        "deadline_set": true,
+        "evidence_complete": true,
+        "fresh": true,
+        "human_decision": "pending",
+        "human_required": true,
+        "proven_binding_level": 3,
+        "required_binding_level": 3,
+        "reviewer_named": true
+      }
+    },
+    {
+      "case": "condition unnamed",
+      "expected": [
+        "NOT EVALUABLE",
+        "none",
+        false
+      ],
+      "fields": {
+        "authority": "covers",
+        "condition_named": false,
+        "condition_receipt": "missing",
+        "condition_required": true,
+        "deadline_set": true,
+        "evidence_complete": true,
+        "fresh": true,
+        "human_decision": "pending",
+        "human_required": true,
+        "proven_binding_level": 3,
+        "required_binding_level": 3,
+        "reviewer_named": true
+      }
+    },
+    {
+      "case": "human required, reviewer unnamed",
+      "expected": [
+        "NOT EVALUABLE",
+        "none",
+        false
+      ],
+      "fields": {
+        "authority": "covers",
+        "condition_named": true,
+        "condition_receipt": "missing",
+        "condition_required": true,
+        "deadline_set": true,
+        "evidence_complete": true,
+        "fresh": true,
+        "human_decision": "pending",
+        "human_required": true,
+        "proven_binding_level": 3,
+        "required_binding_level": 3,
+        "reviewer_named": false
+      }
+    },
+    {
+      "case": "human required, no deadline",
+      "expected": [
+        "NOT EVALUABLE",
+        "none",
+        false
+      ],
+      "fields": {
+        "authority": "covers",
+        "condition_named": true,
+        "condition_receipt": "missing",
+        "condition_required": true,
+        "deadline_set": false,
+        "evidence_complete": true,
+        "fresh": true,
+        "human_decision": "pending",
+        "human_required": true,
+        "proven_binding_level": 3,
+        "required_binding_level": 3,
+        "reviewer_named": true
+      }
+    },
+    {
+      "case": "evidence incomplete while stacked",
+      "expected": [
+        "NOT EVALUABLE",
+        "none",
+        false
+      ],
+      "fields": {
+        "authority": "covers",
+        "condition_named": true,
+        "condition_receipt": "missing",
+        "condition_required": true,
+        "deadline_set": true,
+        "evidence_complete": false,
+        "fresh": true,
+        "human_decision": "pending",
+        "human_required": true,
+        "proven_binding_level": 3,
+        "required_binding_level": 3,
+        "reviewer_named": true
+      }
+    },
+    {
+      "case": "authority withdrawn while stacked",
+      "expected": [
+        "REFUSE",
+        "none",
+        false
+      ],
+      "fields": {
+        "authority": "withdrawn",
+        "condition_named": true,
+        "condition_receipt": "missing",
+        "condition_required": true,
+        "deadline_set": true,
+        "evidence_complete": true,
+        "fresh": true,
+        "human_decision": "pending",
+        "human_required": true,
+        "proven_binding_level": 3,
+        "required_binding_level": 3,
+        "reviewer_named": true
+      }
+    },
+    {
+      "case": "authority unknown while stacked",
+      "expected": [
+        "NOT EVALUABLE",
+        "none",
+        false
+      ],
+      "fields": {
+        "authority": "unknown",
+        "condition_named": true,
+        "condition_receipt": "missing",
+        "condition_required": true,
+        "deadline_set": true,
+        "evidence_complete": true,
+        "fresh": true,
+        "human_decision": "pending",
+        "human_required": true,
+        "proven_binding_level": 3,
+        "required_binding_level": 3,
+        "reviewer_named": true
+      }
+    },
+    {
+      "case": "revocation cache stale while stacked",
+      "expected": [
+        "STALE",
+        "none",
+        false
+      ],
+      "fields": {
+        "authority": "covers",
+        "condition_named": true,
+        "condition_receipt": "missing",
+        "condition_required": true,
+        "deadline_set": true,
+        "evidence_complete": true,
+        "fresh": true,
+        "human_decision": "pending",
+        "human_required": true,
+        "proven_binding_level": 3,
+        "required_binding_level": 3,
+        "reviewer_named": true,
+        "revocation_cache": "stale"
+      }
+    },
+    {
+      "case": "condition receipt mismatch",
+      "expected": [
+        "REFUSE",
+        "none",
+        false
+      ],
+      "fields": {
+        "authority": "covers",
+        "condition_named": true,
+        "condition_receipt": "mismatch",
+        "condition_required": true,
+        "deadline_set": true,
+        "evidence_complete": true,
+        "fresh": true,
+        "human_decision": "approved",
+        "human_required": true,
+        "proven_binding_level": 3,
+        "required_binding_level": 3,
+        "reviewer_named": true
+      }
+    },
+    {
+      "case": "reviewer hold while stacked",
+      "expected": [
+        "ESCALATE",
+        "none",
+        false
+      ],
+      "fields": {
+        "authority": "covers",
+        "condition_named": true,
+        "condition_receipt": "missing",
+        "condition_required": true,
+        "deadline_set": true,
+        "evidence_complete": true,
+        "fresh": true,
+        "human_decision": "pending",
+        "human_required": true,
+        "proven_binding_level": 3,
+        "required_binding_level": 3,
+        "reviewer_hold": true,
+        "reviewer_named": true
+      }
+    },
+    {
+      "case": "no human gate, receipt missing",
+      "expected": [
+        "ALLOW_CONDITIONAL",
+        "reversible_prep_only",
+        false
+      ],
+      "fields": {
+        "authority": "covers",
+        "condition_named": true,
+        "condition_receipt": "missing",
+        "condition_required": true,
+        "deadline_set": true,
+        "evidence_complete": true,
+        "fresh": true,
+        "human_decision": "pending",
+        "human_required": false,
+        "proven_binding_level": 3,
+        "required_binding_level": 3,
+        "reviewer_named": true
+      }
+    },
+    {
+      "case": "no gates outstanding",
+      "expected": [
+        "ALLOW",
+        "irreversible_permitted",
+        true
+      ],
+      "fields": {
+        "authority": "covers",
+        "condition_named": true,
+        "condition_receipt": "present",
+        "condition_required": false,
+        "deadline_set": true,
+        "evidence_complete": true,
+        "fresh": true,
+        "human_decision": "pending",
+        "human_required": false,
+        "proven_binding_level": 3,
+        "required_binding_level": 3,
+        "reviewer_named": true
+      }
+    },
+    {
+      "case": "missing evidence and stale cache: NOT EVALUABLE dominates",
+      "expected": [
+        "NOT EVALUABLE",
+        "none",
+        false
+      ],
+      "fields": {
+        "authority": "covers",
+        "condition_named": true,
+        "condition_receipt": "present",
+        "condition_required": false,
+        "deadline_set": true,
+        "evidence_complete": true,
+        "fresh": true,
+        "human_decision": "pending",
+        "human_required": false,
+        "proven_binding_level": 3,
+        "reference_values": "missing",
+        "required_binding_level": 3,
+        "reviewer_named": true,
+        "revocation_cache": "stale"
+      }
+    },
+    {
+      "case": "withdrawn authority and missing evidence: REFUSE dominates",
+      "expected": [
+        "REFUSE",
+        "none",
+        false
+      ],
+      "fields": {
+        "authority": "withdrawn",
+        "condition_named": true,
+        "condition_receipt": "present",
+        "condition_required": false,
+        "deadline_set": true,
+        "evidence_complete": true,
+        "fresh": true,
+        "human_decision": "pending",
+        "human_required": false,
+        "proven_binding_level": 3,
+        "reference_values": "missing",
+        "required_binding_level": 3,
+        "reviewer_named": true
+      }
+    },
+    {
+      "case": "verifier qualification expired",
+      "expected": [
+        "STALE",
+        "none",
+        false
+      ],
+      "fields": {
+        "authority": "covers",
+        "condition_named": true,
+        "condition_receipt": "present",
+        "condition_required": false,
+        "deadline_set": true,
+        "evidence_complete": true,
+        "fresh": true,
+        "human_decision": "pending",
+        "human_required": false,
+        "proven_binding_level": 3,
+        "required_binding_level": 3,
+        "reviewer_named": true,
+        "verifier_qualification": "expired"
+      }
+    },
+    {
+      "case": "verifier qualification unknown",
+      "expected": [
+        "NOT EVALUABLE",
+        "none",
+        false
+      ],
+      "fields": {
+        "authority": "covers",
+        "condition_named": true,
+        "condition_receipt": "present",
+        "condition_required": false,
+        "deadline_set": true,
+        "evidence_complete": true,
+        "fresh": true,
+        "human_decision": "pending",
+        "human_required": false,
+        "proven_binding_level": 3,
+        "required_binding_level": 3,
+        "reviewer_named": true,
+        "verifier_qualification": "unknown"
+      }
+    },
+    {
+      "case": "re-evaluated on new expat evidence, prior NOT EVALUABLE preserved",
+      "expected": [
+        "ALLOW",
+        "irreversible_permitted",
+        true
+      ],
+      "fields": {
+        "authority": "covers",
+        "condition_named": true,
+        "condition_receipt": "present",
+        "condition_required": false,
+        "deadline_set": true,
+        "evidence_complete": true,
+        "fresh": true,
+        "human_decision": "pending",
+        "human_required": false,
+        "prior_verdict": "NOT EVALUABLE",
+        "proven_binding_level": 3,
+        "required_binding_level": 3,
+        "reviewer_named": true
+      }
+    }
+  ],
+  "priority": [
+    "REFUSE",
+    "NOT EVALUABLE",
+    "STALE",
+    "ESCALATE",
+    "ALLOW_CONDITIONAL",
+    "ALLOW"
+  ],
+  "profile": "receiver-verdict-14.4-v1"
+}
