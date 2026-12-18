@@ -1316,109 +1316,137 @@ The two mechanisms cover different properties:
 
 If attestation fails open, for example through a relay, a diversion, or a verifier that accepts invalid Evidence, confidentiality of x and y is lost and the mitigations in this draft remain necessary. However, a forged or altered y fails proof verification, so the relying party does not act on it. STARK proofs rely on symmetric hash-based assumptions rather than algebraic hardness assumptions, require no trusted setup, and are considered plausibly post-quantum secure, which matters for evidence that must remain checkable over long periods. Where a proof travels over a channel that may be compromised, or is checked later by a third party, a zero-knowledge STARK proof reveals no additional information about x beyond what can already be inferred from y and the other public inputs (such as c, the identifier of P, and the challenge).
 
+
+
 This pattern has preconditions. It applies to deterministic programs over committed inputs; a program that reads server-side state needs that state committed and bound into the proof, or an attacker outside the TEE can supply false state and still produce a valid proof. For stateful programs, binding the state commitment into the proof is not sufficient on its own: the relying party also needs an expected commitment, or a rule for accepting one, that is authenticated independently of the prover. Where state freshness matters, the relying party checks the commitment against that rule (for example, signed commitments with version or expiry bounds, or a transparency log), since a fresh challenge establishes freshness of the request, not of the state. Proof generation adds latency and cost: it is practical today for tools, policy checks, and verifier logic, while proving full model inference remains expensive. The proof shows that P was executed faithfully, not that P is the right or bug-free program, so the identifier of P still has to be agreed out of band. These are deployment considerations, not additional security properties established by the formal analysis in this draft.
-###	Receiver-Side	Verdicts	and	Reliance	Records
 
 
-Sections	14.1	to	14.3	describe	what	a	relying	party	can	check.	This
-section	describes	what	it	should	write	down.	When	a	relying	party
-acts	on	a	request	from	an	agent,	the	decision	it	makes	--	and	the
-evidence	it	relied	on	--	is	usually	recoverable	only	from	logs	that
-were	not	designed	to	record	it.	A	receiver-side	verdict	makes	that
-decision	explicit,	in	a	closed	vocabulary,	at	the	moment	it	is	made.
+### Receiver-Side Verdicts and Reliance Records
 
-A	relying	party	SHOULD	record	a	verdict	drawn	from	the	following
-closed	set:
+Attestation validity and justified reliance are different questions.
+Evidence can verify while the binding it proves is weaker than the
+reliance placed on it, while the authority behind it is unknown or
+withdrawn, while reference values are missing, or while revocation
+information is too old to trust. Section 14 notes that attestation is
+not governability; this section makes the receiving party's decision
+recordable, so that a later reader can tell these situations apart
+without asking the party that decided.
 
--  	`ALLOW`	--	the	request	was	acted	on,	and	every	check	the	relying
-		party	was	required	to	apply	passed	on	fresh	inputs.
--	`ALLOW_CONDITIONAL`	--	the	request	was	acted	on	subject	to	a
-		stated	condition,	such	as	a	reduced	scope,	a	step-up	check,	or	a
-		time	limit,	and	the	condition	is	recorded	with	the	verdict.
--	`ESCALATE`	--	the	decision	was	deferred	to	a	human	or	a
-		higher-authority	system	because	the	available	evidence	was
-		insufficient	for	a	confident	allow	or	refuse.
--	`STALE`	--	the	request	was	acted	on	while	relying	on	state	known
-		to	be	out	of	date	at	decision	time,	for	example	a	cached	policy,	a
-		revocation	list	past	its	freshness	window,	or	an	attestation	whose
-		validity	interval	had	lapsed.
--	`NOT EVALUABLE`	--	a	required	check	could	not	be	performed	at
-		all,	for	example	because	the	evidence	was	missing,	malformed,	or
-		in	a	format	the	relying	party	does	not	implement.
--	`REFUSE`	--	the	request	was	not	acted	on	because	a	required	check
-		failed	or	a	policy	prohibited	the	action.
+A relying party SHOULD record, for each reliance decision, a verdict
+from the following set, together with the reason codes and evidence
+references that produced it:
 
-The	closed	set	is	the	point.	An	open-ended	free-text	"reason"	field
-cannot	be	aggregated,	compared	across	deployments,	or	tested	for
-conformance;	a	closed	set	can.	Where	more	than	one	verdict	applies,
-the	relying	party	SHOULD	record	the	highest-priority	one	and	MAY
-record	the	rest	as	secondary	annotations.	The	priority	order	used
-by	the	worked	rows	below	is:
+- **ALLOW** — the evidence, binding level, authority, and freshness
+  all support the reliance actually placed on them, and no condition
+  or human decision is outstanding.
+- **ALLOW_CONDITIONAL** — reliance is supportable only under a named
+  condition whose receipt is not yet present (for example, a Level 2
+  binding relied on as Level 2, with a post-handshake confirmation
+  still to arrive). This verdict is not partial permission for an
+  irreversible step: while the condition is outstanding, only
+  reversible, logged preparation is in scope, and no effect token
+  (see Stacked gates below) is issued. When a receipt matching the named
+  condition arrives, the decision is re-evaluated and may become
+  ALLOW; a receipt that does not match is REFUSE.
+- **ESCALATE** — the evidence is complete, but policy requires a
+  named human to decide, within a stated deadline. ESCALATE is not a
+  statement that evidence is missing; if the reviewer or the deadline
+  is not named, the verdict is NOT EVALUABLE instead.
+- **STALE** — the material was once usable but is no longer current:
+  evidence past its validity, a revocation cache older than its bound,
+  an expired verifier qualification, or a decision deadline that has
+  passed. A timeout MUST NOT be recorded as, or converted into, an
+  automatic ALLOW.
+- **NOT EVALUABLE** — the receiver cannot establish what it would be
+  relying on: reference values missing, authority unknown, verifier
+  unreachable, evidence incomplete, a required binding level above the
+  level actually proven (without a false claim), or a condition or
+  reviewer left unnamed. Missing evidence MUST NOT be recorded as a
+  pass, and MUST NOT be conflated with positive evidence against
+  reliance, because the remedy differs: supply the missing material.
+- **REFUSE** — positive evidence against reliance: authority
+  withdrawn, a binding claim exceeding the level proven (including
+  relayed evidence from another machine presented as local), a
+  condition receipt that does not match its condition, or a human
+  denial at any point.
 
-				REFUSE	>	NOT EVALUABLE	>	STALE	>	ESCALATE
-						>	ALLOW_CONDITIONAL	>	ALLOW
+When several verdicts apply, the recorded verdict is the first in
+this priority order:
 
-####	The	reliance	record
+    REFUSE > NOT EVALUABLE > STALE > ESCALATE >
+    ALLOW_CONDITIONAL > ALLOW
 
-The	verdict	is	useful	only	with	the	record	of	what	was	relied	on.
-A	reliance	record	SHOULD	bind,	at	minimum:
+#### The reliance record
 
--	the	identity	that	was	accepted	(agent	card	or	equivalent),	by	hash
-		or	by	immutable	reference;
--	the	policy	and	its	version	under	which	the	decision	was	made;
--	the	evidence	that	was	checked	--	attestation,	authorization	token,
-		execution	receipt	--	and	the	scope	each	item	actually	covered;
--	the	freshness	state	of	each	input	at	decision	time	(fresh,	cached,
-		or	stale,	with	the	age	or	expiry	that	supports	that	judgment);
--	the	verdict	itself	and,	for	`ALLOW_CONDITIONAL`,	the	condition
-		that	was	imposed.
+The record states, at minimum: the subject and session the decision
+was bound to; the binding level proven and the level relied on; the
+evidence appraised, by digest; what was missing, stale, negative, or
+incomplete; the authority and reference-value sources consulted and
+their age; the verdict and reason codes; and the time of decision.
+The original attestation result and the reliance decision are
+recorded separately: a valid result does not by itself establish
+that reliance was justified, and a decision not to rely does not
+rewrite the result. Attribution is unchanged in either case.
 
-This	is	deliberately	a	receiver-side	record.	It	does	not	ask	the
-sender	to	attest	to	more;	it	asks	the	receiver	to	write	down	what	it
-already	decided,	in	a	form	that	a	third	party	can	check.	A	relying
-party	that	cannot	produce	the	record	for	an	`ALLOW`	has,	in	effect,
-acted	without	a	stated	basis.
+Qualification is part of the record, not an assumption. The verifier,
+reference-value provider, and platform each have a qualification
+state (current, expired, withdrawn, unknown) with its own validity
+window; an expired qualification reads STALE and an unknown one
+NOT EVALUABLE, even when the Evidence itself verifies.
 
-####	Stacked	gates	and	the	commit	point
+Re-evaluation does not overwrite history. When new evidence arrives —
+for example, post-handshake (expat) confirmation after an
+intra-handshake decision — the receiver records a new verdict linked
+to the previous one, stating what changed. A decision that was
+NOT EVALUABLE can become ALLOW on the new material while the earlier
+record remains readable as it stood.
 
-Relying	parties	typically	apply	several	gates	in	sequence:	identity,
-authorization,	freshness,	policy.	Section	14	notes	that	stacked
-gates	fail	in	combination	when	each	gate	assumes	another	has
-checked	what	none	of	them	has.	A	reliance	record	makes	the	division
-of	labour	explicit:	for	each	gate,	what	it	checked	and	what	it
-assumed.
+#### Stacked gates and the commit point
 
-Two	rules	follow.	First,	the	verdict	MUST	be	decided	before	the
-consequential	action	is	committed,	not	reconstructed	afterwards
-from	whatever	evidence	happens	to	survive.	The	commit	point	is	where
-`ALLOW`	becomes	an	action;	a	record	written	after	that	point	is	a
-rationalization,	not	a	verdict.	Second,	where	gates	disagree,	the
-relying	party	MUST	NOT	silently	prefer	the	permissive	result.	It	either	refuses,	escalates,	or	records	the	disagreement	under	the
-priority	order	above	--	and	a	tie-breaking	rule	that	always	prefers
-allow	is	not	a	rule	but	the	absence	of	one.
+A condition and a human decision can be outstanding at the same time.
+In that stacked case the verdict is ESCALATE, not
+ALLOW_CONDITIONAL: the human gate dominates, and conditional release
+is never reached while a person still has to decide. The transitions
+follow from the priority order. If the condition receipt arrives
+first, the verdict remains ESCALATE. If the human approves first, it
+drops to ALLOW_CONDITIONAL. When both are satisfied, it becomes
+ALLOW. A denial at any point is REFUSE, and a passed deadline is
+STALE.
 
-####	Worked	rows
+Neither pending gate permits an irreversible step. The mechanism is
+an effect token: a capability, checked by the execution gateway at
+the commit point, that exists only when every gate is satisfied —
+condition receipt present and matching, named reviewer approval
+recorded, evidence still fresh. While any gate is pending, no token
+is issued and only reversible, logged preparation is in scope, so a
+reviewer hold or denial before the commit point stops the action
+with nothing to undo. This is what lets the reviewing person remain
+able to stop the action before it becomes irreversible: the stop is
+structural (no token), not a race against an already-running effect.
 
-The	following	rows	illustrate	the	verdicts	on	the	failure	shapes
-already	discussed	in	this	draft.	They	are	illustrative,	not
-exhaustive;	a	machine-readable	vector	set	and	checker	accompany
-this	contribution,	and	a	conforming	relying	party	SHOULD	reproduce
-the	verdict	in	each	row	from	the	stated	inputs.
+#### Worked rows
 
-|	Row	|	Situation	|	Verdict	|
-|	---	|	---	|	---	|
-|	R1	|	Valid	identity,	fresh	policy,	scope	matches	request	|	`ALLOW`	|
-|	R2	|	Attestation	bound	to	a	different	session	|	`REFUSE`	|
-|	R3	|	Revocation	list	past	freshness	window,	action	taken	|	`STALE`	|
-|	R4	|	Identity	gate	allows,	policy	gate	denies	|	`REFUSE`	|
-|	R5	|	Evidence	insufficient	to	decide,	deferred	to	human	|	`ESCALATE`	|
-|	R6	|	Cached	authorization	reused	after	expiry,	action	taken	|	`STALE`	|
-|	R7	|	Scope	exceeded,	request	refused	|	`REFUSE`	|
-|	R8	|	All	gates	pass	on	fresh	inputs	|	`ALLOW`	|
-|	R9	|	Evidence	in	a	format	the	receiver	does	not	implement	|	`NOT EVALUABLE`	|
-|	R10	|	Acted	on	with	reduced	scope	and	a	recorded	condition	|	`ALLOW_CONDITIONAL`	|
+The following rows illustrate the mapping; a machine-readable vector
+set accompanies this contribution so other implementations can check
+their reading row by row.
 
- #  Technical Details
+| Situation | Verdict |
+|---|---|
+| Level 3 claimed, only intra-handshake binding proven | REFUSE |
+| Level 1 proven, Level 2 relied on, no false claim | NOT EVALUABLE |
+| Level 2 proven and relied on as Level 2, confirmation pending | ALLOW_CONDITIONAL |
+| Post-handshake G3, fresh, authority covers | ALLOW |
+| Evidence valid, authority withdrawn / unknown | REFUSE / NOT EVALUABLE |
+| Evidence expired, or revocation cache stale | STALE |
+| Reference values missing, or verifier unreachable | NOT EVALUABLE |
+| Condition receipt missing and human decision pending | ESCALATE |
+| Human approves, receipt still missing | ALLOW_CONDITIONAL |
+| Both gates satisfied | ALLOW |
+| Denial at any point; receipt mismatch | REFUSE |
+| Deadline passes while gates pending | STALE |
+| Re-evaluated on new expat evidence | new verdict, prior preserved |
+ 
+ # Technical Details
 
 ## Tool
 We use state-of-the-art symbolic security analysis tool [ProVerif](https://ieeexplore.ieee.org/document/9833653) for the specification of the protocols.
