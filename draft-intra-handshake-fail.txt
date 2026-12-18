@@ -42,6 +42,8 @@ Expires: 21 June 2027                                          CoreWeave
                                                                StarkWare
                                                            R. J. Scheier
                                                             Global Brain
+                                                            P. K. Dubasi
+                                                               LASR Labs
                                                                  X. Zhao
                                                                SynomosAI
                                                             T. Chekrouba
@@ -4875,6 +4877,11 @@ Authors' Addresses
    Global Brain
    Switzerland
    Email: jo.scheier.rjs@gmail.com
+
+
+   Pavan Kumar Dubasi
+   LASR Labs
+   Email: pavan.dubasi2024@gmail.com
 
 
    Xinghua Zhao
