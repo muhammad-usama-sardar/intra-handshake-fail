@@ -133,6 +133,10 @@ author:
     country: Switzerland
     email: "jo.scheier.rjs@gmail.com"
  -
+    fullname: "Xinghua Zhao"
+    organization: "SynomosAI"
+    email: "zhaoxinghua09@gmail.com"
+ -
     fullname: "Tinhinane Chekrouba"
     organization: Independent
     email: "t_chekrouba@estin.dz"
