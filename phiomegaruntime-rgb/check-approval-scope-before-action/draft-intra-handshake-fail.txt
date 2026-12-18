@@ -5,7 +5,7 @@
 SEAT                                                        M. U. Sardar
 Internet-Draft                                                     GA4GH
 Intended status: Informational                                V. Dubeyko
-Expires: 20 June 2027                                          CoreWeave
+Expires: 21 June 2027                                          CoreWeave
                                                               J. Jacquet
                                                      University of Namur
                                                                    S. Bu
@@ -46,7 +46,7 @@ Expires: 20 June 2027                                          CoreWeave
                                                              Independent
                                                                  M. Kara
                                       Ankara Yildirim Beyazit University
-                                                        17 December 2026
+                                                        18 December 2026
 
 
  Early Attestation Ecosystem Considered Very Harmful (CVE-2026-100833,
@@ -180,7 +180,7 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 20 June 2027.
+   This Internet-Draft will expire on 21 June 2027.
 
 Copyright Notice
 
@@ -2361,11 +2361,22 @@ Table of Contents
    leaving the group.  At the last opportunity to stop delivery, the
    service controlling release should check that the approval covers the
    actual recipients and that each is still authorized to receive the
-   document.  If it cannot establish both conditions at the point of
-   disclosure, it should withhold the document.  The relying party
+   document.  A check performed immediately before disclosure does not,
+   by itself, establish that the underlying authorization information
+   accurately reflects the recipient's current entitlement.  If the
+   service cannot establish both conditions for a recipient at
+   disclosure, it should withhold the document from that recipient.  It
+   may still deliver to other recipients only if the approval and
+   applicable policy permit separate deliveries and the service
+   establishes both conditions for each of them.
+
+   For a deterministic release check, a proof of correct execution can
+   establish the decision for the committed inputs but cannot by itself
+   show that the service enforced that decision.  The relying party
    should pause any irreversible handoff to another service unless it
-   can establish that the service will enforce both conditions, taking
-   account of changes up to the point of disclosure.
+   can establish that the service will enforce both conditions on every
+   delivery path, including retries and alternate routes, taking account
+   of changes up to the point of disclosure.
 
    These are operational governance considerations, not additional
    security properties established by the formal analysis in this draft.
