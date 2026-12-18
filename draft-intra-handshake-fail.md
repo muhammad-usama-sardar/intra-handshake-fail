@@ -133,6 +133,10 @@ author:
     country: Switzerland
     email: "jo.scheier.rjs@gmail.com"
  -
+    fullname: "Pavan Kumar Dubasi"
+    organization: LASR Labs
+    email: "pavan.dubasi2024@gmail.com"
+ -
     fullname: "Xinghua Zhao"
     organization: "SynomosAI"
     email: "zhaoxinghua09@gmail.com"
