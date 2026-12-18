@@ -5,7 +5,7 @@
 SEAT                                                        M. U. Sardar
 Internet-Draft                                                     GA4GH
 Intended status: Informational                                V. Dubeyko
-Expires: 19 June 2027                                          CoreWeave
+Expires: 21 June 2027                                          CoreWeave
                                                               J. Jacquet
                                                      University of Namur
                                                                    S. Bu
@@ -42,11 +42,13 @@ Expires: 19 June 2027                                          CoreWeave
                                                                StarkWare
                                                            R. J. Scheier
                                                             Global Brain
+                                                                 X. Zhao
+                                                               SynomosAI
                                                             T. Chekrouba
                                                              Independent
                                                                  M. Kara
                                       Ankara Yildirim Beyazit University
-                                                        16 December 2026
+                                                        18 December 2026
 
 
  Early Attestation Ecosystem Considered Very Harmful (CVE-2026-100833,
@@ -180,7 +182,7 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 19 June 2027.
+   This Internet-Draft will expire on 21 June 2027.
 
 Copyright Notice
 
@@ -4841,6 +4843,11 @@ Authors' Addresses
    Global Brain
    Switzerland
    Email: jo.scheier.rjs@gmail.com
+
+
+   Xinghua Zhao
+   SynomosAI
+   Email: zhaoxinghua09@gmail.com
 
 
    Tinhinane Chekrouba
