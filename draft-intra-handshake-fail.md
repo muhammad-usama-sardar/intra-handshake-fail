@@ -151,6 +151,10 @@ author:
     country: TR
     code: "06000"
     email: "melihcankara26@aybu.edu.tr"
+ -
+    fullname: "Chris Leal"
+    organization: Proofable
+    email: "chris@proofable.me"
 
 normative:
   Intra-handshake.fail:
@@ -1321,6 +1325,22 @@ The two mechanisms cover different properties:
 If attestation fails open, for example through a relay, a diversion, or a verifier that accepts invalid Evidence, confidentiality of x and y is lost and the mitigations in this draft remain necessary. However, a forged or altered y fails proof verification, so the relying party does not act on it. STARK proofs rely on symmetric hash-based assumptions rather than algebraic hardness assumptions, require no trusted setup, and are considered plausibly post-quantum secure, which matters for evidence that must remain checkable over long periods. Where a proof travels over a channel that may be compromised, or is checked later by a third party, a zero-knowledge STARK proof reveals no additional information about x beyond what can already be inferred from y and the other public inputs (such as c, the identifier of P, and the challenge).
 
 This pattern has preconditions. It applies to deterministic programs over committed inputs; a program that reads server-side state needs that state committed and bound into the proof, or an attacker outside the TEE can supply false state and still produce a valid proof. For stateful programs, binding the state commitment into the proof is not sufficient on its own: the relying party also needs an expected commitment, or a rule for accepting one, that is authenticated independently of the prover. Where state freshness matters, the relying party checks the commitment against that rule (for example, signed commitments with version or expiry bounds, or a transparency log), since a fresh challenge establishes freshness of the request, not of the state. Proof generation adds latency and cost: it is practical today for tools, policy checks, and verifier logic, while proving full model inference remains expensive. The proof shows that P was executed faithfully, not that P is the right or bug-free program, so the identifier of P still has to be agreed out of band. These are deployment considerations, not additional security properties established by the formal analysis in this draft.
+
+### Authority and Decision Evidence at Dispatch
+
+Attestation Evidence and execution proofs describe the agent and what ran on committed input. They do not establish that the principal authorised this particular action, that the delegation covers its parameters, or that the authority still held when the action was dispatched. The relying party needs evidence of the authorisation decision at the point where the action is committed.
+
+Two objects should be kept separate: the agent identity, which names the agent and its principal or controller, and the delegation, which states what that controller has permitted the agent to do (see {{identity-of-the-ai-agent}}). Delegation narrows: each step in a chain has to fall within the authority of the party that issued it, and authority read from different chains is not pooled. Where policy requires several authorities for an action, each required chain has to authorise that action in full. A wider authority cannot be assembled by combining narrower grants. Where it is genuinely needed, it comes from a new delegation by a party that already holds the wider scope.
+
+Where two approvals are required, a second signature over the same record does not by itself show that a second person approved. The authority record should name the appointment list that binds each signing key to a person, the version of that list, and its age. A stale or unreadable list is a refusal with a recorded reason.
+
+Before dispatch, the enforcement point checks the authority against the exact proposed action: the principal, the agent and its delegation chain, the target resource, the permitted operation and limits, the expiry, and the revocation state. The decision is bound to a digest of the action parameters, so an approval for one request does not cover a modified request. Where the authority state was read from a status source, the decision records the time of the read and the maximum age it accepts. If the state cannot be confirmed within that age, the decision is a refusal with a recorded reason. During a long-running action the authority is checked again at the next enforcement point, and a revocation stops subsequent steps from its effective time.
+
+The decision is emitted as a signed, content-addressed record, the Portable Proof record model used for authority decisions and receipts. The record names the authority checked, the action digest, the decision, and a typed reason where it refuses. The signature sits outside the content hash, so a relying party or later auditor can verify the record offline without contacting the issuer, and a key can be rotated or replaced without changing the content identifier. A principal, agent or root authority is identified by its key, such as a wallet address or a public key thumbprint, rather than by an unverified label.
+
+The decision record establishes that a check was made and what it decided. It does not by itself establish that every execution path enforced that decision. The deployment has to ensure that no path bypasses the enforcement point, and the record covers only the path on which it was produced.
+
+An executable suite covering the checks in this section, with eight cases and an offline reproduction kit, is in the Portable Proof authority-at-dispatch packet at https://github.com/proofable/docs/tree/main/public/evidence/aaif/authority-at-dispatch/2026-11-23-suite-c1.
 
 # Technical Details
 
