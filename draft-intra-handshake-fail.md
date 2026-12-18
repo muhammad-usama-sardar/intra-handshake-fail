@@ -1285,8 +1285,12 @@ For example, approval to send a document only to the members of a group at revie
 If the reviewer explicitly approved delivery to whoever belongs to the group at delivery time, a membership change alone need not trigger another review.
 An existing member can also lose authorization to receive the document without leaving the group.
 At the last opportunity to stop delivery, the service controlling release should check that the approval covers the actual recipients and that each is still authorized to receive the document.
-If it cannot establish both conditions at the point of disclosure, it should withhold the document.
-The relying party should pause any irreversible handoff to another service unless it can establish that the service will enforce both conditions, taking account of changes up to the point of disclosure.
+A check performed immediately before disclosure does not, by itself, establish that the underlying authorization information accurately reflects the recipient's current entitlement.
+If the service cannot establish both conditions for a recipient at disclosure, it should withhold the document from that recipient.
+It may still deliver to other recipients only if the approval and applicable policy permit separate deliveries and the service establishes both conditions for each of them.
+
+For a deterministic release check, a proof of correct execution can establish the decision for the committed inputs but cannot by itself show that the service enforced that decision.
+The relying party should pause any irreversible handoff to another service unless it can establish that the service will enforce both conditions on every delivery path, including retries and alternate routes, taking account of changes up to the point of disclosure.
 
 These are operational governance considerations, not additional security properties established by the formal analysis in this draft.
 
