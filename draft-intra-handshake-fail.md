@@ -1317,51 +1317,46 @@ The two mechanisms cover different properties:
 If attestation fails open, for example through a relay, a diversion, or a verifier that accepts invalid Evidence, confidentiality of x and y is lost and the mitigations in this draft remain necessary. However, a forged or altered y fails proof verification, so the relying party does not act on it. STARK proofs rely on symmetric hash-based assumptions rather than algebraic hardness assumptions, require no trusted setup, and are considered plausibly post-quantum secure, which matters for evidence that must remain checkable over long periods. Where a proof travels over a channel that may be compromised, or is checked later by a third party, a zero-knowledge STARK proof reveals no additional information about x beyond what can already be inferred from y and the other public inputs (such as c, the identifier of P, and the challenge).
 
 This pattern has preconditions. It applies to deterministic programs over committed inputs; a program that reads server-side state needs that state committed and bound into the proof, or an attacker outside the TEE can supply false state and still produce a valid proof. For stateful programs, binding the state commitment into the proof is not sufficient on its own: the relying party also needs an expected commitment, or a rule for accepting one, that is authenticated independently of the prover. Where state freshness matters, the relying party checks the commitment against that rule (for example, signed commitments with version or expiry bounds, or a transparency log), since a fresh challenge establishes freshness of the request, not of the state. Proof generation adds latency and cost: it is practical today for tools, policy checks, and verifier logic, while proving full model inference remains expensive. The proof shows that P was executed faithfully, not that P is the right or bug-free program, so the identifier of P still has to be agreed out of band. These are deployment considerations, not additional security properties established by the formal analysis in this draft.
-
 ###	Receiver-Side	Verdicts	and	Reliance	Records
 
-The	preceding	subsections	add	mechanisms	--	agent	identity	cards,
-scoped	authorization,	verifiable	execution	--	that	reduce	the
-receiver's	exposure	to	a	compromised	or	mis-specified	sender.
-This	subsection	addresses	a	different	question:	how	the	receiver
-records	*what	it	relied	on*	when	it	acted	on	a	request,	so	that	the
-decision	can	be	reconstructed	and	audited	after	the	fact.
 
-A	post-incident	review	must	answer	questions	that	the	transcript	alone
-does	not:	which	identity	was	accepted,	which	version	of	the	policy
-was	in	force,	what	the	attestation	actually	bound,	and	whether	the
-receiver	acted	on	fresh	or	stale	state.	If	these	are	not	recorded	at
-decision	time,	they	cannot	be	recovered	later	from	logs	that	were
-never	designed	to	carry	them.
+Sections	14.1	to	14.3	describe	what	a	relying	party	can	check.	This
+section	describes	what	it	should	write	down.	When	a	relying	party
+acts	on	a	request	from	an	agent,	the	decision	it	makes	--	and	the
+evidence	it	relied	on	--	is	usually	recoverable	only	from	logs	that
+were	not	designed	to	record	it.	A	receiver-side	verdict	makes	that
+decision	explicit,	in	a	closed	vocabulary,	at	the	moment	it	is	made.
 
-We	therefore	propose	that	a	receiver	which	acts	on	a	consequential
-request	record	a	receiver-side	verdict	drawn	from	a	closed	set:
+A	relying	party	SHOULD	record	a	verdict	drawn	from	the	following
+closed	set:
 
--	`ALLOW`	--	the	receiver	acted	within	an	authorized	scope,	on	fresh
-		state,	with	no	known	freshness	gap.
--	`BLOCK`	--	the	receiver	refused	to	act	because	a	required	check
-		failed	or	a	policy	prohibited	the	action.
--	`ESCALATE`	--	the	receiver	deferred	the	decision	to	a	human	or	a
+-  	`ALLOW`	--	the	request	was	acted	on,	and	every	check	the	relying
+		party	was	required	to	apply	passed	on	fresh	inputs.
+-	`ALLOW_CONDITIONAL`	--	the	request	was	acted	on	subject	to	a
+		stated	condition,	such	as	a	reduced	scope,	a	step-up	check,	or	a
+		time	limit,	and	the	condition	is	recorded	with	the	verdict.
+-	`ESCALATE`	--	the	decision	was	deferred	to	a	human	or	a
 		higher-authority	system	because	the	available	evidence	was
-		insufficient	for	a	confident	allow	or	block.
-
--	`STALE`	--	the	receiver	acted	while	relying	on	state	known	to	be	out
-		of	date	at	decision	time,	for	example	a	cached	policy,	a
+		insufficient	for	a	confident	allow	or	refuse.
+-	`STALE`	--	the	request	was	acted	on	while	relying	on	state	known
+		to	be	out	of	date	at	decision	time,	for	example	a	cached	policy,	a
 		revocation	list	past	its	freshness	window,	or	an	attestation	whose
 		validity	interval	had	lapsed.
--	`CONFLICT`	--	two	checks	that	the	receiver	was	required	to	apply
-		returned	incompatible	results,	and	the	receiver	proceeded	under	a
-		stated	tie-breaking	rule	(see	Stacked	gates	and	the	commit	point
-		below).
+-	`NOT EVALUABLE`	--	a	required	check	could	not	be	performed	at
+		all,	for	example	because	the	evidence	was	missing,	malformed,	or
+		in	a	format	the	relying	party	does	not	implement.
+-	`REFUSE`	--	the	request	was	not	acted	on	because	a	required	check
+		failed	or	a	policy	prohibited	the	action.
 
 The	closed	set	is	the	point.	An	open-ended	free-text	"reason"	field
 cannot	be	aggregated,	compared	across	deployments,	or	tested	for
 conformance;	a	closed	set	can.	Where	more	than	one	verdict	applies,
-the	receiver	SHOULD	record	the	highest-priority	one	and	MAY	record
-the	rest	as	secondary	annotations.	A	priority	order	that	matches	the
-worked	rows	below	is:
+the	relying	party	SHOULD	record	the	highest-priority	one	and	MAY
+record	the	rest	as	secondary	annotations.	The	priority	order	used
+by	the	worked	rows	below	is:
 
-				BLOCK	>	ESCALATE	>	CONFLICT	>	STALE	>	ALLOW
+				REFUSE	>	NOT EVALUABLE	>	STALE	>	ESCALATE
+						>	ALLOW_CONDITIONAL	>	ALLOW
 
 ####	The	reliance	record
 
@@ -1375,52 +1370,55 @@ A	reliance	record	SHOULD	bind,	at	minimum:
 		execution	receipt	--	and	the	scope	each	item	actually	covered;
 -	the	freshness	state	of	each	input	at	decision	time	(fresh,	cached,
 		or	stale,	with	the	age	or	expiry	that	supports	that	judgment);
--	the	verdict	itself	and,	for	`CONFLICT`,	the	tie-breaking	rule	that
-		was	applied.
+-	the	verdict	itself	and,	for	`ALLOW_CONDITIONAL`,	the	condition
+		that	was	imposed.
 
 This	is	deliberately	a	receiver-side	record.	It	does	not	ask	the
-sender	to	attest	to	more;	it	asks	the	receiver	to	write	down	what	it	already	decided,	in	a	form	that	a	third	party	can	check.	A	receiver	that
-cannot	produce	the	record	for	an	`ALLOW`	has,	in	effect,	acted	without
-a	stated	basis.
+sender	to	attest	to	more;	it	asks	the	receiver	to	write	down	what	it
+already	decided,	in	a	form	that	a	third	party	can	check.	A	relying
+party	that	cannot	produce	the	record	for	an	`ALLOW`	has,	in	effect,
+acted	without	a	stated	basis.
 
 ####	Stacked	gates	and	the	commit	point
 
-Receivers	typically	apply	several	gates	in	sequence:	identity,
-authorization,	freshness,	policy.	Section	14	notes	that	stacked	gates
-fail	in	combination	when	each	gate	assumes	another	has	checked	what
-none	of	them	has.	A	reliance	record	makes	the	division	of	labour	explicit:
-for	each	gate,	what	it	checked	and	what	it	assumed.
+Relying	parties	typically	apply	several	gates	in	sequence:	identity,
+authorization,	freshness,	policy.	Section	14	notes	that	stacked
+gates	fail	in	combination	when	each	gate	assumes	another	has
+checked	what	none	of	them	has.	A	reliance	record	makes	the	division
+of	labour	explicit:	for	each	gate,	what	it	checked	and	what	it
+assumed.
 
 Two	rules	follow.	First,	the	verdict	MUST	be	decided	before	the
-consequential	action	is	committed,	not	reconstructed	afterwards	from
-whatever	evidence	happens	to	survive.	The	commit	point	is	where	`ALLOW`
-becomes	an	action;	a	record	written	after	that	point	is	a	rationalization,
-not	a	verdict.	Second,	where	gates	disagree,	the	receiver	MUST	not
-silently	prefer	the	permissive	result.	It	either	blocks,	escalates,	or
-records	a	`CONFLICT`	with	the	tie-breaking	rule	it	applied	--	and	a
-tie-breaking	rule	that	always	prefers	allow	is	not	a	rule	but	the
-absence	of	one.
+consequential	action	is	committed,	not	reconstructed	afterwards
+from	whatever	evidence	happens	to	survive.	The	commit	point	is	where
+`ALLOW`	becomes	an	action;	a	record	written	after	that	point	is	a
+rationalization,	not	a	verdict.	Second,	where	gates	disagree,	the
+relying	party	MUST	NOT	silently	prefer	the	permissive	result.	It	either	refuses,	escalates,	or	records	the	disagreement	under	the
+priority	order	above	--	and	a	tie-breaking	rule	that	always	prefers
+allow	is	not	a	rule	but	the	absence	of	one.
 
 ####	Worked	rows
 
-The	following	rows	illustrate	the	verdicts	on	the	failure	shapes	already
-discussed	in	this	draft.	They	are	illustrative,	not	exhaustive;	a
-machine-readable	vector	set	and	checker	accompany	this	contribution
-(links	in	the	pull	request	description),	and	a	conforming	receiver
-SHOULD	reproduce	the	verdict	in	each	row	from	the	stated	inputs.
+The	following	rows	illustrate	the	verdicts	on	the	failure	shapes
+already	discussed	in	this	draft.	They	are	illustrative,	not
+exhaustive;	a	machine-readable	vector	set	and	checker	accompany
+this	contribution,	and	a	conforming	relying	party	SHOULD	reproduce
+the	verdict	in	each	row	from	the	stated	inputs.
 
 |	Row	|	Situation	|	Verdict	|
 |	---	|	---	|	---	|
 |	R1	|	Valid	identity,	fresh	policy,	scope	matches	request	|	`ALLOW`	|
-|	R2	|	Attestation	bound	to	a	different	session	|	`BLOCK`	|
+|	R2	|	Attestation	bound	to	a	different	session	|	`REFUSE`	|
 |	R3	|	Revocation	list	past	freshness	window,	action	taken	|	`STALE`	|
-|	R4	|	Identity	gate	allows,	policy	gate	denies,	proceeds	under	stated	rule	|	`CONFLICT`	|
+|	R4	|	Identity	gate	allows,	policy	gate	denies	|	`REFUSE`	|
 |	R5	|	Evidence	insufficient	to	decide,	deferred	to	human	|	`ESCALATE`	|
 |	R6	|	Cached	authorization	reused	after	expiry,	action	taken	|	`STALE`	|
-|	R7	|	Scope	exceeded,	request	refused	|	`BLOCK`	|
+|	R7	|	Scope	exceeded,	request	refused	|	`REFUSE`	|
 |	R8	|	All	gates	pass	on	fresh	inputs	|	`ALLOW`	|
+|	R9	|	Evidence	in	a	format	the	receiver	does	not	implement	|	`NOT EVALUABLE`	|
+|	R10	|	Acted	on	with	reduced	scope	and	a	recorded	condition	|	`ALLOW_CONDITIONAL`	|
 
-# Technical Details
+ #  Technical Details
 
 ## Tool
 We use state-of-the-art symbolic security analysis tool [ProVerif](https://ieeexplore.ieee.org/document/9833653) for the specification of the protocols.
