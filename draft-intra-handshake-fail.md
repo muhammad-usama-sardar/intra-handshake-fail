@@ -1300,6 +1300,71 @@ It may still deliver to other recipients only if the approval and applicable pol
 For a deterministic release check, a proof of correct execution can establish the decision for the committed inputs but cannot by itself show that the service enforced that decision.
 The relying party should pause any irreversible handoff to another service unless it can establish that the service will enforce both conditions on every delivery path, including retries and alternate routes, taking account of changes up to the point of disclosure.
 
+Suppose a security advisory calls into question the binding between Evidence and the TLS connection over which a service obtained a recipient list.
+The relying party should be able to identify each delivery that relied on that binding, including work queued or passed to other services.
+{{fig-delivery-reassessment}} illustrates how the service could reassess a delivery before release or retry.
+For a group, apply the figure to each recipient's delivery only if both the approval and applicable policy permit separate deliveries.
+The service can then reassess a pending delivery to B without repeating a completed delivery to A.
+
+~~~
+   Proposed delivery or retry        Later advisory
+          |                          Trace affected deliveries.
+          |                                |
+          +--------------------------------+
+          v
+   Has this delivery already occurred
+   or become impossible to stop? -- Yes --> Do not retry.
+          | No or unknown                   Assess the impact.
+          v
+   Is delivery still pending and
+   preventable on every path? -- No or unknown --> Escalate.
+          | Yes                                    Request a hold
+          |                                        on every path.
+          |                                        Check status.
+          |                                        Do not retry.
+          v
+   Does delivery rely on a disputed
+   binding between Evidence and
+   an earlier TLS connection? ----- No ---------------------------+
+          | Yes or unknown                                        |
+          v                                                       |
+   Request a hold on every path.                                  |
+   Has each service confirmed                                     |
+   that its hold still covers                                     |
+   this delivery? ------------- No or unknown --> Escalate.       |
+          | Yes                                   Do not resume.  |
+          v                                                       |
+   Attestation on a new connection alone cannot establish         |
+   the origin of the earlier list.                                |
+   Has the designated reviewer independently                      |
+   verified the list? --------- No or unknown --> Keep delivery   |
+          | Yes                                   on hold.        |
+          +<------------------------------------------------------+
+          v
+   At the last point of control, is the recipient still
+   authorized, does the approval apply, and are all release
+   conditions met on every path?
+          |
+          +-- No or unknown --> Withhold if still possible.
+          |                     Recheck delivery status.
+          v Yes
+   Release within the approved scope.
+~~~
+{: title="Reassessing document delivery" #fig-delivery-reassessment}
+
+A hold confirmation indicates that a service paused the identified delivery, which may resume later if the release conditions are met.
+Verification of the recipient list does not, by itself, lift an existing hold or override a revocation.
+If responsibility or routing changes, the party authorized to intervene should verify that the hold still covers the same delivery on every path that could complete it.
+This includes any previous path that remains active.
+If any required confirmation is missing, assume delivery may still proceed, escalate, and do not resume or retry.
+If it is too late to stop delivery, assess the impact and follow the applicable incident procedure.
+
+Record the observed delivery status separately from the decision to request a hold and from each service's confirmation.
+If delivery status is unknown, record that uncertainty, escalate, and do not retry.
+
+The designated reviewer could, for example, confirm the exact list with its authorized source.
+The reviewer can link the reassessment to the original decision and record who decided, when, on what evidence and why, along with the outcome and the status of each hold.
+
 These are operational governance considerations, not additional security properties established by the formal analysis in this draft.
 
 ### Identity of the AI Agent
