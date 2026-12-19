@@ -1349,6 +1349,7 @@ The service can then reassess a pending delivery to B without repeating a comple
 {: title="Reassessing document delivery" #fig-delivery-reassessment}
 
 A hold confirmation indicates that a service paused the identified delivery, which may resume later if the release conditions are met.
+Verification of the recipient list does not, by itself, lift an existing hold or override a revocation.
 If responsibility or routing changes, the party authorized to intervene should verify that the hold still covers the same delivery on every path that could complete it.
 This includes any previous path that remains active.
 If any required confirmation is missing, assume delivery may still proceed, escalate, and do not resume or retry.
