@@ -1228,6 +1228,9 @@ Please see Sec. 6.3 of {{Intra-handshake.fail}} and Sec. 6.2 {{EarlyAttestationT
 
 Please see Sec. 7.1 and Figure 5 of {{Intra-handshake.fail}} for details of attacks.
 
+
+The proposed mechanism uses the binder `rdata = (ar, cb, pubEK)` in `proposal/tls-lib-simple.pvl`, where `hs` is the TLS 1.3 Handshake Secret, `log_SH` is the ClientHello...ServerHello transcript, and `ar` is the attestation nonce; `cb = kdf_exp(hs, log_SH)` replaces the early exporter used by binder3. This construction is described in Sec. 7.2 of {{Intra-handshake.fail}}.
+
 ## Expected Results
 
 
@@ -1431,6 +1434,7 @@ In each GHSA and paper, we provided mitigations or workarounds. For example:
 
 ## Artifacts
 Artifacts are available at {{Intra-handshake.fail-repo}} under Apache-2.0 License.
+The artifact snapshot used for the results in this revision is commit `57b3001e9f7f0afb0e6325658025bdff829adc02` of {{Intra-handshake.fail-repo}}.
 
 # Media Coverage
 {: #sec-news }
