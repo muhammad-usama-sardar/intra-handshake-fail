@@ -1419,15 +1419,16 @@ ALLOW. A denial at any point is REFUSE, and a passed deadline is
 STALE.
 
 Neither pending gate permits an irreversible step. The mechanism is
-an effect token: a capability, checked by the execution gateway at
-the commit point, that exists only when every gate is satisfied —
-condition receipt present and matching, named reviewer approval
-recorded, evidence still fresh. While any gate is pending, no token
-is issued and only reversible, logged preparation is in scope, so a
-reviewer hold or denial before the commit point stops the action
-with nothing to undo. This is what lets the reviewing person remain
-able to stop the action before it becomes irreversible: the stop is
-structural (no token), not a race against an already-running effect.
+an effect token: a capability that the execution gateway checks at
+the commit point against every gate — condition receipt present and
+matching, named reviewer approval recorded, evidence still fresh.
+While any gate is pending, no token is issued and only reversible,
+logged preparation is in scope. An already-issued token does not
+establish that the gates remain satisfied. At commit the gateway
+should establish that the required approvals and other gates still
+hold, and withhold the effect if it cannot establish this. Prevention
+depends on enforcement at every active path before the irreversible
+effect.
 
 Acknowledging a withdrawal request does not establish that release was
 prevented. The service should distinguish receipt of the request,
