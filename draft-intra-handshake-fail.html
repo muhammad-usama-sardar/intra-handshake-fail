@@ -1093,7 +1093,7 @@ svg {
 </tr></thead>
 <tfoot><tr>
 <td class="left">Sardar, et al.</td>
-<td class="center">Expires 21 June 2027</td>
+<td class="center">Expires 22 June 2027</td>
 <td class="right">[Page]</td>
 </tr></tfoot>
 </table>
@@ -1106,12 +1106,12 @@ svg {
 <dd class="internet-draft">draft-intra-handshake-fail-latest</dd>
 <dt class="label-published">Published:</dt>
 <dd class="published">
-<time datetime="2026-12-18" class="published">18 December 2026</time>
+<time datetime="2026-12-19" class="published">19 December 2026</time>
     </dd>
 <dt class="label-intended-status">Intended Status:</dt>
 <dd class="intended-status">Informational</dd>
 <dt class="label-expires">Expires:</dt>
-<dd class="expires"><time datetime="2027-06-21">21 June 2027</time></dd>
+<dd class="expires"><time datetime="2027-06-22">22 June 2027</time></dd>
 <dt class="label-authors">Authors:</dt>
 <dd class="authors">
 <div class="author">
@@ -1266,7 +1266,7 @@ If you are aware of any open-source implementation of early attestation that is 
         time. It is inappropriate to use Internet-Drafts as reference
         material or to cite them other than as "work in progress."<a href="#section-boilerplate.1-3" class="pilcrow">¶</a></p>
 <p id="section-boilerplate.1-4">
-        This Internet-Draft will expire on 21 June 2027.<a href="#section-boilerplate.1-4" class="pilcrow">¶</a></p>
+        This Internet-Draft will expire on 22 June 2027.<a href="#section-boilerplate.1-4" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="copyright">
@@ -4447,7 +4447,74 @@ If the service cannot establish both conditions for a recipient at disclosure, i
 It may still deliver to other recipients only if the approval and applicable policy permit separate deliveries and the service establishes both conditions for each of them.<a href="#section-14.4-5" class="pilcrow">¶</a></p>
 <p id="section-14.4-6">For a deterministic release check, a proof of correct execution can establish the decision for the committed inputs but cannot by itself show that the service enforced that decision.
 The relying party should pause any irreversible handoff to another service unless it can establish that the service will enforce both conditions on every delivery path, including retries and alternate routes, taking account of changes up to the point of disclosure.<a href="#section-14.4-6" class="pilcrow">¶</a></p>
-<p id="section-14.4-7">These are operational governance considerations, not additional security properties established by the formal analysis in this draft.<a href="#section-14.4-7" class="pilcrow">¶</a></p>
+<p id="section-14.4-7">Suppose a security advisory calls into question the binding between Evidence and the TLS connection over which a service obtained a recipient list.
+The relying party should be able to identify each delivery that relied on that binding, including work queued or passed to other services.
+<a href="#fig-delivery-reassessment" class="auto internal xref">Figure 1</a> illustrates how the service could reassess a delivery before release or retry.
+For a group, apply the figure to each recipient's delivery only if both the approval and applicable policy permit separate deliveries.
+The service can then reassess a pending delivery to B without repeating a completed delivery to A.<a href="#section-14.4-7" class="pilcrow">¶</a></p>
+<span id="name-reassessing-document-delive"></span><div id="fig-delivery-reassessment">
+<figure id="figure-1">
+          <div class="alignLeft art-text artwork" id="section-14.4-8.1">
+<pre>
+   Proposed delivery or retry        Later advisory
+          |                          Trace affected deliveries.
+          |                                |
+          +--------------------------------+
+          v
+   Has this delivery already occurred
+   or become impossible to stop? -- Yes --&gt; Do not retry.
+          | No or unknown                   Assess the impact.
+          v
+   Is delivery still pending and
+   preventable on every path? -- No or unknown --&gt; Escalate.
+          | Yes                                    Request a hold
+          |                                        on every path.
+          |                                        Check status.
+          |                                        Do not retry.
+          v
+   Does delivery rely on a disputed
+   binding between Evidence and
+   an earlier TLS connection? ----- No ---------------------------+
+          | Yes or unknown                                        |
+          v                                                       |
+   Request a hold on every path.                                  |
+   Has each service confirmed                                     |
+   that its hold still covers                                     |
+   this delivery? ------------- No or unknown --&gt; Escalate.       |
+          | Yes                                   Do not resume.  |
+          v                                                       |
+   Attestation on a new connection alone cannot establish         |
+   the origin of the earlier list.                                |
+   Has the designated reviewer independently                      |
+   verified the list? --------- No or unknown --&gt; Keep delivery   |
+          | Yes                                   on hold.        |
+          +&lt;------------------------------------------------------+
+          v
+   At the last point of control, is the recipient still
+   authorized, does the approval apply, and are all release
+   conditions met on every path?
+          |
+          +-- No or unknown --&gt; Withhold if still possible.
+          |                     Recheck delivery status.
+          v Yes
+   Release within the approved scope.
+</pre>
+</div>
+<figcaption><a href="#figure-1" class="selfRef">Figure 1</a>:
+<a href="#name-reassessing-document-delive" class="selfRef">Reassessing document delivery</a>
+          </figcaption></figure>
+</div>
+<p id="section-14.4-9">A hold confirmation indicates that a service paused the identified delivery, which may resume later if the release conditions are met.
+Verification of the recipient list does not, by itself, lift an existing hold or override a revocation.
+If responsibility or routing changes, the party authorized to intervene should verify that the hold still covers the same delivery on every path that could complete it.
+This includes any previous path that remains active.
+If any required confirmation is missing, assume delivery may still proceed, escalate, and do not resume or retry.
+If it is too late to stop delivery, assess the impact and follow the applicable incident procedure.<a href="#section-14.4-9" class="pilcrow">¶</a></p>
+<p id="section-14.4-10">Record the observed delivery status separately from the decision to request a hold and from each service's confirmation.
+If delivery status is unknown, record that uncertainty, escalate, and do not retry.<a href="#section-14.4-10" class="pilcrow">¶</a></p>
+<p id="section-14.4-11">The designated reviewer could, for example, confirm the exact list with its authorized source.
+The reviewer can link the reassessment to the original decision and record who decided, when, on what evidence and why, along with the outcome and the status of each hold.<a href="#section-14.4-11" class="pilcrow">¶</a></p>
+<p id="section-14.4-12">These are operational governance considerations, not additional security properties established by the formal analysis in this draft.<a href="#section-14.4-12" class="pilcrow">¶</a></p>
 <div id="identity-of-the-ai-agent">
 <section id="section-14.4.1">
           <h4 id="name-identity-of-the-ai-agent">
