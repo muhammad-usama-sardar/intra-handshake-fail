@@ -1092,7 +1092,7 @@ svg {
 </tr></thead>
 <tfoot><tr>
 <td class="left">Sardar, et al.</td>
-<td class="center">Expires 21 June 2027</td>
+<td class="center">Expires 22 June 2027</td>
 <td class="right">[Page]</td>
 </tr></tfoot>
 </table>
@@ -1105,12 +1105,12 @@ svg {
 <dd class="internet-draft">draft-intra-handshake-fail-latest</dd>
 <dt class="label-published">Published:</dt>
 <dd class="published">
-<time datetime="2026-12-18" class="published">18 December 2026</time>
+<time datetime="2026-12-19" class="published">19 December 2026</time>
     </dd>
 <dt class="label-intended-status">Intended Status:</dt>
 <dd class="intended-status">Informational</dd>
 <dt class="label-expires">Expires:</dt>
-<dd class="expires"><time datetime="2027-06-21">21 June 2027</time></dd>
+<dd class="expires"><time datetime="2027-06-22">22 June 2027</time></dd>
 <dt class="label-authors">Authors:</dt>
 <dd class="authors">
 <div class="author">
@@ -1261,7 +1261,7 @@ If you are aware of any open-source implementation of early attestation that is 
         time. It is inappropriate to use Internet-Drafts as reference
         material or to cite them other than as "work in progress."<a href="#section-boilerplate.1-3" class="pilcrow">¶</a></p>
 <p id="section-boilerplate.1-4">
-        This Internet-Draft will expire on 21 June 2027.<a href="#section-boilerplate.1-4" class="pilcrow">¶</a></p>
+        This Internet-Draft will expire on 22 June 2027.<a href="#section-boilerplate.1-4" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="copyright">
@@ -4500,6 +4500,7 @@ The service can then reassess a pending delivery to B without repeating a comple
           </figcaption></figure>
 </div>
 <p id="section-14.4-9">A hold confirmation indicates that a service paused the identified delivery, which may resume later if the release conditions are met.
+Verification of the recipient list does not, by itself, lift an existing hold or override a revocation.
 If responsibility or routing changes, the party authorized to intervene should verify that the hold still covers the same delivery on every path that could complete it.
 This includes any previous path that remains active.
 If any required confirmation is missing, assume delivery may still proceed, escalate, and do not resume or retry.

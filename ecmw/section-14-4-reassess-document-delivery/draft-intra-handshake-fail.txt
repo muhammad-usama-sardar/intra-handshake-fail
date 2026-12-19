@@ -5,7 +5,7 @@
 SEAT                                                        M. U. Sardar
 Internet-Draft                                                     GA4GH
 Intended status: Informational                                V. Dubeyko
-Expires: 21 June 2027                                          CoreWeave
+Expires: 22 June 2027                                          CoreWeave
                                                               J. Jacquet
                                                      University of Namur
                                                                    S. Bu
@@ -48,7 +48,7 @@ Expires: 21 June 2027                                          CoreWeave
                                                              Independent
                                                                  M. Kara
                                       Ankara Yildirim Beyazit University
-                                                        18 December 2026
+                                                        19 December 2026
 
 
  Early Attestation Ecosystem Considered Very Harmful (CVE-2026-100833,
@@ -182,7 +182,7 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 21 June 2027.
+   This Internet-Draft will expire on 22 June 2027.
 
 Copyright Notice
 
@@ -2438,13 +2438,15 @@ Table of Contents
 
    A hold confirmation indicates that a service paused the identified
    delivery, which may resume later if the release conditions are met.
-   If responsibility or routing changes, the party authorized to
-   intervene should verify that the hold still covers the same delivery
-   on every path that could complete it.  This includes any previous
-   path that remains active.  If any required confirmation is missing,
-   assume delivery may still proceed, escalate, and do not resume or
-   retry.  If it is too late to stop delivery, assess the impact and
-   follow the applicable incident procedure.
+   Verification of the recipient list does not, by itself, lift an
+   existing hold or override a revocation.  If responsibility or routing
+   changes, the party authorized to intervene should verify that the
+   hold still covers the same delivery on every path that could complete
+   it.  This includes any previous path that remains active.  If any
+   required confirmation is missing, assume delivery may still proceed,
+   escalate, and do not resume or retry.  If it is too late to stop
+   delivery, assess the impact and follow the applicable incident
+   procedure.
 
    Record the observed delivery status separately from the decision to
    request a hold and from each service's confirmation.  If delivery
