@@ -2186,17 +2186,6 @@ Table of Contents
    replaces the early exporter used by binder3.  This construction is
    described in Sec. 7.2 of [Intra-handshake.fail].
 
-   The model used for these results permits the adversary to choose
-   WeakDH, WeakHash, or BadElement; this is the no-assumptions baseline
-   described in the artifact README (FAQ5 and FAQ6).  The ❌ entries for
-   mechanisms #3, #5, #7 and for G3 of the proposed mechanism are
-   results in that model and are not claims about a handshake restricted
-   to StrongDH, StrongHash, and valid group elements.  In a restricted
-   run that removes only the dh_exp reductions to BadElement (keeping
-   WeakHash and the rest of the model), mechanisms #3, #5, #7 and the
-   proposed mechanism satisfy G1/G2/G3, while #1, #2, #4, #6 still do
-   not.
-
 13.1.  Expected Results
 
    +===+===========+=========================+==================================+
