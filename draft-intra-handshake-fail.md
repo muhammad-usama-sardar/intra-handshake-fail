@@ -1355,7 +1355,7 @@ references that produced it:
   is not named, the verdict is NOT EVALUABLE instead.
 - **STALE** — the material was once usable but is no longer current:
   evidence past its validity, a revocation cache older than its bound,
-  an expired verifier qualification, or a decision deadline that has
+  an expired qualification required for the reliance, or a decision deadline that has
   passed. A timeout MUST NOT be recorded as, or converted into, an
   automatic ALLOW.
 - **NOT EVALUABLE** — the receiver cannot establish what it would be
@@ -1366,7 +1366,8 @@ references that produced it:
   pass, and MUST NOT be conflated with positive evidence against
   reliance, because the remedy differs: supply the missing material.
 - **REFUSE** — positive evidence against reliance: authority
-  withdrawn, a binding claim exceeding the level proven (including
+  withdrawn, a withdrawn qualification required for the reliance, a
+  binding claim exceeding the level proven (including
   relayed evidence from another machine presented as local), a
   condition receipt that does not match its condition, or a human
   denial at any point.
@@ -1392,8 +1393,11 @@ rewrite the result. Attribution is unchanged in either case.
 Qualification is part of the record, not an assumption. The verifier,
 reference-value provider, and platform each have a qualification
 state (current, expired, withdrawn, unknown) with its own validity
-window; an expired qualification reads STALE and an unknown one
-NOT EVALUABLE, even when the Evidence itself verifies.
+window. A withdrawn qualification required for the reliance is positive
+evidence against that reliance (REFUSE); an expired qualification is
+STALE and an unknown qualification is NOT EVALUABLE, subject to the
+stated verdict priority. This holds even when the Evidence itself
+verifies.
 
 Re-evaluation does not overwrite history. When new evidence arrives —
 for example, post-handshake (expat) confirmation after an
