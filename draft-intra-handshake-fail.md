@@ -1229,7 +1229,7 @@ Please see Sec. 6.3 of {{Intra-handshake.fail}} and Sec. 6.2 {{EarlyAttestationT
 Please see Sec. 7.1 and Figure 5 of {{Intra-handshake.fail}} for details of attacks.
 
 
-The proposed mechanism uses the binder `rdata = (ar, kdf_exp(hs, log_SH), pubEK)` in `proposal/tls-lib-simple.pvl`, where `hs` is the TLS 1.3 Handshake Secret, `log_SH` is the ClientHello...ServerHello transcript, and `ar` is the attestation nonce; `cb = kdf_exp(hs, log_SH)` replaces the early exporter used by binder3. This construction is described in Sec. 7.2 of {{Intra-handshake.fail}}.
+The proposed mechanism uses the binder `rdata = (ar, cb, pubEK)` in `proposal/tls-lib-simple.pvl`, where `hs` is the TLS 1.3 Handshake Secret, `log_SH` is the ClientHello...ServerHello transcript, and `ar` is the attestation nonce; `cb = kdf_exp(hs, log_SH)` replaces the early exporter used by binder3. This construction is described in Sec. 7.2 of {{Intra-handshake.fail}}.
 
 ## Expected Results
 
