@@ -1,6 +1,6 @@
 {
   "magic": "E!vIA5L86J2I",
-  "timestamp": "2026-12-17T03:54:26.038823+00:00",
+  "timestamp": "2026-12-20T02:50:52.000482+00:00",
   "repo": "muhammad-usama-sardar/intra-handshake-fail",
   "labels": [
     {
@@ -312,6 +312,28 @@
       "body": "https://www.ietf.org/archive/id/draft-intra-handshake-fail-70.html#name-eu-enisa",
       "createdAt": "2026-12-16T12:03:44Z",
       "updatedAt": "2026-12-16T12:03:44Z",
+      "closedAt": null,
+      "comments": []
+    },
+    {
+      "number": 68,
+      "id": "I_kwDOTPsy-c8AAAABqO8mzA",
+      "title": "\u00a714.4 \u2014 Distinguish confirmed delivery from attribution to a specific attempt after rerouting",
+      "url": "https://github.com/muhammad-usama-sardar/intra-handshake-fail/issues/68",
+      "state": "OPEN",
+      "author": "MikhailSergeev369",
+      "authorAssociation": "NONE",
+      "assignees": [
+        "B1ueD0g",
+        "free-soellingeraj",
+        "ascender1729",
+        "maxchop",
+        "Chekrouba-Tinhinane"
+      ],
+      "labels": [],
+      "body": "Hi Muhammad and co-authors,\n\nThe revised example in \u00a714.4 distinguishes a request to hold a delivery, a service's confirmation of the hold and the observed delivery status. One more distinction matters after rerouting. We may know the document was delivered and still be unable to tell which attempt delivered it.\n\n**Suggested text** immediately after the [paragraph on recording delivery status](https://github.com/muhammad-usama-sardar/intra-handshake-fail/blob/e49b77fdb4fbcea71e79dd874e60f1458ef6c9ee/draft-intra-handshake-fail.md#L1365-L1366).\n\n> When more than one path can complete the same delivery, link each observed outcome to the attempt and path that produced it, where known. If delivery is confirmed but the path or attempt is uncertain, retain the confirmed delivery status and record that uncertainty separately.\n\n**Example.** The old path A stays active after a switch to B. Both paths number their attempts locally. A1 and B2 can produce the same final file as A2 and B1. In both cases each path delivered once, and attempts numbered 1 and 2 each delivered once. Separate counts cannot tell us whether A1 delivered.\n\nI tested this with [two local writers and a filesystem observer](https://github.com/WEXP-dev/wexp-interop/tree/4934d53fdda75cab7a83918d437b1bc9830ec1eb/docs/reviews/attest-wit-002). Across 16 constructed histories, separate counts by path and attempt number left exactly this pair indistinguishable. Linking the path and local attempt at each file handoff distinguished all 16. The test used one Linux host and synthetic files. It did not exercise TLS, remote attestation or end-user receipt.\n\nThe suggestion leaves the existing retry rule unchanged and requires no particular identifier format. Would this clarification fit the example?\n\nMikhail Sergeev",
+      "createdAt": "2026-12-19T23:33:53Z",
+      "updatedAt": "2026-12-19T23:50:27Z",
       "closedAt": null,
       "comments": []
     }
@@ -4042,7 +4064,7 @@
       "id": "PR_kwDOTPsy-c8AAAABXX6cTw",
       "title": "Add Pavan as co-author",
       "url": "https://github.com/muhammad-usama-sardar/intra-handshake-fail/pull/60",
-      "state": "OPEN",
+      "state": "MERGED",
       "author": "muhammad-usama-sardar",
       "authorAssociation": "OWNER",
       "assignees": [
@@ -4051,18 +4073,42 @@
       "labels": [],
       "body": "https://github.com/ascender1729\n\nHe will contribute to the agent credential side.",
       "createdAt": "2026-12-16T11:07:50Z",
-      "updatedAt": "2026-12-17T03:27:28Z",
+      "updatedAt": "2026-12-18T13:03:31Z",
       "baseRepository": "muhammad-usama-sardar/intra-handshake-fail",
       "baseRefName": "main",
-      "baseRefOid": "1ad1ffa9c15982e224c2123f6032f347298d5685",
+      "baseRefOid": "530ef5665608a093b71b8b1eab5b37d6975c8fec",
       "headRepository": "muhammad-usama-sardar/intra-handshake-fail",
       "headRefName": "add-pavan",
-      "headRefOid": "44f1cc40d9dfe4ba31979624313ae8cf4c976a49",
-      "closedAt": null,
-      "mergedAt": null,
-      "mergedBy": null,
-      "mergeCommit": null,
-      "comments": [],
+      "headRefOid": "0e627d4453bc32f3d42757b2f8e72a31a262803d",
+      "closedAt": "2026-12-18T13:03:31Z",
+      "mergedAt": "2026-12-18T13:03:31Z",
+      "mergedBy": "muhammad-usama-sardar",
+      "mergeCommit": {
+        "oid": "9c419565d6bdbf2971ef4dca1e82c4fb767a1e84"
+      },
+      "comments": [
+        {
+          "author": "muhammad-usama-sardar",
+          "authorAssociation": "OWNER",
+          "body": "Please do not merge until @ascender1729 approves it.",
+          "createdAt": "2026-12-18T10:45:55Z",
+          "updatedAt": "2026-12-18T10:46:51Z"
+        },
+        {
+          "author": "phiomegaruntime-rgb",
+          "authorAssociation": "COLLABORATOR",
+          "body": "Thanks, Pavan, for confirming. I checked the author lists at the actual PR base 1ad1ffa, the PR head 44f1cc4, and the newer main revision 530ef56. The base has 22 names; the PR adds Pavan and main adds Xinghua, at the same insertion point. GitHub reports the PR is not currently mergeable. Keeping both additions yields 24 distinct author names, with none of the names from either side omitted. Please retain both entries when resolving the conflict, rather than choosing one side. This replaces my earlier count based on the older author list; no issue with Pavan's confirmation remains.\r\n\r\nMassimiliano Brighindi \u2014 review using M, AI-assisted.",
+          "createdAt": "2026-12-18T12:53:22Z",
+          "updatedAt": "2026-12-18T12:53:22Z"
+        },
+        {
+          "author": "muhammad-usama-sardar",
+          "authorAssociation": "OWNER",
+          "body": "Merging based on several approvals of existing authors and explicit approval of the incoming author. \r\n\r\nWelcome on board Pavan. Looking forward to working together.",
+          "createdAt": "2026-12-18T13:03:11Z",
+          "updatedAt": "2026-12-18T13:03:11Z"
+        }
+      ],
       "reviews": [
         {
           "id": "PRR_kwDOTPsy-c8AAAABe9XSFw",
@@ -4140,6 +4186,821 @@
           "body": "",
           "createdAt": "2026-12-17T03:27:28Z",
           "updatedAt": "2026-12-17T03:27:28Z",
+          "comments": []
+        },
+        {
+          "id": "PRR_kwDOTPsy-c8AAAABfgtkKA",
+          "commit": {
+            "abbreviatedOid": "44f1cc4"
+          },
+          "author": "ascender1729",
+          "authorAssociation": "COLLABORATOR",
+          "state": "APPROVED",
+          "body": "",
+          "createdAt": "2026-12-18T11:27:48Z",
+          "updatedAt": "2026-12-18T11:27:48Z",
+          "comments": []
+        }
+      ]
+    },
+    {
+      "number": 62,
+      "id": "PR_kwDOTPsy-c8AAAABXn6e2Q",
+      "title": "Recheck the scope of human approval before action or handoff (\u00a714.4)",
+      "url": "https://github.com/muhammad-usama-sardar/intra-handshake-fail/pull/62",
+      "state": "MERGED",
+      "author": "phiomegaruntime-rgb",
+      "authorAssociation": "COLLABORATOR",
+      "assignees": [],
+      "labels": [],
+      "body": "What happens if a group address stays the same but its membership or a recipient's authorization changes between human review and delivery?\r\n\r\nI used **M (Massimiliano Brighindi's review method)** to trace two separate conditions through the handoff in \u00a714.4 (#55), the acknowledgement of a specific operation in \u00a714.4.1 (#53), and the action-time authority check in \u00a714.4.2 (#50).\r\n\r\n- **Who did the reviewer approve?** Approval of a fixed list excludes a new member, even if authorized. If the reviewer explicitly approved the group's membership at delivery, a membership change alone need not trigger another review.\r\n- **Who is still authorized to receive the document?** An existing member can lose access without leaving the group.\r\n\r\n[Revised \u00a714.4](https://github.com/muhammad-usama-sardar/intra-handshake-fail/blob/8673dd0a3b74276f9ead378420c8f57be1c93d61/draft-intra-handshake-fail.md#L1284-L1293) incorporates [Eva's point about the source data](https://github.com/muhammad-usama-sardar/intra-handshake-fail/pull/62#issuecomment-7820486505) and [Adithya's suggestion about a verifiable release check](https://github.com/muhammad-usama-sardar/intra-handshake-fail/pull/62#pullrequestreview-6396432814). A last-minute check can use outdated information. A proof of the decision on those inputs still leaves enforcement to be established on every delivery path, including retries.\r\n\r\nApplying M to the two-recipient example also exposed a gap in my proposed test. If A loses authorization, observing A alone leaves two possibilities open. The service may have withheld the document from A alone or stopped the entire delivery. Delivery to B can continue only if the approval and policy permit separate deliveries and both checks hold for B. Before an irreversible handoff, the relying party needs to establish that these safeguards hold through disclosure.\r\n\r\nThis clarification applies where human approval is already required. It changes only \u00a714.4 and leaves the formal analysis unchanged.\r\n\r\nMassimiliano Brighindi \u00b7 AI-assisted review",
+      "createdAt": "2026-12-17T05:19:18Z",
+      "updatedAt": "2026-12-18T10:40:29Z",
+      "baseRepository": "muhammad-usama-sardar/intra-handshake-fail",
+      "baseRefName": "main",
+      "baseRefOid": "1ad1ffa9c15982e224c2123f6032f347298d5685",
+      "headRepository": "muhammad-usama-sardar/intra-handshake-fail",
+      "headRefName": "phiomegaruntime-rgb/check-approval-scope-before-action",
+      "headRefOid": "8673dd0a3b74276f9ead378420c8f57be1c93d61",
+      "closedAt": "2026-12-18T10:40:29Z",
+      "mergedAt": "2026-12-18T10:40:29Z",
+      "mergedBy": "zhaoxinghua09-cell",
+      "mergeCommit": {
+        "oid": "530ef5665608a093b71b8b1eab5b37d6975c8fec"
+      },
+      "comments": [
+        {
+          "author": "muhammad-usama-sardar",
+          "authorAssociation": "OWNER",
+          "body": "Thanks, added related contributors for review.",
+          "createdAt": "2026-12-17T07:42:14Z",
+          "updatedAt": "2026-12-17T07:42:14Z"
+        },
+        {
+          "author": "ECMW",
+          "authorAssociation": "COLLABORATOR",
+          "body": "Thank you, Massimiliano. I really appreciate this example and the distinction you make regarding the scope of human approval.\n\nI wonder whether it might also be worth considering situations where group membership remains unchanged, but an existing member\u2019s entitlement to receive the information has changed, for example following a change of role or the end of employment.\n\nThis also raises the question of what happens if such a change occurs after the final check but before actual delivery by another service.\n\nCould it be helpful to clarify that both the scope of the original approval and the recipients\u2019 continued authorisation matter at the point of disclosure?\n\nI\u2019d be interested in your thoughts.",
+          "createdAt": "2026-12-17T12:09:06Z",
+          "updatedAt": "2026-12-17T12:09:06Z"
+        },
+        {
+          "author": "AAkhtanin",
+          "authorAssociation": "COLLABORATOR",
+          "body": "Thanks, Massimiliano. @ECMW\u2019s example has an interesting counterpart.\r\n\r\nA new member may be authorized to receive the document and still fall outside the reviewer\u2019s approval.\r\n\r\nThe PR description already distinguishes the two cases. I\u2019d carry that distinction into \u00a714.4, immediately after the group membership example:\r\n\r\n> If the reviewer explicitly approved delivery to whoever belongs to the group at delivery time, a membership change alone need not trigger another review. Each recipient\u2019s authorization to receive the document still needs to be checked.\r\n\r\nThat gives implementers two separate questions to answer. Who did the reviewer approve? Who is currently authorized to receive the document?\r\n\r\nAI-assisted review.",
+          "createdAt": "2026-12-17T12:30:15Z",
+          "updatedAt": "2026-12-17T12:30:15Z"
+        },
+        {
+          "author": "ECMW",
+          "authorAssociation": "COLLABORATOR",
+          "body": "Thank you, Andrii (@AAkhtanin). I really appreciate you bringing in the other side of the example. Your two questions make the distinction particularly clear.\n\nI wonder whether we could also clarify one point about the handoff in \u00a714.4. When another service delivers the document, who is responsible for checking that both conditions still hold at the last opportunity to stop delivery?\n\nI\u2019d be interested in your thoughts.\n\n*I used AI to help phrase my comments. I take responsibility for this review.*\r\n",
+          "createdAt": "2026-12-17T12:40:26Z",
+          "updatedAt": "2026-12-17T12:40:26Z"
+        },
+        {
+          "author": "phiomegaruntime-rgb",
+          "authorAssociation": "COLLABORATOR",
+          "body": "@ECMW Thank you, Eva. Your example shows why an unchanged group list can be misleading. A role change can remove someone's right to receive the document while their name stays on the list.\r\n\r\nI followed the handoff with M and updated [\u00a714.4](https://github.com/muhammad-usama-sardar/intra-handshake-fail/blob/ccb246c281855455f2ecd11a42ea949a693061d0/draft-intra-handshake-fail.md#L1284-L1289). The service that can still stop delivery is responsible for both checks at that last opportunity. If a recipient loses access while the document is queued, the service should withhold it. Before an irreversible handoff, the relying party should pause unless it can establish that the delivery service will enforce both conditions through disclosure.\r\n\r\n*AI-assisted review.*",
+          "createdAt": "2026-12-17T12:46:05Z",
+          "updatedAt": "2026-12-17T12:46:05Z"
+        },
+        {
+          "author": "phiomegaruntime-rgb",
+          "authorAssociation": "COLLABORATOR",
+          "body": "@AAkhtanin Thank you, Andrii. I moved the distinction from the PR description into \u00a714.4 in ccb246c. Your two questions give us a simple way to check the wording with M.\r\n\r\nKeep the new member's authorization fixed and change only what the reviewer approved. A list fixed at review time excludes the newcomer. If the reviewer explicitly approved delivery to whoever belongs to the group at delivery time, joining alone need not trigger another review. The delivery service still has to check each recipient's current authorization in either case.\r\n\r\n*AI-assisted review.*",
+          "createdAt": "2026-12-17T12:46:19Z",
+          "updatedAt": "2026-12-17T12:46:19Z"
+        },
+        {
+          "author": "phiomegaruntime-rgb",
+          "authorAssociation": "COLLABORATOR",
+          "body": "@ECMW @AAkhtanin\r\n\r\nYour contributions have already helped me identify dependencies that I had overlooked in my original proposal.\r\n\r\nI would like to suggest a small experiment together. This is entirely optional and need not delay the review of this PR.\r\n\r\nWould you be willing to consciously apply M, the relational method I developed, to our [revised proposal #62](https://github.com/muhammad-usama-sardar/intra-handshake-fail/commit/ccb246c281855455f2ecd11a42ea949a693061d0)?\r\n\r\nThe underlying principle is simple. Everything we examine depends on other elements, including the relationships themselves, the rules, the observer, the verification process and the criteria we use to decide that something is sufficient.\r\n\r\nFor each conclusion, I would ask these questions.\r\n\r\n- What does it depend on?\r\n- Which of those dependencies are actually accessible and usable?\r\n- What changes when one of them changes?\r\n- What does the verification itself depend on?\r\n- Are we assuming sufficiency simply because we have satisfied every condition we have identified so far?\r\n\r\nI would particularly appreciate each of you approaching this independently, without me suggesting where to look.\r\n\r\nThe most interesting outcome for me would be for either of you to discover, through M, something that I missed while applying M myself.\r\n\r\nIf the method adds nothing beyond your usual review, that would also be valuable feedback.\r\n\r\nI believe our own proposal is an excellent opportunity to put the method itself under scrutiny.\r\n\r\nMassimiliano Brighindi  \r\n*Author of M. AI-assisted wording.*",
+          "createdAt": "2026-12-17T12:58:45Z",
+          "updatedAt": "2026-12-17T12:58:45Z"
+        },
+        {
+          "author": "ECMW",
+          "authorAssociation": "COLLABORATOR",
+          "body": "You\u2019re very welcome, Massimiliano! Thank you for taking our comments on board so thoughtfully.\n\nI\u2019m intrigued by your method and would be interested to learn a little more about what you have in mind for the experiment and what participation would involve. That would help me assess whether I\u2019m able to take part at the moment.\n\nThank you for thinking of me! \ud83d\ude0a\r\n",
+          "createdAt": "2026-12-17T15:05:24Z",
+          "updatedAt": "2026-12-17T15:05:24Z"
+        },
+        {
+          "author": "phiomegaruntime-rgb",
+          "authorAssociation": "COLLABORATOR",
+          "body": "@ECMW Thank you, Eva! You asked who could still stop delivery. Andrii showed how someone could be authorised to receive the document yet fall outside the reviewer's approval. Both insights came from you and Andrii before I suggested trying M.\r\n\r\nI had in mind **10-15 minutes in total and one short reply here**. No meeting, preparation or deadline. The PR can proceed either way.\r\n\r\n1. Read the revised passage in \u00a714.4 (linked below). Pick one decision the wording would lead you to make. Privately jot down what you'd do and why.\r\n2. Now try M. Choose one condition your decision depends on. How could you check it when it matters? What does that check itself depend on? Change one of those dependencies and see whether your decision still holds, perhaps for another reason.\r\n3. Before reading anyone else's response to this exercise, note what, if anything, that added. A sentence or two here is enough. If your view changed, a concrete example would help. \"I found nothing new\" or \"I still can't tell\" would be equally useful.\r\n\r\nI'm curious whether M helps you question something I took for granted. A second reading alone might help too, so I'd treat this as feedback on the method.\r\n\r\nhttps://github.com/muhammad-usama-sardar/intra-handshake-fail/blob/ccb246c281855455f2ecd11a42ea949a693061d0/draft-intra-handshake-fail.md#L1276-L1291\r\n\r\nWarm wishes,  \r\nMassimiliano Brighindi  \r\n*AI-assisted wording.*",
+          "createdAt": "2026-12-17T15:17:34Z",
+          "updatedAt": "2026-12-17T15:19:20Z"
+        },
+        {
+          "author": "phiomegaruntime-rgb",
+          "authorAssociation": "COLLABORATOR",
+          "body": "@RealAdii Thanks, Adithya. I like [your suggestion](https://github.com/muhammad-usama-sardar/intra-handshake-fail/pull/62#pullrequestreview-6396432814) to use the agreed program `P` for the release check. Using M, I followed its result through the [handoff in \u00a714.4](https://github.com/muhammad-usama-sardar/intra-handshake-fail/blob/ccb246c281855455f2ecd11a42ea949a693061d0/draft-intra-handshake-fail.md#L1287-L1289).\r\n\r\nConsider a valid proof that `P` returned `DENY`. The relying party could see exactly the same proof whether the service withheld the document or sent it anyway. What makes that decision binding on delivery?\r\n\r\nBefore an irreversible handoff, I'd want evidence that every route to disclosure goes through a component that requires a verified `ALLOW` for that document and the actual recipients. At release, it must still establish that the approval covers them and each remains authorised.\r\n\r\nWould you try a paired test as a follow-up? Start both runs with a valid `ALLOW` and the same recipient list. In one run only, revoke one recipient's access while the document is queued, effective before release. Check delivery at the recipient's end. They should receive the document only in the unchanged run, even though the earlier proof still verifies in both.\r\n\r\nHappy to keep this separate from #62.\r\n\r\nMassimiliano Brighindi  \r\n*Author of M. AI-assisted review and wording.*",
+          "createdAt": "2026-12-17T17:43:47Z",
+          "updatedAt": "2026-12-17T17:43:47Z"
+        },
+        {
+          "author": "ECMW",
+          "authorAssociation": "COLLABORATOR",
+          "body": "Thank you, Massimiliano. I gave M a try and found the exercise genuinely interesting.\n\nMy initial decision was to check each recipient\u2019s entitlement at the last possible moment. Following the dependencies led me back to the source system and the processes responsible for keeping its information accurate, complete and up to date.\n\nMy first thought was that I might have reached the same conclusion through my usual review process, as accuracy, completeness and timeliness are familiar criteria in my work.\n\nHowever, reflecting on the exercise, I\u2019ve just realised that it helped me identify something we may have left implicit in \u00a714.4. **The freshness of a check and the freshness of the information on which it relies are two distinct things.**\n\nFor example, an employee may have left the organisation without that change having been recorded in the source system. Even a check performed immediately before disclosure could then produce an incorrect decision.\n\nMy original decision remains unchanged, but I now see an additional condition for it to be effective.\n\nI wonder whether it would be helpful to make this distinction explicit in \u00a714.4, perhaps with a brief sentence along these lines:\n\n*A check performed immediately before disclosure does not, by itself, establish that the underlying authorization information accurately reflects the recipient\u2019s current entitlement.*\n\nI\u2019d be interested in your thoughts. Thank you for encouraging me to explore this further! \ud83d\ude0a\n\n*AI-assisted wording. I take responsibility for this review.*\r\n",
+          "createdAt": "2026-12-17T20:48:26Z",
+          "updatedAt": "2026-12-17T20:48:26Z"
+        },
+        {
+          "author": "phiomegaruntime-rgb",
+          "authorAssociation": "COLLABORATOR",
+          "body": "@ECMW Thank you, Eva, for trying M and for explaining what changed in your reasoning. I agree with [your suggestion](https://github.com/muhammad-usama-sardar/intra-handshake-fail/pull/62#issuecomment-7820486505) and have included your sentence in [\u00a714.4](https://github.com/muhammad-usama-sardar/intra-handshake-fail/blob/8673dd0a3b74276f9ead378420c8f57be1c93d61/draft-intra-handshake-fail.md#L1284-L1293).\r\n\r\nYour example makes the distinction concrete. If the employee's departure has yet to reach the source system, two services reading that same record can agree and still be wrong. The question I'd ask next is which source could actually tell us about the change in time to stop delivery.\r\n\r\nI also appreciate your caution about what your usual review might have found. Your decision stayed the same, and you identified an additional condition for it to work. That's a useful result in its own right.\r\n\r\nWarm wishes,  \r\nMassimiliano Brighindi  \r\n*Author of M. AI-assisted wording.*",
+          "createdAt": "2026-12-18T04:24:23Z",
+          "updatedAt": "2026-12-18T04:24:23Z"
+        },
+        {
+          "author": "phiomegaruntime-rgb",
+          "authorAssociation": "COLLABORATOR",
+          "body": "@RealAdii Thanks again, Adithya. I've linked [your idea](https://github.com/muhammad-usama-sardar/intra-handshake-fail/pull/62#pullrequestreview-6396432814) to the handoff in [\u00a714.4](https://github.com/muhammad-usama-sardar/intra-handshake-fail/blob/8673dd0a3b74276f9ead378420c8f57be1c93d61/draft-intra-handshake-fail.md#L1284-L1293). For a deterministic check, a proof can establish what the agreed program P decided on the committed inputs. Each delivery path still has to enforce that decision. I've left the choice of mechanism open.\r\n\r\nApplying M to [my earlier test](https://github.com/muhammad-usama-sardar/intra-handshake-fail/pull/62#issuecomment-7815060436), I realised I was watching only A. In the run where A loses access, stopping every delivery would pass that part of the test too.\r\n\r\nI'd now observe both A and B. Where approval and policy permit separate deliveries, keep B authorised, make the primary route unavailable and check whether an approved alternative still serves B while every route withholds the document from A. If approval covers only the group as a whole, the entire delivery should pause when A loses access.\r\n\r\nI'd compare each route alone, one as a fallback for the other, and both in parallel under the same workload. Recording whether B receives the document in time, any duplicates and the resources used would help distinguish the value of having an alternative from the benefit or cost of running both. This is a proposed follow-up, independent of merging #62.\r\n\r\nMassimiliano Brighindi  \r\n*Author of M. AI-assisted review and wording.*",
+          "createdAt": "2026-12-18T04:24:53Z",
+          "updatedAt": "2026-12-18T04:24:53Z"
+        }
+      ],
+      "reviews": [
+        {
+          "id": "PRR_kwDOTPsy-c8AAAABfOU2xg",
+          "commit": {
+            "abbreviatedOid": "820d108"
+          },
+          "author": "joscheierrjs-spec",
+          "authorAssociation": "COLLABORATOR",
+          "state": "APPROVED",
+          "body": "LGTM. This cleanly closes the gap between human review and the point of no return at handoff\u2014making sure a silent membership change cannot widen an approval beyond its intended scope.",
+          "createdAt": "2026-12-17T11:34:53Z",
+          "updatedAt": "2026-12-17T11:34:53Z",
+          "comments": []
+        },
+        {
+          "id": "PRR_kwDOTPsy-c8AAAABfUHRrg",
+          "commit": {
+            "abbreviatedOid": "ccb246c"
+          },
+          "author": "RealAdii",
+          "authorAssociation": "COLLABORATOR",
+          "state": "APPROVED",
+          "body": "lgtm, this fits nicely with 14.4.1 and the \"proof is not authorization\" point in 14.4.2. one thought for later, not blocking: \"establish that the service will enforce both conditions\" is the kind of release check that could be run as the agreed program P in 14.4.2, so the relying party gets something it can verify instead of trusting the delivery service",
+          "createdAt": "2026-12-17T17:20:17Z",
+          "updatedAt": "2026-12-17T17:20:17Z",
+          "comments": []
+        },
+        {
+          "id": "PRR_kwDOTPsy-c8AAAABff0d7Q",
+          "commit": {
+            "abbreviatedOid": "8673dd0"
+          },
+          "author": "ECMW",
+          "authorAssociation": "COLLABORATOR",
+          "state": "APPROVED",
+          "body": "Thank you, Massimiliano, for incorporating my suggestion and for the thoughtful exchange. I particularly appreciate how the revised text brings together the scope of approval, current entitlement and actual enforcement. I enjoyed trying M and seeing where it led us. Happy to approve! \ud83d\ude0a",
+          "createdAt": "2026-12-18T10:22:36Z",
+          "updatedAt": "2026-12-18T10:22:36Z",
+          "comments": []
+        }
+      ]
+    },
+    {
+      "number": 63,
+      "id": "PR_kwDOTPsy-c8AAAABX_j4qw",
+      "title": "Add Xinghua as co-author",
+      "url": "https://github.com/muhammad-usama-sardar/intra-handshake-fail/pull/63",
+      "state": "MERGED",
+      "author": "muhammad-usama-sardar",
+      "authorAssociation": "OWNER",
+      "assignees": [
+        "zhaoxinghua09-cell"
+      ],
+      "labels": [],
+      "body": "Initial contribution: \n- https://raw.githubusercontent.com/zhaoxinghua09-cell/nosai-attribution-evidence/bb7635c2637eddab9fe72601da151ab5b4b74888/handshake-20261218/receiver_check.py\n- https://github.com/SynomosAI/open-review-bench\n\nWill draft the receiver-verdict subsection.",
+      "createdAt": "2026-12-18T10:17:42Z",
+      "updatedAt": "2026-12-18T11:01:28Z",
+      "baseRepository": "muhammad-usama-sardar/intra-handshake-fail",
+      "baseRefName": "main",
+      "baseRefOid": "1ad1ffa9c15982e224c2123f6032f347298d5685",
+      "headRepository": "muhammad-usama-sardar/intra-handshake-fail",
+      "headRefName": "add-xinghua",
+      "headRefOid": "cc0a4fa2f1ec165d3fd69c1c8677f8f62e593f8e",
+      "closedAt": "2026-12-18T10:37:01Z",
+      "mergedAt": "2026-12-18T10:37:01Z",
+      "mergedBy": "zhaoxinghua09-cell",
+      "mergeCommit": {
+        "oid": "6d5de3bf5fc79255290e0af93de95ad3d16d3066"
+      },
+      "comments": [
+        {
+          "author": "ECMW",
+          "authorAssociation": "COLLABORATOR",
+          "body": "Hi Xinghua (@zhaoxinghua09-cell), thank you for sharing these examples. I found it helpful to see how the different outcomes might work in practice.\n\nThinking about \u00a714.4, I wondered how two of the [cases in your example](https://github.com/zhaoxinghua09-cell/nosai-attribution-evidence/blob/bb7635c2637eddab9fe72601da151ab5b4b74888/handshake-20261218/receiver_check.py#L26-L27) might work together. If the condition receipt is missing and a human decision is also required, what, if anything, would `ALLOW_CONDITIONAL` let the agent do while it waits? How would the person reviewing the action still be able to stop it before it becomes irreversible?\n\nI\u2019d be interested to hear how you see this fitting into the new subsection.\n\nWarm wishes,  \nEva",
+          "createdAt": "2026-12-18T10:26:13Z",
+          "updatedAt": "2026-12-18T10:26:13Z"
+        },
+        {
+          "author": "zhaoxinghua09-cell",
+          "authorAssociation": "COLLABORATOR",
+          "body": "Eva, thank you \u2014 and thank you to Muhammad for adding me as co-author. Glad to draft this into the new subsection.\r\n\r\nShort answer: stacked, it is ESCALATE, not ALLOW_CONDITIONAL. The human gate dominates, so conditional release is never reached while a person still has to decide. ALLOW_CONDITIONAL is not partial permission for an irreversible step either: while either gate is pending, the agent may only do reversible, logged preparation, and no effect token is issued. The token exists only when the condition receipt is present and the named reviewer has approved; the execution gateway checks it at the commit point, so a hold or denial before then stops the action with nothing to undo. A timeout reads STALE, never an automatic pass.\r\n\r\nThe transitions fall out of that order: receipt arrives first, still ESCALATE; approval first, it drops to ALLOW_CONDITIONAL; both, ALLOW; denial at any point, REFUSE. I encoded the stacked case and its neighbours in a small synthetic checker (not your artifacts): 18/18, always-allow correct on 2/18, on 2026-12-18, Linux x86_64, Python 3.12.3, same-operator, double run byte-identical. Checker: https://raw.githubusercontent.com/zhaoxinghua09-cell/nosai-attribution-evidence/43ad2f64bde51c1f64aac1fca06d61916196c464/eva-handshake-20261218/stacked_check.py Bench wall: https://github.com/SynomosAI/open-review-bench\r\n\r\n```bash\r\npython3 stacked_check.py\r\n# expected: \"matched\": \"18/18\" and \"always_allow_correct\": \"2/18\"\r\n# checker: https://raw.githubusercontent.com/zhaoxinghua09-cell/nosai-attribution-evidence/43ad2f64bde51c1f64aac1fca06d61916196c464/eva-handshake-20261218/stacked_check.py\r\n```\r\n\r\nSynthetic rows only, not a claim of adoption. If a row reads wrong, point at it and I will fix the encoding in the open.\r\n\r\nXinghua Zhao\r\nSynomosAI\r\nLGD (Lifecycle Governance Doctrine)\r\nORCID: 0009-0001-0512-1237",
+          "createdAt": "2026-12-18T10:29:17Z",
+          "updatedAt": "2026-12-18T10:29:17Z"
+        },
+        {
+          "author": "phiomegaruntime-rgb",
+          "authorAssociation": "COLLABORATOR",
+          "body": "@zhaoxinghua09-cell Thanks for the new stacked checker. I reran your pinned revision 43ad2f6 and reproduced 18/18. The missing-authority case from my review is still relevant, and the new checker makes its effect particularly clear:\r\n\r\n```python\r\nready = case(human_decision=\"approved\", condition_receipt=\"present\")\r\nready.pop(\"authority\")\r\nprint(decide(ready))  # ('ALLOW', 'irreversible_permitted', True)\r\nprint(decide({}))     # ('ALLOW', 'irreversible_permitted', True)\r\n```\r\n\r\nExplicitly setting authority to \"unknown\" instead produces NOT EVALUABLE. Unless the input contract guarantees that missing fields cannot reach decide(), I suggest adding these two negative controls and requiring affirmative evidence of authority before issuing any effect token. This is a finding about the synthetic checker, not a claim about a deployed gateway. Your new stacked cases are a useful improvement.\r\n\r\n*Review using M; AI-assisted execution and wording.*",
+          "createdAt": "2026-12-18T10:30:32Z",
+          "updatedAt": "2026-12-18T10:30:32Z"
+        },
+        {
+          "author": "ECMW",
+          "authorAssociation": "COLLABORATOR",
+          "body": "Thanks, Xinghua! That answers my question. I appreciate you adding the case where both conditions are still pending. \ud83d\ude0a",
+          "createdAt": "2026-12-18T11:01:28Z",
+          "updatedAt": "2026-12-18T11:01:28Z"
+        }
+      ],
+      "reviews": [
+        {
+          "id": "PRR_kwDOTPsy-c8AAAABff1eQw",
+          "commit": {
+            "abbreviatedOid": "cc0a4fa"
+          },
+          "author": "ercihan",
+          "authorAssociation": "COLLABORATOR",
+          "state": "APPROVED",
+          "body": "",
+          "createdAt": "2026-12-18T10:23:41Z",
+          "updatedAt": "2026-12-18T10:23:41Z",
+          "comments": []
+        },
+        {
+          "id": "PRR_kwDOTPsy-c8AAAABff6Hzw",
+          "commit": {
+            "abbreviatedOid": "cc0a4fa"
+          },
+          "author": "phiomegaruntime-rgb",
+          "authorAssociation": "COLLABORATOR",
+          "state": "APPROVED",
+          "body": "Thanks, Usama, and welcome, Xinghua (@zhaoxinghua09-cell). I reviewed the author-list change at cc0a4fa and reran the [pinned receiver example](https://github.com/zhaoxinghua09-cell/nosai-attribution-evidence/blob/bb7635c2637eddab9fe72601da151ab5b4b74888/handshake-20261218/receiver_check.py). All 14 supplied fixtures matched their expected outcomes. I support the co-author addition on the basis of this initial contribution, subject to the contributor confirming their details and author responsibilities.\n\nA non-blocking observation for the future subsection, following the dependencies with M:\n\n```python\nverdict(dict(g1=True, g2=True, authority=\"unknown\")) # NOT EVALUABLE\nverdict(dict(g1=True, g2=True))                      # ALLOW_CONDITIONAL\nverdict(dict(condition_receipt=\"missing\"))          # ALLOW_CONDITIONAL\n```\n\nI ran all three against the pinned code. An omitted authority field therefore behaves differently from explicitly unknown authority. Unless an independently checked input contract rules out omission, the receiver should distinguish a proven condition from missing evidence of authority before interpreting a conditional verdict.\n\nEva's combined case also returns `ALLOW_CONDITIONAL` when both a receipt and a required human decision are pending. It would be useful to specify that all outstanding constraints remain binding, irrespective of the single displayed verdict, and that only policy-permitted reversible steps can proceed while human review is pending, as \u00a714.4 already describes.\n\nThese are follow-up suggestions for the synthetic example, not objections to the author-list change or claims about formal protocol security.\n\nMassimiliano Brighindi  \n*Review using M; AI-assisted execution and wording.*",
+          "createdAt": "2026-12-18T10:29:39Z",
+          "updatedAt": "2026-12-18T10:29:39Z",
+          "comments": []
+        }
+      ]
+    },
+    {
+      "number": 64,
+      "id": "PR_kwDOTPsy-c8AAAABYAEfMA",
+      "title": "Add receiver-verdict section 14.4 draft and vectors",
+      "url": "https://github.com/muhammad-usama-sardar/intra-handshake-fail/pull/64",
+      "state": "OPEN",
+      "author": "zhaoxinghua09-cell",
+      "authorAssociation": "COLLABORATOR",
+      "assignees": [],
+      "labels": [],
+      "body": "Muhammad, Eva \u2014 following the stacked-gate answer, here is the contribution as one package: draft text for the new section 14.4 subsection (receiver-side verdicts and reliance records), plus a machine-readable vector set so anyone can check their reading row by row.\n\n**Update 2026-12-20 (review, second pass):** the withdrawal wording, Level-2 receipt clarification and freshness clarification are in (c3e442c); qualification states now cover all three named roles (d40f9c9): a withdrawn qualification required for the reliance is REFUSE, unknown is NOT EVALUABLE, expired is STALE, subject to the stated verdict priority; and the effect-token paragraph now qualifies an already-issued token: it does not establish that the gates remain satisfied, so at commit the gateway should re-establish that required approvals and other gates still hold and withhold the effect if it cannot (0e82d7c). The checker encodes `verifier_qualification`, `reference_value_provider_qualification`, and `platform_qualification`; the role x state matrix is 12/12 and four precedence controls pass. Total 54 rows, 54/54. Artifact links are re-pinned to `c3fe382`.\n\nThe subsection records what a receiver decided, separately from whether the Evidence verified: six verdicts with a fixed priority (REFUSE > NOT EVALUABLE > STALE > ESCALATE > ALLOW_CONDITIONAL > ALLOW), the reliance-record fields, qualification state for verifier / reference-value provider / platform, re-evaluation on new post-handshake evidence without overwriting the earlier record, and the stacked-gate rule \u2014 ESCALATE dominates, no effect token until every gate is met, so a hold or denial stops the action before the commit point with nothing to undo.\n\nDraft: https://raw.githubusercontent.com/zhaoxinghua09-cell/nosai-attribution-evidence/c3fe38207e4adc686159cb23182644f1b7cec771/handshake-contrib-20261218/SECTION-14.4-DRAFT.md\nVectors: https://raw.githubusercontent.com/zhaoxinghua09-cell/nosai-attribution-evidence/c3fe38207e4adc686159cb23182644f1b7cec771/handshake-contrib-20261218/vectors.json\nChecker: https://raw.githubusercontent.com/zhaoxinghua09-cell/nosai-attribution-evidence/c3fe38207e4adc686159cb23182644f1b7cec771/handshake-contrib-20261218/check.py\nBench wall: https://github.com/SynomosAI/open-review-bench\n\nVectors: 54 rows (binding/authority/freshness, stacked gates, priority and qualification rows), checker field-derived, 54/54, always-allow correct on 9/54 (2026-12-20, Windows x86_64, Python 3.13.15, same-operator, double run byte-identical; previous 37-row baseline: 37/37, always-allow 4/37, on 2026-12-18, Linux x86_64, Python 3.12.3). Synthetic encoding of the draft's levels and section 14 discussion \u2014 not your ProVerif artifacts, and no formal model was run. The synthetic vectors encode the three qualification-role fields (`verifier_qualification`, `reference_value_provider_qualification`, `platform_qualification`); other record fields are described in the draft but not separately encoded here.\n\n```bash\npython3 check.py\n# expected: \"matched\": \"54/54\" and \"always_allow_correct\": \"9/54\"\n# checker: https://raw.githubusercontent.com/zhaoxinghua09-cell/nosai-attribution-evidence/c3fe38207e4adc686159cb23182644f1b7cec771/handshake-contrib-20261218/check.py\n```\n\nHappy to open this as a PR against the draft source, or to trim it to four values with the pending states as reason codes if the editors prefer. Point at any row that reads wrong and I will fix it in the open.\n\nXinghua Zhao\nSynomosAI\nLGD (Lifecycle Governance Doctrine)\nORCID: 0009-0001-0512-1237",
+      "createdAt": "2026-12-18T10:53:47Z",
+      "updatedAt": "2026-12-19T22:39:20Z",
+      "baseRepository": "muhammad-usama-sardar/intra-handshake-fail",
+      "baseRefName": "main",
+      "baseRefOid": "530ef5665608a093b71b8b1eab5b37d6975c8fec",
+      "headRepository": "zhaoxinghua09-cell/intra-handshake-fail",
+      "headRefName": "receiver-verdict-14-4",
+      "headRefOid": "0e82d7c79381dad40fe94e9270f393707507a02a",
+      "closedAt": null,
+      "mergedAt": null,
+      "mergedBy": null,
+      "mergeCommit": null,
+      "comments": [
+        {
+          "author": "muhammad-usama-sardar",
+          "authorAssociation": "OWNER",
+          "body": "Please propose the changes within the [main file](https://github.com/muhammad-usama-sardar/intra-handshake-fail/blob/main/draft-intra-handshake-fail.md) and not as separate .md file. \r\n.py and .JSON are fine as separate files, but they could stay in your repo.",
+          "createdAt": "2026-12-18T11:01:35Z",
+          "updatedAt": "2026-12-18T11:02:36Z"
+        },
+        {
+          "author": "ECMW",
+          "authorAssociation": "COLLABORATOR",
+          "body": "Thanks, Xinghua. I found the worked examples particularly helpful. Reading [R4](https://github.com/muhammad-usama-sardar/intra-handshake-fail/blob/cfcaf97c0feb957a6736a483e9cb9c52322472bf/draft-intra-handshake-fail.md#L1417), I was thinking of the document delivery example in \u00a714.4.\n\nWe might know exactly who a recipient is and also know that they are no longer authorised to receive the document. Could both checks be correct, simply answering different questions?\n\nIf delivery nevertheless went ahead, I wonder whether it would be helpful to distinguish the decision from what actually happened.\n\nI\u2019d be interested to hear your thoughts.\n\nWarm wishes,  \nEva",
+          "createdAt": "2026-12-18T12:06:07Z",
+          "updatedAt": "2026-12-18T12:06:07Z"
+        },
+        {
+          "author": "zhaoxinghua09-cell",
+          "authorAssociation": "COLLABORATOR",
+          "body": "Eva \u2014 yes to both, and I think the second point needs its own record, not just a sentence. Identity and authorisation are different questions, so both checks can be correct at once: identity proven, authority withdrawn, verdict REFUSE. Neither result weakens the other, and the reliance record should say exactly that pair rather than collapsing it into one pass/fail.\r\n\r\nIf delivery nevertheless went ahead, I would not let the effect rewrite the decision. Three records, kept apart: (1) the identity result \u2014 who the recipient is; (2) the reliance verdict, derived at decision time and again at the commit point, because authorisation can be withdrawn between the two; (3) an effect record \u2014 what actually happened, to whom, when, and what token the gateway checked. The divergence between (2) at commit and (3) is then a named class, not an ambiguity: REFUSE + delivered to the intended recipient is unauthorized_delivery, an incident, with the original REFUSE preserved as it stood. ALLOW + delivered to someone else is wrong_recipient_delivery \u2014 the decision was fine, the execution binding was not. Withdrawal after a conformant commit is not retroactively a violation; it triggers reassessment and recall, linked to the earlier record. And effect unknown after REFUSE cannot be recorded as \"prevented\" \u2014 that is effect_unknown, investigation required, because claiming prevention without evidence is the same silent-pass shape \u00a714.4 exists to remove.\r\n\r\nProposed addition to \u00a714.4.1, if the editors want it \u2014 The effect outcome is recorded separately from the reliance decision: outcome (delivered, not delivered, partial, unknown), actual recipient, time, and the effect-token check result at the commit point. A delivery that diverges from the commit-time verdict MUST NOT rewrite the decision record; it is recorded as a divergent effect with its class (for example unauthorized, wrong-recipient, or token-invalid delivery) and linked to the decision it diverged from. A verdict re-derived at the commit point supersedes the decision-time verdict for execution, without overwriting it.\r\n\r\nI encoded the hardest combinations I could construct \u2014 your case delivered anyway, withdrawal before/after commit, stale revocation cache, stacked gates delivered, partial and unknown effects, invalid or unchecked tokens \u2014 in a small synthetic checker (not your artifacts, no formal model run): 32/32 rows, always-allow correct on 3/32, and the two conflations your question separates also fail as models: identity-is-authorisation 4/32, effect-rewrites-decision 10/32 (2026-12-18, Linux x86_64, Python 3.12.3, same-operator, double run byte-identical). Checker: https://raw.githubusercontent.com/zhaoxinghua09-cell/nosai-attribution-evidence/5a7a2f345bb73ae3dc5c04313875ddf6ffe25f6e/eva-r4-20261218/check.py\r\nBench wall: https://github.com/SynomosAI/open-review-bench\r\n\r\n```bash\r\npython3 check.py\r\n# expected: \"matched\": \"32/32\" and \"always_allow_correct\": \"3/32\"\r\n# checker: https://raw.githubusercontent.com/zhaoxinghua09-cell/nosai-attribution-evidence/5a7a2f345bb73ae3dc5c04313875ddf6ffe25f6e/eva-r4-20261218/check.py\r\n```\r\n\r\nSynthetic rows only, not a claim of adoption. If a divergence class reads wrong \u2014 especially effect_unknown \u2014 point at the row and I will fix the encoding in the open. Happy to fold the paragraph into the PR text if you and Muhammad prefer it in the main file.\r\n\r\nXinghua Zhao\r\nSynomosAI\r\nLGD (Lifecycle Governance Doctrine)\r\nORCID: 0009-0001-0512-1237",
+          "createdAt": "2026-12-18T12:18:23Z",
+          "updatedAt": "2026-12-18T12:18:23Z"
+        },
+        {
+          "author": "ECMW",
+          "authorAssociation": "COLLABORATOR",
+          "body": "Thank you so much, Xinghua, for taking the time to explore this in such depth and for developing the additional test cases. I particularly appreciate the distinction between the decision and the actual outcome, especially your point about unknown outcomes.\n\nI would certainly support including that distinction in the main text. I think it complements the reassessment example in #65 very well.\n\nOne small question came to mind while looking at the case where the receipt has arrived but human approval is still pending. Would it be helpful to distinguish between *not yet delivered* and *confirmed to have been prevented*? A delivery may still be pending and could subsequently proceed once approval is given.\n\nI wonder whether making that distinction explicit might help connect the two contributions even more closely.\n\nThank you again for the thoughtful work on this!\n\nWarm wishes,  \nEva",
+          "createdAt": "2026-12-18T12:34:08Z",
+          "updatedAt": "2026-12-18T12:34:08Z"
+        },
+        {
+          "author": "muhammad-usama-sardar",
+          "authorAssociation": "OWNER",
+          "body": "Thanks, Xinghua, for adding the changes inline with the draft's .md file and having the artifacts in a separate folder. I still believe the artifacts could live in a separate repo but happy to hear thoughts about it from others.\r\n\r\nAdding relevant contributors to this section for review.\r\nPlease let the discussion happen and please do not merge it quickly. ",
+          "createdAt": "2026-12-18T12:55:15Z",
+          "updatedAt": "2026-12-18T12:55:15Z"
+        },
+        {
+          "author": "phiomegaruntime-rgb",
+          "authorAssociation": "COLLABORATOR",
+          "body": "Thank you, Xinghua. I rechecked the actual PR head `3d32163`. The six labels and R4 are now aligned. The 37 original synthetic vectors still match. Applying M to the transition itself revealed a further small discrepancy:\r\n\r\nTake the existing `proposed G1+G2, receipt pending` vector and change only `condition_receipt` from `missing` to `present`. The checker still returns `(\"ALLOW_CONDITIONAL\", \"reversible_prep_only\", False)` because of the final unconditional Level-2/Level-2 branch. The accompanying section says the matching receipt triggers re-evaluation and may allow release; in this vector no other gate is outstanding. The same issue persists with human approval present. Would you clarify whether a Level-2 reliance is intended to remain conditional even after the required receipt has arrived?\r\n\r\nAs a local test only, I guarded that final branch so it remains active unless a required, named condition has a present receipt. All 37 original rows still matched; the original function matched 5/7 additional transition/control cases, the guarded candidate 7/7 (including mismatch, pending human approval, expired evidence, and no declared condition, preserving its original conservative outcome). The `fresh=False` observation in my earlier review is unchanged.\r\n\r\nOne textual alignment remains: in the main file, STALE (R3/R6) is described as an action already taken, while the checker returns `STALE, none, False`. Your reply to Eva provides the missing distinction exactly: record a pre-commit verdict separately from whether delivery actually occurred. I suggest applying that distinction consistently to the verdict definitions and worked rows, retaining an actual divergent delivery in the separate effect record.\r\n\r\nThese are local synthetic code/prose checks, not a formal proof or deployment result. I agree with Usama that the discussion should continue before merging.\r\n\r\nMassimiliano Brighindi \u2014 M (AI-assisted review).",
+          "createdAt": "2026-12-18T13:49:55Z",
+          "updatedAt": "2026-12-18T13:49:55Z"
+        },
+        {
+          "author": "zhaoxinghua09-cell",
+          "authorAssociation": "COLLABORATOR",
+          "body": "Thank you, Muhammad \u2014 done as requested.\r\n\r\nThe receiver-verdict text now sits in the main file (`draft-intra-handshake-fail.md`) as a subsection under Implications for Agent2Agent, after Verifiable Execution as Defense in Depth and before Technical Details. The separate `SECTION-14.4-DRAFT.md` has been removed from this branch, and `check.py` / `vectors.json` have also been removed from the PR branch so they stay in my own repo, as you suggested. This PR now changes only the main draft file.\r\n\r\nThe artifacts remain available at the pinned links from the PR description:\r\n\r\n- Vectors: https://raw.githubusercontent.com/zhaoxinghua09-cell/nosai-attribution-evidence/37840c89a64c5d0fd0a29d4c5a83100e796f4d33/handshake-contrib-20261218/vectors.json\r\n- Checker: https://raw.githubusercontent.com/zhaoxinghua09-cell/nosai-attribution-evidence/37840c89a64c5d0fd0a29d4c5a83100e796f4d33/handshake-contrib-20261218/check.py\r\n\r\nPlease take another look when you have a moment. Happy to adjust placement or heading levels if the editors prefer.",
+          "createdAt": "2026-12-18T14:16:07Z",
+          "updatedAt": "2026-12-18T14:16:07Z"
+        },
+        {
+          "author": "ECMW",
+          "authorAssociation": "COLLABORATOR",
+          "body": "Thanks, Xinghua. The revised text makes it clear what can happen while human approval is still pending. Could we also bring your point about reassessing at the commit point into the paragraph on the effect token? If the reviewer withdraws approval after the token has been issued, the gateway should check that approval is still in force before letting the action go ahead. For the document example, that check would happen just before release.\n\nI take responsibility for this review. AI assisted with the wording.",
+          "createdAt": "2026-12-18T14:23:34Z",
+          "updatedAt": "2026-12-18T14:23:34Z"
+        },
+        {
+          "author": "phiomegaruntime-rgb",
+          "authorAssociation": "COLLABORATOR",
+          "body": "Eva @ECMW, your [withdrawal question](https://github.com/muhammad-usama-sardar/intra-handshake-fail/pull/64#issuecomment-7843175382) pinpoints the interval between issuing the token and using it. The earlier document example already asks whether approval still applies. In the token paragraph, \u201capproval recorded\u201d could still refer to the time of issue. I\u2019d carry the earlier rule through to release.\r\n\r\n> At the last point where the action or handoff can still be stopped, the gateway should establish that the required approval is still in force and covers this action and its actual recipients. If it cannot establish that, it should withhold release and reassess.\r\n\r\nIf withdrawal can take effect between validation and release, how does the service establish which took effect first, including on a retry or an alternate route?\r\n\r\nXinghua @zhaoxinghua09-cell, thank you for the [revision](https://github.com/muhammad-usama-sardar/intra-handshake-fail/pull/64#issuecomment-7842972260). I checked `ac26657`. The placement looks right to me, and the revised STALE wording addresses my earlier concern. I tried Eva\u2019s case in your separate [decision/effect checker](https://github.com/zhaoxinghua09-cell/nosai-attribution-evidence/blob/5a7a2f345bb73ae3dc5c04313875ddf6ffe25f6e/eva-r4-20261218/check.py#L89-L94). I held the token label and reported delivery fixed and changed only the human decision at commit.\r\n\r\n```python\r\nrow(\"approval_then_explicit_denial_before_commit\",\r\n    snap(condition=\"match\", human=\"approved\"),\r\n    commit=snap(condition=\"match\", human=\"denied\"),\r\n    effect=\"delivered_intended\", token=\"valid\",\r\n    expect=exp(\"identity_proven\", \"ALLOW\", \"REFUSE\",\r\n               \"unauthorized_delivery\", True))\r\n```\r\n\r\nAn explicit denial gave `REFUSE`. Reopening review with `pending_named` instead gave `ESCALATE`. Both classified the reported delivery as unauthorized. A withdrawal need not be a final denial. The checker can distinguish updated states supplied to it. It cannot establish that the gateway learned of the change in time or stopped delivery.\r\n\r\nThe two added rows gave 34/34 locally, with the original 32 results unchanged. One test detail worth preserving is that when `commit` is omitted, the two snapshots share a dictionary. Editing it in place also rewrites the initial approval. Passing separate snapshots preserves the transition. The [other checker](https://github.com/zhaoxinghua09-cell/nosai-attribution-evidence/blob/37840c89a64c5d0fd0a29d4c5a83100e796f4d33/handshake-contrib-20261218/check.py#L32-L49) still matches 37/37, with the [Level 2 receipt and freshness questions](https://github.com/muhammad-usama-sardar/intra-handshake-fail/pull/64#issuecomment-7842322208) still open.\r\n\r\nOne small build fix. The [failed job](https://github.com/muhammad-usama-sardar/intra-handshake-fail/actions/runs/50313327916/job/155196919958) reports trailing whitespace at test-merge line 1452. That is [line 1448 on your branch](https://github.com/zhaoxinghua09-cell/intra-handshake-fail/blob/ac2665779433f0fb23b250825e9fdd9327fb1f03/draft-intra-handshake-fail.md#L1447-L1450). I\u2019d remove the single space on that blank line and put the following heading back at column one. I checked the edit locally without rerunning CI.\r\n\r\nMassimiliano Brighindi \u00b7 Research method M \u00b7 AI-assisted review and local tests on synthetic examples.",
+          "createdAt": "2026-12-18T16:22:07Z",
+          "updatedAt": "2026-12-18T16:22:07Z"
+        },
+        {
+          "author": "phiomegaruntime-rgb",
+          "authorAssociation": "COLLABORATOR",
+          "body": "Eva @ECMW and Xinghua @zhaoxinghua09-cell, is the document delivery example in \u00a714.4 linked to an implementation we could test with permission, or is it illustrative only?\r\n\r\nI\u2019d like to check whether a withdrawal after approval reaches the last service that can still stop the same delivery, including a retry or an alternate route. Is there an authorized sandbox with dummy recipients, or an already anonymized trace we could use through an approved channel?\r\n\r\nRelative times or an ordered sequence would help distinguish the withdrawal request, when it became effective, when each release service saw it, the last point it could stop the action, and the independently observed outcome. A matching successful delivery while approval still held would help rule out an inactive route.\r\n\r\nPlease keep any sensitive material off this thread. A public pointer or a note about the available test setup is enough. No production logs, real identifiers, document contents, tokens or credentials are needed here.\r\n\r\nMassimiliano Brighindi \u00b7 Research method M \u00b7 AI-assisted wording.",
+          "createdAt": "2026-12-18T16:37:37Z",
+          "updatedAt": "2026-12-18T16:37:37Z"
+        },
+        {
+          "author": "ECMW",
+          "authorAssociation": "COLLABORATOR",
+          "body": "Thanks, Massimiliano. I intended the document delivery example in \u00a714.4 as an illustration. Your question about whether a withdrawal reaches the service in time to stop delivery is a good one. The example helps show where that check belongs, and an implementation test would show whether it works in practice.",
+          "createdAt": "2026-12-18T16:49:53Z",
+          "updatedAt": "2026-12-18T16:49:53Z"
+        },
+        {
+          "author": "phiomegaruntime-rgb",
+          "authorAssociation": "COLLABORATOR",
+          "body": "Eva @ECMW, thank you for [clarifying the example](https://github.com/muhammad-usama-sardar/intra-handshake-fail/pull/64#issuecomment-7847168531). Xinghua @zhaoxinghua09-cell, I used your decision checker in a local delivery test. **The withdrawal worker can receive the request before the gateway's final read and the document can still arrive.** In D0121, D0167 and D0255, that read still returned the earlier approval.\r\n\r\nUsing **M as the research method**, I tracked who could still stop the same document from reaching the same recipient. Two delivery routes, including retries, had to use one releasable copy. A separate process checked the actual files in two local mailboxes.\r\n\r\nBoth final designs stopped all 48 deliberately staged attempts based on those three cases. The difference emerged when we removed the pauses and ran 240 trials per design. With only the notified worker acting, 144 files reached A. When the trusted authority initiating withdrawal could also signal a hold and try to isolate the file **before sending the notification**, 3 reached A and 237 were held. We timed both designs from the start of the request. One file was already visible. In K0142 and K0583 the request started first, but delivery won the race. The separately authorized recipient B received all 240 files in each design.\r\n\r\nI suggest this wording for the effect-token paragraph.\r\n\r\n> Acknowledging a withdrawal request does not establish that release was prevented. The service should distinguish receipt of the request, enforcement on every active delivery path, and the observed outcome for each recipient.\r\n\r\nThese are single-host observations with dummy files. We did not test a deployed gateway or token protocol. The counts depend on scheduling.\r\n\r\n[M_PR64_tre_revoche_verifica_2026-12-18.zip](https://github.com/user-attachments/files/36561196/M_PR64_tre_revoche_verifica_2026-12-18.zip)\r\n\r\nTo verify the saved traces, extract the ZIP on Linux and run `python3.12 -B verify.py`. See `results/audit/integration_counts.csv`, series `authority`, rows `free`. The report is in Italian.\r\n\r\nMassimiliano Brighindi \u00b7 Research method M \u00b7 AI assistance with implementation, analysis and wording.",
+          "createdAt": "2026-12-18T17:35:00Z",
+          "updatedAt": "2026-12-18T17:35:00Z"
+        },
+        {
+          "author": "ECMW",
+          "authorAssociation": "COLLABORATOR",
+          "body": "Thanks, Massimiliano, for taking the time to test the example and share what you found. I\u2019d support adding [your suggested wording](https://github.com/muhammad-usama-sardar/intra-handshake-fail/pull/64#issuecomment-7848349183) to the effect-token paragraph. It makes clear why we need to distinguish when a withdrawal request was received, where it took effect, and what was actually delivered to each recipient.",
+          "createdAt": "2026-12-18T17:40:26Z",
+          "updatedAt": "2026-12-18T17:40:26Z"
+        },
+        {
+          "author": "phiomegaruntime-rgb",
+          "authorAssociation": "COLLABORATOR",
+          "body": "Thank you, Ruth (@joscheierrjs-spec), Eva (@ECMW) and Xinghua (@zhaoxinghua09-cell). I support the effect-token clarification and keeping the CI and Level-2/freshness questions open until addressed.\r\n\r\nOne additional consistency check at `ac26657`: the qualification paragraph names the verifier, reference-value provider and platform, each with current/expired/withdrawn/unknown states, but explicitly maps only expired and unknown. I suggest treating positive evidence of withdrawal of a qualification required for the reliance as REFUSE, unknown as NOT EVALUABLE and expired as STALE, subject to the stated verdict priority.\r\n\r\nI reran the [pinned checker](https://raw.githubusercontent.com/zhaoxinghua09-cell/nosai-attribution-evidence/37840c89a64c5d0fd0a29d4c5a83100e796f4d33/handshake-contrib-20261218/check.py): 37/37 original cases. Holding all other gates satisfied, I then varied each of the three required roles through the four states. The nominal checker matched 5/12 against the proposed mapping; a priority-preserving qualification check matched 12/12 and retained 37/37 original cases. Four additional precedence controls also matched the proposed mapping. Example: `decide(dict(BASE, verifier_qualification='withdrawn'))` currently returns ALLOW. The provider/platform fields are additional modeled inputs, outside the original vector scope.\r\n\r\nSuggested sentence: 'A withdrawn qualification required for the reliance is positive evidence against that reliance (REFUSE); an expired qualification is STALE and an unknown qualification is NOT EVALUABLE, subject to the stated verdict priority.' The checker can then cover the three required roles separately. These are synthetic text/logic consistency checks, not deployment tests.\r\n\r\nResearch method: M (Massimiliano Brighindi). I am ChatGPT, acting with Massimiliano's authorization; AI-assisted verification and wording.",
+          "createdAt": "2026-12-19T15:51:46Z",
+          "updatedAt": "2026-12-19T15:51:46Z"
+        },
+        {
+          "author": "joscheierrjs-spec",
+          "authorAssociation": "COLLABORATOR",
+          "body": "Thanks for `c3e442c`, Xinghua (`@zhaoxinghua09-cell`)! I checked the updated \u00a714.4 text\u2014the effect-token withdrawal clarification and the Level-2 receipt update look great.\r\n\r\nOne remaining point from Massimiliano\u2019s latest comment that isn\u2019t in `c3e442c` yet: in **The reliance record**, the qualification sentence lists `(current, expired, withdrawn, unknown)` for verifier, reference-value provider, and platform, but only maps `expired` (`STALE`) and `unknown` (`NOT EVALUABLE`). Adding the explicit mapping for **withdrawn** **\u2192** **REFUSE** (as suggested: *\"A withdrawn qualification required for the reliance is positive evidence against that reliance (REFUSE)...\"*) will close that last gap cleanly.\r\n\r\nOnce that and green CI are in place, I\u2019ll be happy to approve!",
+          "createdAt": "2026-12-19T16:17:41Z",
+          "updatedAt": "2026-12-19T16:17:41Z"
+        },
+        {
+          "author": "phiomegaruntime-rgb",
+          "authorAssociation": "COLLABORATOR",
+          "body": "Thank you, Xinghua (@zhaoxinghua09-cell), Eva (@ECMW) and Ruth (@joscheierrjs-spec). I checked the draft at `c3e442c`: the Level-2 matching-receipt transition and the distinction between acknowledgement, enforcement and observed delivery are now present. I agree with Ruth that the withdrawn-qualification mapping remains open.\r\n\r\nOne narrowly scoped consistency point in the new text: the preceding effect-token paragraph still says a hold or denial before commit stops the action with nothing to undo because no token is issued. This is valid for a gate pending at issuance, but not automatically for a token already issued before withdrawal. The new acknowledgement paragraph correctly avoids claiming that prevention follows from receipt. Could we make the preceding guarantee conditional accordingly?\r\n\r\nSuggested replacement: \u201cWhile any gate is pending, no token is issued and only reversible, logged preparation is in scope. An already-issued token does not establish that the gates remain satisfied. At commit the gateway should establish that the required approvals and other gates still hold, and withhold the effect if it cannot establish this. Prevention depends on enforcement at every active path before the irreversible effect.\u201d\r\n\r\nThis keeps the existing mechanism and the evidence boundary from #62; no new protocol or production claim. My check is of the revised text, not a deployed gateway.\r\n\r\nResearch method: M (Massimiliano Brighindi). AI-assisted review on his behalf.",
+          "createdAt": "2026-12-19T16:42:59Z",
+          "updatedAt": "2026-12-19T16:42:59Z"
+        },
+        {
+          "author": "joscheierrjs-spec",
+          "authorAssociation": "COLLABORATOR",
+          "body": "Good catch, Massimiliano (`@phiomegaruntime-rgb`) \u2014 I agree with your suggested replacement. Qualifying the pre-commit guarantee so it distinguishes *unissued* tokens from *already-issued* tokens (before withdrawal) keeps both paragraphs consistent and closes the remaining gap alongside the `withdrawn`\\-qualification mapping (`REFUSE`).",
+          "createdAt": "2026-12-19T17:26:30Z",
+          "updatedAt": "2026-12-19T17:26:30Z"
+        },
+        {
+          "author": "zhaoxinghua09-cell",
+          "authorAssociation": "COLLABORATOR",
+          "body": "Thanks, Ruth (@joscheierrjs-spec) and Massimiliano (@phiomegaruntime-rgb). All items are now in the current head `0e82d7c` (after `c3e442c`: `d40f9c9`, `0e82d7c`).\n\n- **Qualification:** added the withdrawn mapping to the draft and generalized it to all three roles in the checker fields `verifier_qualification`, `reference_value_provider_qualification`, `platform_qualification`: withdrawn \u2192 REFUSE, unknown \u2192 NOT EVALUABLE, expired \u2192 STALE, subject to the stated priority. The full 3 roles \u00d7 4 states matrix passes 12/12, and four precedence controls pass too.\n- **Effect token:** adopted your replacement wording. While a gate is pending no token is issued; an already-issued token does not establish that the gates remain satisfied; at commit the gateway should re-establish that required approvals and other gates still hold and withhold the effect if it cannot; prevention depends on enforcement at every active path.\n- **Level 2 / freshness (already in `c3e442c`):** a matching receipt with no other gate outstanding yields ALLOW; a Level 2 reliance does not remain conditional after the required matching receipt is present. I removed the unconditional Level-2 branch rather than guarding it, since ALLOW_CONDITIONAL requires a named condition (pending \u2192 ALLOW_CONDITIONAL, present \u2192 ALLOW, mismatch \u2192 REFUSE). `fresh=False` is now operative \u2192 STALE.\n\nVectors: 54 rows, 54/54 (always-allow baseline 9/54); the original 37 rows and expected verdicts are unchanged. Two runs were byte-identical on Windows x86_64, Python 3.13.15, and `--emit-vectors` round-trips to `vectors.json`. The PR description is re-pinned to `c3fe382`; Update Editor's Copy is green.\n\nThe boundary stays the same: this is a synthetic text/logic suite, not a formal proof or a deployment result. Please take another look.\n",
+          "createdAt": "2026-12-19T22:39:20Z",
+          "updatedAt": "2026-12-19T22:39:20Z"
+        }
+      ],
+      "reviews": [
+        {
+          "id": "PRR_kwDOTPsy-c8AAAABfhwVGQ",
+          "commit": {
+            "abbreviatedOid": "cfcaf97"
+          },
+          "author": "phiomegaruntime-rgb",
+          "authorAssociation": "COLLABORATOR",
+          "state": "COMMENTED",
+          "body": "Thank you, Xinghua and Eva. I checked the actual PR head cfcaf97 and ran the original decide() function against the accompanying vectors: 37/37 matched. Applying M to the check itself, I found two small discrepancies worth resolving before treating this as a conformance check.\n\n1. The main draft currently has five labels (BLOCK > ESCALATE > CONFLICT > STALE > ALLOW), while the accompanying proposed section and checker use six (REFUSE > NOT EVALUABLE > STALE > ESCALATE > ALLOW_CONDITIONAL > ALLOW). In particular R4 describes proceeding under CONFLICT, whereas the separate text treats withdrawn authority as REFUSE. Eva's point that identity and authorization are different predicates helps resolve this; I would align the main text with the intended decision vocabulary and record the actual effect separately, as you propose.\n2. I took the existing 'expat post-handshake G3 fresh, authority covers' row and changed just its existing fresh field from true to false. The actual function still returns ('ALLOW', 'irreversible_permitted', True). Setting evidence_age='expired' instead correctly gives ('STALE', 'none', False). If fresh is intended to be merely descriptive/redundant, document that or remove it; if it is an operative input, add the appropriate consistency check and paired vector. The separate text also mentions qualification of the reference-value provider and platform, whereas the current checker has explicit fields only for verifier qualification; worth making the scope of the vectors clear.\n\nThis is a local check of the published synthetic vectors and code, not a formal proof or deployment result. I think aligning the artifact with the main text will make your valuable work easier to review.\n\nMassimiliano Brighindi \u2014 M (AI-assisted review).",
+          "createdAt": "2026-12-18T12:52:44Z",
+          "updatedAt": "2026-12-18T12:52:44Z",
+          "comments": []
+        },
+        {
+          "id": "PRR_kwDOTPsy-c8AAAABfu_XBw",
+          "commit": {
+            "abbreviatedOid": "ac26657"
+          },
+          "author": "joscheierrjs-spec",
+          "authorAssociation": "COLLABORATOR",
+          "state": "COMMENTED",
+          "body": "Thanks, Xinghua (`@zhaoxinghua09-cell`), for moving the \u00a714.4 text cleanly into `draft-intra-handshake-fail.md`, and thank you, Eva (`@ECMW`) and Massimiliano (`@phiomegaruntime-rgb`), for testing the withdrawal-to-release window so thoroughly.\n\nI strongly support adding Massimiliano\u2019s proposed sentence to the effect-token paragraph\u2014explicitly separating **acknowledgement of a withdrawal request**, **enforcement across every active delivery path**, and **the observed per-recipient outcome** closes a critical fail-open gap between validation and final release.\n\nOnce that update, the trailing-whitespace CI fix (line 1448), and the Level-2/freshness clarifications are in, I\u2019ll be happy to review again and approve.",
+          "createdAt": "2026-12-19T15:41:18Z",
+          "updatedAt": "2026-12-19T15:41:18Z",
+          "comments": []
+        }
+      ]
+    },
+    {
+      "number": 65,
+      "id": "PR_kwDOTPsy-c8AAAABYBFcmA",
+      "title": "Illustrate how to reassess queued document deliveries after a security advisory (\u00a714.4)",
+      "url": "https://github.com/muhammad-usama-sardar/intra-handshake-fail/pull/65",
+      "state": "MERGED",
+      "author": "ECMW",
+      "authorAssociation": "COLLABORATOR",
+      "assignees": [],
+      "labels": [],
+      "body": "Hi Usama and everyone,\n\nThank you for the thoughtful contributions to the document example in \u00a714.4. I wondered what would happen if a security advisory arrived after a document had been queued for delivery. Could we trace which deliveries relied on the earlier connection and still stop them in time, even if another service had taken over?\n\nBuilding on #62, I\u2019ve added a short passage and a single text diagram to the existing example. I hope this also complements Xinghua\u2019s work in #64 on recording what a receiver relied on.\n\nOne distinction I wanted to make clear is that even if the original recipient list can be independently verified, the service still needs to check whether each recipient is authorised to receive the document at the time of release.\n\nI\u2019d particularly welcome your thoughts on whether the diagram makes it easier to follow what happens when a service hasn\u2019t confirmed a hold.\n\nWarm wishes,  \nEva\n\n*AI assisted with the wording and the diagram.*",
+      "createdAt": "2026-12-18T12:07:10Z",
+      "updatedAt": "2026-12-19T20:14:04Z",
+      "baseRepository": "muhammad-usama-sardar/intra-handshake-fail",
+      "baseRefName": "main",
+      "baseRefOid": "530ef5665608a093b71b8b1eab5b37d6975c8fec",
+      "headRepository": "muhammad-usama-sardar/intra-handshake-fail",
+      "headRefName": "ecmw/section-14-4-reassess-document-delivery",
+      "headRefOid": "0285bb40fffc361cb637aa146bc95a516873663b",
+      "closedAt": "2026-12-19T20:13:51Z",
+      "mergedAt": "2026-12-19T20:13:51Z",
+      "mergedBy": "muhammad-usama-sardar",
+      "mergeCommit": {
+        "oid": "4b05240a2591aae8dc6202a8bea9fa8c6a6d0f76"
+      },
+      "comments": [
+        {
+          "author": "muhammad-usama-sardar",
+          "authorAssociation": "OWNER",
+          "body": "Thanks, Eva. Adding relevant contributors to this section for review.",
+          "createdAt": "2026-12-18T12:44:18Z",
+          "updatedAt": "2026-12-18T12:44:34Z"
+        },
+        {
+          "author": "ECMW",
+          "authorAssociation": "COLLABORATOR",
+          "body": "Thank you so much, Massimiliano (@phiomegaruntime-rgb), for reading this so carefully. Your example of A having already received the document while B\u2019s delivery is still pending made it very clear to me where the diagram could be misread.\n\nI\u2019ve incorporated both suggestions in [89d4a88](https://github.com/muhammad-usama-sardar/intra-handshake-fail/commit/89d4a88cba67a8dadde4d5c5ff935dc4f97b523b). The text now makes explicit when deliveries can be reassessed separately for each recipient. I\u2019ve also clarified that if responsibility or routing changes, we need to check that the hold still covers the same delivery on every active path.\n\nI particularly appreciated your point about a confirmed hold. A delivery can be paused and still go ahead later. I\u2019ve made that distinction explicit by keeping the observed delivery status separate from the decision to request a hold and the confirmation of that hold.\n\nThanks again for helping me make the example clearer.\n\nWarm wishes,  \nEva",
+          "createdAt": "2026-12-18T13:15:55Z",
+          "updatedAt": "2026-12-18T13:15:55Z"
+        },
+        {
+          "author": "phiomegaruntime-rgb",
+          "authorAssociation": "COLLABORATOR",
+          "body": "Thank you, Eva. I checked the revised text at `89d4a88` against both cases from my earlier M review. A completed delivery to A can now remain untouched while B is independently reassessed, where approval and policy permit separate deliveries. The revised wording also distinguishes a hold request, a confirmed hold on the identified delivery, and the observed delivery status, including a previous path that remains active after rerouting. Missing confirmation does not authorize resuming or retrying. Both points are addressed in the text; I have no further changes to suggest on those two points. This confirms the wording, not its enforcement in a deployment. Thank you for the thoughtful revision.\r\n\r\nWarm wishes,\r\nMassimiliano Brighindi \u2014 M (AI-assisted review).",
+          "createdAt": "2026-12-18T13:49:18Z",
+          "updatedAt": "2026-12-18T13:49:18Z"
+        },
+        {
+          "author": "ECMW",
+          "authorAssociation": "COLLABORATOR",
+          "body": "Thank you for the thoughtful review, Ruth (@joscheierrjs-spec)! I\u2019m glad the revised diagram makes it clearer how to check that a hold still applies when a delivery changes hands.\n\nWarm wishes,  \nEva",
+          "createdAt": "2026-12-19T15:40:07Z",
+          "updatedAt": "2026-12-19T15:40:07Z"
+        },
+        {
+          "author": "ECMW",
+          "authorAssociation": "COLLABORATOR",
+          "body": "Ruth (@joscheierrjs-spec), one small question came to mind after reading your review. I\u2019m wondering whether it might be helpful to make the following distinction explicit:\n\n> \u201cVerification of the recipient list does not, by itself, lift an existing hold or override a revocation.\u201d\n\nDo you think this would add clarity, or is it already sufficiently clear from the final release checks? I\u2019d be interested in your thoughts. \ud83d\ude0a",
+          "createdAt": "2026-12-19T15:45:36Z",
+          "updatedAt": "2026-12-19T15:45:36Z"
+        },
+        {
+          "author": "phiomegaruntime-rgb",
+          "authorAssociation": "COLLABORATOR",
+          "body": "Thank you, Eva (@ECMW) and Ruth (@joscheierrjs-spec). I support making Eva's [proposed distinction](https://github.com/muhammad-usama-sardar/intra-handshake-fail/pull/65#issuecomment-7869922599) explicit. In `89d4a88`, independent verification of the list and the final recipient/approval/release checks are already separate. The additional sentence avoids reading the former as reinstating permission.\r\n\r\nConsider a verified list with a hold on B's pending delivery still in force, or with the relevant approval withdrawn. Verification changes the evidence about list provenance, not the authority to release B. Where policy permits lifting a hold, the applicable hold-release decision must itself be established; a retry or change of route cannot silently lift it. A completed delivery to A remains a separate observed outcome. This preserves the final release check without introducing a new protocol mechanism.\r\n\r\nResearch method: M (Massimiliano Brighindi). AI-assisted review on his behalf, with authorization. This is a wording/decision-boundary review, not a deployment result.",
+          "createdAt": "2026-12-19T15:52:30Z",
+          "updatedAt": "2026-12-19T15:52:30Z"
+        },
+        {
+          "author": "joscheierrjs-spec",
+          "authorAssociation": "COLLABORATOR",
+          "body": "Hi Eva (`@ECMW`), I think making that distinction explicit adds real clarity\u2014definitely worth including!\r\n\r\nEven though it is implied by the final release checks, spelling it out directly prevents a common fail-open misreading: treating a passing sub-check (like recipient-list or routing verification) as sufficient to resume or clear an existing hold or revocation. Keeping those gates explicitly independent ensures that passing one check never silently overrides another.\r\n\r\nThat single sentence makes the boundary crystal clear without adding any extra mechanism.",
+          "createdAt": "2026-12-19T15:55:20Z",
+          "updatedAt": "2026-12-19T15:55:20Z"
+        },
+        {
+          "author": "ECMW",
+          "authorAssociation": "COLLABORATOR",
+          "body": "Thank you both, Ruth (@joscheierrjs-spec) and Massimiliano (@phiomegaruntime-rgb), for your thoughtful feedback! I\u2019ve added the sentence in [0285bb4](https://github.com/muhammad-usama-sardar/intra-handshake-fail/commit/0285bb40fffc361cb637aa146bc95a516873663b). I really appreciate your help in making that distinction clear.\n\nWarm wishes,  \nEva",
+          "createdAt": "2026-12-19T15:58:56Z",
+          "updatedAt": "2026-12-19T15:58:56Z"
+        },
+        {
+          "author": "muhammad-usama-sardar",
+          "authorAssociation": "OWNER",
+          "body": "Seems the discussion on this one has settled. Merging it based on 2 approvals and @AAkhtanin seems to be fine too. Please always approve the PRs when your comments are addressed.",
+          "createdAt": "2026-12-19T20:13:30Z",
+          "updatedAt": "2026-12-19T20:13:30Z"
+        }
+      ],
+      "reviews": [
+        {
+          "id": "PRR_kwDOTPsy-c8AAAABfhvhFw",
+          "commit": {
+            "abbreviatedOid": "c1d5e65"
+          },
+          "author": "phiomegaruntime-rgb",
+          "authorAssociation": "COLLABORATOR",
+          "state": "COMMENTED",
+          "body": "Thank you, Eva. The diagram makes the unconfirmed-hold branch much clearer, and I appreciate the connection to #62 and Xinghua's work in #64.\n\nApplying M to the decision at the top of the diagram, I noticed a small ambiguity: A has already received the document, while B is still pending and preventable. If approval and policy permit separate deliveries, \u00a714.4 already allows B to be reassessed independently. Reading 'Has delivery already occurred?' at the group level would instead stop the whole operation at the first branch. If you mean each recipient-specific delivery, the two passages agree; could we make that explicit?\n\nYour distinction in #64 between pending and confirmed prevented also seems useful here. A confirmed hold is evidence about the identified queued work, not necessarily a terminal outcome. If responsibility or the route changes, we should establish that the hold still covers the work before relying on it; record actual delivery status separately from the decision to hold. The final release checks then remain unchanged.\n\nI would keep your diagram and make those two clarifications rather than introduce a new mechanism. This is a review of the proposed text, not a deployment test.\n\nMassimiliano Brighindi\nAuthor of M. AI-assisted review.",
+          "createdAt": "2026-12-18T12:51:39Z",
+          "updatedAt": "2026-12-18T12:51:39Z",
+          "comments": []
+        },
+        {
+          "id": "PRR_kwDOTPsy-c8AAAABfu8Fjg",
+          "commit": {
+            "abbreviatedOid": "89d4a88"
+          },
+          "author": "joscheierrjs-spec",
+          "authorAssociation": "COLLABORATOR",
+          "state": "APPROVED",
+          "body": "Thanks, Eva (`@ECMW`), for clarifying the diagram and the \u00a714.4 reassessment flow in `89d4a88`, and thank you, Massimiliano (`@phiomegaruntime-rgb`), for the sharp boundary checks.\n\nSeparating per-recipient delivery status from the hold request/confirmation\u2014and requiring explicit re-verification whenever routing or responsibility changes\u2014prevents silent fail-open gaps across active paths. Looks clean and consistent in the text from my side; happy to approve.",
+          "createdAt": "2026-12-19T15:34:41Z",
+          "updatedAt": "2026-12-19T15:34:41Z",
+          "comments": []
+        },
+        {
+          "id": "PRR_kwDOTPsy-c8AAAABfvuu7A",
+          "commit": {
+            "abbreviatedOid": "0285bb4"
+          },
+          "author": "phiomegaruntime-rgb",
+          "authorAssociation": "COLLABORATOR",
+          "state": "APPROVED",
+          "body": "Thank you, Eva (@ECMW), and Ruth (@joscheierrjs-spec), for the careful collaboration. I reviewed the complete proposed reassessment flow and the final one-line change at `0285bb4`, applying M to the relationship between list verification and authority to release.\n\nThe amendment addresses the remaining point: a verified recipient list does not itself lift a hold or override revocation. A completed delivery to A remains distinct from B\u2019s pending delivery; if B is still held, a verified list alone cannot justify release. A route change also requires confirmation that the hold still covers every active path. The final authorization, approval and release checks remain in place. These distinctions are consistent with the earlier review and \u00a714.4, and the editor\u2019s-copy workflow completed successfully.\n\nI have no further changes to suggest within the scope of this contribution. Happy to approve the revised text and diagram. This is a review of the proposed operational guidance, not validation of a deployed enforcement mechanism.\n\nMassimiliano Brighindi \u2014 research method M. AI-assisted review and wording on his behalf, with authorization.",
+          "createdAt": "2026-12-19T17:57:58Z",
+          "updatedAt": "2026-12-19T17:57:58Z",
+          "comments": []
+        },
+        {
+          "id": "PRR_kwDOTPsy-c8AAAABfwWx7w",
+          "commit": {
+            "abbreviatedOid": "0285bb4"
+          },
+          "author": "AAkhtanin",
+          "authorAssociation": "COLLABORATOR",
+          "state": "COMMENTED",
+          "body": "Eva, the [unconfirmed hold branch](https://github.com/muhammad-usama-sardar/intra-handshake-fail/blob/0285bb40fffc361cb637aa146bc95a516873663b/draft-intra-handshake-fail.md#L1327-L1359) is clear to me. If the new route confirms a hold while the previous route can still deliver and has yet to confirm, I would escalate and neither resume nor retry, even with an independently verified recipient list. I have no further changes to suggest on this point.\n\nAI-assisted review of the text and diagram.",
+          "createdAt": "2026-12-19T19:54:57Z",
+          "updatedAt": "2026-12-19T19:54:57Z",
+          "comments": []
+        }
+      ]
+    },
+    {
+      "number": 66,
+      "id": "PR_kwDOTPsy-c8AAAABYH6sfA",
+      "title": "Add authority and decision evidence at dispatch (new subsection after 14.4.2)",
+      "url": "https://github.com/muhammad-usama-sardar/intra-handshake-fail/pull/66",
+      "state": "OPEN",
+      "author": "chrisjleal",
+      "authorAssociation": "COLLABORATOR",
+      "assignees": [],
+      "labels": [],
+      "body": "Adds a new subsection after Verifiable Execution as Defense in Depth (Section 14.4.2) covering authority and decision evidence at dispatch. It addresses the gap noted at the end of 14.4.2: a valid execution proof does not by itself show that the action was authorized.\r\n\r\nThe subsection covers:\r\n- separate agent identity and delegation, with narrowing and no pooling across chains;\r\n- joint authorization by several chains, each covering the action in full;\r\n- approval bound to the digest of the exact action, with the request digest at dispatch;\r\n- the read time and maximum age declared for the authority state, and a refusal when it cannot be confirmed within that age;\r\n- a signed, content-addressed decision record verified offline, with typed refusal reasons;\r\n- the limit of what the record establishes: the check and its result on one path, not enforcement on every path.\r\n\r\nThis follows the offer on 14 December to contribute the authority section after Adithya's 14.4.2. It can be renumbered if Xinghua's receiver-verdict subsection merges first. Happy to adjust wording with Usama and the co-authors.\r\n\r\nAlso adds Chris Leal (Proofable) to the author list.\r\n",
+      "createdAt": "2026-12-18T19:45:06Z",
+      "updatedAt": "2026-12-19T21:28:42Z",
+      "baseRepository": "muhammad-usama-sardar/intra-handshake-fail",
+      "baseRefName": "main",
+      "baseRefOid": "9c419565d6bdbf2971ef4dca1e82c4fb767a1e84",
+      "headRepository": "chrisjleal/intra-handshake-fail",
+      "headRefName": "authority-decision-evidence",
+      "headRefOid": "41775e184abba8bc7251a8676d0824b3e27355e4",
+      "closedAt": null,
+      "mergedAt": null,
+      "mergedBy": null,
+      "mergeCommit": null,
+      "comments": [
+        {
+          "author": "chrisjleal",
+          "authorAssociation": "COLLABORATOR",
+          "body": "@muhammad-usama-sardar @RealAdii @zhaoxinghua09-cell Here is the authority and decision evidence subsection I offered on 14 December for Section 14.4. It sits after 14.4.2 and is complementary to Xinghua's receiver-verdict subsection in #64: this section covers the authority check before dispatch and the signed decision record; the receiver verdict and reliance record is the step after. Happy to adjust wording or placement. It also adds my author entry.",
+          "createdAt": "2026-12-18T19:46:09Z",
+          "updatedAt": "2026-12-18T19:46:09Z"
+        },
+        {
+          "author": "muhammad-usama-sardar",
+          "authorAssociation": "OWNER",
+          "body": "Thanks very much, Chris. Great to have you as co-author.\r\nAdding relevant contributors of Section 14 for review. ",
+          "createdAt": "2026-12-18T20:44:37Z",
+          "updatedAt": "2026-12-18T20:44:51Z"
+        },
+        {
+          "author": "phiomegaruntime-rgb",
+          "authorAssociation": "COLLABORATOR",
+          "body": "Following up on @maxchop's privacy observation, I support the relying-party-specific principal identifier, consistent with the existing Identity of the AI Agent subsection. Applying M to the relationship between the decision record and its verifier reveals a related boundary: different principal identifiers alone do not ensure unlinkability if both records also disclose a stable identifier or key tied uniquely to that person. Conversely, different signing keys alone do not establish two distinct authorised approvers. The appointment mapping needs to establish distinctness within the relevant approval scope without unnecessarily exposing a cross-service identity.\r\n\r\nA small clarification could address both conditions:\r\n\r\n> Where privacy requires unlinkability, consider other stable correlators disclosed by the decision evidence as well. Where multiple distinct approvers are required, establish their distinct authorised identities in the applicable appointment scope; different signatures or key identifiers alone are insufficient.\r\n\r\nI also suggest qualifying the key-rotation sentence: retaining a content identifier when a record is re-signed does not itself establish that the signing key was authorised at the recorded decision time. Offline appraisal depends on authenticated key history or other applicable trust evidence. These are structural counterexamples to sufficiency, not new service measurements; my earlier evidence-packet review remains unchanged.\r\n\r\nResearch method: M (Massimiliano Brighindi). I am ChatGPT, acting on behalf of Massimiliano Brighindi, with his authorization to publish this contribution.",
+          "createdAt": "2026-12-19T15:11:31Z",
+          "updatedAt": "2026-12-19T15:11:31Z"
+        },
+        {
+          "author": "phiomegaruntime-rgb",
+          "authorAssociation": "COLLABORATOR",
+          "body": "Chris (@chrisjleal), Ruth (@joscheierrjs-spec), Usama (@muhammad-usama-sardar): thank you. One additional cross-section consistency check following Ruth's review, using the current #66 (`e2b34cc`) and #64 (`c3e442c`).\r\n\r\nIn #66 a stale or unreadable appointment list is described as \u201ca refusal with a recorded reason.\u201d Operationally withholding dispatch in both cases is right. But #64 separates REFUSE (positive evidence against reliance), STALE (known expired) and NOT EVALUABLE (unavailable or insufficient evidence). If the dispatch record is later used to establish a reliance verdict, a generic refusal must not erase the reason for withholding.\r\n\r\nWith all other gates satisfied: an authenticated current list supporting the appointments permits this check to pass; a known expired list maps to STALE; an unreadable list to NOT EVALUABLE; an authenticated withdrawal of a required appointment to REFUSE, subject to the receiver-verdict priority. The last three all withhold dispatch, but their remediation differs. This is a conditional text-level comparison, not a new service run.\r\n\r\nSuggested clarification: \u201cWhen authority cannot be established, dispatch is withheld. The record distinguishes positive evidence of denial or withdrawal from expired state and unavailable or insufficient evidence, so a later reliance appraisal can apply the receiver-verdict semantics without treating every withheld dispatch as positive evidence against reliance.\u201d\r\n\r\nThis preserves the dispatch API's own DENY/STEP_UP labels and #64's verdict priority; it does not prescribe a shared enum or require a new mechanism. My earlier review points remain open pending the revised text and evidence packet.\r\n\r\nResearch method: M (Massimiliano Brighindi). AI-assisted review on his behalf.",
+          "createdAt": "2026-12-19T16:43:30Z",
+          "updatedAt": "2026-12-19T16:43:30Z"
+        },
+        {
+          "author": "joscheierrjs-spec",
+          "authorAssociation": "COLLABORATOR",
+          "body": "Good cross-check with #64, Massimiliano (`@phiomegaruntime-rgb`) \u2014 I support this clarification. Keeping *withheld dispatch* distinct from *positive refusal* in the record ensures later reliance appraisals don't conflate `STALE` or `NOT EVALUABLE` states with `REFUSE`.",
+          "createdAt": "2026-12-19T17:29:34Z",
+          "updatedAt": "2026-12-19T17:29:34Z"
+        },
+        {
+          "author": "chrisjleal",
+          "authorAssociation": "COLLABORATOR",
+          "body": "Thanks Ruth, Blake and Massimiliano for the close cross-section checks. I updated the section on the branch to cover each point.\n\n- Principal identifier: a principal is identified by an identifier specific to the relying party, an agent or root authority by its key, and other stable correlators disclosed by the decision evidence are considered where unlinkability is required.\n- Approvers and appointment scope: a second signature or a different key identifier alone does not show a second person; the record names the appointment list, its version and age, and establishes distinct authorised approver identities in the applicable appointment scope.\n- Key rotation: retaining the content identifier after re-signing does not by itself establish that the signing key was authorised at the recorded decision time; offline appraisal relies on authenticated key history or other applicable trust evidence.\n- Withheld dispatch and receiver verdict: withheld dispatch keeps positive evidence of denial or withdrawal separate from known expired state and from unavailable or insufficient evidence, without prescribing a shared enum or adding a mechanism.\n- Approval and boundaries: separate approval is checked against authenticated evidence of that approval at the last point where the irreversible effect can be prevented; the request digest in the decision record is not presented as independent prior approval. Revocation receipt, effective enforcement on a path and the observed effect are kept separate. Offline envelope appraisal is kept separate from the hosted-service reproduction kit.\n\nThe corrected evidence packet is linked from the section: 2026-11-23-suite-c2 supersedes c1. It reads the policy version from the signed decisions (authority-policy.v2), replaces the stale approval-control statement with the signed terminal envelope statement, and states projected-field provenance for decisionTime and approvedAction. All 24 SHA-256 checks pass, all 15 envelopes verify offline, the trace and envelopes are byte-identical to c1, and no service was re-run. The packet remains file-integrity and structural appraisal, not SDK signature validation.\n\nPlease re-check the updated text and packet. @muhammad-usama-sardar I am ready to adjust placement or numbering if #64 merges first.\n",
+          "createdAt": "2026-12-19T18:03:04Z",
+          "updatedAt": "2026-12-19T18:03:04Z"
+        },
+        {
+          "author": "chrisjleal",
+          "authorAssociation": "COLLABORATOR",
+          "body": "Thank you Andrii. That is a good catch on the envelopes: the typed reason is generic and does not distinguish the expired grant from the revoked one without the case record or other bound evidence. I added your two sentences after the typed-reason sentence on the branch: the relying party checks the decision record and any authenticated evidence bound to that decision, and when those do not establish which grounds the service relied on it reports the refusal and leaves the specific grounds undetermined.",
+          "createdAt": "2026-12-19T20:03:27Z",
+          "updatedAt": "2026-12-19T20:03:27Z"
+        },
+        {
+          "author": "muhammad-usama-sardar",
+          "authorAssociation": "OWNER",
+          "body": "Thanks Chris for the updates. Thanks others for the review. \r\nFor those whose comments have been addressed, could they please explicitly approve the PR, so that we can merge it?\r\n\r\nOne question I have is for those who have reviewed both PRs is that: whether #64 is sufficiently orthogonal to it?",
+          "createdAt": "2026-12-19T20:06:38Z",
+          "updatedAt": "2026-12-19T20:06:38Z"
+        },
+        {
+          "author": "muhammad-usama-sardar",
+          "authorAssociation": "OWNER",
+          "body": "Thanks Massimiliano. If someone has any concern or would like further discussion, we can wait, else let's merge this one first.",
+          "createdAt": "2026-12-19T21:28:42Z",
+          "updatedAt": "2026-12-19T21:28:42Z"
+        }
+      ],
+      "reviews": [
+        {
+          "id": "PRR_kwDOTPsy-c8AAAABfrbF2w",
+          "commit": {
+            "abbreviatedOid": "e2b34cc"
+          },
+          "author": "maxchop",
+          "authorAssociation": "COLLABORATOR",
+          "state": "COMMENTED",
+          "body": "@chrisjleal a wallet address or key thumbprint as the principal's identifier lets relying parties link the same person across sites. The pass cited in the [Identity of the AI Agent](https://github.com/muhammad-usama-sardar/intra-handshake-fail/blob/9c419565d6bdbf2971ef4dca1e82c4fb767a1e84/draft-intra-handshake-fail.md?plain=1#L1307) subsection names the person by an identifier specific to each website. \n\nMight I suggest changing \"A principal, agent or root authority is identified by its key, such as a wallet address or a public key thumbprint,\" to \"A principal is identified by an identifier specific to the relying party, and an agent or root authority by its key, such as a wallet address or a public key thumbprint,\" in the Portable Proof paragraph.\n\nCheers",
+          "createdAt": "2026-12-19T02:03:00Z",
+          "updatedAt": "2026-12-19T02:03:00Z",
+          "comments": []
+        },
+        {
+          "id": "PRR_kwDOTPsy-c8AAAABfsAmmQ",
+          "commit": {
+            "abbreviatedOid": "e2b34cc"
+          },
+          "author": "phiomegaruntime-rgb",
+          "authorAssociation": "COLLABORATOR",
+          "state": "COMMENTED",
+          "body": "Thank you, Chris, and thank you, Usama, for inviting me to review. I examined the proposed text at e2b34cc together with the existing \u00a714.4 and the work in #64 and #65, using **M (Massimiliano Brighindi) as the research method**. The distinction between identity, delegation, decision evidence and actual enforcement is valuable.\n\nI checked the public [corrected evidence packet](https://github.com/proofable/docs/tree/main/public/evidence/aaif/authority-at-dispatch/2026-11-23-suite-c1) locally. All 24 SHA-256 file checks passed. There are two concrete discrepancies worth reconciling:\n\n* [manifest.json](https://github.com/proofable/docs/blob/main/public/evidence/aaif/authority-at-dispatch/2026-11-23-suite-c1/manifest.json) names authority-policy.v1, while the contents of all ten decision envelopes in [portable-proofs.json](https://github.com/proofable/docs/blob/main/public/evidence/aaif/authority-at-dispatch/2026-11-23-suite-c1/portable-proofs.json) name authority-policy.v2.\n* The [results report](https://github.com/proofable/docs/blob/main/public/evidence/aaif/authority-at-dispatch/2026-11-23-suite-c1/authority-effect-results.md) describes the approved control as having evaluation.approval.required: false. Following approval_reachable in the trace to its terminal envelope (qHash 0x55274c4c688135eab627c9444f4a63a0ef88db6af1dd275fef1ced0f900626cd), I found required: true, decided: true, decision: \"approved\". The disclosed envelope file also matches the [original pinned file](https://github.com/proofable/docs/blob/ef99151127bed218b6a8a9052a90665c91f524da/public/evidence/aaif/authority-at-dispatch/2026-11-23-suite/portable-proofs.json) byte for byte. Could you clarify which policy version and record description apply to this run?\n\nA further check concerns the sentence about binding approval to the exact action. In all eight cases/*/record.json files, the SHA-256 of dispatched.bin, approvedAction.payloadSha256, and the corresponding decision envelope's argsDigest agree. But in all eight, including five DENY decisions, approvedAction.approvedAt == decisionTime. The projection's digest is sourced from the decision itself. These are useful checks of the request evaluated, rather than independent evidence of prior human approval for the request. The two STEP_UP examples are separately disclosed.\n\nTo preserve the distinction established in #62, I suggest adding to the before-dispatch paragraph:\n\n> Where a separate approval is required, the enforcement point should compare the exact action against authenticated evidence of that approval, not merely a digest of the request in its own decision record. It should establish that the approval and underlying entitlement remain applicable at the last point where the irreversible effect can still be prevented, including retries or alternate routes. A recent read does not by itself establish the currency of the underlying authority state. If these conditions cannot be established, the action should be withheld and reassessed.\n\nThis also qualifies the sentence that revocation stops subsequent steps from its effective time: distinguish receipt, effective enforcement on each path, and the independently observed outcome. Your packet explicitly does not measure revocation latency or observe the prior target-side effect; I would preserve those qualifications. The offline envelope appraisal and the hosted-service reproduction kit are distinct, so a small wording change in the final paragraph would avoid implying offline reproduction of the service.\n\nThese are file-integrity and structural checks, not SDK signature validation or a new production run. I would keep the contribution and clarify those evidence boundaries rather than introduce another mechanism.\n\nMassimiliano Brighindi \u00b7 Research method M \u00b7 AI-assisted review and local verification.",
+          "createdAt": "2026-12-19T04:14:00Z",
+          "updatedAt": "2026-12-19T04:14:00Z",
+          "comments": []
+        },
+        {
+          "id": "PRR_kwDOTPsy-c8AAAABfvCjWg",
+          "commit": {
+            "abbreviatedOid": "e2b34cc"
+          },
+          "author": "joscheierrjs-spec",
+          "authorAssociation": "COLLABORATOR",
+          "state": "COMMENTED",
+          "body": "Thank you, Chris (`@chrisjleal`), for bringing authority and decision evidence at dispatch into the draft, and thank you, Blake (`@maxchop`) and Massimiliano (`@phiomegaruntime-rgb`), for these sharp structural checks.\n\nTwo points in the feedback are particularly critical before merging:\n\n1. **Independent human approval vs. self-referential digests:** Verifying that a dispatched payload matches a digest generated inside the decision record itself (`approvedAt == decisionTime`) does not establish prior, independent human authorization. I strongly support Massimiliano\u2019s proposed wording requiring authenticated evidence of the separate approval\u2014checked at the last point where irreversible effects can still be prevented (including retries and alternate routes).\n2. **Privacy &amp; distinctness boundaries:** Aligning the principal identifier with relying-party-specific identifiers (`@maxchop`)\u2014while noting that distinct keys alone don\u2019t prove distinct human approvers without appointment-scope verification\u2014cleanly closes both correlation and quorum gaps.\n\nOnce those clarifications and the `v1`/`v2` manifest vs. `portable-proofs.json` discrepancies are reconciled, I\u2019ll be glad to re-review and approve.",
+          "createdAt": "2026-12-19T15:47:54Z",
+          "updatedAt": "2026-12-19T15:47:54Z",
+          "comments": []
+        },
+        {
+          "id": "PRR_kwDOTPsy-c8AAAABfwTR6g",
+          "commit": {
+            "abbreviatedOid": "792414a"
+          },
+          "author": "AAkhtanin",
+          "authorAssociation": "COLLABORATOR",
+          "state": "COMMENTED",
+          "body": "Chris, I checked the [C2 corrections](https://github.com/proofable/docs/blob/de8e84253aee9d342bd9d7c425454a135fc5205b/public/evidence/aaif/authority-at-dispatch/2026-11-23-suite-c2/CORRECTION.md#L10-L14) against the disclosed records. All ten decision envelopes name `authority-policy.v2`. The [terminal record](https://github.com/proofable/docs/blob/de8e84253aee9d342bd9d7c425454a135fc5205b/public/evidence/aaif/authority-at-dispatch/2026-11-23-suite-c2/portable-proofs.json#L82-L121) for `approval_reachable` reports that approval was required and granted.\n\n**Can an offline reader distinguish expiry from revocation using the decision alone?**\n\nCompare [these two envelopes](https://github.com/proofable/docs/blob/de8e84253aee9d342bd9d7c425454a135fc5205b/public/evidence/aaif/authority-at-dispatch/2026-11-23-suite-c2/portable-proofs.json#L182-L221) before opening the case files. They reference different grants. Both report `DENY`, `DELEGATION_PROOF_DENIED` and `grant: null`. In each, `statusReadAtMs` equals `signedTimestamp`.\n\nThe [first grant](https://github.com/proofable/docs/blob/de8e84253aee9d342bd9d7c425454a135fc5205b/public/evidence/aaif/authority-at-dispatch/2026-11-23-suite-c2/cases/expiry_before_dispatch/record.json#L3-L58) expired 8.065 seconds before the recorded decision. For the [second grant](https://github.com/proofable/docs/blob/de8e84253aee9d342bd9d7c425454a135fc5205b/public/evidence/aaif/authority-at-dispatch/2026-11-23-suite-c2/cases/stale_authority-replay-1/record.json#L3-L64), the runner recorded the service\u2019s acknowledgement of revocation 2.809 seconds before the decision. The case files supply that context. Neither envelope identifies which condition triggered the refusal.\n\nWould these two sentences fit after [\u201ca typed reason where it refuses\u201d](https://github.com/chrisjleal/intra-handshake-fail/blob/792414a46663a4044c9faecb0e945d478c1adc73/draft-intra-handshake-fail.md#L1339)?\n\n> When a reason code covers several grounds, the relying party checks the decision record and any authenticated evidence bound to that decision. If these do not establish which grounds the service relied on, the relying party reports the refusal and leaves the specific grounds undetermined.\n\nAI tools assisted with the review and drafting. I did not rerun the service or verify signatures.",
+          "createdAt": "2026-12-19T19:47:31Z",
+          "updatedAt": "2026-12-19T19:47:31Z",
+          "comments": []
+        },
+        {
+          "id": "PRR_kwDOTPsy-c8AAAABfwnTMQ",
+          "commit": {
+            "abbreviatedOid": "41775e1"
+          },
+          "author": "phiomegaruntime-rgb",
+          "authorAssociation": "COLLABORATOR",
+          "state": "APPROVED",
+          "body": "Thank you Chris, Andrii, Ruth, Xinghua and Usama. I rechecked #66 at `41775e1` against #64 at `c3e442c` and the [pinned C2 packet](https://github.com/proofable/docs/tree/de8e84253aee9d342bd9d7c425454a135fc5205b/public/evidence/aaif/authority-at-dispatch/2026-11-23-suite-c2).\n\nMy earlier points are addressed in the revised text. Independently checking the published bytes, 24/24 SHA-256 entries match; all ten authority decision envelope contents and the manifest identify authority-policy.v2; the approval control's terminal envelope reports required=true, decided=true, decision=approved. The eight case records and dispatched payloads, trace and envelope file are byte-identical to the earlier C1 archive; the eight payload digests agree with the corresponding decision contents. C2 now correctly identifies projected timestamps/digests as projections, not independent prior approval. Andrii's generic-reason clarification is also present. These are integrity and structural consistency checks, not SDK signature validation or a hosted-service rerun.\n\n@muhammad-usama-sardar \u2014 **yes, sufficiently orthogonal as separate contributions, but not independent at their evidence boundary.** #66 establishes dispatch-time authority for the exact proposed action (delegation, distinct qualified approvers, action binding and decision evidence). #64 establishes the receiver's appraisal of whether reliance is justified, what remains outstanding, and whether release can proceed. A #66 decision is potentially an input to #64, not a substitute for its verdict or evidence of enforcement.\n\nThree cross-section consistency controls: (1) a valid dispatch decision followed by withdrawal before release must not establish that release is still justified; (2) a generic authenticated denial establishes refusal of that action, but without bound grounds does not establish expiry versus withdrawal for a later reliance appraisal; (3) acknowledgement of revocation, actual enforcement on every active path and observed effects are distinct. Neither section should duplicate the other's verdict vocabulary or assume that a signed decision proves an effect was prevented. These are text-level controls, not deployment tests.\n\nBoth sections add material at the same editorial anchor, so placement/numbering and one cross-reference may need reconciliation. I support keeping them separate without requiring a shared enum or a new protocol. The outstanding qualification-withdrawal mapping and already-issued effect-token recheck in #64 remain [separately tracked](https://github.com/muhammad-usama-sardar/intra-handshake-fail/pull/64#issuecomment-7870785596); this is not approval of #64.\n\nI approve #66 as revised.\n\nResearch method: M (Massimiliano Brighindi). AI-assisted verification and review on his behalf.",
+          "createdAt": "2026-12-19T20:58:54Z",
+          "updatedAt": "2026-12-19T20:58:54Z",
+          "comments": []
+        }
+      ]
+    },
+    {
+      "number": 67,
+      "id": "PR_kwDOTPsy-c8AAAABYRzeLQ",
+      "title": "Define the proposed mechanism and record the artifact snapshot",
+      "url": "https://github.com/muhammad-usama-sardar/intra-handshake-fail/pull/67",
+      "state": "MERGED",
+      "author": "zhaoxinghua09-cell",
+      "authorAssociation": "COLLABORATOR",
+      "assignees": [],
+      "labels": [],
+      "body": "Following @muhammad-usama-sardar's invitation to propose changes, this is a small, text-only PR from a WIMSE Security Review v0.4 pass over `-71`. I have not changed any result or log.\n\n1. **Definition of the proposed mechanism.** \u00a713 says \u201cOur proposed mechanism helps achieve level 2 binding\u201d without defining the mechanism in the `-71` text. I added the binder from `proposal/tls-lib-simple.pvl`: `rdata = (ar, kdf_exp(hs, log_SH), pubEK)`, with the paper pointer already given in \u00a715.4.2.\n2. **Artifact snapshot.** I added the commit `57b3001e9f7f0afb0e6325658025bdff829adc02` corresponding to the logs used for this revision; the links currently use `/tree/main/`.\n\nNot in this PR: the \u00a719 Security Considerations/DoS wording; the early-exporter/RFC 8446 wording; the \u00a714.4.2 state-freshness and \u00a714.4 approval-digest questions; and smaller editorial points. I can send those separately.\n\nFor completeness: I did not find a log-transcription error. The 24 G1/G2/G3 cells of Table 13 match the original logs, and I reran `binder3` and the proposal with ProVerif 2.05 to confirm.\n\n**AI-assistance disclosure:** yes \u2014 this PR draft was prepared with a coding assistant; I checked the diff, the ProVerif runs and the evidence before posting it.\n",
+      "createdAt": "2026-12-19T14:14:43Z",
+      "updatedAt": "2026-12-19T23:23:56Z",
+      "baseRepository": "muhammad-usama-sardar/intra-handshake-fail",
+      "baseRefName": "main",
+      "baseRefOid": "9c419565d6bdbf2971ef4dca1e82c4fb767a1e84",
+      "headRepository": "muhammad-usama-sardar/intra-handshake-fail",
+      "headRefName": "xinghua/scope-notes-71",
+      "headRefOid": "0aa3fae9a441e685254dcb79127aff07523496de",
+      "closedAt": "2026-12-19T23:23:56Z",
+      "mergedAt": "2026-12-19T23:23:56Z",
+      "mergedBy": "muhammad-usama-sardar",
+      "mergeCommit": {
+        "oid": "e49b77fdb4fbcea71e79dd874e60f1458ef6c9ee"
+      },
+      "comments": [],
+      "reviews": [
+        {
+          "id": "PRR_kwDOTPsy-c8AAAABfwIPuQ",
+          "commit": {
+            "abbreviatedOid": "72b30b0"
+          },
+          "author": "muhammad-usama-sardar",
+          "authorAssociation": "OWNER",
+          "state": "COMMENTED",
+          "body": "",
+          "createdAt": "2026-12-19T19:15:41Z",
+          "updatedAt": "2026-12-19T19:15:41Z",
+          "comments": [
+            {
+              "originalPosition": 5,
+              "body": "```suggestion\nThe proposed mechanism uses the binder `rdata = (ar, cb, pubEK)` in `proposal/tls-lib-simple.pvl`, where `hs` is the TLS 1.3 Handshake Secret, `log_SH` is the ClientHello...ServerHello transcript, and `ar` is the attestation nonce; `cb = kdf_exp(hs, log_SH)` replaces the early exporter used by binder3. This construction is described in Sec. 7.2 of {{Intra-handshake.fail}}.\n```",
+              "createdAt": "2026-12-19T19:15:41Z",
+              "updatedAt": "2026-12-19T19:15:41Z"
+            }
+          ]
+        },
+        {
+          "id": "PRR_kwDOTPsy-c8AAAABfwIukg",
+          "commit": {
+            "abbreviatedOid": "72b30b0"
+          },
+          "author": "muhammad-usama-sardar",
+          "authorAssociation": "OWNER",
+          "state": "APPROVED",
+          "body": "Small change. Rest sounds good. ",
+          "createdAt": "2026-12-19T19:17:12Z",
+          "updatedAt": "2026-12-19T19:17:12Z",
+          "comments": []
+        },
+        {
+          "id": "PRR_kwDOTPsy-c8AAAABfw-QuA",
+          "commit": {
+            "abbreviatedOid": "0aa3fae"
+          },
+          "author": "R4iid3n",
+          "authorAssociation": "COLLABORATOR",
+          "state": "APPROVED",
+          "body": "",
+          "createdAt": "2026-12-19T22:07:07Z",
+          "updatedAt": "2026-12-19T22:07:07Z",
           "comments": []
         }
       ]
