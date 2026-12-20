@@ -1232,6 +1232,9 @@ Please see Sec. 6.3 of {{Intra-handshake.fail}} and Sec. 6.2 {{EarlyAttestationT
 
 Please see Sec. 7.1 and Figure 5 of {{Intra-handshake.fail}} for details of attacks.
 
+
+The proposed mechanism uses the binder `rdata = (ar, cb, pubEK)` in `proposal/tls-lib-simple.pvl`, where `hs` is the TLS 1.3 Handshake Secret, `log_SH` is the ClientHello...ServerHello transcript, and `ar` is the attestation nonce; `cb = kdf_exp(hs, log_SH)` replaces the early exporter used by binder3. This construction is described in Sec. 7.2 of {{Intra-handshake.fail}}.
+
 ## Expected Results
 
 
@@ -1304,6 +1307,71 @@ It may still deliver to other recipients only if the approval and applicable pol
 For a deterministic release check, a proof of correct execution can establish the decision for the committed inputs but cannot by itself show that the service enforced that decision.
 The relying party should pause any irreversible handoff to another service unless it can establish that the service will enforce both conditions on every delivery path, including retries and alternate routes, taking account of changes up to the point of disclosure.
 
+Suppose a security advisory calls into question the binding between Evidence and the TLS connection over which a service obtained a recipient list.
+The relying party should be able to identify each delivery that relied on that binding, including work queued or passed to other services.
+{{fig-delivery-reassessment}} illustrates how the service could reassess a delivery before release or retry.
+For a group, apply the figure to each recipient's delivery only if both the approval and applicable policy permit separate deliveries.
+The service can then reassess a pending delivery to B without repeating a completed delivery to A.
+
+~~~
+   Proposed delivery or retry        Later advisory
+          |                          Trace affected deliveries.
+          |                                |
+          +--------------------------------+
+          v
+   Has this delivery already occurred
+   or become impossible to stop? -- Yes --> Do not retry.
+          | No or unknown                   Assess the impact.
+          v
+   Is delivery still pending and
+   preventable on every path? -- No or unknown --> Escalate.
+          | Yes                                    Request a hold
+          |                                        on every path.
+          |                                        Check status.
+          |                                        Do not retry.
+          v
+   Does delivery rely on a disputed
+   binding between Evidence and
+   an earlier TLS connection? ----- No ---------------------------+
+          | Yes or unknown                                        |
+          v                                                       |
+   Request a hold on every path.                                  |
+   Has each service confirmed                                     |
+   that its hold still covers                                     |
+   this delivery? ------------- No or unknown --> Escalate.       |
+          | Yes                                   Do not resume.  |
+          v                                                       |
+   Attestation on a new connection alone cannot establish         |
+   the origin of the earlier list.                                |
+   Has the designated reviewer independently                      |
+   verified the list? --------- No or unknown --> Keep delivery   |
+          | Yes                                   on hold.        |
+          +<------------------------------------------------------+
+          v
+   At the last point of control, is the recipient still
+   authorized, does the approval apply, and are all release
+   conditions met on every path?
+          |
+          +-- No or unknown --> Withhold if still possible.
+          |                     Recheck delivery status.
+          v Yes
+   Release within the approved scope.
+~~~
+{: title="Reassessing document delivery" #fig-delivery-reassessment}
+
+A hold confirmation indicates that a service paused the identified delivery, which may resume later if the release conditions are met.
+Verification of the recipient list does not, by itself, lift an existing hold or override a revocation.
+If responsibility or routing changes, the party authorized to intervene should verify that the hold still covers the same delivery on every path that could complete it.
+This includes any previous path that remains active.
+If any required confirmation is missing, assume delivery may still proceed, escalate, and do not resume or retry.
+If it is too late to stop delivery, assess the impact and follow the applicable incident procedure.
+
+Record the observed delivery status separately from the decision to request a hold and from each service's confirmation.
+If delivery status is unknown, record that uncertainty, escalate, and do not retry.
+
+The designated reviewer could, for example, confirm the exact list with its authorized source.
+The reviewer can link the reassessment to the original decision and record who decided, when, on what evidence and why, along with the outcome and the status of each hold.
+
 These are operational governance considerations, not additional security properties established by the formal analysis in this draft.
 
 ### Identity of the AI Agent
@@ -1324,7 +1392,10 @@ The two mechanisms cover different properties:
 
 If attestation fails open, for example through a relay, a diversion, or a verifier that accepts invalid Evidence, confidentiality of x and y is lost and the mitigations in this draft remain necessary. However, a forged or altered y fails proof verification, so the relying party does not act on it. STARK proofs rely on symmetric hash-based assumptions rather than algebraic hardness assumptions, require no trusted setup, and are considered plausibly post-quantum secure, which matters for evidence that must remain checkable over long periods. Where a proof travels over a channel that may be compromised, or is checked later by a third party, a zero-knowledge STARK proof reveals no additional information about x beyond what can already be inferred from y and the other public inputs (such as c, the identifier of P, and the challenge).
 
+
+
 This pattern has preconditions. It applies to deterministic programs over committed inputs; a program that reads server-side state needs that state committed and bound into the proof, or an attacker outside the TEE can supply false state and still produce a valid proof. For stateful programs, binding the state commitment into the proof is not sufficient on its own: the relying party also needs an expected commitment, or a rule for accepting one, that is authenticated independently of the prover. Where state freshness matters, the relying party checks the commitment against that rule (for example, signed commitments with version or expiry bounds, or a transparency log), since a fresh challenge establishes freshness of the request, not of the state. Proof generation adds latency and cost: it is practical today for tools, policy checks, and verifier logic, while proving full model inference remains expensive. The proof shows that P was executed faithfully, not that P is the right or bug-free program, so the identifier of P still has to be agreed out of band. These are deployment considerations, not additional security properties established by the formal analysis in this draft.
+
 
 ### Authority and Decision Evidence at Dispatch
 
@@ -1332,15 +1403,151 @@ Attestation Evidence and execution proofs describe the agent and what ran on com
 
 Two objects should be kept separate: the agent identity, which names the agent and its principal or controller, and the delegation, which states what that controller has permitted the agent to do (see {{identity-of-the-ai-agent}}). Delegation narrows: each step in a chain has to fall within the authority of the party that issued it, and authority read from different chains is not pooled. Where policy requires several authorities for an action, each required chain has to authorise that action in full. A wider authority cannot be assembled by combining narrower grants. Where it is genuinely needed, it comes from a new delegation by a party that already holds the wider scope.
 
-Where multiple distinct approvers are required, a second signature or a different key identifier over the same record does not by itself show that a second person approved. The authority record names the appointment list that binds each signing key to a person, the version of that list, and its age, and it establishes the approvers' distinct authorised identities in the appointment scope that applies. With all other gates satisfied, a current list that supports the appointments permits this check to pass. When authority cannot be established, dispatch is withheld and the record distinguishes the reason: positive evidence of denial or withdrawal is recorded separately from a known expired state and from unavailable or insufficient evidence, so a later reliance appraisal can apply the receiver-verdict semantics without treating every withheld dispatch as positive evidence against reliance.
+Where multiple distinct approvers are required, a second signature or a different key identifier over the same record does not by itself show that a second person approved. The authority record names the appointment list that binds each signing key to a person, the version of that list, and its age, and it establishes the approvers' distinct authorised identities in the appointment scope that applies. With all other gates satisfied, a current list that supports the appointments permits this check to pass. When authority cannot be established, dispatch is withheld and the record distinguishes the reason: positive evidence of denial or withdrawal is recorded separately from a known expired state and from unavailable or insufficient evidence, so a later reliance appraisal can apply the receiver-side verdicts and reliance record ({{receiver-side-verdicts-and-reliance-records}}) without treating every withheld dispatch as positive evidence against reliance.
 
-Before dispatch, the enforcement point checks the authority against the exact proposed action: the principal, the agent and its delegation chain, the target resource, the permitted operation and limits, the expiry, and the revocation state. The decision is bound to a digest of the action parameters, so an approval for one request does not cover a modified request. Where a separate approval is required, the enforcement point compares the exact action against authenticated evidence of that approval, not merely a digest of the request in its own decision record. It establishes that the approval and the underlying entitlement remain applicable at the last point where the irreversible effect can still be prevented, including retries or alternate routes. A recent read of the authority state does not by itself establish the currency of the underlying entitlement. If these conditions cannot be established, the action is withheld and reassessed. Where the authority state was read from a status source, the decision records the time of the read and the maximum age it accepts. If the state cannot be confirmed within that age, the action is withheld and the record distinguishes an expired state from unavailable or insufficient evidence. During a long-running action the authority is checked again at the next enforcement point. A revocation stops subsequent steps from its effective time; the record establishes the decision and its effective time, while whether a given path enforced it and what effect had already committed are separate observations.
+Before dispatch, the enforcement point checks the authority against the exact proposed action: the principal, the agent and its delegation chain, the target resource, the permitted operation and limits, the expiry, and the revocation state. The decision is bound to a digest of the action parameters, so an approval for one request does not cover a modified request. Where a separate approval is required, the enforcement point compares the exact action against authenticated evidence of that approval, not merely a digest of the request in its own decision record. It establishes that the approval and the underlying entitlement remain applicable at the last point where the irreversible effect can still be prevented, including retries or alternate routes. A recent read of the authority state does not by itself establish the currency of the underlying entitlement. If these conditions cannot be established, the action is withheld and reassessed. Where the authority state was read from a status source, the decision records the time of the read and the maximum age it accepts. If the state cannot be confirmed within that age, the action is withheld and the record distinguishes an expired state from unavailable or insufficient evidence. During a long-running action the authority is checked again at the next enforcement point. A revocation stops subsequent steps that still require the revoked authority from its effective time; the record establishes the decision and its effective time, while whether a given path enforced it and what effect had already committed are separate observations.
 
 The decision is emitted as a signed, content-addressed record, the Portable Proof record model used for authority decisions and receipts. The record names the authority checked, the action digest, the decision, and a typed reason where it refuses. When a reason code covers several grounds, the relying party checks the decision record and any authenticated evidence bound to that decision. If these do not establish which grounds the service relied on, the relying party reports the refusal and leaves the specific grounds undetermined. The signature sits outside the content hash, so a relying party or later auditor can verify the record offline without contacting the issuer, and a key can be rotated or replaced without changing the content identifier. Retaining the content identifier after re-signing does not by itself establish that the signing key was authorised at the recorded decision time; offline appraisal relies on authenticated key history or other applicable trust evidence. A principal is identified by an identifier specific to the relying party, and an agent or root authority by its key, such as a wallet address or a public key thumbprint, rather than by an unverified label. Where privacy requires unlinkability, other stable identifiers or keys disclosed by the decision evidence are considered as well.
 
 The decision record establishes that a check was made and what it decided. It does not by itself establish that every execution path enforced that decision. The deployment has to ensure that no path bypasses the enforcement point, and the record covers only the path on which it was produced.
 
-An executable suite covering the checks in this section, with eight cases, a script that verifies every disclosed envelope offline, and a hosted-service reproduction kit that runs the same cases under an operator's own account and keys, is in the Portable Proof authority-at-dispatch packet at https://github.com/proofable/docs/tree/main/public/evidence/aaif/authority-at-dispatch/2026-11-23-suite-c2.
+An executable suite covering the checks in this section, with eight cases, a script that verifies every disclosed envelope offline, and a hosted-service reproduction kit that runs the same cases under an operator's own account and keys, is in the Portable Proof authority-at-dispatch packet at https://github.com/proofable/docs/tree/de8e84253aee9d342bd9d7c425454a135fc5205b/public/evidence/aaif/authority-at-dispatch/2026-11-23-suite-c2.
+
+### Receiver-Side Verdicts and Reliance Records
+
+Attestation validity and justified reliance are different questions.
+Evidence can verify while the binding it proves is weaker than the
+reliance placed on it, while the authority behind it is unknown or
+withdrawn, while reference values are missing, or while revocation
+information is too old to trust. Section 14 notes that attestation is
+not governability; this section makes the receiving party's decision
+recordable, so that a later reader can tell these situations apart
+without asking the party that decided.
+
+A relying party SHOULD record, for each reliance decision, a verdict
+from the following set, together with the reason codes and evidence
+references that produced it:
+
+- **ALLOW** — the evidence, binding level, authority, and freshness
+  all support the reliance actually placed on them, and no condition
+  or human decision is outstanding.
+- **ALLOW_CONDITIONAL** — reliance is supportable only under a named
+  condition whose receipt is not yet present (for example, a Level 2
+  binding relied on as Level 2, with a post-handshake confirmation
+  still to arrive). This verdict is not partial permission for an
+  irreversible step: while the condition is outstanding, only
+  reversible, logged preparation is in scope, and no effect token
+  (see Stacked gates below) is issued. When the matching receipt arrives
+  and no other gate is outstanding, the verdict becomes ALLOW; a receipt
+  that does not match is REFUSE. A Level 2 reliance does not remain
+  conditional once the required matching receipt is present.
+- **ESCALATE** — the evidence is complete, but policy requires a
+  named human to decide, within a stated deadline. ESCALATE is not a
+  statement that evidence is missing; if the reviewer or the deadline
+  is not named, the verdict is NOT EVALUABLE instead.
+- **STALE** — the material was once usable but is no longer current:
+  evidence past its validity, a revocation cache older than its bound,
+  an expired qualification required for the reliance, or a decision deadline that has
+  passed. A timeout MUST NOT be recorded as, or converted into, an
+  automatic ALLOW.
+- **NOT EVALUABLE** — the receiver cannot establish what it would be
+  relying on: reference values missing, authority unknown, verifier
+  unreachable, evidence incomplete, a required binding level above the
+  level actually proven (without a false claim), or a condition or
+  reviewer left unnamed. Missing evidence MUST NOT be recorded as a
+  pass, and MUST NOT be conflated with positive evidence against
+  reliance, because the remedy differs: supply the missing material.
+- **REFUSE** — positive evidence against reliance: authority
+  withdrawn, a withdrawn qualification required for the reliance, a
+  binding claim exceeding the level proven (including
+  relayed evidence from another machine presented as local), a
+  condition receipt that does not match its condition, or a human
+  denial at any point.
+
+When several verdicts apply, the recorded verdict is the first in
+this priority order:
+
+    REFUSE > NOT EVALUABLE > STALE > ESCALATE >
+    ALLOW_CONDITIONAL > ALLOW
+
+#### The reliance record
+
+The record states, at minimum: the subject and session the decision
+was bound to; the binding level proven and the level relied on; the
+evidence appraised, by digest; what was missing, stale, negative, or
+incomplete; the authority and reference-value sources consulted and
+their age; the verdict and reason codes; and the time of decision.
+The original attestation result and the reliance decision are
+recorded separately: a valid result does not by itself establish
+that reliance was justified, and a decision not to rely does not
+rewrite the result. Attribution is unchanged in either case.
+
+Qualification is part of the record, not an assumption. The verifier,
+reference-value provider, and platform each have a qualification
+state (current, expired, withdrawn, unknown) with its own validity
+window. A withdrawn qualification required for the reliance is positive
+evidence against that reliance (REFUSE); an expired qualification is
+STALE and an unknown qualification is NOT EVALUABLE, subject to the
+stated verdict priority. This holds even when the Evidence itself
+verifies.
+
+Re-evaluation does not overwrite history. When new evidence arrives —
+for example, post-handshake (expat) confirmation after an
+intra-handshake decision — the receiver records a new verdict linked
+to the previous one, stating what changed. A decision that was
+NOT EVALUABLE can become ALLOW on the new material while the earlier
+record remains readable as it stood.
+
+#### Stacked gates and the commit point
+
+A condition and a human decision can be outstanding at the same time.
+In that stacked case the verdict is ESCALATE, not
+ALLOW_CONDITIONAL: the human gate dominates, and conditional release
+is never reached while a person still has to decide. The transitions
+follow from the priority order. If the condition receipt arrives
+first, the verdict remains ESCALATE. If the human approves first, it
+drops to ALLOW_CONDITIONAL. When both are satisfied, it becomes
+ALLOW. A denial at any point is REFUSE, and a passed deadline is
+STALE.
+
+Neither pending gate permits an irreversible step. The mechanism is
+an effect token: a capability that the execution gateway checks at
+the commit point against every gate — condition receipt present and
+matching, named reviewer approval recorded, evidence still fresh.
+While any gate is pending, no token is issued and only reversible,
+logged preparation is in scope. An already-issued token does not
+establish that the gates remain satisfied. At commit the gateway
+should establish that the required approvals and other gates still
+hold, and withhold the effect if it cannot establish this. Prevention
+depends on enforcement at every active path before the irreversible
+effect.
+
+Acknowledging a withdrawal request does not establish that release was
+prevented. The service should distinguish receipt of the request,
+enforcement on every active delivery path, and the observed outcome for
+each recipient.
+
+#### Worked rows
+
+The following rows illustrate the mapping; a machine-readable vector
+set accompanies this contribution so other implementations can check
+their reading row by row.
+
+| Situation | Verdict |
+|---|---|
+| Level 3 claimed, only intra-handshake binding proven | REFUSE |
+| Level 1 proven, Level 2 relied on, no false claim | NOT EVALUABLE |
+| Level 2 proven and relied on as Level 2, confirmation pending | ALLOW_CONDITIONAL |
+| Post-handshake G3, fresh, authority covers | ALLOW |
+| Evidence valid, authority withdrawn / unknown | REFUSE / NOT EVALUABLE |
+| Evidence expired, or revocation cache stale | STALE |
+| Reference values missing, or verifier unreachable | NOT EVALUABLE |
+| Condition receipt missing and human decision pending | ESCALATE |
+| Human approves, receipt still missing | ALLOW_CONDITIONAL |
+| Both gates satisfied | ALLOW |
+| Denial at any point; receipt mismatch | REFUSE |
+| Deadline passes while gates pending | STALE |
+| Re-evaluated on new expat evidence | new verdict, prior preserved |
 
 # Technical Details
 
@@ -1386,6 +1593,7 @@ In each GHSA and paper, we provided mitigations or workarounds. For example:
 
 ## Artifacts
 Artifacts are available at {{Intra-handshake.fail-repo}} under Apache-2.0 License.
+The artifact snapshot used for the results in this revision is commit `57b3001e9f7f0afb0e6325658025bdff829adc02` of {{Intra-handshake.fail-repo}}.
 
 # Media Coverage
 {: #sec-news }
