@@ -540,6 +540,66 @@ normative:
      title: EUVD-2026-145953
      target: https://euvd.enisa.europa.eu/enisa/EUVD-2026-145953
      date: 6 December 2026
+  EUVD-2026-139559:
+     author:
+        org: ENISA
+     title: EUVD-2026-139559
+     target: https://euvd.enisa.europa.eu/enisa/EUVD-2026-139559
+     date: 30 November 2026
+  EUVD-2026-139561:
+     author:
+        org: ENISA
+     title: EUVD-2026-139561
+     target: https://euvd.enisa.europa.eu/enisa/EUVD-2026-139561
+     date: 30 November 2026
+  EUVD-2026-139563:
+     author:
+        org: ENISA
+     title: EUVD-2026-139563
+     target: https://euvd.enisa.europa.eu/enisa/EUVD-2026-139563
+     date: 30 November 2026
+  EUVD-2026-139564:
+     author:
+        org: ENISA
+     title: EUVD-2026-139564
+     target: https://euvd.enisa.europa.eu/enisa/EUVD-2026-139564
+     date: 30 November 2026
+  EUVD-2026-139566:
+     author:
+        org: ENISA
+     title: EUVD-2026-139566
+     target: https://euvd.enisa.europa.eu/enisa/EUVD-2026-139566
+     date: 30 November 2026
+  EUVD-2026-139567:
+     author:
+        org: ENISA
+     title: EUVD-2026-139567
+     target: https://euvd.enisa.europa.eu/enisa/EUVD-2026-139567
+     date: 30 November 2026
+  EUVD-2026-139611:
+     author:
+        org: ENISA
+     title: EUVD-2026-139611
+     target: https://euvd.enisa.europa.eu/enisa/EUVD-2026-139611
+     date: 30 November 2026
+  EUVD-2026-139616:
+     author:
+        org: ENISA
+     title: EUVD-2026-139616
+     target: https://euvd.enisa.europa.eu/enisa/EUVD-2026-139616
+     date: 30 November 2026
+  EUVD-2026-139617:
+     author:
+        org: ENISA
+     title: EUVD-2026-139617
+     target: https://euvd.enisa.europa.eu/enisa/EUVD-2026-139617
+     date: 30 November 2026
+  EUVD-2026-139620:
+     author:
+        org: ENISA
+     title: EUVD-2026-139620
+     target: https://euvd.enisa.europa.eu/enisa/EUVD-2026-139620
+     date: 30 November 2026
   CVE-2026-151949:
      author:
         org: CVE
@@ -840,18 +900,28 @@ most runtime Claims may not be available at the handshake time.
 | {{CVE-2026-119345}} | 7.2 | Muhammad Usama Sardar |
 | {{CVE-2026-129092}} | 7.0 | Muhammad Usama Sardar |
 | [CVE-2026-137018](https://www.cve.org/CVERecord?id=CVE-2026-137018) | 9.8 | Songbo Bu, Chengxin Huang, and Muhammad Usama Sardar |
+| {{EUVD-2026-139559}} | 9.8 | Songbo Bu, Chengxin Huang, and Muhammad Usama Sardar |
 | [CVE-2026-137019](https://www.cve.org/CVERecord?id=CVE-2026-137019) | 9.1 | Songbo Bu, Chengxin Huang, and Muhammad Usama Sardar  |
+| {{EUVD-2026-139561}} | 9.1 | Songbo Bu, Chengxin Huang, and Muhammad Usama Sardar |
 | [CVE-2026-137020](https://www.cve.org/CVERecord?id=CVE-2026-137020) | 6.5 | Songbo Bu, Chengxin Huang, and Muhammad Usama Sardar  |
 | [CVE-2026-137021](https://www.cve.org/CVERecord?id=CVE-2026-137021) | 8.2 | Songbo Bu, Chengxin Huang, and Muhammad Usama Sardar  |
+| {{EUVD-2026-139563}} | 8.2 | Songbo Bu, Chengxin Huang, and Muhammad Usama Sardar |
 | [CVE-2026-137022](https://www.cve.org/CVERecord?id=CVE-2026-137022) | 7.4 | Songbo Bu, Chengxin Huang, and Muhammad Usama Sardar  |
+| {{EUVD-2026-139564}} | 7.4 | Songbo Bu, Chengxin Huang, and Muhammad Usama Sardar |
 | [CVE-2026-137023](https://www.cve.org/CVERecord?id=CVE-2026-137023) | 6.3 | Songbo Bu, Chengxin Huang, and Muhammad Usama Sardar  |
+| {{EUVD-2026-139566}} | 6.3 | Songbo Bu, Chengxin Huang, and Muhammad Usama Sardar |
 | [CVE-2026-137024](https://www.cve.org/CVERecord?id=CVE-2026-137024) | 7.5 | Songbo Bu, Chengxin Huang, and Muhammad Usama Sardar  |
+| {{EUVD-2026-139567}} | 7.5 | Songbo Bu, Chengxin Huang, and Muhammad Usama Sardar |
 | [CVE-2026-137025](https://www.cve.org/CVERecord?id=CVE-2026-137025) | 7.5 | Songbo Bu, Chengxin Huang, and Muhammad Usama Sardar  |
+| {{EUVD-2026-139611}} | 7.5 | Songbo Bu, Chengxin Huang, and Muhammad Usama Sardar |
 | [CVE-2026-137026](https://www.cve.org/CVERecord?id=CVE-2026-137026) | 7.7 | Songbo Bu, Chengxin Huang, and Muhammad Usama Sardar  |
 | [CVE-2026-137027](https://www.cve.org/CVERecord?id=CVE-2026-137027) | 5.3 | Songbo Bu, Chengxin Huang, and Muhammad Usama Sardar  |
 | [CVE-2026-137028](https://www.cve.org/CVERecord?id=CVE-2026-137028) | 4.4 | Songbo Bu, Chengxin Huang, and Muhammad Usama Sardar  |
+| {{EUVD-2026-139616}} | 4.4 | Songbo Bu, Chengxin Huang, and Muhammad Usama Sardar |
 | [CVE-2026-137029](https://www.cve.org/CVERecord?id=CVE-2026-137029) | 3.7 | Songbo Bu, Chengxin Huang, and Muhammad Usama Sardar  |
+| {{EUVD-2026-139617}} | 3.7 | Songbo Bu, Chengxin Huang, and Muhammad Usama Sardar |
 | [CVE-2026-137030](https://www.cve.org/CVERecord?id=CVE-2026-137030) | 4.2 | Songbo Bu, Chengxin Huang, and Muhammad Usama Sardar  |
+| {{EUVD-2026-139620}} | 4.2 | Songbo Bu, Chengxin Huang, and Muhammad Usama Sardar |
 | {{GHSA-fg4x-3qwj-v2w5}} | 6.9 | Muhammad Usama Sardar  |
 | {{CVE-2026-145829}} | 9.1 | Muhammad Usama Sardar and Songbo Bu |
 | {{EUVD-2026-145953}} | 9.1 | Muhammad Usama Sardar and Songbo Bu |
@@ -1059,18 +1129,28 @@ Per-VM memory-encryption key is used to encrypt confidential VM's RAM.
 | {{CVE-2026-119345}} published [**Severity = HIGH (CVSS 7.2)**] | 2 November, 2026 |
 | {{CVE-2026-129092}} published [**Severity = HIGH (CVSS 7.0)**] | 13 November, 2026 |
 | GitHub published [CVE-2026-137018](https://www.cve.org/CVERecord?id=CVE-2026-137018) | 30 November, 2026 |
+| ENISA published {{EUVD-2026-139559}} | 30 November, 2026 |
 | GitHub published [CVE-2026-137019](https://www.cve.org/CVERecord?id=CVE-2026-137019) | 30 November, 2026 |
+| ENISA published {{EUVD-2026-139561}} | 30 November, 2026 |
 | GitHub published [CVE-2026-137020](https://www.cve.org/CVERecord?id=CVE-2026-137020) | 30 November, 2026 |
 | GitHub published [CVE-2026-137021](https://www.cve.org/CVERecord?id=CVE-2026-137021) | 30 November, 2026 |
+| ENISA published {{EUVD-2026-139563}} | 30 November, 2026 |
 | GitHub published [CVE-2026-137022](https://www.cve.org/CVERecord?id=CVE-2026-137022) | 30 November, 2026 |
+| ENISA published {{EUVD-2026-139564}} | 30 November, 2026 |
 | GitHub published [CVE-2026-137023](https://www.cve.org/CVERecord?id=CVE-2026-137023) | 30 November, 2026 |
+| ENISA published {{EUVD-2026-139566}} | 30 November, 2026 |
 | GitHub published [CVE-2026-137024](https://www.cve.org/CVERecord?id=CVE-2026-137024) | 30 November, 2026 |
+| ENISA published {{EUVD-2026-139567}} | 30 November, 2026 |
 | GitHub published [CVE-2026-137025](https://www.cve.org/CVERecord?id=CVE-2026-137025) | 30 November, 2026 |
+| ENISA published {{EUVD-2026-139611}} | 30 November, 2026 |
 | GitHub published [CVE-2026-137026](https://www.cve.org/CVERecord?id=CVE-2026-137026) | 30 November, 2026 |
 | GitHub published [CVE-2026-137027](https://www.cve.org/CVERecord?id=CVE-2026-137027) | 30 November, 2026 |
 | GitHub published [CVE-2026-137028](https://www.cve.org/CVERecord?id=CVE-2026-137028) | 30 November, 2026 |
+| ENISA published {{EUVD-2026-139616}} | 30 November, 2026 |
 | GitHub published [CVE-2026-137029](https://www.cve.org/CVERecord?id=CVE-2026-137029) | 30 November, 2026 |
+| ENISA published {{EUVD-2026-139617}} | 30 November, 2026 |
 | GitHub published [CVE-2026-137030](https://www.cve.org/CVERecord?id=CVE-2026-137030) | 30 November, 2026 |
+| ENISA published {{EUVD-2026-139620}} | 30 November, 2026 |
 | Cocos AI published {{GHSA-fg4x-3qwj-v2w5}} | 30 November, 2026 |
 | VulnCheck published {{ContrastMisbinding}} | 6 December, 2026 |
 | GitHub published {{GHSA-cfr4-mrfp-44px}} | 6 December, 2026 |
@@ -1105,6 +1185,16 @@ European Union's [ENISA](https://euvd.enisa.europa.eu/homepage) has independentl
 | {{EUVD-2026-97782}} | 7.2 | High |
 | {{EUVD-2026-97781}} | 9.1 | Critical |
 | {{EUVD-2026-104535}} | 9.1 | Critical |
+| {{EUVD-2026-139559}} | 9.8 | Critical |
+| {{EUVD-2026-139561}} | 9.1 | Critical |
+| {{EUVD-2026-139563}} | 8.2 | High |
+| {{EUVD-2026-139564}} | 7.4 | High |
+| {{EUVD-2026-139566}} | 6.3 | Medium |
+| {{EUVD-2026-139567}} | 7.5 | High |
+| {{EUVD-2026-139611}} | 7.5 | High |
+| {{EUVD-2026-139616}} | 4.4 | Medium |
+| {{EUVD-2026-139617}} | 3.7 | Low |
+| {{EUVD-2026-139620}} | 4.2 | Medium |
 | {{EUVD-2026-145953}} | 9.1 | Critical |
 {: title="ENISA's issued EUVDs"}
 
