@@ -50,6 +50,8 @@ Expires: 23 June 2027                                          CoreWeave
                                                              Independent
                                                                  M. Kara
                                       Ankara Yildirim Beyazit University
+                                                                 C. Leal
+                                                               Proofable
                                                         20 December 2026
 
 
@@ -238,7 +240,8 @@ Table of Contents
      14.4.  Implications of Findings for Agent2Agent
        14.4.1.  Identity of the AI Agent
        14.4.2.  Verifiable Execution as Defense in Depth
-       14.4.3.  Receiver-Side Verdicts and Reliance Records
+       14.4.3.  Authority and Decision Evidence at Dispatch
+       14.4.4.  Receiver-Side Verdicts and Reliance Records
    15. Technical Details
      15.1.  Tool
      15.2.  Modeling
@@ -2691,7 +2694,104 @@ Table of Contents
    These are deployment considerations, not additional security
    properties established by the formal analysis in this draft.
 
-14.4.3.  Receiver-Side Verdicts and Reliance Records
+14.4.3.  Authority and Decision Evidence at Dispatch
+
+   Attestation Evidence and execution proofs describe the agent and what
+   ran on committed input.  They do not establish that the principal
+   authorised this particular action, that the delegation covers its
+   parameters, or that the authority still held when the action was
+   dispatched.  The relying party needs evidence of the authorisation
+   decision at the point where the action is committed.
+
+   Two objects should be kept separate: the agent identity, which names
+   the agent and its principal or controller, and the delegation, which
+   states what that controller has permitted the agent to do (see
+   Section 14.4.1).  Delegation narrows: each step in a chain has to
+   fall within the authority of the party that issued it, and authority
+   read from different chains is not pooled.  Where policy requires
+   several authorities for an action, each required chain has to
+   authorise that action in full.  A wider authority cannot be assembled
+   by combining narrower grants.  Where it is genuinely needed, it comes
+   from a new delegation by a party that already holds the wider scope.
+
+   Where multiple distinct approvers are required, a second signature or
+   a different key identifier over the same record does not by itself
+   show that a second person approved.  The authority record names the
+   appointment list that binds each signing key to a person, the version
+   of that list, and its age, and it establishes the approvers' distinct
+   authorised identities in the appointment scope that applies.  With
+   all other gates satisfied, a current list that supports the
+   appointments permits this check to pass.  When authority cannot be
+   established, dispatch is withheld and the record distinguishes the
+   reason: positive evidence of denial or withdrawal is recorded
+   separately from a known expired state and from unavailable or
+   insufficient evidence, so a later reliance appraisal can apply the
+   receiver-side verdicts and reliance record (Section 14.4.4) without
+   treating every withheld dispatch as positive evidence against
+   reliance.
+
+   Before dispatch, the enforcement point checks the authority against
+   the exact proposed action: the principal, the agent and its
+   delegation chain, the target resource, the permitted operation and
+   limits, the expiry, and the revocation state.  The decision is bound
+   to a digest of the action parameters, so an approval for one request
+   does not cover a modified request.  Where a separate approval is
+   required, the enforcement point compares the exact action against
+   authenticated evidence of that approval, not merely a digest of the
+   request in its own decision record.  It establishes that the approval
+   and the underlying entitlement remain applicable at the last point
+   where the irreversible effect can still be prevented, including
+   retries or alternate routes.  A recent read of the authority state
+   does not by itself establish the currency of the underlying
+   entitlement.  If these conditions cannot be established, the action
+   is withheld and reassessed.  Where the authority state was read from
+   a status source, the decision records the time of the read and the
+   maximum age it accepts.  If the state cannot be confirmed within that
+   age, the action is withheld and the record distinguishes an expired
+   state from unavailable or insufficient evidence.  During a long-
+   running action the authority is checked again at the next enforcement
+   point.  A revocation stops subsequent steps that still require the
+   revoked authority from its effective time; the record establishes the
+   decision and its effective time, while whether a given path enforced
+   it and what effect had already committed are separate observations.
+
+   The decision is emitted as a signed, content-addressed record, the
+   Portable Proof record model used for authority decisions and
+   receipts.  The record names the authority checked, the action digest,
+   the decision, and a typed reason where it refuses.  When a reason
+   code covers several grounds, the relying party checks the decision
+   record and any authenticated evidence bound to that decision.  If
+   these do not establish which grounds the service relied on, the
+   relying party reports the refusal and leaves the specific grounds
+   undetermined.  The signature sits outside the content hash, so a
+   relying party or later auditor can verify the record offline without
+   contacting the issuer, and a key can be rotated or replaced without
+   changing the content identifier.  Retaining the content identifier
+   after re-signing does not by itself establish that the signing key
+   was authorised at the recorded decision time; offline appraisal
+   relies on authenticated key history or other applicable trust
+   evidence.  A principal is identified by an identifier specific to the
+   relying party, and an agent or root authority by its key, such as a
+   wallet address or a public key thumbprint, rather than by an
+   unverified label.  Where privacy requires unlinkability, other stable
+   identifiers or keys disclosed by the decision evidence are considered
+   as well.
+
+   The decision record establishes that a check was made and what it
+   decided.  It does not by itself establish that every execution path
+   enforced that decision.  The deployment has to ensure that no path
+   bypasses the enforcement point, and the record covers only the path
+   on which it was produced.
+
+   An executable suite covering the checks in this section, with eight
+   cases, a script that verifies every disclosed envelope offline, and a
+   hosted-service reproduction kit that runs the same cases under an
+   operator's own account and keys, is in the Portable Proof authority-
+   at-dispatch packet at
+   https://github.com/proofable/docs/tree/de8e84253aee9d342bd9d7c425454a135fc5205b/public/
+   evidence/aaif/authority-at-dispatch/2026-11-23-suite-c2.
+
+14.4.4.  Receiver-Side Verdicts and Reliance Records
 
    Attestation validity and justified reliance are different questions.
    Evidence can verify while the binding it proves is weaker than the
@@ -2755,7 +2855,7 @@ Table of Contents
    REFUSE > NOT EVALUABLE > STALE > ESCALATE >
    ALLOW_CONDITIONAL > ALLOW
 
-14.4.3.1.  The reliance record
+14.4.4.1.  The reliance record
 
    The record states, at minimum: the subject and session the decision
    was bound to; the binding level proven and the level relied on; the
@@ -2783,7 +2883,7 @@ Table of Contents
    EVALUABLE can become ALLOW on the new material while the earlier
    record remains readable as it stood.
 
-14.4.3.2.  Stacked gates and the commit point
+14.4.4.2.  Stacked gates and the commit point
 
    A condition and a human decision can be outstanding at the same time.
    In that stacked case the verdict is ESCALATE, not ALLOW_CONDITIONAL:
@@ -2811,7 +2911,7 @@ Table of Contents
    request, enforcement on every active delivery path, and the observed
    outcome for each recipient.
 
-14.4.3.3.  Worked rows
+14.4.4.3.  Worked rows
 
    The following rows illustrate the mapping; a machine-readable vector
    set accompanies this contribution so other implementations can check
@@ -5317,3 +5417,8 @@ Authors' Addresses
    06000 Ankara/
    Türkiye
    Email: melihcankara26@aybu.edu.tr
+
+
+   Chris Leal
+   Proofable
+   Email: chris@proofable.me

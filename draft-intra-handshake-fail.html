@@ -29,6 +29,7 @@
 <meta content="Xinghua Zhao" name="author">
 <meta content="Tinhinane Chekrouba" name="author">
 <meta content="Melihcan Kara" name="author">
+<meta content="Chris Leal" name="author">
 <meta content="
        This Internet-Draft is a work-in-progress based on several research papers, such as  ,  ,  ,  ,   (EAT), and some ongoing research.
 As presented in   (EAT), many major open-source early attestation implementations have declared end of life of early attestation, because of our responsibly disclosed vulnerabilities.
@@ -1210,6 +1211,10 @@ svg {
       <div class="author-name">M. Kara</div>
 <div class="org">Ankara Yildirim Beyazit University</div>
 </div>
+<div class="author">
+      <div class="author-name">C. Leal</div>
+<div class="org">Proofable</div>
+</div>
 </dd>
 </dl>
 </div>
@@ -1410,7 +1415,10 @@ If you are aware of any open-source implementation of early attestation that is 
                     <p id="section-toc.1-1.14.2.4.2.2.1"><a href="#section-14.4.2" class="auto internal xref">14.4.2</a>.  <a href="#name-verifiable-execution-as-def" class="internal xref">Verifiable Execution as Defense in Depth</a></p>
 </li>
                   <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.14.2.4.2.3">
-                    <p id="section-toc.1-1.14.2.4.2.3.1"><a href="#section-14.4.3" class="auto internal xref">14.4.3</a>.  <a href="#name-receiver-side-verdicts-and-" class="internal xref">Receiver-Side Verdicts and Reliance Records</a></p>
+                    <p id="section-toc.1-1.14.2.4.2.3.1"><a href="#section-14.4.3" class="auto internal xref">14.4.3</a>.  <a href="#name-authority-and-decision-evid" class="internal xref">Authority and Decision Evidence at Dispatch</a></p>
+</li>
+                  <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.14.2.4.2.4">
+                    <p id="section-toc.1-1.14.2.4.2.4.1"><a href="#section-14.4.4" class="auto internal xref">14.4.4</a>.  <a href="#name-receiver-side-verdicts-and-" class="internal xref">Receiver-Side Verdicts and Reliance Records</a></p>
 </li>
                 </ul>
 </li>
@@ -4737,30 +4745,44 @@ The reviewer can link the reassessment to the original decision and record who d
 <p id="section-14.4.2-6">This pattern has preconditions. It applies to deterministic programs over committed inputs; a program that reads server-side state needs that state committed and bound into the proof, or an attacker outside the TEE can supply false state and still produce a valid proof. For stateful programs, binding the state commitment into the proof is not sufficient on its own: the relying party also needs an expected commitment, or a rule for accepting one, that is authenticated independently of the prover. Where state freshness matters, the relying party checks the commitment against that rule (for example, signed commitments with version or expiry bounds, or a transparency log), since a fresh challenge establishes freshness of the request, not of the state. Proof generation adds latency and cost: it is practical today for tools, policy checks, and verifier logic, while proving full model inference remains expensive. The proof shows that P was executed faithfully, not that P is the right or bug-free program, so the identifier of P still has to be agreed out of band. These are deployment considerations, not additional security properties established by the formal analysis in this draft.<a href="#section-14.4.2-6" class="pilcrow">¶</a></p>
 </section>
 </div>
-<div id="receiver-side-verdicts-and-reliance-records">
+<div id="authority-and-decision-evidence-at-dispatch">
 <section id="section-14.4.3">
-          <h4 id="name-receiver-side-verdicts-and-">
-<a href="#section-14.4.3" class="section-number selfRef">14.4.3. </a><a href="#name-receiver-side-verdicts-and-" class="section-name selfRef">Receiver-Side Verdicts and Reliance Records</a>
+          <h4 id="name-authority-and-decision-evid">
+<a href="#section-14.4.3" class="section-number selfRef">14.4.3. </a><a href="#name-authority-and-decision-evid" class="section-name selfRef">Authority and Decision Evidence at Dispatch</a>
           </h4>
-<p id="section-14.4.3-1">Attestation validity and justified reliance are different questions.
+<p id="section-14.4.3-1">Attestation Evidence and execution proofs describe the agent and what ran on committed input. They do not establish that the principal authorised this particular action, that the delegation covers its parameters, or that the authority still held when the action was dispatched. The relying party needs evidence of the authorisation decision at the point where the action is committed.<a href="#section-14.4.3-1" class="pilcrow">¶</a></p>
+<p id="section-14.4.3-2">Two objects should be kept separate: the agent identity, which names the agent and its principal or controller, and the delegation, which states what that controller has permitted the agent to do (see <a href="#identity-of-the-ai-agent" class="auto internal xref">Section 14.4.1</a>). Delegation narrows: each step in a chain has to fall within the authority of the party that issued it, and authority read from different chains is not pooled. Where policy requires several authorities for an action, each required chain has to authorise that action in full. A wider authority cannot be assembled by combining narrower grants. Where it is genuinely needed, it comes from a new delegation by a party that already holds the wider scope.<a href="#section-14.4.3-2" class="pilcrow">¶</a></p>
+<p id="section-14.4.3-3">Where multiple distinct approvers are required, a second signature or a different key identifier over the same record does not by itself show that a second person approved. The authority record names the appointment list that binds each signing key to a person, the version of that list, and its age, and it establishes the approvers' distinct authorised identities in the appointment scope that applies. With all other gates satisfied, a current list that supports the appointments permits this check to pass. When authority cannot be established, dispatch is withheld and the record distinguishes the reason: positive evidence of denial or withdrawal is recorded separately from a known expired state and from unavailable or insufficient evidence, so a later reliance appraisal can apply the receiver-side verdicts and reliance record (<a href="#receiver-side-verdicts-and-reliance-records" class="auto internal xref">Section 14.4.4</a>) without treating every withheld dispatch as positive evidence against reliance.<a href="#section-14.4.3-3" class="pilcrow">¶</a></p>
+<p id="section-14.4.3-4">Before dispatch, the enforcement point checks the authority against the exact proposed action: the principal, the agent and its delegation chain, the target resource, the permitted operation and limits, the expiry, and the revocation state. The decision is bound to a digest of the action parameters, so an approval for one request does not cover a modified request. Where a separate approval is required, the enforcement point compares the exact action against authenticated evidence of that approval, not merely a digest of the request in its own decision record. It establishes that the approval and the underlying entitlement remain applicable at the last point where the irreversible effect can still be prevented, including retries or alternate routes. A recent read of the authority state does not by itself establish the currency of the underlying entitlement. If these conditions cannot be established, the action is withheld and reassessed. Where the authority state was read from a status source, the decision records the time of the read and the maximum age it accepts. If the state cannot be confirmed within that age, the action is withheld and the record distinguishes an expired state from unavailable or insufficient evidence. During a long-running action the authority is checked again at the next enforcement point. A revocation stops subsequent steps that still require the revoked authority from its effective time; the record establishes the decision and its effective time, while whether a given path enforced it and what effect had already committed are separate observations.<a href="#section-14.4.3-4" class="pilcrow">¶</a></p>
+<p id="section-14.4.3-5">The decision is emitted as a signed, content-addressed record, the Portable Proof record model used for authority decisions and receipts. The record names the authority checked, the action digest, the decision, and a typed reason where it refuses. When a reason code covers several grounds, the relying party checks the decision record and any authenticated evidence bound to that decision. If these do not establish which grounds the service relied on, the relying party reports the refusal and leaves the specific grounds undetermined. The signature sits outside the content hash, so a relying party or later auditor can verify the record offline without contacting the issuer, and a key can be rotated or replaced without changing the content identifier. Retaining the content identifier after re-signing does not by itself establish that the signing key was authorised at the recorded decision time; offline appraisal relies on authenticated key history or other applicable trust evidence. A principal is identified by an identifier specific to the relying party, and an agent or root authority by its key, such as a wallet address or a public key thumbprint, rather than by an unverified label. Where privacy requires unlinkability, other stable identifiers or keys disclosed by the decision evidence are considered as well.<a href="#section-14.4.3-5" class="pilcrow">¶</a></p>
+<p id="section-14.4.3-6">The decision record establishes that a check was made and what it decided. It does not by itself establish that every execution path enforced that decision. The deployment has to ensure that no path bypasses the enforcement point, and the record covers only the path on which it was produced.<a href="#section-14.4.3-6" class="pilcrow">¶</a></p>
+<p id="section-14.4.3-7">An executable suite covering the checks in this section, with eight cases, a script that verifies every disclosed envelope offline, and a hosted-service reproduction kit that runs the same cases under an operator's own account and keys, is in the Portable Proof authority-at-dispatch packet at https://github.com/proofable/docs/tree/de8e84253aee9d342bd9d7c425454a135fc5205b/public/evidence/aaif/authority-at-dispatch/2026-11-23-suite-c2.<a href="#section-14.4.3-7" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="receiver-side-verdicts-and-reliance-records">
+<section id="section-14.4.4">
+          <h4 id="name-receiver-side-verdicts-and-">
+<a href="#section-14.4.4" class="section-number selfRef">14.4.4. </a><a href="#name-receiver-side-verdicts-and-" class="section-name selfRef">Receiver-Side Verdicts and Reliance Records</a>
+          </h4>
+<p id="section-14.4.4-1">Attestation validity and justified reliance are different questions.
 Evidence can verify while the binding it proves is weaker than the
 reliance placed on it, while the authority behind it is unknown or
 withdrawn, while reference values are missing, or while revocation
 information is too old to trust. Section 14 notes that attestation is
 not governability; this section makes the receiving party's decision
 recordable, so that a later reader can tell these situations apart
-without asking the party that decided.<a href="#section-14.4.3-1" class="pilcrow">¶</a></p>
-<p id="section-14.4.3-2">A relying party <span class="bcp14">SHOULD</span> record, for each reliance decision, a verdict
+without asking the party that decided.<a href="#section-14.4.4-1" class="pilcrow">¶</a></p>
+<p id="section-14.4.4-2">A relying party <span class="bcp14">SHOULD</span> record, for each reliance decision, a verdict
 from the following set, together with the reason codes and evidence
-references that produced it:<a href="#section-14.4.3-2" class="pilcrow">¶</a></p>
+references that produced it:<a href="#section-14.4.4-2" class="pilcrow">¶</a></p>
 <ul class="normal">
-<li class="normal" id="section-14.4.3-3.1">
-              <p id="section-14.4.3-3.1.1"><strong>ALLOW</strong> — the evidence, binding level, authority, and freshness
+<li class="normal" id="section-14.4.4-3.1">
+              <p id="section-14.4.4-3.1.1"><strong>ALLOW</strong> — the evidence, binding level, authority, and freshness
 all support the reliance actually placed on them, and no condition
-or human decision is outstanding.<a href="#section-14.4.3-3.1.1" class="pilcrow">¶</a></p>
+or human decision is outstanding.<a href="#section-14.4.4-3.1.1" class="pilcrow">¶</a></p>
 </li>
-            <li class="normal" id="section-14.4.3-3.2">
-              <p id="section-14.4.3-3.2.1"><strong>ALLOW_CONDITIONAL</strong> — reliance is supportable only under a named
+            <li class="normal" id="section-14.4.4-3.2">
+              <p id="section-14.4.4-3.2.1"><strong>ALLOW_CONDITIONAL</strong> — reliance is supportable only under a named
 condition whose receipt is not yet present (for example, a Level 2
 binding relied on as Level 2, with a post-handshake confirmation
 still to arrive). This verdict is not partial permission for an
@@ -4769,53 +4791,53 @@ reversible, logged preparation is in scope, and no effect token
 (see Stacked gates below) is issued. When the matching receipt arrives
 and no other gate is outstanding, the verdict becomes ALLOW; a receipt
 that does not match is REFUSE. A Level 2 reliance does not remain
-conditional once the required matching receipt is present.<a href="#section-14.4.3-3.2.1" class="pilcrow">¶</a></p>
+conditional once the required matching receipt is present.<a href="#section-14.4.4-3.2.1" class="pilcrow">¶</a></p>
 </li>
-            <li class="normal" id="section-14.4.3-3.3">
-              <p id="section-14.4.3-3.3.1"><strong>ESCALATE</strong> — the evidence is complete, but policy requires a
+            <li class="normal" id="section-14.4.4-3.3">
+              <p id="section-14.4.4-3.3.1"><strong>ESCALATE</strong> — the evidence is complete, but policy requires a
 named human to decide, within a stated deadline. ESCALATE is not a
 statement that evidence is missing; if the reviewer or the deadline
-is not named, the verdict is NOT EVALUABLE instead.<a href="#section-14.4.3-3.3.1" class="pilcrow">¶</a></p>
+is not named, the verdict is NOT EVALUABLE instead.<a href="#section-14.4.4-3.3.1" class="pilcrow">¶</a></p>
 </li>
-            <li class="normal" id="section-14.4.3-3.4">
-              <p id="section-14.4.3-3.4.1"><strong>STALE</strong> — the material was once usable but is no longer current:
+            <li class="normal" id="section-14.4.4-3.4">
+              <p id="section-14.4.4-3.4.1"><strong>STALE</strong> — the material was once usable but is no longer current:
 evidence past its validity, a revocation cache older than its bound,
 an expired qualification required for the reliance, or a decision deadline that has
 passed. A timeout <span class="bcp14">MUST NOT</span> be recorded as, or converted into, an
-automatic ALLOW.<a href="#section-14.4.3-3.4.1" class="pilcrow">¶</a></p>
+automatic ALLOW.<a href="#section-14.4.4-3.4.1" class="pilcrow">¶</a></p>
 </li>
-            <li class="normal" id="section-14.4.3-3.5">
-              <p id="section-14.4.3-3.5.1"><strong>NOT EVALUABLE</strong> — the receiver cannot establish what it would be
+            <li class="normal" id="section-14.4.4-3.5">
+              <p id="section-14.4.4-3.5.1"><strong>NOT EVALUABLE</strong> — the receiver cannot establish what it would be
 relying on: reference values missing, authority unknown, verifier
 unreachable, evidence incomplete, a required binding level above the
 level actually proven (without a false claim), or a condition or
 reviewer left unnamed. Missing evidence <span class="bcp14">MUST NOT</span> be recorded as a
 pass, and <span class="bcp14">MUST NOT</span> be conflated with positive evidence against
-reliance, because the remedy differs: supply the missing material.<a href="#section-14.4.3-3.5.1" class="pilcrow">¶</a></p>
+reliance, because the remedy differs: supply the missing material.<a href="#section-14.4.4-3.5.1" class="pilcrow">¶</a></p>
 </li>
-            <li class="normal" id="section-14.4.3-3.6">
-              <p id="section-14.4.3-3.6.1"><strong>REFUSE</strong> — positive evidence against reliance: authority
+            <li class="normal" id="section-14.4.4-3.6">
+              <p id="section-14.4.4-3.6.1"><strong>REFUSE</strong> — positive evidence against reliance: authority
 withdrawn, a withdrawn qualification required for the reliance, a
 binding claim exceeding the level proven (including
 relayed evidence from another machine presented as local), a
 condition receipt that does not match its condition, or a human
-denial at any point.<a href="#section-14.4.3-3.6.1" class="pilcrow">¶</a></p>
+denial at any point.<a href="#section-14.4.4-3.6.1" class="pilcrow">¶</a></p>
 </li>
           </ul>
-<p id="section-14.4.3-4">When several verdicts apply, the recorded verdict is the first in
-this priority order:<a href="#section-14.4.3-4" class="pilcrow">¶</a></p>
-<div class="alignLeft art-text artwork" id="section-14.4.3-5">
+<p id="section-14.4.4-4">When several verdicts apply, the recorded verdict is the first in
+this priority order:<a href="#section-14.4.4-4" class="pilcrow">¶</a></p>
+<div class="alignLeft art-text artwork" id="section-14.4.4-5">
 <pre>
 REFUSE &gt; NOT EVALUABLE &gt; STALE &gt; ESCALATE &gt;
 ALLOW_CONDITIONAL &gt; ALLOW
-</pre><a href="#section-14.4.3-5" class="pilcrow">¶</a>
+</pre><a href="#section-14.4.4-5" class="pilcrow">¶</a>
 </div>
 <div id="the-reliance-record">
-<section id="section-14.4.3.1">
+<section id="section-14.4.4.1">
             <h5 id="name-the-reliance-record">
-<a href="#section-14.4.3.1" class="section-number selfRef">14.4.3.1. </a><a href="#name-the-reliance-record" class="section-name selfRef">The reliance record</a>
+<a href="#section-14.4.4.1" class="section-number selfRef">14.4.4.1. </a><a href="#name-the-reliance-record" class="section-name selfRef">The reliance record</a>
             </h5>
-<p id="section-14.4.3.1-1">The record states, at minimum: the subject and session the decision
+<p id="section-14.4.4.1-1">The record states, at minimum: the subject and session the decision
 was bound to; the binding level proven and the level relied on; the
 evidence appraised, by digest; what was missing, stale, negative, or
 incomplete; the authority and reference-value sources consulted and
@@ -4823,29 +4845,29 @@ their age; the verdict and reason codes; and the time of decision.
 The original attestation result and the reliance decision are
 recorded separately: a valid result does not by itself establish
 that reliance was justified, and a decision not to rely does not
-rewrite the result. Attribution is unchanged in either case.<a href="#section-14.4.3.1-1" class="pilcrow">¶</a></p>
-<p id="section-14.4.3.1-2">Qualification is part of the record, not an assumption. The verifier,
+rewrite the result. Attribution is unchanged in either case.<a href="#section-14.4.4.1-1" class="pilcrow">¶</a></p>
+<p id="section-14.4.4.1-2">Qualification is part of the record, not an assumption. The verifier,
 reference-value provider, and platform each have a qualification
 state (current, expired, withdrawn, unknown) with its own validity
 window. A withdrawn qualification required for the reliance is positive
 evidence against that reliance (REFUSE); an expired qualification is
 STALE and an unknown qualification is NOT EVALUABLE, subject to the
 stated verdict priority. This holds even when the Evidence itself
-verifies.<a href="#section-14.4.3.1-2" class="pilcrow">¶</a></p>
-<p id="section-14.4.3.1-3">Re-evaluation does not overwrite history. When new evidence arrives —
+verifies.<a href="#section-14.4.4.1-2" class="pilcrow">¶</a></p>
+<p id="section-14.4.4.1-3">Re-evaluation does not overwrite history. When new evidence arrives —
 for example, post-handshake (expat) confirmation after an
 intra-handshake decision — the receiver records a new verdict linked
 to the previous one, stating what changed. A decision that was
 NOT EVALUABLE can become ALLOW on the new material while the earlier
-record remains readable as it stood.<a href="#section-14.4.3.1-3" class="pilcrow">¶</a></p>
+record remains readable as it stood.<a href="#section-14.4.4.1-3" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="stacked-gates-and-the-commit-point">
-<section id="section-14.4.3.2">
+<section id="section-14.4.4.2">
             <h5 id="name-stacked-gates-and-the-commi">
-<a href="#section-14.4.3.2" class="section-number selfRef">14.4.3.2. </a><a href="#name-stacked-gates-and-the-commi" class="section-name selfRef">Stacked gates and the commit point</a>
+<a href="#section-14.4.4.2" class="section-number selfRef">14.4.4.2. </a><a href="#name-stacked-gates-and-the-commi" class="section-name selfRef">Stacked gates and the commit point</a>
             </h5>
-<p id="section-14.4.3.2-1">A condition and a human decision can be outstanding at the same time.
+<p id="section-14.4.4.2-1">A condition and a human decision can be outstanding at the same time.
 In that stacked case the verdict is ESCALATE, not
 ALLOW_CONDITIONAL: the human gate dominates, and conditional release
 is never reached while a person still has to decide. The transitions
@@ -4853,8 +4875,8 @@ follow from the priority order. If the condition receipt arrives
 first, the verdict remains ESCALATE. If the human approves first, it
 drops to ALLOW_CONDITIONAL. When both are satisfied, it becomes
 ALLOW. A denial at any point is REFUSE, and a passed deadline is
-STALE.<a href="#section-14.4.3.2-1" class="pilcrow">¶</a></p>
-<p id="section-14.4.3.2-2">Neither pending gate permits an irreversible step. The mechanism is
+STALE.<a href="#section-14.4.4.2-1" class="pilcrow">¶</a></p>
+<p id="section-14.4.4.2-2">Neither pending gate permits an irreversible step. The mechanism is
 an effect token: a capability that the execution gateway checks at
 the commit point against every gate — condition receipt present and
 matching, named reviewer approval recorded, evidence still fresh.
@@ -4864,21 +4886,21 @@ establish that the gates remain satisfied. At commit the gateway
 should establish that the required approvals and other gates still
 hold, and withhold the effect if it cannot establish this. Prevention
 depends on enforcement at every active path before the irreversible
-effect.<a href="#section-14.4.3.2-2" class="pilcrow">¶</a></p>
-<p id="section-14.4.3.2-3">Acknowledging a withdrawal request does not establish that release was
+effect.<a href="#section-14.4.4.2-2" class="pilcrow">¶</a></p>
+<p id="section-14.4.4.2-3">Acknowledging a withdrawal request does not establish that release was
 prevented. The service should distinguish receipt of the request,
 enforcement on every active delivery path, and the observed outcome for
-each recipient.<a href="#section-14.4.3.2-3" class="pilcrow">¶</a></p>
+each recipient.<a href="#section-14.4.4.2-3" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="worked-rows">
-<section id="section-14.4.3.3">
+<section id="section-14.4.4.3">
             <h5 id="name-worked-rows">
-<a href="#section-14.4.3.3" class="section-number selfRef">14.4.3.3. </a><a href="#name-worked-rows" class="section-name selfRef">Worked rows</a>
+<a href="#section-14.4.4.3" class="section-number selfRef">14.4.4.3. </a><a href="#name-worked-rows" class="section-name selfRef">Worked rows</a>
             </h5>
-<p id="section-14.4.3.3-1">The following rows illustrate the mapping; a machine-readable vector
+<p id="section-14.4.4.3-1">The following rows illustrate the mapping; a machine-readable vector
 set accompanies this contribution so other implementations can check
-their reading row by row.<a href="#section-14.4.3.3-1" class="pilcrow">¶</a></p>
+their reading row by row.<a href="#section-14.4.4.3-1" class="pilcrow">¶</a></p>
 <table class="center" id="table-15">
               <caption><a href="#table-15" class="selfRef">Table 15</a></caption>
 <thead>
@@ -7563,6 +7585,14 @@ We also sincerely thank the author of <span>[<a href="#I-D.ritz-seat-facts" clas
 <div class="email">
 <span>Email:</span>
 <a href="mailto:melihcankara26@aybu.edu.tr" class="email">melihcankara26@aybu.edu.tr</a>
+</div>
+</address>
+<address class="vcard">
+        <div dir="auto" class="left"><span class="fn nameRole">Chris Leal</span></div>
+<div dir="auto" class="left"><span class="org">Proofable</span></div>
+<div class="email">
+<span>Email:</span>
+<a href="mailto:chris@proofable.me" class="email">chris@proofable.me</a>
 </div>
 </address>
 </section>
