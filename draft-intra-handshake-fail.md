@@ -1457,6 +1457,8 @@ If any required confirmation is missing, assume delivery may still proceed, esca
 If it is too late to stop delivery, assess the impact and follow the applicable incident procedure.
 
 Record the observed delivery status separately from the decision to request a hold and from each service's confirmation.
+When more than one path or attempt can complete the same delivery, link each observed outcome at the relevant delivery boundary to the path and an attempt identity unambiguous in its applicable scope, where the link is established.
+If delivery is confirmed but the path or attempt is uncertain, retain the confirmed delivery status and record that uncertainty separately.
 If delivery status is unknown, record that uncertainty, escalate, and do not retry.
 
 The designated reviewer could, for example, confirm the exact list with its authorized source.
