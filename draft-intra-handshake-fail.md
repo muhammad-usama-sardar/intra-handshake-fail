@@ -155,6 +155,10 @@ author:
     fullname: "Chris Leal"
     organization: Proofable
     email: "chris@proofable.me"
+ -
+    fullname: "Greggory Don Butler"
+    organization: TA-14 Authority Governance Institution
+    email: "ta14admissibleexecution@gmail.com"
 
 normative:
   Intra-handshake.fail:
