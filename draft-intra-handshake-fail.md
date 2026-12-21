@@ -516,30 +516,18 @@ normative:
     target: https://github.com/ultravioletrs/cocos/security/advisories/GHSA-fg4x-3qwj-v2w5
     author:
       - ins: Cocos AI
-  CVE-2026-145829:
+  AVD-2026-145829:
      author:
         org: CVE
-     title: CVE-2026-145829
+     title: AVD-2026-145829
      date: 6 December 2026
      target: https://avd.aliyun.com/vuln/AVD-2026-145829
-  ContrastMisbinding:
-    title: "Contrast through 1.28.1 Attestation Evidence Not Bound to TLS Handshake"
-    date: 6 December 2026
-    target: https://www.vulncheck.com/advisories/contrast-through-1.28.1-attestation-evidence-not-bound-to-tls-handshake
-    author:
-      - ins: VulnCheck
   GHSA-cfr4-mrfp-44px:
     title: "Edgeless Systems Contrast through 1.28.1 contains an attestation binding weakness in attested TLS that binds evidence to the TLS public key but not the handshake."
     date: 6 December 2026
     target: https://github.com/advisories/GHSA-cfr4-mrfp-44px
     author:
       - ins: GitHub
-  EUVD-2026-145953:
-     author:
-        org: ENISA
-     title: EUVD-2026-145953
-     target: https://euvd.enisa.europa.eu/enisa/EUVD-2026-145953
-     date: 6 December 2026
   EUVD-2026-139559:
      author:
         org: ENISA
@@ -682,7 +670,7 @@ Confidential Computing Consortium (CCC) Attestation Special Interest Group (SIG)
 Moreover, authors of {{I-D.fossati-tls-attestation-10}} have [withdrawn their vulnerable draft](https://mailarchive.ietf.org/arch/msg/i-d-announce/4QeQmyBwZpZ69MRry4wGzkGyU0o/) because of our discovered vulnerabilities.
 Finally, {{I-D.ritz-seat-facts}} has been archived.
 This draft aims to provide technical details of these vulnerabilities.
-Vulnerabilities include [CVE-2026-137018](https://www.cve.org/CVERecord?id=CVE-2026-137018) of CVSS 9.8, {{CVE-2026-100833}} of CVSS 9.6, {{CVE-2026-112377}} of CVSS 9.1, {{CVE-2026-108265}} of CVSS 9.1, {{CVE-2026-108266}} of CVSS 9.1, {{CVE-2026-108267}} of CVSS 9.1, {{CVE-2026-108268}} of CVSS 9.1, {{CVE-2026-108269}} of CVSS 9.1, {{CVE-2026-100835}} of CVSS 9.1, {{CVE-2026-92701}} of CVSS 9.1, {{CVE-2026-92702}} of CVSS 9.1, {{CVE-2026-108362}} of CVSS 9.1, {{CVE-2026-119344}} of CVSS 9.1, {{CVE-2026-145829}} of CVSS 9.1, [CVE-2026-137019](https://www.cve.org/CVERecord?id=CVE-2026-137019) of CVSS 9.1, {{CVE-2026-109359}} of CVSS 8.7, {{CVE-2026-109358}} of CVSS 8.5, [CVE-2026-137021](https://www.cve.org/CVERecord?id=CVE-2026-137021) of CVSS 8.2, [CVE-2026-137026](https://www.cve.org/CVERecord?id=CVE-2026-137026) of CVSS 7.7, {{CVE-2026-33697}} of CVSS 7.5, [CVE-2026-137024](https://www.cve.org/CVERecord?id=CVE-2026-137024) of CVSS 7.5, [CVE-2026-137025](https://www.cve.org/CVERecord?id=CVE-2026-137025) of CVSS 7.5, {{CVE-2026-151949}} of CVSS 7.5, {{CVE-2026-152000}} of CVSS 7.5, {{CVE-2026-152001}} of CVSS 7.5, [CVE-2026-137022](https://www.cve.org/CVERecord?id=CVE-2026-137022) of CVSS 7.4, {{CVE-2026-108361}} of CVSS 7.2, {{CVE-2026-119345}} of CVSS 7.2, {{CVE-2026-129092}} of CVSS 7.0, [CVE-2026-137020](https://www.cve.org/CVERecord?id=CVE-2026-137020) of CVSS 6.5,  {{CVE-2026-152004}} of CVSS 6.5, [CVE-2026-137023](https://www.cve.org/CVERecord?id=CVE-2026-137023) of CVSS 6.3, {{CVE-2026-152002}} of CVSS 5.5, [CVE-2026-137027](https://www.cve.org/CVERecord?id=CVE-2026-137027) of CVSS 5.3, [CVE-2026-137028](https://www.cve.org/CVERecord?id=CVE-2026-137028) of CVSS 4.4,  {{CVE-2026-152003}} of CVSS 4.3, [CVE-2026-137030](https://www.cve.org/CVERecord?id=CVE-2026-137030) of CVSS 4.2, [CVE-2026-137029](https://www.cve.org/CVERecord?id=CVE-2026-137029) of CVSS 3.7 and 38 more expected CVEs in process against early attestation ecosystem in the process of getting CVE IDs, which provide substantial technical evidence of how the broader early attestation ecosystem, including {{I-D.fossati-tls-attestation-10}} and {{I-D.fossati-seat-early-attestation}}, fails in practice, even **without physical access** to the **desired** machine in our formal security analysis.
+Vulnerabilities include [CVE-2026-137018](https://www.cve.org/CVERecord?id=CVE-2026-137018) of CVSS 9.8, {{CVE-2026-100833}} of CVSS 9.6, {{CVE-2026-112377}} of CVSS 9.1, {{CVE-2026-108265}} of CVSS 9.1, {{CVE-2026-108266}} of CVSS 9.1, {{CVE-2026-108267}} of CVSS 9.1, {{CVE-2026-108268}} of CVSS 9.1, {{CVE-2026-108269}} of CVSS 9.1, {{CVE-2026-100835}} of CVSS 9.1, {{CVE-2026-92701}} of CVSS 9.1, {{CVE-2026-92702}} of CVSS 9.1, {{CVE-2026-108362}} of CVSS 9.1, {{CVE-2026-119344}} of CVSS 9.1, {{AVD-2026-145829}} of CVSS 9.1, [CVE-2026-137019](https://www.cve.org/CVERecord?id=CVE-2026-137019) of CVSS 9.1, {{CVE-2026-109359}} of CVSS 8.7, {{CVE-2026-109358}} of CVSS 8.5, [CVE-2026-137021](https://www.cve.org/CVERecord?id=CVE-2026-137021) of CVSS 8.2, [CVE-2026-137026](https://www.cve.org/CVERecord?id=CVE-2026-137026) of CVSS 7.7, {{CVE-2026-33697}} of CVSS 7.5, [CVE-2026-137024](https://www.cve.org/CVERecord?id=CVE-2026-137024) of CVSS 7.5, [CVE-2026-137025](https://www.cve.org/CVERecord?id=CVE-2026-137025) of CVSS 7.5, {{CVE-2026-151949}} of CVSS 7.5, {{CVE-2026-152000}} of CVSS 7.5, {{CVE-2026-152001}} of CVSS 7.5, [CVE-2026-137022](https://www.cve.org/CVERecord?id=CVE-2026-137022) of CVSS 7.4, {{CVE-2026-108361}} of CVSS 7.2, {{CVE-2026-119345}} of CVSS 7.2, {{CVE-2026-129092}} of CVSS 7.0, [CVE-2026-137020](https://www.cve.org/CVERecord?id=CVE-2026-137020) of CVSS 6.5,  {{CVE-2026-152004}} of CVSS 6.5, [CVE-2026-137023](https://www.cve.org/CVERecord?id=CVE-2026-137023) of CVSS 6.3, {{CVE-2026-152002}} of CVSS 5.5, [CVE-2026-137027](https://www.cve.org/CVERecord?id=CVE-2026-137027) of CVSS 5.3, [CVE-2026-137028](https://www.cve.org/CVERecord?id=CVE-2026-137028) of CVSS 4.4,  {{CVE-2026-152003}} of CVSS 4.3, [CVE-2026-137030](https://www.cve.org/CVERecord?id=CVE-2026-137030) of CVSS 4.2, [CVE-2026-137029](https://www.cve.org/CVERecord?id=CVE-2026-137029) of CVSS 3.7 and 38 more expected CVEs in process against early attestation ecosystem in the process of getting CVE IDs, which provide substantial technical evidence of how the broader early attestation ecosystem, including {{I-D.fossati-tls-attestation-10}} and {{I-D.fossati-seat-early-attestation}}, fails in practice, even **without physical access** to the **desired** machine in our formal security analysis.
 Moreover, since continuous attestation is generally required {{CSA-eBPF}} {{MITRE-Continuous-Attestation}}, early attestation adds **unnecessary complexity**.
 The results are backed by the research {{ID-Crisis}}, {{Intra-handshake.fail}}, {{TLS-RA}}, {{EarlyAttestationBleed}}, {{EarlyAttestationTschuess}} and the artifacts {{ID-Crisis-repo}}, {{Intra-handshake.fail-repo}} in state-of-the-art formal analysis tool, ProVerif, under Apache-2.0 license for reproducibility, extensibility, and review, and have been acknowledged by many relevant stakeholders.
 Currently, there is **one CVE of CVSS 9.8, one CVE of CVSS 9.6, 13 CVEs of CVSS 9.1, one CVE of CVSS 8.7, one CVE of CVSS 8.5, one CVE of CVSS 8.2, one CVE of CVSS 7.7, six CVEs of CVSS 7.5, one CVE of CVSS 7.4, two CVEs of CVSS 7.2, one CVE of CVSS 7.0, two CVEs of CVSS 6.5, one CVE of CVSS 6.3, one CVE of CVSS 5.5, one CVE of CVSS 5.3, one CVE of CVSS 4.4, one CVE of CVSS 4.3, one CVE of CVSS 4.2, one CVE of CVSS 3.7, and 38 more expected CVEs in process against the broader early attestation covering all layers of the ecosystem up to the application**.
@@ -804,7 +792,7 @@ most runtime Claims may not be available at the handshake time.
 {{EarlyAttestationTschuess}} resulted in the following CVEs demonstrating relay and diversion attacks against early attestation implementations/deployments:
 
 - {{CVE-2026-100835}} of CVSS 9.1 against Edgeless Systems Contrast < v1.16.0
-- {{CVE-2026-145829}} of CVSS 9.1 against Edgeless Systems Contrast <= v1.28.1: see {{ContrastMisbinding}}
+- {{AVD-2026-145829}} of CVSS 9.1 against Edgeless Systems Contrast <= v1.28.1: see {{GHSA-cfr4-mrfp-44px}}
 - {{CVE-2026-112377}} of CVSS 9.1 against CCC Attestation SIG
 - {{CVE-2026-108362}} of CVSS 9.1 against Privasys
 - {{CVE-2026-108265}} of CVSS 9.1 against Privasys
@@ -923,9 +911,7 @@ most runtime Claims may not be available at the handshake time.
 | [CVE-2026-137030](https://www.cve.org/CVERecord?id=CVE-2026-137030) | 4.2 | Songbo Bu, Chengxin Huang, and Muhammad Usama Sardar  |
 | {{EUVD-2026-139620}} | 4.2 | Songbo Bu, Chengxin Huang, and Muhammad Usama Sardar |
 | {{GHSA-fg4x-3qwj-v2w5}} | 6.9 | Muhammad Usama Sardar  |
-| {{CVE-2026-145829}} | 9.1 | Muhammad Usama Sardar and Songbo Bu |
-| {{EUVD-2026-145953}} | 9.1 | Muhammad Usama Sardar and Songbo Bu |
-| {{ContrastMisbinding}} | 9.1 | Muhammad Usama Sardar and Songbo Bu |
+| {{AVD-2026-145829}} | 9.1 | Muhammad Usama Sardar and Songbo Bu |
 | {{GHSA-cfr4-mrfp-44px}} | 9.1 | Muhammad Usama Sardar and Songbo Bu |
 | {{CVE-2026-151949}} | 7.5 | Chengxin Huang, Songbo Bu, and Muhammad Usama Sardar; independently by XOR  |
 | {{CVE-2026-152000}} | 7.5 | Chengxin Huang, Songbo Bu, and Muhammad Usama Sardar; independently by XOR  |
@@ -1152,10 +1138,8 @@ Per-VM memory-encryption key is used to encrypt confidential VM's RAM.
 | GitHub published [CVE-2026-137030](https://www.cve.org/CVERecord?id=CVE-2026-137030) | 30 November, 2026 |
 | ENISA published {{EUVD-2026-139620}} | 30 November, 2026 |
 | Cocos AI published {{GHSA-fg4x-3qwj-v2w5}} | 30 November, 2026 |
-| VulnCheck published {{ContrastMisbinding}} | 6 December, 2026 |
 | GitHub published {{GHSA-cfr4-mrfp-44px}} | 6 December, 2026 |
-| {{CVE-2026-145829}} published | 6 December, 2026 |
-| ENISA published {{EUVD-2026-145953}} | 6 December, 2026 |
+| {{AVD-2026-145829}} published | 6 December, 2026 |
 | GitHub published {{CVE-2026-151949}} | 15 December, 2026 |
 | GitHub published {{CVE-2026-152000}} | 15 December, 2026 |
 | GitHub published {{CVE-2026-152001}} | 15 December, 2026 |
@@ -1195,7 +1179,6 @@ European Union's [ENISA](https://euvd.enisa.europa.eu/homepage) has independentl
 | {{EUVD-2026-139616}} | 4.4 | Medium |
 | {{EUVD-2026-139617}} | 3.7 | Low |
 | {{EUVD-2026-139620}} | 4.2 | Medium |
-| {{EUVD-2026-145953}} | 9.1 | Critical |
 {: title="ENISA's issued EUVDs"}
 
 # Comparison with Other Vulnerabilities in Confidential Computing Literature
@@ -1262,7 +1245,7 @@ The following early attestation implementations were vulnerable and have been **
 
 If you are aware of any other early (intra-handshake) attestation implementation not covered in the papers {{Intra-handshake.fail}} and {{EarlyAttestationTschuess}}, please let us know so that we can check and responsibly disclose the vulnerabilities to them.
 
-See {{CVE-2026-145829}}, {{EUVD-2026-145953}}, {{ContrastMisbinding}}, {{GHSA-cfr4-mrfp-44px}}, and {{EarlyAttestationTschuess}} for the details on implementations that we believe to be potentially vulnerable at the time of writing.
+See {{AVD-2026-145829}}, {{GHSA-cfr4-mrfp-44px}}, and {{EarlyAttestationTschuess}} for the details on implementations that we believe to be potentially vulnerable at the time of writing.
 Readers are encouraged to perform their own judgement.
 Any corrections to the draft are welcome at [https://github.com/muhammad-usama-sardar/intra-handshake-fail](https://github.com/muhammad-usama-sardar/intra-handshake-fail).
 
@@ -1705,15 +1688,14 @@ Several cybersecurity and media professionals and bloggers have covered the vuln
 - [NHI Forum](https://nhimg.org/community/nhi-breaches/attested-tls-relay-attacks-what-do-security-teams-need-to-change/)
 
 
-### CVE-2026-145829
+### AVD-2026-145829
 
-{{CVE-2026-145829}}
+{{AVD-2026-145829}}
 
 - [Alibaba Cloud Vulnerability Database](https://avd.aliyun.com/detail?id=AVD-2026-145829)
 - [Hackerwire](https://www.thehackerwire.com/vulnerability/CVE-2026-145829/)
 - [securityonline](https://securityonline.info/cve-watchtower/cve-2026-145829/)
 - [feedly](https://feedly.com/cve/CVE-2026-145829)
-- [avd.aliyun](https://avd.aliyun.com/detail?id=AVD-2026-145829)
 - [ismalicious](https://ismalicious.com/cve/CVE-2026-145829)
 - [vulnfox](https://vulnfox.ai/en/cve/CVE-2026-145829/)
 
