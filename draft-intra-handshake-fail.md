@@ -534,12 +534,6 @@ normative:
     target: https://github.com/advisories/GHSA-cfr4-mrfp-44px
     author:
       - ins: GitHub
-  EUVD-2026-145953:
-     author:
-        org: ENISA
-     title: EUVD-2026-145953
-     target: https://euvd.enisa.europa.eu/enisa/EUVD-2026-145953
-     date: 6 December 2026
   EUVD-2026-139559:
      author:
         org: ENISA
@@ -924,7 +918,6 @@ most runtime Claims may not be available at the handshake time.
 | {{EUVD-2026-139620}} | 4.2 | Songbo Bu, Chengxin Huang, and Muhammad Usama Sardar |
 | {{GHSA-fg4x-3qwj-v2w5}} | 6.9 | Muhammad Usama Sardar  |
 | {{CVE-2026-145829}} | 9.1 | Muhammad Usama Sardar and Songbo Bu |
-| {{EUVD-2026-145953}} | 9.1 | Muhammad Usama Sardar and Songbo Bu |
 | {{ContrastMisbinding}} | 9.1 | Muhammad Usama Sardar and Songbo Bu |
 | {{GHSA-cfr4-mrfp-44px}} | 9.1 | Muhammad Usama Sardar and Songbo Bu |
 | {{CVE-2026-151949}} | 7.5 | Chengxin Huang, Songbo Bu, and Muhammad Usama Sardar; independently by XOR  |
@@ -1155,7 +1148,6 @@ Per-VM memory-encryption key is used to encrypt confidential VM's RAM.
 | VulnCheck published {{ContrastMisbinding}} | 6 December, 2026 |
 | GitHub published {{GHSA-cfr4-mrfp-44px}} | 6 December, 2026 |
 | {{CVE-2026-145829}} published | 6 December, 2026 |
-| ENISA published {{EUVD-2026-145953}} | 6 December, 2026 |
 | GitHub published {{CVE-2026-151949}} | 15 December, 2026 |
 | GitHub published {{CVE-2026-152000}} | 15 December, 2026 |
 | GitHub published {{CVE-2026-152001}} | 15 December, 2026 |
@@ -1195,7 +1187,6 @@ European Union's [ENISA](https://euvd.enisa.europa.eu/homepage) has independentl
 | {{EUVD-2026-139616}} | 4.4 | Medium |
 | {{EUVD-2026-139617}} | 3.7 | Low |
 | {{EUVD-2026-139620}} | 4.2 | Medium |
-| {{EUVD-2026-145953}} | 9.1 | Critical |
 {: title="ENISA's issued EUVDs"}
 
 # Comparison with Other Vulnerabilities in Confidential Computing Literature
@@ -1262,7 +1253,7 @@ The following early attestation implementations were vulnerable and have been **
 
 If you are aware of any other early (intra-handshake) attestation implementation not covered in the papers {{Intra-handshake.fail}} and {{EarlyAttestationTschuess}}, please let us know so that we can check and responsibly disclose the vulnerabilities to them.
 
-See {{CVE-2026-145829}}, {{EUVD-2026-145953}}, {{ContrastMisbinding}}, {{GHSA-cfr4-mrfp-44px}}, and {{EarlyAttestationTschuess}} for the details on implementations that we believe to be potentially vulnerable at the time of writing.
+See {{CVE-2026-145829}}, {{ContrastMisbinding}}, {{GHSA-cfr4-mrfp-44px}}, and {{EarlyAttestationTschuess}} for the details on implementations that we believe to be potentially vulnerable at the time of writing.
 Readers are encouraged to perform their own judgement.
 Any corrections to the draft are welcome at [https://github.com/muhammad-usama-sardar/intra-handshake-fail](https://github.com/muhammad-usama-sardar/intra-handshake-fail).
 
