@@ -97,7 +97,7 @@ Abstract
    [CVE-2026-108269] of CVSS 9.1, [CVE-2026-100835] of CVSS 9.1,
    [CVE-2026-92701] of CVSS 9.1, [CVE-2026-92702] of CVSS 9.1,
    [CVE-2026-108362] of CVSS 9.1, [CVE-2026-119344] of CVSS 9.1,
-   [CVE-2026-145829] of CVSS 9.1, CVE-2026-137019 (https://www.cve.org/
+   [AVD-2026-145829] of CVSS 9.1, CVE-2026-137019 (https://www.cve.org/
    CVERecord?id=CVE-2026-137019) of CVSS 9.1, [CVE-2026-109359] of CVSS
    8.7, [CVE-2026-109358] of CVSS 8.5, CVE-2026-137021
    (https://www.cve.org/CVERecord?id=CVE-2026-137021) of CVSS 8.2, CVE-
@@ -252,7 +252,7 @@ Table of Contents
      15.5.  Artifacts
    16. Media Coverage
      16.1.  EarlyAttestationTschüss (EAT)
-       16.1.1.  CVE-2026-145829
+       16.1.1.  AVD-2026-145829
        16.1.2.  CVE-2026-100835
        16.1.3.  CVE-2026-112377
        16.1.4.  CVE-2026-108362
@@ -515,8 +515,8 @@ Table of Contents
    *  [CVE-2026-100835] of CVSS 9.1 against Edgeless Systems Contrast <
       v1.16.0
 
-   *  [CVE-2026-145829] of CVSS 9.1 against Edgeless Systems Contrast <=
-      v1.28.1: see [ContrastMisbinding]
+   *  [AVD-2026-145829] of CVSS 9.1 against Edgeless Systems Contrast <=
+      v1.28.1: see [GHSA-cfr4-mrfp-44px]
 
    *  [CVE-2026-112377] of CVSS 9.1 against CCC Attestation SIG
 
@@ -1128,15 +1128,7 @@ Table of Contents
    |[GHSA-fg4x-3qwj-v2w5]                                     |6.9     |Muhammad     |
    |                                                          |        |Usama Sardar |
    +----------------------------------------------------------+--------+-------------+
-   |[CVE-2026-145829]                                         |9.1     |Muhammad     |
-   |                                                          |        |Usama Sardar |
-   |                                                          |        |and Songbo Bu|
-   +----------------------------------------------------------+--------+-------------+
-   |[EUVD-2026-145953]                                        |9.1     |Muhammad     |
-   |                                                          |        |Usama Sardar |
-   |                                                          |        |and Songbo Bu|
-   +----------------------------------------------------------+--------+-------------+
-   |[ContrastMisbinding]                                      |9.1     |Muhammad     |
+   |[AVD-2026-145829]                                         |9.1     |Muhammad     |
    |                                                          |        |Usama Sardar |
    |                                                          |        |and Songbo Bu|
    +----------------------------------------------------------+--------+-------------+
@@ -1900,19 +1892,11 @@ Table of Contents
    |                                                                            |November, |
    |                                                                            |2026      |
    +----------------------------------------------------------------------------+----------+
-   |VulnCheck published [ContrastMisbinding]                                    |6         |
-   |                                                                            |December, |
-   |                                                                            |2026      |
-   +----------------------------------------------------------------------------+----------+
    |GitHub published [GHSA-cfr4-mrfp-44px]                                      |6         |
    |                                                                            |December, |
    |                                                                            |2026      |
    +----------------------------------------------------------------------------+----------+
-   |[CVE-2026-145829] published                                                 |6         |
-   |                                                                            |December, |
-   |                                                                            |2026      |
-   +----------------------------------------------------------------------------+----------+
-   |ENISA published [EUVD-2026-145953]                                          |6         |
+   |[AVD-2026-145829] published                                                 |6         |
    |                                                                            |December, |
    |                                                                            |2026      |
    +----------------------------------------------------------------------------+----------+
@@ -2003,8 +1987,6 @@ Table of Contents
                  | [EUVD-2026-139617] | 3.7  | Low      |
                  +--------------------+------+----------+
                  | [EUVD-2026-139620] | 4.2  | Medium   |
-                 +--------------------+------+----------+
-                 | [EUVD-2026-145953] | 9.1  | Critical |
                  +--------------------+------+----------+
 
                       Table 9: ENISA's issued EUVDs
@@ -2177,13 +2159,13 @@ Table of Contents
    [EarlyAttestationTschuess], please let us know so that we can check
    and responsibly disclose the vulnerabilities to them.
 
-   See [CVE-2026-145829], [EUVD-2026-145953], [ContrastMisbinding],
-   [GHSA-cfr4-mrfp-44px], and [EarlyAttestationTschuess] for the details
-   on implementations that we believe to be potentially vulnerable at
-   the time of writing.  Readers are encouraged to perform their own
-   judgement.  Any corrections to the draft are welcome at
-   https://github.com/muhammad-usama-sardar/intra-handshake-fail
-   (https://github.com/muhammad-usama-sardar/intra-handshake-fail).
+   See [AVD-2026-145829], [GHSA-cfr4-mrfp-44px], and
+   [EarlyAttestationTschuess] for the details on implementations that we
+   believe to be potentially vulnerable at the time of writing.  Readers
+   are encouraged to perform their own judgement.  Any corrections to
+   the draft are welcome at https://github.com/muhammad-usama-sardar/
+   intra-handshake-fail (https://github.com/muhammad-usama-sardar/intra-
+   handshake-fail).
 
 10.  Vulnerable Protocol Specifications
 
@@ -3086,9 +3068,9 @@ Table of Contents
    *  NHI Forum (https://nhimg.org/community/nhi-breaches/attested-tls-
       relay-attacks-what-do-security-teams-need-to-change/)
 
-16.1.1.  CVE-2026-145829
+16.1.1.  AVD-2026-145829
 
-   [CVE-2026-145829]
+   [AVD-2026-145829]
 
    *  Alibaba Cloud Vulnerability Database (https://avd.aliyun.com/
       detail?id=AVD-2026-145829)
@@ -3100,8 +3082,6 @@ Table of Contents
       2026-145829/)
 
    *  feedly (https://feedly.com/cve/CVE-2026-145829)
-
-   *  avd.aliyun (https://avd.aliyun.com/detail?id=AVD-2026-145829)
 
    *  ismalicious (https://ismalicious.com/cve/CVE-2026-145829)
 
@@ -4560,11 +4540,9 @@ Table of Contents
 
 23.1.  Normative References
 
-   [ContrastMisbinding]
-              VulnCheck, "Contrast through 1.28.1 Attestation Evidence
-              Not Bound to TLS Handshake", December 2026,
-              <https://www.vulncheck.com/advisories/contrast-through-
-              1.28.1-attestation-evidence-not-bound-to-tls-handshake>.
+   [AVD-2026-145829]
+              CVE, "AVD-2026-145829", December 2026,
+              <https://avd.aliyun.com/vuln/AVD-2026-145829>.
 
    [CSA-eBPF] Cloud Security Alliance, "MITRE's New Framework: Securing
               the eBPF Layer Your AI Depends On", September 2026,
@@ -4650,10 +4628,6 @@ Table of Contents
    [CVE-2026-129092]
               CVE, "CVE-2026-129092", November 2026,
               <https://www.cve.org/CVERecord?id=CVE-2026-129092>.
-
-   [CVE-2026-145829]
-              CVE, "CVE-2026-145829", December 2026,
-              <https://avd.aliyun.com/vuln/AVD-2026-145829>.
 
    [CVE-2026-151949]
               CVE, "CVE-2026-151949", December 2026,
@@ -4786,10 +4760,6 @@ Table of Contents
    [EUVD-2026-139620]
               ENISA, "EUVD-2026-139620", November 2026,
               <https://euvd.enisa.europa.eu/enisa/EUVD-2026-139620>.
-
-   [EUVD-2026-145953]
-              ENISA, "EUVD-2026-145953", December 2026,
-              <https://euvd.enisa.europa.eu/enisa/EUVD-2026-145953>.
 
    [GHSA-cfr4-mrfp-44px]
               GitHub, "Edgeless Systems Contrast through 1.28.1 contains
