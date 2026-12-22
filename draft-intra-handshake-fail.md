@@ -592,6 +592,54 @@ normative:
      title: EUVD-2026-139620
      target: https://euvd.enisa.europa.eu/enisa/EUVD-2026-139620
      date: 30 November 2026
+  EUVD-2026-117556:
+     author:
+        org: ENISA
+     title: EUVD-2026-117556
+     target: https://euvd.enisa.europa.eu/enisa/EUVD-2026-117556
+     date: 5 November 2026
+  EUVD-2026-117558:
+     author:
+        org: ENISA
+     title: EUVD-2026-117558
+     target: https://euvd.enisa.europa.eu/enisa/EUVD-2026-117558
+     date: 5 November 2026
+  EUVD-2026-125432:
+     author:
+        org: ENISA
+     title: EUVD-2026-125432
+     target: https://euvd.enisa.europa.eu/enisa/EUVD-2026-125432
+     date: 13 November 2026
+  EUVD-2026-139562:
+     author:
+        org: ENISA
+     title: EUVD-2026-139562
+     target: https://euvd.enisa.europa.eu/enisa/EUVD-2026-139562
+     date: 30 November 2026
+  EUVD-2026-139612:
+     author:
+        org: ENISA
+     title: EUVD-2026-139612
+     target: https://euvd.enisa.europa.eu/enisa/EUVD-2026-139612
+     date: 30 November 2026
+  EUVD-2026-139614:
+     author:
+        org: ENISA
+     title: EUVD-2026-139614
+     target: https://euvd.enisa.europa.eu/enisa/EUVD-2026-139614
+     date: 30 November 2026
+  EUVD-2026-97660:
+     author:
+        org: ENISA
+     title: EUVD-2026-97660
+     target: https://euvd.enisa.europa.eu/enisa/EUVD-2026-97660
+     date: 12 October 2026
+  EUVD-2026-97661:
+     author:
+        org: ENISA
+     title: EUVD-2026-97661
+     target: https://euvd.enisa.europa.eu/enisa/EUVD-2026-97661
+     date: 12 October 2026
   CVE-2026-151949:
      author:
         org: CVE
@@ -874,7 +922,9 @@ most runtime Claims may not be available at the handshake time.
 | {{CVE-2026-108362}} | 9.1 | Muhammad Usama Sardar |
 | {{EUVD-2026-97781}} | 9.1 | Muhammad Usama Sardar |
 | {{CVE-2026-109358}} | 8.5 | Chengxin Huang, Songbo Bu, and Muhammad Usama Sardar |
+| {{EUVD-2026-97660}} | 8.5 | Chengxin Huang, Songbo Bu, and Muhammad Usama Sardar |
 | {{CVE-2026-109359}} | 8.7 | Sebastian Jylanki |
+| {{EUVD-2026-97661}} | 8.7 | Sebastian Jylanki |
 | {{CVE-2026-112377}} | 9.1 | Muhammad Usama Sardar |
 | [GHSA-86rg-3pxr-6h8c](https://github.com/veraison/services/security/advisories/GHSA-86rg-3pxr-6h8c) |  3.7 | Songbo Bu and Chengxin Huang; independently by Kaled Aljebur  |
 | [GHSA-x3w3-7mvg-hxw5](https://github.com/agentrust-io/weight-custody-manifest/security/advisories/GHSA-x3w3-7mvg-hxw5) | 5.9 | Muhammad Usama Sardar |
@@ -889,13 +939,17 @@ most runtime Claims may not be available at the handshake time.
 | [GHSA-qp28-6j56-j83v](https://github.com/Privasys/enclave-os-virtual/security/advisories/GHSA-qp28-6j56-j83v) |  9.2 | Songbo Bu, Chengxin Huang, and Muhammad Usama Sardar  |
 | [GHSA-qrvp-grrm-qpqv](https://github.com/Privasys/enclave-os-virtual/security/advisories/GHSA-qrvp-grrm-qpqv) |  9.4 | Songbo Bu, Chengxin Huang, and Muhammad Usama Sardar  |
 | {{CVE-2026-119344}} | 9.1 | Muhammad Usama Sardar |
+| {{EUVD-2026-117558}} | 9.1 | Muhammad Usama Sardar |
 | {{CVE-2026-119345}} | 7.2 | Muhammad Usama Sardar |
+| {{EUVD-2026-117556}} | 7.2 | Muhammad Usama Sardar |
 | {{CVE-2026-129092}} | 7.0 | Muhammad Usama Sardar |
+| {{EUVD-2026-125432}} | 7.0 | Muhammad Usama Sardar |
 | [CVE-2026-137018](https://www.cve.org/CVERecord?id=CVE-2026-137018) | 9.8 | Songbo Bu, Chengxin Huang, and Muhammad Usama Sardar |
 | {{EUVD-2026-139559}} | 9.8 | Songbo Bu, Chengxin Huang, and Muhammad Usama Sardar |
 | [CVE-2026-137019](https://www.cve.org/CVERecord?id=CVE-2026-137019) | 9.1 | Songbo Bu, Chengxin Huang, and Muhammad Usama Sardar  |
 | {{EUVD-2026-139561}} | 9.1 | Songbo Bu, Chengxin Huang, and Muhammad Usama Sardar |
 | [CVE-2026-137020](https://www.cve.org/CVERecord?id=CVE-2026-137020) | 6.5 | Songbo Bu, Chengxin Huang, and Muhammad Usama Sardar  |
+| {{EUVD-2026-139562}} | 6.5 | Songbo Bu, Chengxin Huang, and Muhammad Usama Sardar  |
 | [CVE-2026-137021](https://www.cve.org/CVERecord?id=CVE-2026-137021) | 8.2 | Songbo Bu, Chengxin Huang, and Muhammad Usama Sardar  |
 | {{EUVD-2026-139563}} | 8.2 | Songbo Bu, Chengxin Huang, and Muhammad Usama Sardar |
 | [CVE-2026-137022](https://www.cve.org/CVERecord?id=CVE-2026-137022) | 7.4 | Songbo Bu, Chengxin Huang, and Muhammad Usama Sardar  |
@@ -907,7 +961,9 @@ most runtime Claims may not be available at the handshake time.
 | [CVE-2026-137025](https://www.cve.org/CVERecord?id=CVE-2026-137025) | 7.5 | Songbo Bu, Chengxin Huang, and Muhammad Usama Sardar  |
 | {{EUVD-2026-139611}} | 7.5 | Songbo Bu, Chengxin Huang, and Muhammad Usama Sardar |
 | [CVE-2026-137026](https://www.cve.org/CVERecord?id=CVE-2026-137026) | 7.7 | Songbo Bu, Chengxin Huang, and Muhammad Usama Sardar  |
+| {{EUVD-2026-139612}} | 7.7 | Songbo Bu, Chengxin Huang, and Muhammad Usama Sardar  |
 | [CVE-2026-137027](https://www.cve.org/CVERecord?id=CVE-2026-137027) | 5.3 | Songbo Bu, Chengxin Huang, and Muhammad Usama Sardar  |
+| {{EUVD-2026-139614}} | 5.3 | Songbo Bu, Chengxin Huang, and Muhammad Usama Sardar  |
 | [CVE-2026-137028](https://www.cve.org/CVERecord?id=CVE-2026-137028) | 4.4 | Songbo Bu, Chengxin Huang, and Muhammad Usama Sardar  |
 | {{EUVD-2026-139616}} | 4.4 | Songbo Bu, Chengxin Huang, and Muhammad Usama Sardar |
 | [CVE-2026-137029](https://www.cve.org/CVERecord?id=CVE-2026-137029) | 3.7 | Songbo Bu, Chengxin Huang, and Muhammad Usama Sardar  |
@@ -1100,7 +1156,9 @@ Per-VM memory-encryption key is used to encrypt confidential VM's RAM.
 | CVE {{CVE-2026-108362}} published  [**Severity = CRITICAL (CVSS 9.1)**] | 12 October, 2026 |
 | ENISA published EUVD {{EUVD-2026-97781}}  [**Severity = CRITICAL (CVSS 9.1)**] | 12 October, 2026 |
 | CVE {{CVE-2026-109358}} published  [**Severity = HIGH (CVSS 8.5)**] | 12 October, 2026 |
+| ENISA published {{EUVD-2026-97660}} | 12 October, 2026 |
 | CVE {{CVE-2026-109359}} published  [**Severity = HIGH (CVSS 8.7)**] | 12 October, 2026 |
+| ENISA published {{EUVD-2026-97661}} | 12 October, 2026 |
 | Veraison published [GHSA-86rg-3pxr-6h8c](https://github.com/veraison/services/security/advisories/GHSA-86rg-3pxr-6h8c) [**Severity = LOW (CVSS 3.7)**] | 16 October, 2026 |
 | CVE {{CVE-2026-112377}} published  [**Severity = CRITICAL (CVSS 9.1)**] | 19 October, 2026 |
 | ENISA published EUVD {{EUVD-2026-104535}}  [**Severity = CRITICAL (CVSS 9.1)**] | 19 October, 2026 |
@@ -1116,13 +1174,17 @@ Per-VM memory-encryption key is used to encrypt confidential VM's RAM.
 | Privasys published [GHSA-qp28-6j56-j83v](https://github.com/Privasys/enclave-os-virtual/security/advisories/GHSA-qp28-6j56-j83v) [**Severity = CRITICAL (CVSS 9.2)**] | 20 October, 2026 |
 | Privasys published [GHSA-qrvp-grrm-qpqv](https://github.com/Privasys/enclave-os-virtual/security/advisories/GHSA-qrvp-grrm-qpqv) [**Severity = CRITICAL (CVSS 9.4)**] | 20 October, 2026 |
 | {{CVE-2026-119344}} published [**Severity = CRITICAL (CVSS 9.1)**] | 2 November, 2026 |
+| ENISA published {{EUVD-2026-117558}} | 5 November, 2026 |
 | {{CVE-2026-119345}} published [**Severity = HIGH (CVSS 7.2)**] | 2 November, 2026 |
+| ENISA published {{EUVD-2026-117556}} | 5 November, 2026 |
 | {{CVE-2026-129092}} published [**Severity = HIGH (CVSS 7.0)**] | 13 November, 2026 |
+| ENISA published {{EUVD-2026-125432}} | 13 November, 2026 |
 | GitHub published [CVE-2026-137018](https://www.cve.org/CVERecord?id=CVE-2026-137018) | 30 November, 2026 |
 | ENISA published {{EUVD-2026-139559}} | 30 November, 2026 |
 | GitHub published [CVE-2026-137019](https://www.cve.org/CVERecord?id=CVE-2026-137019) | 30 November, 2026 |
 | ENISA published {{EUVD-2026-139561}} | 30 November, 2026 |
 | GitHub published [CVE-2026-137020](https://www.cve.org/CVERecord?id=CVE-2026-137020) | 30 November, 2026 |
+| ENISA published {{EUVD-2026-139562}} | 30 November, 2026 |
 | GitHub published [CVE-2026-137021](https://www.cve.org/CVERecord?id=CVE-2026-137021) | 30 November, 2026 |
 | ENISA published {{EUVD-2026-139563}} | 30 November, 2026 |
 | GitHub published [CVE-2026-137022](https://www.cve.org/CVERecord?id=CVE-2026-137022) | 30 November, 2026 |
@@ -1134,7 +1196,9 @@ Per-VM memory-encryption key is used to encrypt confidential VM's RAM.
 | GitHub published [CVE-2026-137025](https://www.cve.org/CVERecord?id=CVE-2026-137025) | 30 November, 2026 |
 | ENISA published {{EUVD-2026-139611}} | 30 November, 2026 |
 | GitHub published [CVE-2026-137026](https://www.cve.org/CVERecord?id=CVE-2026-137026) | 30 November, 2026 |
+| ENISA published {{EUVD-2026-139612}} | 30 November, 2026 |
 | GitHub published [CVE-2026-137027](https://www.cve.org/CVERecord?id=CVE-2026-137027) | 30 November, 2026 |
+| ENISA published {{EUVD-2026-139614}} | 30 November, 2026 |
 | GitHub published [CVE-2026-137028](https://www.cve.org/CVERecord?id=CVE-2026-137028) | 30 November, 2026 |
 | ENISA published {{EUVD-2026-139616}} | 30 November, 2026 |
 | GitHub published [CVE-2026-137029](https://www.cve.org/CVERecord?id=CVE-2026-137029) | 30 November, 2026 |
@@ -1170,16 +1234,24 @@ European Union's [ENISA](https://euvd.enisa.europa.eu/homepage) has independentl
 | {{EUVD-2026-96017}} | 9.1 | Critical |
 | {{EUVD-2026-96018}} | 9.1 | Critical |
 | {{EUVD-2026-96019}} | 9.1 | Critical |
+| {{EUVD-2026-97660}} | 8.5 | High |
+| {{EUVD-2026-97661}} | 8.7 | High |
 | {{EUVD-2026-97782}} | 7.2 | High |
 | {{EUVD-2026-97781}} | 9.1 | Critical |
 | {{EUVD-2026-104535}} | 9.1 | Critical |
+| {{EUVD-2026-117556}} | 7.2 | High |
+| {{EUVD-2026-117558}} | 9.1 | Critical |
+| {{EUVD-2026-125432}} | 7.0 | High |
 | {{EUVD-2026-139559}} | 9.8 | Critical |
 | {{EUVD-2026-139561}} | 9.1 | Critical |
+| {{EUVD-2026-139562}} | 6.5 | Medium |
 | {{EUVD-2026-139563}} | 8.2 | High |
 | {{EUVD-2026-139564}} | 7.4 | High |
 | {{EUVD-2026-139566}} | 6.3 | Medium |
 | {{EUVD-2026-139567}} | 7.5 | High |
 | {{EUVD-2026-139611}} | 7.5 | High |
+| {{EUVD-2026-139612}} | 7.7 | High |
+| {{EUVD-2026-139614}} | 5.3 | Medium |
 | {{EUVD-2026-139616}} | 4.4 | Medium |
 | {{EUVD-2026-139617}} | 3.7 | Low |
 | {{EUVD-2026-139620}} | 4.2 | Medium |
