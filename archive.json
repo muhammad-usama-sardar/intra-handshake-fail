@@ -1,6 +1,6 @@
 {
   "magic": "E!vIA5L86J2I",
-  "timestamp": "2026-12-20T02:50:52.000482+00:00",
+  "timestamp": "2026-12-22T04:52:04.708402+00:00",
   "repo": "muhammad-usama-sardar/intra-handshake-fail",
   "labels": [
     {
@@ -304,16 +304,24 @@
       "id": "I_kwDOTPsy-c8AAAABpE6qIw",
       "title": "Add remaining EUVDs",
       "url": "https://github.com/muhammad-usama-sardar/intra-handshake-fail/issues/61",
-      "state": "OPEN",
+      "state": "CLOSED",
       "author": "muhammad-usama-sardar",
       "authorAssociation": "OWNER",
       "assignees": [],
       "labels": [],
       "body": "https://www.ietf.org/archive/id/draft-intra-handshake-fail-70.html#name-eu-enisa",
       "createdAt": "2026-12-16T12:03:44Z",
-      "updatedAt": "2026-12-16T12:03:44Z",
-      "closedAt": null,
-      "comments": []
+      "updatedAt": "2026-12-20T23:09:30Z",
+      "closedAt": "2026-12-20T23:09:30Z",
+      "comments": [
+        {
+          "author": "muhammad-usama-sardar",
+          "authorAssociation": "OWNER",
+          "body": "Fixed in https://github.com/muhammad-usama-sardar/intra-handshake-fail/pull/70",
+          "createdAt": "2026-12-20T23:09:30Z",
+          "updatedAt": "2026-12-20T23:09:30Z"
+        }
+      ]
     },
     {
       "number": 68,
@@ -322,7 +330,7 @@
       "url": "https://github.com/muhammad-usama-sardar/intra-handshake-fail/issues/68",
       "state": "OPEN",
       "author": "MikhailSergeev369",
-      "authorAssociation": "NONE",
+      "authorAssociation": "CONTRIBUTOR",
       "assignees": [
         "B1ueD0g",
         "free-soellingeraj",
@@ -333,9 +341,24 @@
       "labels": [],
       "body": "Hi Muhammad and co-authors,\n\nThe revised example in \u00a714.4 distinguishes a request to hold a delivery, a service's confirmation of the hold and the observed delivery status. One more distinction matters after rerouting. We may know the document was delivered and still be unable to tell which attempt delivered it.\n\n**Suggested text** immediately after the [paragraph on recording delivery status](https://github.com/muhammad-usama-sardar/intra-handshake-fail/blob/e49b77fdb4fbcea71e79dd874e60f1458ef6c9ee/draft-intra-handshake-fail.md#L1365-L1366).\n\n> When more than one path can complete the same delivery, link each observed outcome to the attempt and path that produced it, where known. If delivery is confirmed but the path or attempt is uncertain, retain the confirmed delivery status and record that uncertainty separately.\n\n**Example.** The old path A stays active after a switch to B. Both paths number their attempts locally. A1 and B2 can produce the same final file as A2 and B1. In both cases each path delivered once, and attempts numbered 1 and 2 each delivered once. Separate counts cannot tell us whether A1 delivered.\n\nI tested this with [two local writers and a filesystem observer](https://github.com/WEXP-dev/wexp-interop/tree/4934d53fdda75cab7a83918d437b1bc9830ec1eb/docs/reviews/attest-wit-002). Across 16 constructed histories, separate counts by path and attempt number left exactly this pair indistinguishable. Linking the path and local attempt at each file handoff distinguished all 16. The test used one Linux host and synthetic files. It did not exercise TLS, remote attestation or end-user receipt.\n\nThe suggestion leaves the existing retry rule unchanged and requires no particular identifier format. Would this clarification fit the example?\n\nMikhail Sergeev",
       "createdAt": "2026-12-19T23:33:53Z",
-      "updatedAt": "2026-12-19T23:50:27Z",
+      "updatedAt": "2026-12-20T07:45:01Z",
       "closedAt": null,
-      "comments": []
+      "comments": [
+        {
+          "author": "phiomegaruntime-rgb",
+          "authorAssociation": "COLLABORATOR",
+          "body": "Thank you, Mikhail. I reproduced your pinned experiment (4934d53fdda75cab7a83918d437b1bc9830ec1eb) using M (Massimiliano Brighindi's relational review method), with AI assistance. All SHA-256 manifests checked; I reran both local Linux capture orders (32 handoffs each). Both traces and the computed partitions matched the published files byte-for-byte; all ten negative controls were rejected. Separate counts identify 15 classes out of 16 histories, linked observations all 16. This supports your distinction.\n\nOne small scope clarification: a path plus a locally numbered attempt identifies the event only within the namespace in which that pair is unique. I reprojected four of the newly observed histories (none, A1, B1, both) as two incarnations of the same logical path A, reusing local attempt 1. The unscoped pair yields 3 classes; including the distinct namespace yields 4. That is a projection of actual local handoff observations, not a live restart test.\n\nSuggested wording, keeping your proposal and the existing retry rule:\n> When more than one path or attempt can complete the same delivery, link each observed outcome at the relevant delivery boundary to the path and an attempt identity unambiguous in its applicable scope, where the link is established. If delivery is confirmed but the path or attempt is uncertain, retain the confirmed delivery status and record that uncertainty separately.\n\nNo identifier format is required. An observed local handoff is not necessarily end-user receipt; uncertainty of attribution alone does not establish that retry is safe. I support incorporating this clarification.",
+          "createdAt": "2026-12-20T05:38:16Z",
+          "updatedAt": "2026-12-20T05:38:16Z"
+        },
+        {
+          "author": "muhammad-usama-sardar",
+          "authorAssociation": "OWNER",
+          "body": "@MikhailSergeev369 Thanks for the issue. Based on Massimiliano's feedback, I suggest submitting a PR for review of authors. That will be easier to get merged. ",
+          "createdAt": "2026-12-20T07:45:01Z",
+          "updatedAt": "2026-12-20T07:45:01Z"
+        }
+      ]
     }
   ],
   "pulls": [
@@ -4454,24 +4477,26 @@
       "id": "PR_kwDOTPsy-c8AAAABYAEfMA",
       "title": "Add receiver-verdict section 14.4 draft and vectors",
       "url": "https://github.com/muhammad-usama-sardar/intra-handshake-fail/pull/64",
-      "state": "OPEN",
+      "state": "MERGED",
       "author": "zhaoxinghua09-cell",
       "authorAssociation": "COLLABORATOR",
       "assignees": [],
       "labels": [],
       "body": "Muhammad, Eva \u2014 following the stacked-gate answer, here is the contribution as one package: draft text for the new section 14.4 subsection (receiver-side verdicts and reliance records), plus a machine-readable vector set so anyone can check their reading row by row.\n\n**Update 2026-12-20 (review, second pass):** the withdrawal wording, Level-2 receipt clarification and freshness clarification are in (c3e442c); qualification states now cover all three named roles (d40f9c9): a withdrawn qualification required for the reliance is REFUSE, unknown is NOT EVALUABLE, expired is STALE, subject to the stated verdict priority; and the effect-token paragraph now qualifies an already-issued token: it does not establish that the gates remain satisfied, so at commit the gateway should re-establish that required approvals and other gates still hold and withhold the effect if it cannot (0e82d7c). The checker encodes `verifier_qualification`, `reference_value_provider_qualification`, and `platform_qualification`; the role x state matrix is 12/12 and four precedence controls pass. Total 54 rows, 54/54. Artifact links are re-pinned to `c3fe382`.\n\nThe subsection records what a receiver decided, separately from whether the Evidence verified: six verdicts with a fixed priority (REFUSE > NOT EVALUABLE > STALE > ESCALATE > ALLOW_CONDITIONAL > ALLOW), the reliance-record fields, qualification state for verifier / reference-value provider / platform, re-evaluation on new post-handshake evidence without overwriting the earlier record, and the stacked-gate rule \u2014 ESCALATE dominates, no effect token until every gate is met, so a hold or denial stops the action before the commit point with nothing to undo.\n\nDraft: https://raw.githubusercontent.com/zhaoxinghua09-cell/nosai-attribution-evidence/c3fe38207e4adc686159cb23182644f1b7cec771/handshake-contrib-20261218/SECTION-14.4-DRAFT.md\nVectors: https://raw.githubusercontent.com/zhaoxinghua09-cell/nosai-attribution-evidence/c3fe38207e4adc686159cb23182644f1b7cec771/handshake-contrib-20261218/vectors.json\nChecker: https://raw.githubusercontent.com/zhaoxinghua09-cell/nosai-attribution-evidence/c3fe38207e4adc686159cb23182644f1b7cec771/handshake-contrib-20261218/check.py\nBench wall: https://github.com/SynomosAI/open-review-bench\n\nVectors: 54 rows (binding/authority/freshness, stacked gates, priority and qualification rows), checker field-derived, 54/54, always-allow correct on 9/54 (2026-12-20, Windows x86_64, Python 3.13.15, same-operator, double run byte-identical; previous 37-row baseline: 37/37, always-allow 4/37, on 2026-12-18, Linux x86_64, Python 3.12.3). Synthetic encoding of the draft's levels and section 14 discussion \u2014 not your ProVerif artifacts, and no formal model was run. The synthetic vectors encode the three qualification-role fields (`verifier_qualification`, `reference_value_provider_qualification`, `platform_qualification`); other record fields are described in the draft but not separately encoded here.\n\n```bash\npython3 check.py\n# expected: \"matched\": \"54/54\" and \"always_allow_correct\": \"9/54\"\n# checker: https://raw.githubusercontent.com/zhaoxinghua09-cell/nosai-attribution-evidence/c3fe38207e4adc686159cb23182644f1b7cec771/handshake-contrib-20261218/check.py\n```\n\nHappy to open this as a PR against the draft source, or to trim it to four values with the pending states as reason codes if the editors prefer. Point at any row that reads wrong and I will fix it in the open.\n\nXinghua Zhao\nSynomosAI\nLGD (Lifecycle Governance Doctrine)\nORCID: 0009-0001-0512-1237",
       "createdAt": "2026-12-18T10:53:47Z",
-      "updatedAt": "2026-12-19T22:39:20Z",
+      "updatedAt": "2026-12-22T00:11:44Z",
       "baseRepository": "muhammad-usama-sardar/intra-handshake-fail",
       "baseRefName": "main",
       "baseRefOid": "530ef5665608a093b71b8b1eab5b37d6975c8fec",
       "headRepository": "zhaoxinghua09-cell/intra-handshake-fail",
       "headRefName": "receiver-verdict-14-4",
       "headRefOid": "0e82d7c79381dad40fe94e9270f393707507a02a",
-      "closedAt": null,
-      "mergedAt": null,
-      "mergedBy": null,
-      "mergeCommit": null,
+      "closedAt": "2026-12-20T15:47:24Z",
+      "mergedAt": "2026-12-20T15:47:24Z",
+      "mergedBy": "muhammad-usama-sardar",
+      "mergeCommit": {
+        "oid": "d0f390d675a70318066ea9decca9ce229b4c56f3"
+      },
       "comments": [
         {
           "author": "muhammad-usama-sardar",
@@ -4598,6 +4623,48 @@
           "body": "Thanks, Ruth (@joscheierrjs-spec) and Massimiliano (@phiomegaruntime-rgb). All items are now in the current head `0e82d7c` (after `c3e442c`: `d40f9c9`, `0e82d7c`).\n\n- **Qualification:** added the withdrawn mapping to the draft and generalized it to all three roles in the checker fields `verifier_qualification`, `reference_value_provider_qualification`, `platform_qualification`: withdrawn \u2192 REFUSE, unknown \u2192 NOT EVALUABLE, expired \u2192 STALE, subject to the stated priority. The full 3 roles \u00d7 4 states matrix passes 12/12, and four precedence controls pass too.\n- **Effect token:** adopted your replacement wording. While a gate is pending no token is issued; an already-issued token does not establish that the gates remain satisfied; at commit the gateway should re-establish that required approvals and other gates still hold and withhold the effect if it cannot; prevention depends on enforcement at every active path.\n- **Level 2 / freshness (already in `c3e442c`):** a matching receipt with no other gate outstanding yields ALLOW; a Level 2 reliance does not remain conditional after the required matching receipt is present. I removed the unconditional Level-2 branch rather than guarding it, since ALLOW_CONDITIONAL requires a named condition (pending \u2192 ALLOW_CONDITIONAL, present \u2192 ALLOW, mismatch \u2192 REFUSE). `fresh=False` is now operative \u2192 STALE.\n\nVectors: 54 rows, 54/54 (always-allow baseline 9/54); the original 37 rows and expected verdicts are unchanged. Two runs were byte-identical on Windows x86_64, Python 3.13.15, and `--emit-vectors` round-trips to `vectors.json`. The PR description is re-pinned to `c3fe382`; Update Editor's Copy is green.\n\nThe boundary stays the same: this is a synthetic text/logic suite, not a formal proof or a deployment result. Please take another look.\n",
           "createdAt": "2026-12-19T22:39:20Z",
           "updatedAt": "2026-12-19T22:39:20Z"
+        },
+        {
+          "author": "ECMW",
+          "authorAssociation": "COLLABORATOR",
+          "body": "Thank you, Xinghua (@zhaoxinghua09-cell), for taking such care with the revisions. I particularly appreciate the clarification that approval needs to be rechecked even after a token has been issued. That ties in beautifully with the document delivery example in \u00a714.4.\n\nWarm wishes,  \nEva",
+          "createdAt": "2026-12-20T10:47:05Z",
+          "updatedAt": "2026-12-20T10:47:05Z"
+        },
+        {
+          "author": "joscheierrjs-spec",
+          "authorAssociation": "COLLABORATOR",
+          "body": "*Thanks, Xinghua (@zhaoxinghua09-cell), for addressing both remaining points cleanly in* *d40f9c9* *and* *0e82d7c* *\u2014mapping withdrawn qualifications to* *REFUSE* *across all three roles and qualifying the effect-token guarantee for already-issued tokens. Everything looks consistent now; happy to approve.*",
+          "createdAt": "2026-12-20T11:14:26Z",
+          "updatedAt": "2026-12-20T11:14:26Z"
+        },
+        {
+          "author": "muhammad-usama-sardar",
+          "authorAssociation": "OWNER",
+          "body": "Merging it based on the two approvals @joscheierrjs-spec's confirms that her both points have been addressed. ",
+          "createdAt": "2026-12-20T15:46:57Z",
+          "updatedAt": "2026-12-20T15:46:57Z"
+        },
+        {
+          "author": "phiomegaruntime-rgb",
+          "authorAssociation": "COLLABORATOR",
+          "body": "Following the merge, I would like to formally thank Xinghua (@zhaoxinghua09-cell) for developing the proposal, incorporating the checks and making the artifacts reproducible; Eva (@ECMW) for identifying the approval-withdrawal window and clarifying the delivery example; Ruth (@joscheierrjs-spec) for the careful cross-review of qualification, freshness and already-issued tokens; and Usama (@muhammad-usama-sardar) for coordinating the discussion and integration. The merged text preserves the distinction between acknowledgement, enforcement on each active path and observed per-recipient delivery, as well as the separate qualification states. Our M-based review (Massimiliano Brighindi, AI-assisted) benefited directly from your independent observations and corrections. The finite local checker results and the draft improvement should not be confused with assurance of a deployed gateway. Thank you all for the substantive, collaborative work.",
+          "createdAt": "2026-12-20T18:46:27Z",
+          "updatedAt": "2026-12-20T18:46:27Z"
+        },
+        {
+          "author": "zhaoxinghua09-cell",
+          "authorAssociation": "COLLABORATOR",
+          "body": "Following the -72 merge, I re-read \u00a714.4.4 against the PR #64 text. I have no objection to the merged wording: the six verdicts, their priority, the stacked-gate cases, and the 13 worked rows are unchanged. A few small follow-ups for a future revision:\n\n1. **Define \u201cqualification\u201d (\u00a714.4.4.1).** \u201cQualification\u201d is load-bearing: its state (current / expired / withdrawn / unknown) maps to three different verdicts. But -72 only uses the term inside \u00a714.4.4 and never says who qualifies whom, for what scope, or how the state is evidenced. A one-sentence definition, or a pointer to one, would make the record fields implementable. For example: \u201cA qualification is a statement by an accountable authority that a named party or object meets defined criteria, in a stated scope and validity window, for the reliance concerned.\u201d\n\n2. **Keep \u201cEscalate\u201d in Figure 1 distinct from the `ESCALATE` verdict.** Figure 1 says \u201cNo or unknown \u2192 Escalate\u201d. Under \u00a714.4.4, `ESCALATE` applies when the evidence is complete but a named human must decide within a stated deadline; unknown/incomplete evidence is `NOT EVALUABLE`. Could Figure 1 use \u201crefer to a human / request a hold\u201d instead, and add a sentence that its \u201cescalate\u201d is a workflow step, not a verdict?\n\n3. **Give the \u201cmachine-readable vector set\u201d a locator (\u00a714.4.4.3).** The sentence says the set accompanies this contribution, but -72 contains no URL or reference for it; the only nearby link is the Portable Proof eight-case packet in \u00a714.4.3, which is a different artifact. The pinned vectors and checker are at:\n   https://github.com/zhaoxinghua09-cell/nosai-attribution-evidence/tree/c3fe38207e4adc686159cb23182644f1b7cec771/handshake-contrib-20261218\n   Could this go in a footnote, or be named as an artifact reference?\n\nTwo smaller edits:\n\n- In Table 15, split \u201cauthority withdrawn / unknown \u2192 REFUSE / NOT EVALUABLE\u201d into two rows (withdrawn \u2192 REFUSE; unknown \u2192 NOT EVALUABLE). The prose is clear, but a table used as a per-row oracle should not pack two cases into one cell.\n- \u00a714.4.4 asks the record to carry \u201creason codes\u201d, but no list or example registry is given. A short table \u2014 or a sentence that these are local enums \u2014 would help interoperable records.\n\nHappy to send the wording for 1\u20133 as a small text PR if useful.\n",
+          "createdAt": "2026-12-21T23:55:11Z",
+          "updatedAt": "2026-12-21T23:55:11Z"
+        },
+        {
+          "author": "muhammad-usama-sardar",
+          "authorAssociation": "OWNER",
+          "body": "I propose to submit a new PR with a reference to this PR. It would help keep that discussion focused and also cleanly track the support/approval from the authors.",
+          "createdAt": "2026-12-22T00:11:44Z",
+          "updatedAt": "2026-12-22T00:11:44Z"
         }
       ],
       "reviews": [
@@ -4625,6 +4692,32 @@
           "body": "Thanks, Xinghua (`@zhaoxinghua09-cell`), for moving the \u00a714.4 text cleanly into `draft-intra-handshake-fail.md`, and thank you, Eva (`@ECMW`) and Massimiliano (`@phiomegaruntime-rgb`), for testing the withdrawal-to-release window so thoroughly.\n\nI strongly support adding Massimiliano\u2019s proposed sentence to the effect-token paragraph\u2014explicitly separating **acknowledgement of a withdrawal request**, **enforcement across every active delivery path**, and **the observed per-recipient outcome** closes a critical fail-open gap between validation and final release.\n\nOnce that update, the trailing-whitespace CI fix (line 1448), and the Level-2/freshness clarifications are in, I\u2019ll be happy to review again and approve.",
           "createdAt": "2026-12-19T15:41:18Z",
           "updatedAt": "2026-12-19T15:41:18Z",
+          "comments": []
+        },
+        {
+          "id": "PRR_kwDOTPsy-c8AAAABfyv7LA",
+          "commit": {
+            "abbreviatedOid": "0e82d7c"
+          },
+          "author": "phiomegaruntime-rgb",
+          "authorAssociation": "COLLABORATOR",
+          "state": "APPROVED",
+          "body": "Thank you, Xinghua, Eva, Ruth and Usama. I reviewed head 0e82d7c79381dad40fe94e9270f393707507a02a and reproduced the pinned synthetic checker using M (Massimiliano Brighindi's relational review method), with AI assistance.\n\n- 54/54 published verdict/permission triples pass; all 37 earlier vector objects are unchanged. Always-ALLOW matches 9/54.\n- An additional exhaustive cross-product of the three explicit qualification states (4 values per role), 3 authority states, 2 freshness states, 3 receipt states and 3 human decisions gives 3,456/3,456 matches against an independently composed priority oracle. Only the single all-satisfied combination permits the irreversible step in this test.\n- The draft now distinguishes withdrawn/unknown/expired required qualification, requires rechecking even an already-issued effect token at commit, and scopes prevention to all active paths; receipt, enforcement and observed outcome remain separate.\n\nThese checks support the proposed wording and synthetic verdict logic, not the security of a deployed gateway. Omitted qualification fields default to current only in the synthetic checker; actual reliance must establish the required qualification. CI for this head is successful (run 50548941921). I approve this revision within that scope, leaving the timing of merging to the maintainers and wider review. Thanks for incorporating the corrections.",
+          "createdAt": "2026-12-20T05:37:40Z",
+          "updatedAt": "2026-12-20T05:37:40Z",
+          "comments": []
+        },
+        {
+          "id": "PRR_kwDOTPsy-c8AAAABf0ACXQ",
+          "commit": {
+            "abbreviatedOid": "0e82d7c"
+          },
+          "author": "ECMW",
+          "authorAssociation": "COLLABORATOR",
+          "state": "APPROVED",
+          "body": "I\u2019m happy to approve this revision from the perspective of \u00a714.4. The distinction between acknowledging a withdrawal request, enforcing it on each active path and checking the outcome for each recipient is especially helpful.",
+          "createdAt": "2026-12-20T11:20:56Z",
+          "updatedAt": "2026-12-20T11:20:56Z",
           "comments": []
         }
       ]
@@ -4779,24 +4872,26 @@
       "id": "PR_kwDOTPsy-c8AAAABYH6sfA",
       "title": "Add authority and decision evidence at dispatch (new subsection after 14.4.2)",
       "url": "https://github.com/muhammad-usama-sardar/intra-handshake-fail/pull/66",
-      "state": "OPEN",
+      "state": "MERGED",
       "author": "chrisjleal",
       "authorAssociation": "COLLABORATOR",
       "assignees": [],
       "labels": [],
       "body": "Adds a new subsection after Verifiable Execution as Defense in Depth (Section 14.4.2) covering authority and decision evidence at dispatch. It addresses the gap noted at the end of 14.4.2: a valid execution proof does not by itself show that the action was authorized.\r\n\r\nThe subsection covers:\r\n- separate agent identity and delegation, with narrowing and no pooling across chains;\r\n- joint authorization by several chains, each covering the action in full;\r\n- approval bound to the digest of the exact action, with the request digest at dispatch;\r\n- the read time and maximum age declared for the authority state, and a refusal when it cannot be confirmed within that age;\r\n- a signed, content-addressed decision record verified offline, with typed refusal reasons;\r\n- the limit of what the record establishes: the check and its result on one path, not enforcement on every path.\r\n\r\nThis follows the offer on 14 December to contribute the authority section after Adithya's 14.4.2. It can be renumbered if Xinghua's receiver-verdict subsection merges first. Happy to adjust wording with Usama and the co-authors.\r\n\r\nAlso adds Chris Leal (Proofable) to the author list.\r\n",
       "createdAt": "2026-12-18T19:45:06Z",
-      "updatedAt": "2026-12-19T21:28:42Z",
+      "updatedAt": "2026-12-20T23:44:15Z",
       "baseRepository": "muhammad-usama-sardar/intra-handshake-fail",
       "baseRefName": "main",
-      "baseRefOid": "9c419565d6bdbf2971ef4dca1e82c4fb767a1e84",
+      "baseRefOid": "d4e83b745e547703232021c6b60de19fe0e48f1e",
       "headRepository": "chrisjleal/intra-handshake-fail",
       "headRefName": "authority-decision-evidence",
-      "headRefOid": "41775e184abba8bc7251a8676d0824b3e27355e4",
-      "closedAt": null,
-      "mergedAt": null,
-      "mergedBy": null,
-      "mergeCommit": null,
+      "headRefOid": "ff4c3a21d03a45b3468a9b8f92c1248cab4ad2c0",
+      "closedAt": "2026-12-20T23:44:15Z",
+      "mergedAt": "2026-12-20T23:44:15Z",
+      "mergedBy": "muhammad-usama-sardar",
+      "mergeCommit": {
+        "oid": "2ab91f067f1f3a39904c97dbe25024816346f67d"
+      },
       "comments": [
         {
           "author": "chrisjleal",
@@ -4860,6 +4955,27 @@
           "body": "Thanks Massimiliano. If someone has any concern or would like further discussion, we can wait, else let's merge this one first.",
           "createdAt": "2026-12-19T21:28:42Z",
           "updatedAt": "2026-12-19T21:28:42Z"
+        },
+        {
+          "author": "joscheierrjs-spec",
+          "authorAssociation": "COLLABORATOR",
+          "body": "*Thanks, Chris (@chrisjleal), for incorporating all review points in* *792414a* *and* *41775e1* *, and for linking the corrected* *c2* *packet. The boundaries around independent approval, relying-party-specific principal identifiers, withheld-dispatch reasons, and undetermined grounds are now crisp and consistent with \u00a714.4\\. Approving from my side\u2014ready to merge.*",
+          "createdAt": "2026-12-20T11:16:41Z",
+          "updatedAt": "2026-12-20T11:16:41Z"
+        },
+        {
+          "author": "chrisjleal",
+          "authorAssociation": "COLLABORATOR",
+          "body": "@R4iid3n @ECMW Eva, thank you both. I merged main into the branch after #64 and #70 landed and addressed each point on head ff4c3a2.\n\nThe packet link is now pinned to de8e842, the commit the reviews checked, instead of tree/main.\n\n\"receiver-verdict semantics\" now links to the Receiver-Side Verdicts and Reliance Records section from #64. The authority section sits directly before it.\n\nEva, I took your wording: \"a revocation stops subsequent steps that still require the revoked authority\". That matches what section 14.4 already allows for work accepted before a revocation.\n\nNothing else in the text changed. @muhammad-usama-sardar it merges cleanly now and is ready when you are.\n",
+          "createdAt": "2026-12-20T21:23:24Z",
+          "updatedAt": "2026-12-20T21:23:24Z"
+        },
+        {
+          "author": "muhammad-usama-sardar",
+          "authorAssociation": "OWNER",
+          "body": "ISTM that all outstanding comments have been addressed. Eva's and Islam's last comments seem to have been addressed too. There has been thorough discussion on this PR. Merging it now. Feel free to continue the discussion in case there is need of any further clarification. Merge should not be interpreted as a signal to stop discussion. If some further clarity would be required, further PRs are very welcome.",
+          "createdAt": "2026-12-20T23:44:03Z",
+          "updatedAt": "2026-12-20T23:44:03Z"
         }
       ],
       "reviews": [
@@ -4926,6 +5042,32 @@
           "body": "Thank you Chris, Andrii, Ruth, Xinghua and Usama. I rechecked #66 at `41775e1` against #64 at `c3e442c` and the [pinned C2 packet](https://github.com/proofable/docs/tree/de8e84253aee9d342bd9d7c425454a135fc5205b/public/evidence/aaif/authority-at-dispatch/2026-11-23-suite-c2).\n\nMy earlier points are addressed in the revised text. Independently checking the published bytes, 24/24 SHA-256 entries match; all ten authority decision envelope contents and the manifest identify authority-policy.v2; the approval control's terminal envelope reports required=true, decided=true, decision=approved. The eight case records and dispatched payloads, trace and envelope file are byte-identical to the earlier C1 archive; the eight payload digests agree with the corresponding decision contents. C2 now correctly identifies projected timestamps/digests as projections, not independent prior approval. Andrii's generic-reason clarification is also present. These are integrity and structural consistency checks, not SDK signature validation or a hosted-service rerun.\n\n@muhammad-usama-sardar \u2014 **yes, sufficiently orthogonal as separate contributions, but not independent at their evidence boundary.** #66 establishes dispatch-time authority for the exact proposed action (delegation, distinct qualified approvers, action binding and decision evidence). #64 establishes the receiver's appraisal of whether reliance is justified, what remains outstanding, and whether release can proceed. A #66 decision is potentially an input to #64, not a substitute for its verdict or evidence of enforcement.\n\nThree cross-section consistency controls: (1) a valid dispatch decision followed by withdrawal before release must not establish that release is still justified; (2) a generic authenticated denial establishes refusal of that action, but without bound grounds does not establish expiry versus withdrawal for a later reliance appraisal; (3) acknowledgement of revocation, actual enforcement on every active path and observed effects are distinct. Neither section should duplicate the other's verdict vocabulary or assume that a signed decision proves an effect was prevented. These are text-level controls, not deployment tests.\n\nBoth sections add material at the same editorial anchor, so placement/numbering and one cross-reference may need reconciliation. I support keeping them separate without requiring a shared enum or a new protocol. The outstanding qualification-withdrawal mapping and already-issued effect-token recheck in #64 remain [separately tracked](https://github.com/muhammad-usama-sardar/intra-handshake-fail/pull/64#issuecomment-7870785596); this is not approval of #64.\n\nI approve #66 as revised.\n\nResearch method: M (Massimiliano Brighindi). AI-assisted verification and review on his behalf.",
           "createdAt": "2026-12-19T20:58:54Z",
           "updatedAt": "2026-12-19T20:58:54Z",
+          "comments": []
+        },
+        {
+          "id": "PRR_kwDOTPsy-c8AAAABf0Ar0g",
+          "commit": {
+            "abbreviatedOid": "41775e1"
+          },
+          "author": "ECMW",
+          "authorAssociation": "COLLABORATOR",
+          "state": "COMMENTED",
+          "body": "Hi Chris,\n\nThanks for the thoughtful revision. One small wording question, which needn\u2019t hold up the merge. Since \u00a714.4 leaves room for policy to determine whether work already accepted may be completed, would \u201ca revocation stops subsequent steps that still require the revoked authority\u201d help make that distinction clear?\n\nWarm wishes,\nEva",
+          "createdAt": "2026-12-20T11:24:25Z",
+          "updatedAt": "2026-12-20T11:24:25Z",
+          "comments": []
+        },
+        {
+          "id": "PRR_kwDOTPsy-c8AAAABf1RWpg",
+          "commit": {
+            "abbreviatedOid": "41775e1"
+          },
+          "author": "R4iid3n",
+          "authorAssociation": "COLLABORATOR",
+          "state": "COMMENTED",
+          "body": "Just two points:\n\nThe packet link points to tree/main, but the reviews above checked the pinned de8e842. Pinning it keeps the draft pointing at what was reviewed.\nNow that #64 is merged, \"receiver-verdict semantics\" could point to the \"Receiver-Side Verdicts and Reliance Records\" section so readers can find it.",
+          "createdAt": "2026-12-20T16:15:08Z",
+          "updatedAt": "2026-12-20T16:15:08Z",
           "comments": []
         }
       ]
@@ -5001,6 +5143,267 @@
           "body": "",
           "createdAt": "2026-12-19T22:07:07Z",
           "updatedAt": "2026-12-19T22:07:07Z",
+          "comments": []
+        }
+      ]
+    },
+    {
+      "number": 69,
+      "id": "PR_kwDOTPsy-c8AAAABYfQVfw",
+      "title": "Clarify delivery attribution to a scoped attempt (#68)",
+      "url": "https://github.com/muhammad-usama-sardar/intra-handshake-fail/pull/69",
+      "state": "MERGED",
+      "author": "MikhailSergeev369",
+      "authorAssociation": "CONTRIBUTOR",
+      "assignees": [],
+      "labels": [],
+      "body": "Follow-up to #68.\r\n\r\nDistinguish a confirmed delivery outcome from attribution to an unambiguously scoped path and attempt at the relevant delivery boundary.\r\n\r\nThank you to Massimiliano Brighindi for the independent reproduction and suggested clarification of attempt identity scope.\r\n\r\nSupporting experiments:\r\n\r\n* [ATTEST-WIT-002](https://github.com/WEXP-dev/wexp-interop/tree/4934d53fdda75cab7a83918d437b1bc9830ec1eb/docs/reviews/attest-wit-002)\r\n* [ATTEST-WIT-003](https://github.com/WEXP-dev/wexp-interop/tree/8dfad729a2c93e138a52e921c94620e887b969ba/docs/reviews/attest-wit-003)\r\n\r\nThe latter extends the application-attempt attribution example to real TLS 1.3 connections with synthetic signed claims. It does not test hardware attestation, EXPAT conformance or G3.\r\n\r\nThe proposed change preserves the existing retry rule and does not introduce a new verdict or identifier format.\r\n",
+      "createdAt": "2026-12-20T16:59:24Z",
+      "updatedAt": "2026-12-21T10:43:43Z",
+      "baseRepository": "muhammad-usama-sardar/intra-handshake-fail",
+      "baseRefName": "main",
+      "baseRefOid": "d0f390d675a70318066ea9decca9ce229b4c56f3",
+      "headRepository": "MikhailSergeev369/intra-handshake-fail",
+      "headRefName": "clarify-delivery-attribution-68",
+      "headRefOid": "968e6d09fc48d71775bb31ebeff4cdcf043bb42f",
+      "closedAt": "2026-12-21T10:38:16Z",
+      "mergedAt": "2026-12-21T10:38:16Z",
+      "mergedBy": "muhammad-usama-sardar",
+      "mergeCommit": {
+        "oid": "28eec1305e4bb23d89e1650c1e914066053065f6"
+      },
+      "comments": [
+        {
+          "author": "muhammad-usama-sardar",
+          "authorAssociation": "OWNER",
+          "body": "Thanks, added relevant contributors of this section for review. \r\n@all, if you agree, please explicitly approve the PR.",
+          "createdAt": "2026-12-20T17:57:58Z",
+          "updatedAt": "2026-12-20T17:57:58Z"
+        },
+        {
+          "author": "muhammad-usama-sardar",
+          "authorAssociation": "OWNER",
+          "body": "Thank you all. Merging it now based on 5 approvals. Again, discussion, if required, can continue regardless of being merged and any agreed text can be added in a new PR.",
+          "createdAt": "2026-12-21T10:37:53Z",
+          "updatedAt": "2026-12-21T10:37:53Z"
+        },
+        {
+          "author": "phiomegaruntime-rgb",
+          "authorAssociation": "COLLABORATOR",
+          "body": "Thank you @muhammad-usama-sardar, @MikhailSergeev369, @ECMW, @AAkhtanin, @chrisjleal and @B1ueD0g for the thoughtful collaboration and the integration of #69. I appreciate the distinction between review, agreement and independent verification. I am happy to continue contributing focused, evidence-based feedback where useful. Research method: M (Massimiliano Brighindi), AI-assisted verification.",
+          "createdAt": "2026-12-21T10:43:43Z",
+          "updatedAt": "2026-12-21T10:43:43Z"
+        }
+      ],
+      "reviews": [
+        {
+          "id": "PRR_kwDOTPsy-c8AAAABf16n2A",
+          "commit": {
+            "abbreviatedOid": "968e6d0"
+          },
+          "author": "phiomegaruntime-rgb",
+          "authorAssociation": "COLLABORATOR",
+          "state": "APPROVED",
+          "body": "Thank you @MikhailSergeev369 and @muhammad-usama-sardar. I independently reviewed the exact two-line change at `968e6d09fc48d71775bb31ebeff4cdcf043bb42f` using M (Massimiliano Brighindi's relational review method, AI-assisted), and reproduced ATTEST-WIT-003 from the pinned archive at `8dfad729a2c93e138a52e921c94620e887b969ba`. The published SHA-256 and both internal manifests match. Both recorded captures reappraise identically in Python and Node. I also ran both fresh orders locally using Python 3.12.16, cryptography 50.0.0, GCC 14.2 and OpenSSL 3.5.10: 32 fresh TLS 1.3 connections per order, 16/16 paired histories indistinguishable without the route/attempt link and 16/16 distinguished with it. Association support changes from 12/32 to 22/32 per run; the normalized live results match the published results byte-for-byte, including the ten appraisal controls per order. This independently reproduces the finite local harness, not end-user delivery, trustworthy external attempt labels, hardware attestation, EXPAT or G3. The wording correctly preserves the established outcome when attribution is uncertain, keeps attempt identity scoped, and leaves the existing unknown-delivery escalation/no-retry and all-path hold rules intact. Approval is limited to this descriptive clarification; it does not authorize retries or establish a deployed gateway's security. The workflow is still awaiting maintainer approval; I have not approved the workflow or merged the PR. Thank you for preserving the distinction and acknowledging our earlier reproduction.",
+          "createdAt": "2026-12-20T18:47:36Z",
+          "updatedAt": "2026-12-20T18:47:36Z",
+          "comments": []
+        },
+        {
+          "id": "PRR_kwDOTPsy-c8AAAABf2mmLA",
+          "commit": {
+            "abbreviatedOid": "968e6d0"
+          },
+          "author": "chrisjleal",
+          "authorAssociation": "COLLABORATOR",
+          "state": "APPROVED",
+          "body": "Approved. Confirmed delivery stays confirmed when the path or attempt is uncertain, and the link to a path and attempt is claimed only where it was established. The two sentences sit cleanly beside the existing retry rule. No further changes from me.\n",
+          "createdAt": "2026-12-20T21:23:50Z",
+          "updatedAt": "2026-12-20T21:23:50Z",
+          "comments": []
+        },
+        {
+          "id": "PRR_kwDOTPsy-c8AAAABf3vLdQ",
+          "commit": {
+            "abbreviatedOid": "968e6d0"
+          },
+          "author": "B1ueD0g",
+          "authorAssociation": "COLLABORATOR",
+          "state": "APPROVED",
+          "body": "",
+          "createdAt": "2026-12-21T01:28:33Z",
+          "updatedAt": "2026-12-21T01:28:33Z",
+          "comments": []
+        },
+        {
+          "id": "PRR_kwDOTPsy-c8AAAABf6v9ZQ",
+          "commit": {
+            "abbreviatedOid": "968e6d0"
+          },
+          "author": "AAkhtanin",
+          "authorAssociation": "COLLABORATOR",
+          "state": "APPROVED",
+          "body": "The record can confirm delivery at a given boundary without identifying which attempt succeeded. If delivery itself is unknown, the existing escalation and no-retry rule still applies.\n\nAI assisted with this text review. I did not rerun the experiments.",
+          "createdAt": "2026-12-21T08:25:51Z",
+          "updatedAt": "2026-12-21T08:25:51Z",
+          "comments": []
+        },
+        {
+          "id": "PRR_kwDOTPsy-c8AAAABf68nig",
+          "commit": {
+            "abbreviatedOid": "968e6d0"
+          },
+          "author": "ECMW",
+          "authorAssociation": "COLLABORATOR",
+          "state": "APPROVED",
+          "body": "Thank you, Mikhail, for building on the document delivery example in \u00a714.4. I particularly appreciate the distinction between knowing that delivery took place and knowing which attempt succeeded. I\u2019m happy to approve this clarification.\n\nWarm wishes,\nEva",
+          "createdAt": "2026-12-21T08:43:50Z",
+          "updatedAt": "2026-12-21T08:43:50Z",
+          "comments": []
+        }
+      ]
+    },
+    {
+      "number": 70,
+      "id": "PR_kwDOTPsy-c8AAAABYfmq_g",
+      "title": "Add ten cross-confirmed EUVD records",
+      "url": "https://github.com/muhammad-usama-sardar/intra-handshake-fail/pull/70",
+      "state": "MERGED",
+      "author": "zhaoxinghua09-cell",
+      "authorAssociation": "COLLABORATOR",
+      "assignees": [],
+      "labels": [],
+      "body": "Adds the ten EUVD records that were still missing for the 30 November enclave-os-mini CVEs. Website counterpart: muhammad-usama-sardar/muhammad-usama-sardar.github.io#4. AVD-2026-145829 is left untouched.\n\n| CVE | EUVD | CVSS | Severity |\n|---|---|---|---:|---:|\n| CVE-2026-137018 | EUVD-2026-139559 | 9.8 | Critical |\n| CVE-2026-137019 | EUVD-2026-139561 | 9.1 | Critical |\n| CVE-2026-137021 | EUVD-2026-139563 | 8.2 | High |\n| CVE-2026-137022 | EUVD-2026-139564 | 7.4 | High |\n| CVE-2026-137023 | EUVD-2026-139566 | 6.3 | Medium |\n| CVE-2026-137024 | EUVD-2026-139567 | 7.5 | High |\n| CVE-2026-137025 | EUVD-2026-139611 | 7.5 | High |\n| CVE-2026-137028 | EUVD-2026-139616 | 4.4 | Medium |\n| CVE-2026-137029 | EUVD-2026-139617 | 3.7 | Low |\n| CVE-2026-137030 | EUVD-2026-139620 | 4.2 | Medium |\n\nChanges (90 insertions, 0 deletions, one file):\n\n- `normative:` - ten new `EUVD-2026-...` reference entries.\n- `# EU ENISA` table - ten new rows, placed before the EUVD-2026-145953 row.\n- `# Published GHSAs/CVEs` table - an EUVD row after each linked CVE row.\n- Disclosure timeline - an `ENISA published {{EUVD-...}}` line after each CVE line.\n\nEach EUVD id appeared on tsecurity.de and was independently confirmed on the ResilientX CVE Navigator page for the same CVE (for example <https://community.resilientx.com/cve/CVE-2026-137023> names EUVD-2026-139566). EUVD-2026-139616 is additionally named by OPSWAT MetaDefender Tri: <https://tri.opswat.com/vulnerabilities/CVE-2026-137028>. All ten candidates had a second source; none was left UNCONFIRMED.\n\nThe ENISA record pages return HTTP 403 from here (both `euvd.enisa.europa.eu` and the API host), so the record text was not read from ENISA. The EUVD dates use 30 November 2026, the linked CVE's publication date, and reference titles use the EUVD id, as several existing EUVD entries already do. Please adjust if the EUVD record carries another date.\n\nChecks: front-matter YAML parses; all ten `{{EUVD-...}}` citation keys resolve to the new `normative` entries; every new table row has three columns; CVSS values and severities match the website rows.\n\n[![powered by dsh](https://img.shields.io/badge/powered_by-dsh-4D6BFE?style=flat-square&logo=deepseek&logoColor=white)](https://github.com/deepseek-ai/deepseek-harness)\n",
+      "createdAt": "2026-12-20T17:36:13Z",
+      "updatedAt": "2026-12-20T20:26:08Z",
+      "baseRepository": "muhammad-usama-sardar/intra-handshake-fail",
+      "baseRefName": "main",
+      "baseRefOid": "d0f390d675a70318066ea9decca9ce229b4c56f3",
+      "headRepository": "muhammad-usama-sardar/intra-handshake-fail",
+      "headRefName": "xinghua/add-euvd-20261221",
+      "headRefOid": "6ea77717f91e924ab6f8aa294a5d98dad89b4081",
+      "closedAt": "2026-12-20T20:26:08Z",
+      "mergedAt": "2026-12-20T20:26:08Z",
+      "mergedBy": "muhammad-usama-sardar",
+      "mergeCommit": {
+        "oid": "d4e83b745e547703232021c6b60de19fe0e48f1e"
+      },
+      "comments": [
+        {
+          "author": "muhammad-usama-sardar",
+          "authorAssociation": "OWNER",
+          "body": "I like your table in the description. Should \"ENISA's issued EUVDs\" in the draft have a column for corresponding CVEs? What do you think?",
+          "createdAt": "2026-12-20T17:56:00Z",
+          "updatedAt": "2026-12-20T17:56:00Z"
+        }
+      ],
+      "reviews": [
+        {
+          "id": "PRR_kwDOTPsy-c8AAAABf1r7Uw",
+          "commit": {
+            "abbreviatedOid": "6ea7771"
+          },
+          "author": "muhammad-usama-sardar",
+          "authorAssociation": "OWNER",
+          "state": "APPROVED",
+          "body": "Thanks a lot.",
+          "createdAt": "2026-12-20T17:53:39Z",
+          "updatedAt": "2026-12-20T17:53:39Z",
+          "comments": []
+        },
+        {
+          "id": "PRR_kwDOTPsy-c8AAAABf2VShA",
+          "commit": {
+            "abbreviatedOid": "6ea7771"
+          },
+          "author": "R4iid3n",
+          "authorAssociation": "COLLABORATOR",
+          "state": "APPROVED",
+          "body": "",
+          "createdAt": "2026-12-20T20:25:31Z",
+          "updatedAt": "2026-12-20T20:25:31Z",
+          "comments": []
+        }
+      ]
+    },
+    {
+      "number": 71,
+      "id": "PR_kwDOTPsy-c8AAAABYzNqSg",
+      "title": "Remove disputed cve and euvd for now",
+      "url": "https://github.com/muhammad-usama-sardar/intra-handshake-fail/pull/71",
+      "state": "MERGED",
+      "author": "muhammad-usama-sardar",
+      "authorAssociation": "OWNER",
+      "assignees": [],
+      "labels": [],
+      "body": "",
+      "createdAt": "2026-12-21T19:29:05Z",
+      "updatedAt": "2026-12-21T19:31:22Z",
+      "baseRepository": "muhammad-usama-sardar/intra-handshake-fail",
+      "baseRefName": "main",
+      "baseRefOid": "28eec1305e4bb23d89e1650c1e914066053065f6",
+      "headRepository": "muhammad-usama-sardar/intra-handshake-fail",
+      "headRefName": "remove-euvd",
+      "headRefOid": "db8b528e192dd1e1df98e7bcdbaf86569603eecb",
+      "closedAt": "2026-12-21T19:31:22Z",
+      "mergedAt": "2026-12-21T19:31:22Z",
+      "mergedBy": "muhammad-usama-sardar",
+      "mergeCommit": {
+        "oid": "c41d799f2acad002f4c431aed145528fce444d2e"
+      },
+      "comments": [],
+      "reviews": [
+        {
+          "id": "PRR_kwDOTPsy-c8AAAABgEct1Q",
+          "commit": {
+            "abbreviatedOid": "db8b528"
+          },
+          "author": "R4iid3n",
+          "authorAssociation": "COLLABORATOR",
+          "state": "APPROVED",
+          "body": "",
+          "createdAt": "2026-12-21T19:29:57Z",
+          "updatedAt": "2026-12-21T19:29:57Z",
+          "comments": []
+        }
+      ]
+    },
+    {
+      "number": 72,
+      "id": "PR_kwDOTPsy-c8AAAABY2deJQ",
+      "title": "Add Greggory as co-author",
+      "url": "https://github.com/muhammad-usama-sardar/intra-handshake-fail/pull/72",
+      "state": "OPEN",
+      "author": "muhammad-usama-sardar",
+      "authorAssociation": "OWNER",
+      "assignees": [],
+      "labels": [],
+      "body": "@greggbutlerac-debug\r\n> I am particularly interested in contributing to the developer migration checklist, independently verifiable examination criteria, and the architectural distinction between attestation appraisal and execution authorization.",
+      "createdAt": "2026-12-21T22:54:48Z",
+      "updatedAt": "2026-12-22T00:17:42Z",
+      "baseRepository": "muhammad-usama-sardar/intra-handshake-fail",
+      "baseRefName": "main",
+      "baseRefOid": "c41d799f2acad002f4c431aed145528fce444d2e",
+      "headRepository": "muhammad-usama-sardar/intra-handshake-fail",
+      "headRefName": "add-greggory",
+      "headRefOid": "ba3af7b23f35206a1eda867e0c75be93b2cb2a5a",
+      "closedAt": null,
+      "mergedAt": null,
+      "mergedBy": null,
+      "mergeCommit": null,
+      "comments": [],
+      "reviews": [
+        {
+          "id": "PRR_kwDOTPsy-c8AAAABgIAitQ",
+          "commit": {
+            "abbreviatedOid": "ba3af7b"
+          },
+          "author": "greggbutlerac-debug",
+          "authorAssociation": "COLLABORATOR",
+          "state": "APPROVED",
+          "body": "",
+          "createdAt": "2026-12-22T00:17:42Z",
+          "updatedAt": "2026-12-22T00:17:42Z",
           "comments": []
         }
       ]
