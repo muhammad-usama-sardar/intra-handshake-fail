@@ -11,7 +11,7 @@ Expires: 26 June 2027                                          CoreWeave
                                                                    S. Bu
                                          Stevens Institute of Technology
                                                                 C. Huang
-                                                              VibeTensor
+                                                             Independent
                                                                  H. Song
                        Shanghai Guan An Information Technology Co., Ltd.
                                                               K. Ercihan
@@ -23,7 +23,7 @@ Expires: 26 June 2027                                          CoreWeave
                                                             S. Bellemare
                                                            Sureshot Labs
                                                         E. C. M. Willems
-                                                              VibeTensor
+                                                             Independent
                                                            J. D. SAINTEN
                                    Independent Corporate Risk Consultant
                                                             M. Brighindi
@@ -33,7 +33,7 @@ Expires: 26 June 2027                                          CoreWeave
                                                               I. Schrock
                                                    EMILIA Protocol, Inc.
                                                           I. Aboubakarov
-                                                              VibeTensor
+                                                             Independent
                                                                   A. Gul
                                               Birmingham City University
                                                               V. Malladi
@@ -47,7 +47,7 @@ Expires: 26 June 2027                                          CoreWeave
                                                                  X. Zhao
                                                                SynomosAI
                                                             T. Chekrouba
-                                                              VibeTensor
+                                                             Independent
                                                                  M. Kara
                                       Ankara Yildirim Beyazit University
                                                                  C. Leal
@@ -5396,7 +5396,7 @@ Authors' Addresses
 
 
    Chengxin Huang
-   VibeTensor
+   Independent
    Email: aurestarnull@gmail.com
 
 
@@ -5430,7 +5430,7 @@ Authors' Addresses
 
 
    Eva C. M. Willems
-   VibeTensor
+   Independent
    Netherlands
    Email: evac.m.willems@proton.me
 
@@ -5461,7 +5461,7 @@ Authors' Addresses
 
 
    Islam Aboubakarov
-   VibeTensor
+   Independent
    France
    Email: islamaboubakarov@yahoo.com
 
@@ -5502,7 +5502,7 @@ Authors' Addresses
 
 
    Tinhinane Chekrouba
-   VibeTensor
+   Independent
    Email: t_chekrouba@estin.dz
 
 
