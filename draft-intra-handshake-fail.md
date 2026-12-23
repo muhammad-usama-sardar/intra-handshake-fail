@@ -52,7 +52,7 @@ author:
     email: "bluedognull@gmail.com"
  -
     fullname: "Chengxin Huang"
-    organization: Independent
+    organization: VibeTensor
     email: "aurestarnull@gmail.com"
  -
     fullname: "Haowen Song"
@@ -82,7 +82,7 @@ author:
  -
     fullname: "Eva C. M. Willems"
     ins: E. C. M. Willems
-    organization: Independent
+    organization: VibeTensor
     country: Netherlands
     email: "evac.m.willems@proton.me"
  -
@@ -108,7 +108,7 @@ author:
     email: "team@emiliaprotocol.ai"
  -
     fullname: "Islam Aboubakarov"
-    organization: Independent
+    organization: VibeTensor
     country: France
     email: "islamaboubakarov@yahoo.com"
  -
@@ -134,7 +134,7 @@ author:
     email: "jo.scheier.rjs@gmail.com"
  -
     fullname: "Pavan Kumar Dubasi"
-    organization: Independent
+    organization: VibeTensor
     country: India
     email: "pavan.dubasi2024@gmail.com"
  -
@@ -143,7 +143,7 @@ author:
     email: "zhaoxinghua09@gmail.com"
  -
     fullname: "Tinhinane Chekrouba"
-    organization: Independent
+    organization: VibeTensor
     email: "t_chekrouba@estin.dz"
  -
     fullname: "Melihcan Kara"
