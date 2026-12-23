@@ -5,7 +5,7 @@
 SEAT                                                        M. U. Sardar
 Internet-Draft                                                     GA4GH
 Intended status: Informational                                V. Dubeyko
-Expires: 27 May 2027                                           CoreWeave
+Expires: 26 June 2027                                          CoreWeave
                                                               J. Jacquet
                                                      University of Namur
                                                                    S. Bu
@@ -18,6 +18,8 @@ Expires: 27 May 2027                                           CoreWeave
                                                                   Switch
                                                           D. K. A. Küçük
                                                  DPhil Oxford University
+                                                             B. Morrison
+                                                  Alter Meridian Pty Ltd
                                                             S. Bellemare
                                                            Sureshot Labs
                                                         E. C. M. Willems
@@ -36,21 +38,41 @@ Expires: 27 May 2027                                           CoreWeave
                                               Birmingham City University
                                                               V. Malladi
                                                                   Verily
-                                                        23 November 2026
+                                                               A. Dinesh
+                                                               StarkWare
+                                                           R. J. Scheier
+                                                            Global Brain
+                                                            P. K. Dubasi
+                                                             Independent
+                                                                 X. Zhao
+                                                               SynomosAI
+                                                            T. Chekrouba
+                                                             Independent
+                                                                 M. Kara
+                                      Ankara Yildirim Beyazit University
+                                                                 C. Leal
+                                                               Proofable
+                                                            G. D. Butler
+                                  TA-14 Authority Governance Institution
+                                                        23 December 2026
 
 
- Early Attestation Considered Very Harmful (CVE-2026-100833, CVE-2026-
-     100835,CVE-2026-108265, CVE-2026-108266, CVE-2026-108267, CVE-
-   2026-108268, CVE-2026-108269, CVE-2026-92701, CVE-2026-92702, CVE-
-        2026-108362, CVE-2026-33697, CVE-2026-108361 and others)
+ Early Attestation Ecosystem Considered Very Harmful (CVE-2026-100833,
+CVE-2026-100835, CVE-2026-108265, CVE-2026-112377, CVE-2026-119344, CVE-
+   2026-92701, CVE-2026-92702, CVE-2026-108362, CVE-2026-109359, CVE-
+                2026-33697, CVE-2026-108361 and others)
                    draft-intra-handshake-fail-latest
 
 Abstract
 
-   As presented in [EarlyAttestationTschuess] (EAT), all major early
-   attestation implementations have declared end of life of early
-   attestation, because of our responsibly disclosed vulnerabilities.
-   Privasys declared end of life (https://github.com/Privasys/go/
+   This Internet-Draft is a work-in-progress based on several research
+   papers, such as [ID-Crisis], [Intra-handshake.fail], [TLS-RA],
+   [EarlyAttestationBleed], [EarlyAttestationTschuess] (EAT), and some
+   ongoing research.  As presented in [EarlyAttestationTschuess] (EAT),
+   many major open-source early attestation implementations have
+   declared end of life of early attestation, because of our responsibly
+   disclosed vulnerabilities.  Privasys declared end of life
+   (https://github.com/Privasys/go/
    commit/91195564d435a374e45d485d39edbc6cf8235901) of early attestation
    in *Go*, archived the early attestation repo on 04.09, and moved to
    standard (post-handshake) attestation.  Privasys declared end of life
@@ -59,57 +81,85 @@ Abstract
    *rustls*, archived the early attestation repo on 04.09, and moved to
    standard attestation.  Cocos AI declared end of life
    (https://github.com/ultravioletrs/cocos/releases/tag/v0.9.0) of early
-   attestation, and moved to standard attestation.  CCC Attestation SIG
-   declared end of life (https://github.com/CCC-Attestation/attested-
-   tls-poc/pull/60) of early attestation, and archived the repo on
-   22.07.  Moreover, authors of [I-D.fossati-tls-attestation-10] have
+   attestation on 27.03, and moved to standard attestation.
+   Confidential Computing Consortium (CCC) Attestation Special Interest
+   Group (SIG) declared end of life (https://github.com/CCC-Attestation/
+   attested-tls-poc/pull/60) of early attestation, and archived the repo
+   on 22.07.  Moreover, authors of [I-D.fossati-tls-attestation-10] have
    withdrawn their vulnerable draft
    (https://mailarchive.ietf.org/arch/msg/
    i-d-announce/4QeQmyBwZpZ69MRry4wGzkGyU0o/) because of our discovered
    vulnerabilities.  Finally, [I-D.ritz-seat-facts] has been archived.
    This draft aims to provide technical details of these
-   vulnerabilities.  Vulnerabilities include [CVE-2026-100833] of CVSS
-   9.6, [CVE-2026-108265] of CVSS 9.1, [CVE-2026-108266] of CVSS 9.1,
+   vulnerabilities.  Vulnerabilities include CVE-2026-137018
+   (https://www.cve.org/CVERecord?id=CVE-2026-137018) of CVSS 9.8,
+   [CVE-2026-100833] of CVSS 9.6, [CVE-2026-112377] of CVSS 9.1,
+   [CVE-2026-108265] of CVSS 9.1, [CVE-2026-108266] of CVSS 9.1,
    [CVE-2026-108267] of CVSS 9.1, [CVE-2026-108268] of CVSS 9.1,
    [CVE-2026-108269] of CVSS 9.1, [CVE-2026-100835] of CVSS 9.1,
    [CVE-2026-92701] of CVSS 9.1, [CVE-2026-92702] of CVSS 9.1,
    [CVE-2026-108362] of CVSS 9.1, [CVE-2026-119344] of CVSS 9.1,
-   [CVE-2026-33697] of CVSS 7.5, [CVE-2026-108361] of CVSS 7.2,
-   [CVE-2026-119345] of CVSS 7.2, and 26+ GitHub Security Advisories
-   (GHSAs) against early attestation in the process of getting CVE IDs,
-   which provide substantial technical evidence of how early
-   attestation, such as [I-D.fossati-seat-early-attestation], fails in
-   practice, even *without physical access* to the desired machine.
-   Moreover, since continuous attestation is generally required
-   [CSA-eBPF] [MITRE-Continuous-Attestation], early attestation adds
-   *unnecessary complexity*. The results are backed by the research
-   [Intra-handshake.fail], [TLS-RA], [EarlyAttestationBleed],
-   [EarlyAttestationTschuess] and the artifacts
-   [Intra-handshake.fail-repo] in state-of-the-art formal analysis tool,
-   ProVerif, under Apache-2.0 license for reproducibility,
-   extensibility, and review, and have been acknowledged by the relevant
-   stakeholders.  Currently, there is *one CVE of CVSS 9.6, 13 CVEs of
-   CVSS 9.1, one CVE of CVSS 8.2, one CVE of CVSS 7.5, two CVEs of CVSS
-   7.2, two CVEs of 7.0, and 26+ GHSAs published awaiting CVE IDs
-   against the broader early attestation covering all layers of the
-   ecosystem up to the application*. The research papers on these are
-   currently either under submission or being prepared for submission.
-   The artifacts of these papers will be shared with the community under
-   Apache-2.0 license for reproducibility, extensibility, and review.
-   Based on our work, as noted above, all except two implementations of
-   early attestation have been archived, withdrawn, or moved to post-
-   handshake attestation.  In our analysis [Intra-handshake.fail-repo],
-   [ID-Crisis-repo], and [EarlyAttestationTschuess] (EAT) and based on
-   discussions in the CCC Attestation SIG, IETF SEAT WG, IRTF UFMRG,
-   IRTF CFRG, and several other forums, the remaining two
-   implementations of early attestation -- Edgeless Systems Contrast and
-   Meta's AI following withdrawn [I-D.fossati-tls-attestation-10] --
-   remain vulnerable due to lack of binding to the underlying
-   connection.  We recommend users of these two implementations to
-   carefully evaluate their systems and understand the risks.  If you
-   are aware of any open-source implementation of early attestation that
-   is not yet covered in this draft, please let us know to responsibly
-   disclose the vulnerabilities to them.
+   [AVD-2026-145829] of CVSS 9.1, CVE-2026-137019 (https://www.cve.org/
+   CVERecord?id=CVE-2026-137019) of CVSS 9.1, [CVE-2026-109359] of CVSS
+   8.7, [CVE-2026-109358] of CVSS 8.5, CVE-2026-137021
+   (https://www.cve.org/CVERecord?id=CVE-2026-137021) of CVSS 8.2, CVE-
+   2026-137026 (https://www.cve.org/CVERecord?id=CVE-2026-137026) of
+   CVSS 7.7, [CVE-2026-33697] of CVSS 7.5, CVE-2026-137024
+   (https://www.cve.org/CVERecord?id=CVE-2026-137024) of CVSS 7.5, CVE-
+   2026-137025 (https://www.cve.org/CVERecord?id=CVE-2026-137025) of
+   CVSS 7.5, [CVE-2026-151949] of CVSS 7.5, [CVE-2026-152000] of CVSS
+   7.5, [CVE-2026-152001] of CVSS 7.5, CVE-2026-137022
+   (https://www.cve.org/CVERecord?id=CVE-2026-137022) of CVSS 7.4,
+   [CVE-2026-108361] of CVSS 7.2, [CVE-2026-119345] of CVSS 7.2,
+   [CVE-2026-129092] of CVSS 7.0, CVE-2026-137020 (https://www.cve.org/
+   CVERecord?id=CVE-2026-137020) of CVSS 6.5, [CVE-2026-152004] of CVSS
+   6.5, CVE-2026-137023 (https://www.cve.org/CVERecord?id=CVE-
+   2026-137023) of CVSS 6.3, [CVE-2026-152002] of CVSS 5.5, CVE-
+   2026-137027 (https://www.cve.org/CVERecord?id=CVE-2026-137027) of
+   CVSS 5.3, CVE-2026-137028 (https://www.cve.org/CVERecord?id=CVE-
+   2026-137028) of CVSS 4.4, [CVE-2026-152003] of CVSS 4.3, CVE-
+   2026-137030 (https://www.cve.org/CVERecord?id=CVE-2026-137030) of
+   CVSS 4.2, CVE-2026-137029 (https://www.cve.org/CVERecord?id=CVE-
+   2026-137029) of CVSS 3.7 and 38 more expected CVEs in process against
+   early attestation ecosystem in the process of getting CVE IDs, which
+   provide substantial technical evidence of how the broader early
+   attestation ecosystem, including [I-D.fossati-tls-attestation-10] and
+   [I-D.fossati-seat-early-attestation], fails in practice, even
+   *without physical access* to the *desired* machine in our formal
+   security analysis.  Moreover, since continuous attestation is
+   generally required [CSA-eBPF] [MITRE-Continuous-Attestation], early
+   attestation adds *unnecessary complexity*. The results are backed by
+   the research [ID-Crisis], [Intra-handshake.fail], [TLS-RA],
+   [EarlyAttestationBleed], [EarlyAttestationTschuess] and the artifacts
+   [ID-Crisis-repo], [Intra-handshake.fail-repo] in state-of-the-art
+   formal analysis tool, ProVerif, under Apache-2.0 license for
+   reproducibility, extensibility, and review, and have been
+   acknowledged by many relevant stakeholders.  Currently, there is *one
+   CVE of CVSS 9.8, one CVE of CVSS 9.6, 13 CVEs of CVSS 9.1, one CVE of
+   CVSS 8.7, one CVE of CVSS 8.5, one CVE of CVSS 8.2, one CVE of CVSS
+   7.7, six CVEs of CVSS 7.5, one CVE of CVSS 7.4, two CVEs of CVSS 7.2,
+   one CVE of CVSS 7.0, two CVEs of CVSS 6.5, one CVE of CVSS 6.3, one
+   CVE of CVSS 5.5, one CVE of CVSS 5.3, one CVE of CVSS 4.4, one CVE of
+   CVSS 4.3, one CVE of CVSS 4.2, one CVE of CVSS 3.7, and 38 more
+   expected CVEs in process against the broader early attestation
+   covering all layers of the ecosystem up to the application*. The
+   research papers on these are currently either under submission or
+   being prepared for submission.  The artifacts of these papers will be
+   shared with the community under Apache-2.0 license for
+   reproducibility, extensibility, and review.  Based on our work, as
+   noted above, most implementations of early attestation have been
+   archived, withdrawn, or moved to post-handshake attestation.  In our
+   analysis [Intra-handshake.fail-repo], [ID-Crisis-repo], and
+   [EarlyAttestationTschuess] (EAT) and based on discussions in the CCC
+   Attestation SIG, IETF SEAT WG, IRTF UFMRG, IRTF CFRG, and several
+   other forums, the two other implementations of early attestation
+   using the binding mechanism proposed in the withdrawn
+   [I-D.fossati-tls-attestation-10] remain vulnerable due to lack of
+   binding to the underlying connection.  We recommend users of these
+   implementations to carefully evaluate their systems and understand
+   the risks.  If you are aware of any open-source implementation of
+   early attestation that is not yet covered in this draft, please let
+   us know to responsibly disclose the vulnerabilities to them.
 
 About This Document
 
@@ -138,7 +188,7 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 27 May 2027.
+   This Internet-Draft will expire on 26 June 2027.
 
 Copyright Notice
 
@@ -157,14 +207,15 @@ Copyright Notice
 Table of Contents
 
    1.  Introduction
-     1.1.  Executive Summary of Current Status
-     1.2.  EarlyAttestationTschüss (EAT) Profiles
-       1.2.1.  Published GHSAs and CVEs
-     1.3.  Intra-handshake.fail
-     1.4.  ID-Crisis
-     1.5.  EarlyAttestationBleed
-       1.5.1.  Architectural Flaws in Early Attestation
-     1.6.  EarlyAttestationTschüss (EAT)
+     1.1.  Scope
+     1.2.  Executive Summary of Current Status
+     1.3.  EarlyAttestationTschüss (EAT) Profiles
+       1.3.1.  Published GHSAs and CVEs
+     1.4.  Intra-handshake.fail
+     1.5.  ID-Crisis
+     1.6.  EarlyAttestationBleed
+       1.6.1.  Architectural Flaws in Early Attestation
+     1.7.  EarlyAttestationTschüss (EAT)
    2.  Published GHSAs/CVEs
    3.  Intra-handshake.fail
      3.1.  Overview
@@ -178,8 +229,7 @@ Table of Contents
    7.  Comparison with Other Vulnerabilities in Confidential Computing
            Literature
    8.  More CVEs
-   9.  Vulnerable Implementations
-     9.1.  Archived/Mitigated Implementations
+   9.  Archived/Mitigated Implementations
    10. Vulnerable Protocol Specifications
    11. Binding Levels
    12. Security Properties (Correlation Goals)
@@ -190,6 +240,10 @@ Table of Contents
      14.2.  Implications of Findings for IETF LAKE WG
      14.3.  Implications of Findings for IETF TLS WG
      14.4.  Implications of Findings for Agent2Agent
+       14.4.1.  Identity of the AI Agent
+       14.4.2.  Verifiable Execution as Defense in Depth
+       14.4.3.  Authority and Decision Evidence at Dispatch
+       14.4.4.  Receiver-Side Verdicts and Reliance Records
    15. Technical Details
      15.1.  Tool
      15.2.  Modeling
@@ -200,14 +254,15 @@ Table of Contents
      15.5.  Artifacts
    16. Media Coverage
      16.1.  EarlyAttestationTschüss (EAT)
-       16.1.1.  CVE-2026-100835
-       16.1.2.  CVE-2026-112377
-       16.1.3.  CVE-2026-108362
-       16.1.4.  CVE-2026-108265
-       16.1.5.  CVE-2026-108266
-       16.1.6.  CVE-2026-108267
-       16.1.7.  CVE-2026-108268
-       16.1.8.  CVE-2026-108269
+       16.1.1.  AVD-2026-145829
+       16.1.2.  CVE-2026-100835
+       16.1.3.  CVE-2026-112377
+       16.1.4.  CVE-2026-108362
+       16.1.5.  CVE-2026-108265
+       16.1.6.  CVE-2026-108266
+       16.1.7.  CVE-2026-108267
+       16.1.8.  CVE-2026-108268
+       16.1.9.  CVE-2026-108269
      16.2.  EarlyAttestationBleed
        16.2.1.  CVE-2026-100833
      16.3.  Intra-handshake.fail
@@ -224,7 +279,7 @@ Table of Contents
             of Vulnerable Drafts
        20.1.1.  Recordings
        20.1.2.  Archives
-   21. Contributions
+   21. Contributions/Corrections
    22. IANA Considerations
    23. References
      23.1.  Normative References
@@ -234,28 +289,58 @@ Table of Contents
 
 1.  Introduction
 
-   We first present the executive summary of published GHSAs/CVEs
-   against early attestation and then an overview of the research works
-   that led to those discoveries.
+   We first present the scope and executive summary of published GHSAs/
+   CVEs against early attestation ecosystem and then an overview of the
+   research works that led to those discoveries.  The draft represents
+   our current understanding.  If you think something is not correct,
+   please submit a minimal PR to fix the issue.
 
-1.1.  Executive Summary of Current Status
+1.1.  Scope
+
+   The vulnerabilities cover the broader ecosystem, including but not
+   limited to attestation, authentication, authorization, key storage,
+   parsing and resource handling inside the runtime.  Any vulnerability
+   in the whole system, and not just attestation, breaks security of the
+   overall system.  The key take away is that early attestation adds
+   unnecessary complexity to an already complex system.  Separating
+   handshake protocol and attestation, such as [I-D.fossati-seat-expat],
+   leads to a cleaner and secure design.
+
+   For each of the discovered vulnerability, we proposed mitigations or
+   patches.  Most vendors applied those patches.  We do not assert patch
+   status in production in this draft.  The draft only asserts the
+   vulnerabilities in the protocol specifications or implementation.
+   Future versions may add patch information.
+
+   The draft presents the vulnerabilities at a relatively high level of
+   abstraction.  For fine technical details, please read the cited
+   papers.
+
+   The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT",
+   "SHOULD", "SHOULD NOT", "RECOMMENDED", "NOT RECOMMENDED", "MAY", and
+   "OPTIONAL" in this document are to be interpreted as described in
+   BCP 14 [RFC2119] [RFC8174] when, and only when, they appear in all
+   capitals, as shown here.
+
+1.2.  Executive Summary of Current Status
 
       +===================+=======+==========+======+========+=====+
       | Category          | Total | Critical | High | Medium | Low |
       +===================+=======+==========+======+========+=====+
-      | *GHSAs Published* |  *39* |    13    |  14  |   11   |  1  |
+      | *GHSAs Published* |  *52* |    15    |  18  |   16   |  3  |
       +-------------------+-------+----------+------+--------+-----+
-      | *CVEs Published*  |  *20* |    14    |  6   |   0    |  0  |
+      | *CVEs Published*  |  *38* |    15    |  14  |   8    |  1  |
       +-------------------+-------+----------+------+--------+-----+
-      | *CVEs in Process* | *57+* |    5     |  26  |   25   |  1  |
+      | *CVEs in Process* |  *38* |    4     |  17  |   17   |  0  |
       +-------------------+-------+----------+------+--------+-----+
 
-                         Table 1: Overall status
+        Table 1: Overall status of discovered vulnerabilities (AI-
+                             generated table)
 
-1.2.  EarlyAttestationTschüss (EAT) Profiles
+1.3.  EarlyAttestationTschüss (EAT) Profiles
 
-   The paper [EarlyAttestationTschuess] summarizes the current EAT
-   profiles:
+   The paper [EarlyAttestationTschuess] summarizes the EAT profiles of
+   major open-source early attestation providers:
 
     +=================+==========+==========+===========+============+
     | Affected        | Archived | Migrated | Withdrawn |   Still    |
@@ -278,23 +363,15 @@ Table of Contents
     | tls-            |          |          |           |            |
     | attestation-10  |          |          |           |            |
     +-----------------+----------+----------+-----------+------------+
-    | *Edgeless       |          |          |           |  *Follows  |
-    | Systems         |          |          |           | withdrawn  |
-    | Contrast*       |          |          |           |   draft*   |
-    +-----------------+----------+----------+-----------+------------+
-    | *Meta Private   |          |          |           |  *Follows  |
-    | Processing*     |          |          |           | withdrawn  |
-    |                 |          |          |           |   draft*   |
-    +-----------------+----------+----------+-----------+------------+
     | *draft-fossati- |          |          |           | *No shared |
     | seat-early-     |          |          |           | secrets in |
     | attestation-09* |          |          |           |  binder*   |
     +-----------------+----------+----------+-----------+------------+
 
-         Table 2: EarlyAttestationTschüss (EAT) Profiles of Major
-                            Service Providers
+      Table 2: EarlyAttestationTschüss (EAT) Profiles of Major Open-
+                    Source Early Attestation Providers
 
-1.2.1.  Published GHSAs and CVEs
+1.3.1.  Published GHSAs and CVEs
 
    The table below presents the current status of published GHSAs and
    CVEs against implementations of early attestation with confirmed
@@ -307,71 +384,95 @@ Table of Contents
    | CVSS     | Severity | Number of Published GHSAs | Number of      |
    |          |          |                           | Published CVEs |
    +==========+==========+===========================+================+
-   | 9.0–10.0 | Critical | 2                         | —              |
+   | 9.0–10.0 | Critical | 1                         | —              |
    +----------+----------+---------------------------+----------------+
-   | 9.8      | Critical | 1                         | —              |
+   | 9.8      | Critical | 1                         | 1              |
    +----------+----------+---------------------------+----------------+
    | 9.6      | Critical | —                         | 1              |
    +----------+----------+---------------------------+----------------+
+   | 9.4      | Critical | 1                         | —              |
+   +----------+----------+---------------------------+----------------+
+   | 9.2      | Critical | 2                         | —              |
+   +----------+----------+---------------------------+----------------+
    | 9.1      | Critical | 10                        | 13             |
    +----------+----------+---------------------------+----------------+
-   | 8.2      | High     | 1                         | 1              |
+   | 8.7      | High     | —                         | 1              |
+   +----------+----------+---------------------------+----------------+
+   | 8.5      | High     | —                         | 1              |
+   +----------+----------+---------------------------+----------------+
+   | 8.3      | High     | 1                         | —              |
+   +----------+----------+---------------------------+----------------+
+   | 8.2      | High     | 3                         | 1              |
    +----------+----------+---------------------------+----------------+
    | 7.8      | High     | 2                         | —              |
    +----------+----------+---------------------------+----------------+
-   | 7.7      | High     | 2                         | —              |
+   | 7.7      | High     | 2                         | 1              |
    +----------+----------+---------------------------+----------------+
    | 7.6      | High     | 1                         | —              |
    +----------+----------+---------------------------+----------------+
-   | 7.5      | High     | 3                         | 1              |
+   | 7.5      | High     | 5                         | 6              |
    +----------+----------+---------------------------+----------------+
-   | 7.4      | High     | 4                         | —              |
+   | 7.4      | High     | 4                         | 1              |
    +----------+----------+---------------------------+----------------+
-   | 7.2      | High     | 1                         | 2              |
+   | 7.2      | High     | —                         | 2              |
    +----------+----------+---------------------------+----------------+
-   | 7.0      | High     | —                         | 2              |
+   | 7.0      | High     | —                         | 1              |
    +----------+----------+---------------------------+----------------+
-   | 6.5      | Medium   | 3                         | —              |
+   | 6.9      | Medium   | 3                         | —              |
    +----------+----------+---------------------------+----------------+
-   | 6.3      | Medium   | 3                         | —              |
+   | 6.5      | Medium   | 3                         | 2              |
    +----------+----------+---------------------------+----------------+
-   | 5.5      | Medium   | 1                         | —              |
+   | 6.3      | Medium   | 3                         | 1              |
    +----------+----------+---------------------------+----------------+
-   | 5.3      | Medium   | 1                         | —              |
+   | 5.9      | Medium   | 2                         | —              |
    +----------+----------+---------------------------+----------------+
-   | 4.4      | Medium   | 1                         | —              |
+   | 5.5      | Medium   | 1                         | 1              |
    +----------+----------+---------------------------+----------------+
-   | 4.3      | Medium   | 1                         | —              |
+   | 5.3      | Medium   | 1                         | 1              |
    +----------+----------+---------------------------+----------------+
-   | 4.2      | Medium   | 1                         | —              |
+   | 4.4      | Medium   | 1                         | 1              |
    +----------+----------+---------------------------+----------------+
-   | 3.7      | Low      | 1                         | —              |
+   | 4.3      | Medium   | 1                         | 1              |
+   +----------+----------+---------------------------+----------------+
+   | 4.2      | Medium   | 1                         | 1              |
+   +----------+----------+---------------------------+----------------+
+   | 3.7      | Low      | 2                         | 1              |
+   +----------+----------+---------------------------+----------------+
+   | 2.3      | Low      | 1                         | —              |
    +----------+----------+---------------------------+----------------+
 
       Table 3: Published CVEs/GHSAs for intra-handshake (aka early)
-                               attestation
+                    attestation (AI- generated table)
 
-1.3.  Intra-handshake.fail
+   Note that within each column, the 9.0–10.0 row excludes entries
+   listed separately with exact scores.  Each record is counted once per
+   column.
+
+1.4.  Intra-handshake.fail
 
    [Intra-handshake.fail] presents a general approach to analyze the
    intra-handshake (aka early) attestation proposals, regardless of
    whether they are within the scope of SEAT charter or not.  From a
    security perspective, one of the key decision factors is the
    candidate binding mechanism.  Some binding mechanisms are within
-   scope of SEAT charter and others are not.  The artifacts are
-   available in [Intra-handshake.fail-repo] under Apache-2.0 license for
-   reproducibility, extensibility, and further research.
+   scope of SEAT charter and others are not.
+
+   *  The artifacts are available in [Intra-handshake.fail-repo] under
+      Apache-2.0 license for reproducibility, extensibility, and further
+      research.
 
    *  This work resulted in [CVE-2026-33697] of CVSS 7.5.
 
-1.4.  ID-Crisis
+1.5.  ID-Crisis
 
    A _complementary_ paper [ID-Crisis] presents the identity crisis in
-   pre- and intra-handshake attestation.  The formal analysis is
-   available in [ID-Crisis-repo] under Apache-2.0 license for
-   reproducibility, extensibility, and further research.
+   pre- and intra-handshake attestation.
 
-1.5.  EarlyAttestationBleed
+   *  The formal analysis is available in [ID-Crisis-repo] under Apache-
+      2.0 license for reproducibility, extensibility, and further
+      research.
+
+1.6.  EarlyAttestationBleed
 
    [EarlyAttestationBleed] presents a formal analysis together with
    regression tests of the broader attestation ecosystem and discovered
@@ -384,11 +485,11 @@ Table of Contents
    *  Ultraviolet Cocos AI in AMD SEV-SNP path resulting in
       [CVE-2026-92702] of CVSS 9.1.
 
-   *  Edgeless Systems Contrast in policies resulting in
-      [GHSA-Edgeless-Systems2] of CVSS 9.0-10.0 and [CVE-2026-100833] of
-      CVSS v3.1 of 9.6.
+   *  Edgeless Systems Contrast (v1.14.0..v1.23.0) in policies resulting
+      in [GHSA-Edgeless-Systems2] of CVSS 9.0-10.0 and [CVE-2026-100833]
+      of CVSS v3.1 of 9.6.
 
-1.5.1.  Architectural Flaws in Early Attestation
+1.6.1.  Architectural Flaws in Early Attestation
 
    Sec. 7 of [EarlyAttestationBleed] presents four architectural flaws
    in early attestation:
@@ -407,13 +508,17 @@ Table of Contents
    *  Early attestation results in high handshake latency, timeouts, and
       even failures.
 
-1.6.  EarlyAttestationTschüss (EAT)
+1.7.  EarlyAttestationTschüss (EAT)
 
    [EarlyAttestationTschuess] resulted in the following CVEs
    demonstrating relay and diversion attacks against early attestation
    implementations/deployments:
 
-   *  [CVE-2026-100835] of CVSS 9.1 against Edgeless Systems Contrast
+   *  [CVE-2026-100835] of CVSS 9.1 against Edgeless Systems Contrast <
+      v1.16.0
+
+   *  [AVD-2026-145829] of CVSS 9.1 against Edgeless Systems Contrast <=
+      v1.28.1: see [GHSA-cfr4-mrfp-44px]
 
    *  [CVE-2026-112377] of CVSS 9.1 against CCC Attestation SIG
 
@@ -432,13 +537,6 @@ Table of Contents
    *  [CVE-2026-119344] of CVSS 9.1 against Cocos AI
 
 2.  Published GHSAs/CVEs
-
-   The vulnerabilities cover the broader ecosystem, including but not
-   limited to attestation, authentication, authorization, key storage,
-   parsing and resource handling inside the runtime.  Any vulnerability
-   in the whole system, and not just attestation, breaks security of the
-   overall system.  The key take away is that early attestation adds
-   unnecessary complexity to an already complex system.
 
    +==========================================================+========+=============+
    |GHSA/CVE                                                  |CVSS    |Finders      |
@@ -654,13 +752,16 @@ Table of Contents
    |                                                          |        |and Muhammad |
    |                                                          |        |Usama Sardar |
    +----------------------------------------------------------+--------+-------------+
+   |[GHSA-Edgeless-Systems5]                                  |9.1     |Muhammad     |
+   |                                                          |        |Usama Sardar |
+   +----------------------------------------------------------+--------+-------------+
    |[CVE-2026-100835]                                         |9.1     |Muhammad     |
    |                                                          |        |Usama Sardar |
    +----------------------------------------------------------+--------+-------------+
    |[EUVD-2026-87851]                                         |9.1     |Muhammad     |
    |                                                          |        |Usama Sardar |
    +----------------------------------------------------------+--------+-------------+
-   |GHSA-wqf9-jfmm-f68v                                       |Moderate|Chengxin     |
+   |GHSA-q46g-34w4-vhmp                                       |7.5     |Chengxin     |
    |(https://github.com/veraison/services/security/advisories/|        |Huang, Songbo|
    |GHSA-q46g-34w4-vhmp)                                      |        |Bu, and      |
    |                                                          |        |Muhammad     |
@@ -668,7 +769,7 @@ Table of Contents
    |                                                          |        |independently|
    |                                                          |        |by XOR       |
    +----------------------------------------------------------+--------+-------------+
-   |GHSA-jj9v-7353-35cv                                       |9.0-10.0|Chengxin     |
+   |GHSA-jj9v-7353-35cv                                       |7.5     |Chengxin     |
    |(https://github.com/veraison/services/security/advisories/|        |Huang, Songbo|
    |GHSA-jj9v-7353-35cv)                                      |        |Bu, and      |
    |                                                          |        |Muhammad     |
@@ -786,6 +887,36 @@ Table of Contents
    |                                                          |        |Jacquet, and |
    |                                                          |        |Songbo Bu    |
    +----------------------------------------------------------+--------+-------------+
+   |[CVE-2026-108361]                                         |7.2     |Muhammad     |
+   |                                                          |        |Usama Sardar |
+   +----------------------------------------------------------+--------+-------------+
+   |[EUVD-2026-97782]                                         |7.2     |Muhammad     |
+   |                                                          |        |Usama Sardar |
+   +----------------------------------------------------------+--------+-------------+
+   |[CVE-2026-108362]                                         |9.1     |Muhammad     |
+   |                                                          |        |Usama Sardar |
+   +----------------------------------------------------------+--------+-------------+
+   |[EUVD-2026-97781]                                         |9.1     |Muhammad     |
+   |                                                          |        |Usama Sardar |
+   +----------------------------------------------------------+--------+-------------+
+   |[CVE-2026-109358]                                         |8.5     |Chengxin     |
+   |                                                          |        |Huang, Songbo|
+   |                                                          |        |Bu, and      |
+   |                                                          |        |Muhammad     |
+   |                                                          |        |Usama Sardar |
+   +----------------------------------------------------------+--------+-------------+
+   |[EUVD-2026-97660]                                         |8.5     |Chengxin     |
+   |                                                          |        |Huang, Songbo|
+   |                                                          |        |Bu, and      |
+   |                                                          |        |Muhammad     |
+   |                                                          |        |Usama Sardar |
+   +----------------------------------------------------------+--------+-------------+
+   |[CVE-2026-109359]                                         |8.7     |Sebastian    |
+   |                                                          |        |Jylanki      |
+   +----------------------------------------------------------+--------+-------------+
+   |[EUVD-2026-97661]                                         |8.7     |Sebastian    |
+   |                                                          |        |Jylanki      |
+   +----------------------------------------------------------+--------+-------------+
    |[CVE-2026-112377]                                         |9.1     |Muhammad     |
    |                                                          |        |Usama Sardar |
    +----------------------------------------------------------+--------+-------------+
@@ -861,36 +992,241 @@ Table of Contents
    |[CVE-2026-119344]                                         |9.1     |Muhammad     |
    |                                                          |        |Usama Sardar |
    +----------------------------------------------------------+--------+-------------+
+   |[EUVD-2026-117558]                                        |9.1     |Muhammad     |
+   |                                                          |        |Usama Sardar |
+   +----------------------------------------------------------+--------+-------------+
    |[CVE-2026-119345]                                         |7.2     |Muhammad     |
+   |                                                          |        |Usama Sardar |
+   +----------------------------------------------------------+--------+-------------+
+   |[EUVD-2026-117556]                                        |7.2     |Muhammad     |
    |                                                          |        |Usama Sardar |
    +----------------------------------------------------------+--------+-------------+
    |[CVE-2026-129092]                                         |7.0     |Muhammad     |
    |                                                          |        |Usama Sardar |
    +----------------------------------------------------------+--------+-------------+
-   |TBA                                                       |9.1*    |Muhammad     |
+   |[EUVD-2026-125432]                                        |7.0     |Muhammad     |
+   |                                                          |        |Usama Sardar |
+   +----------------------------------------------------------+--------+-------------+
+   |CVE-2026-137018 (https://www.cve.org/CVERecord?id=CVE-    |9.8     |Songbo Bu,   |
+   |2026-137018)                                              |        |Chengxin     |
+   |                                                          |        |Huang, and   |
+   |                                                          |        |Muhammad     |
+   |                                                          |        |Usama Sardar |
+   +----------------------------------------------------------+--------+-------------+
+   |[EUVD-2026-139559]                                        |9.8     |Songbo Bu,   |
+   |                                                          |        |Chengxin     |
+   |                                                          |        |Huang, and   |
+   |                                                          |        |Muhammad     |
+   |                                                          |        |Usama Sardar |
+   +----------------------------------------------------------+--------+-------------+
+   |CVE-2026-137019 (https://www.cve.org/CVERecord?id=CVE-    |9.1     |Songbo Bu,   |
+   |2026-137019)                                              |        |Chengxin     |
+   |                                                          |        |Huang, and   |
+   |                                                          |        |Muhammad     |
+   |                                                          |        |Usama Sardar |
+   +----------------------------------------------------------+--------+-------------+
+   |[EUVD-2026-139561]                                        |9.1     |Songbo Bu,   |
+   |                                                          |        |Chengxin     |
+   |                                                          |        |Huang, and   |
+   |                                                          |        |Muhammad     |
+   |                                                          |        |Usama Sardar |
+   +----------------------------------------------------------+--------+-------------+
+   |CVE-2026-137020 (https://www.cve.org/CVERecord?id=CVE-    |6.5     |Songbo Bu,   |
+   |2026-137020)                                              |        |Chengxin     |
+   |                                                          |        |Huang, and   |
+   |                                                          |        |Muhammad     |
+   |                                                          |        |Usama Sardar |
+   +----------------------------------------------------------+--------+-------------+
+   |[EUVD-2026-139562]                                        |6.5     |Songbo Bu,   |
+   |                                                          |        |Chengxin     |
+   |                                                          |        |Huang, and   |
+   |                                                          |        |Muhammad     |
+   |                                                          |        |Usama Sardar |
+   +----------------------------------------------------------+--------+-------------+
+   |CVE-2026-137021 (https://www.cve.org/CVERecord?id=CVE-    |8.2     |Songbo Bu,   |
+   |2026-137021)                                              |        |Chengxin     |
+   |                                                          |        |Huang, and   |
+   |                                                          |        |Muhammad     |
+   |                                                          |        |Usama Sardar |
+   +----------------------------------------------------------+--------+-------------+
+   |[EUVD-2026-139563]                                        |8.2     |Songbo Bu,   |
+   |                                                          |        |Chengxin     |
+   |                                                          |        |Huang, and   |
+   |                                                          |        |Muhammad     |
+   |                                                          |        |Usama Sardar |
+   +----------------------------------------------------------+--------+-------------+
+   |CVE-2026-137022 (https://www.cve.org/CVERecord?id=CVE-    |7.4     |Songbo Bu,   |
+   |2026-137022)                                              |        |Chengxin     |
+   |                                                          |        |Huang, and   |
+   |                                                          |        |Muhammad     |
+   |                                                          |        |Usama Sardar |
+   +----------------------------------------------------------+--------+-------------+
+   |[EUVD-2026-139564]                                        |7.4     |Songbo Bu,   |
+   |                                                          |        |Chengxin     |
+   |                                                          |        |Huang, and   |
+   |                                                          |        |Muhammad     |
+   |                                                          |        |Usama Sardar |
+   +----------------------------------------------------------+--------+-------------+
+   |CVE-2026-137023 (https://www.cve.org/CVERecord?id=CVE-    |6.3     |Songbo Bu,   |
+   |2026-137023)                                              |        |Chengxin     |
+   |                                                          |        |Huang, and   |
+   |                                                          |        |Muhammad     |
+   |                                                          |        |Usama Sardar |
+   +----------------------------------------------------------+--------+-------------+
+   |[EUVD-2026-139566]                                        |6.3     |Songbo Bu,   |
+   |                                                          |        |Chengxin     |
+   |                                                          |        |Huang, and   |
+   |                                                          |        |Muhammad     |
+   |                                                          |        |Usama Sardar |
+   +----------------------------------------------------------+--------+-------------+
+   |CVE-2026-137024 (https://www.cve.org/CVERecord?id=CVE-    |7.5     |Songbo Bu,   |
+   |2026-137024)                                              |        |Chengxin     |
+   |                                                          |        |Huang, and   |
+   |                                                          |        |Muhammad     |
+   |                                                          |        |Usama Sardar |
+   +----------------------------------------------------------+--------+-------------+
+   |[EUVD-2026-139567]                                        |7.5     |Songbo Bu,   |
+   |                                                          |        |Chengxin     |
+   |                                                          |        |Huang, and   |
+   |                                                          |        |Muhammad     |
+   |                                                          |        |Usama Sardar |
+   +----------------------------------------------------------+--------+-------------+
+   |CVE-2026-137025 (https://www.cve.org/CVERecord?id=CVE-    |7.5     |Songbo Bu,   |
+   |2026-137025)                                              |        |Chengxin     |
+   |                                                          |        |Huang, and   |
+   |                                                          |        |Muhammad     |
+   |                                                          |        |Usama Sardar |
+   +----------------------------------------------------------+--------+-------------+
+   |[EUVD-2026-139611]                                        |7.5     |Songbo Bu,   |
+   |                                                          |        |Chengxin     |
+   |                                                          |        |Huang, and   |
+   |                                                          |        |Muhammad     |
+   |                                                          |        |Usama Sardar |
+   +----------------------------------------------------------+--------+-------------+
+   |CVE-2026-137026 (https://www.cve.org/CVERecord?id=CVE-    |7.7     |Songbo Bu,   |
+   |2026-137026)                                              |        |Chengxin     |
+   |                                                          |        |Huang, and   |
+   |                                                          |        |Muhammad     |
+   |                                                          |        |Usama Sardar |
+   +----------------------------------------------------------+--------+-------------+
+   |[EUVD-2026-139612]                                        |7.7     |Songbo Bu,   |
+   |                                                          |        |Chengxin     |
+   |                                                          |        |Huang, and   |
+   |                                                          |        |Muhammad     |
+   |                                                          |        |Usama Sardar |
+   +----------------------------------------------------------+--------+-------------+
+   |CVE-2026-137027 (https://www.cve.org/CVERecord?id=CVE-    |5.3     |Songbo Bu,   |
+   |2026-137027)                                              |        |Chengxin     |
+   |                                                          |        |Huang, and   |
+   |                                                          |        |Muhammad     |
+   |                                                          |        |Usama Sardar |
+   +----------------------------------------------------------+--------+-------------+
+   |[EUVD-2026-139614]                                        |5.3     |Songbo Bu,   |
+   |                                                          |        |Chengxin     |
+   |                                                          |        |Huang, and   |
+   |                                                          |        |Muhammad     |
+   |                                                          |        |Usama Sardar |
+   +----------------------------------------------------------+--------+-------------+
+   |CVE-2026-137028 (https://www.cve.org/CVERecord?id=CVE-    |4.4     |Songbo Bu,   |
+   |2026-137028)                                              |        |Chengxin     |
+   |                                                          |        |Huang, and   |
+   |                                                          |        |Muhammad     |
+   |                                                          |        |Usama Sardar |
+   +----------------------------------------------------------+--------+-------------+
+   |[EUVD-2026-139616]                                        |4.4     |Songbo Bu,   |
+   |                                                          |        |Chengxin     |
+   |                                                          |        |Huang, and   |
+   |                                                          |        |Muhammad     |
+   |                                                          |        |Usama Sardar |
+   +----------------------------------------------------------+--------+-------------+
+   |CVE-2026-137029 (https://www.cve.org/CVERecord?id=CVE-    |3.7     |Songbo Bu,   |
+   |2026-137029)                                              |        |Chengxin     |
+   |                                                          |        |Huang, and   |
+   |                                                          |        |Muhammad     |
+   |                                                          |        |Usama Sardar |
+   +----------------------------------------------------------+--------+-------------+
+   |[EUVD-2026-139617]                                        |3.7     |Songbo Bu,   |
+   |                                                          |        |Chengxin     |
+   |                                                          |        |Huang, and   |
+   |                                                          |        |Muhammad     |
+   |                                                          |        |Usama Sardar |
+   +----------------------------------------------------------+--------+-------------+
+   |CVE-2026-137030 (https://www.cve.org/CVERecord?id=CVE-    |4.2     |Songbo Bu,   |
+   |2026-137030)                                              |        |Chengxin     |
+   |                                                          |        |Huang, and   |
+   |                                                          |        |Muhammad     |
+   |                                                          |        |Usama Sardar |
+   +----------------------------------------------------------+--------+-------------+
+   |[EUVD-2026-139620]                                        |4.2     |Songbo Bu,   |
+   |                                                          |        |Chengxin     |
+   |                                                          |        |Huang, and   |
+   |                                                          |        |Muhammad     |
+   |                                                          |        |Usama Sardar |
+   +----------------------------------------------------------+--------+-------------+
+   |[GHSA-fg4x-3qwj-v2w5]                                     |6.9     |Muhammad     |
+   |                                                          |        |Usama Sardar |
+   +----------------------------------------------------------+--------+-------------+
+   |[AVD-2026-145829]                                         |9.1     |Muhammad     |
    |                                                          |        |Usama Sardar |
    |                                                          |        |and Songbo Bu|
    +----------------------------------------------------------+--------+-------------+
-   |TBA                                                       |9.1*    |Muhammad     |
+   |[GHSA-cfr4-mrfp-44px]                                     |9.1     |Muhammad     |
    |                                                          |        |Usama Sardar |
    |                                                          |        |and Songbo Bu|
    +----------------------------------------------------------+--------+-------------+
-   |TBA                                                       |7.0*    |Muhammad     |
+   |[CVE-2026-151949]                                         |7.5     |Chengxin     |
+   |                                                          |        |Huang, Songbo|
+   |                                                          |        |Bu, and      |
+   |                                                          |        |Muhammad     |
+   |                                                          |        |Usama Sardar;|
+   |                                                          |        |independently|
+   |                                                          |        |by XOR       |
+   +----------------------------------------------------------+--------+-------------+
+   |[CVE-2026-152000]                                         |7.5     |Chengxin     |
+   |                                                          |        |Huang, Songbo|
+   |                                                          |        |Bu, and      |
+   |                                                          |        |Muhammad     |
+   |                                                          |        |Usama Sardar;|
+   |                                                          |        |independently|
+   |                                                          |        |by XOR       |
+   +----------------------------------------------------------+--------+-------------+
+   |[CVE-2026-152001]                                         |7.5     |Chengxin     |
+   |                                                          |        |Huang, Songbo|
+   |                                                          |        |Bu, and      |
+   |                                                          |        |Muhammad     |
    |                                                          |        |Usama Sardar |
-   |                                                          |        |and Songbo Bu|
+   +----------------------------------------------------------+--------+-------------+
+   |[CVE-2026-152002]                                         |5.5     |Chengxin     |
+   |                                                          |        |Huang, Songbo|
+   |                                                          |        |Bu, and      |
+   |                                                          |        |Muhammad     |
+   |                                                          |        |Usama Sardar |
+   +----------------------------------------------------------+--------+-------------+
+   |[CVE-2026-152003]                                         |4.3     |Songbo Bu,   |
+   |                                                          |        |Chengxin     |
+   |                                                          |        |Huang, and   |
+   |                                                          |        |Muhammad     |
+   |                                                          |        |Usama Sardar |
+   +----------------------------------------------------------+--------+-------------+
+   |[CVE-2026-152004]                                         |6.5     |Songbo Bu,   |
+   |                                                          |        |Chengxin     |
+   |                                                          |        |Huang, and   |
+   |                                                          |        |Muhammad     |
+   |                                                          |        |Usama Sardar |
    +----------------------------------------------------------+--------+-------------+
 
       Table 4: GHSAs/CVEs for implementations of early attestation and
-       finders in (roughly) chronological order of publishing -- CVSS
+       finders in (roughly) chronological order of publishing.  CVSS
                     scores marked with * are preliminary
 
 3.  Intra-handshake.fail
 
 3.1.  Overview
 
-   [Intra-handshake.fail] presents the formal specification and analysis
-   of the candidate binding mechanisms for binding in intra-handshake
-   attestation for standardization for attested TLS protocols:
+   [Intra-handshake.fail] and [EarlyAttestationTschuess] present the
+   formal specification and analysis of the candidate binding mechanisms
+   for binding in early (intra-handshake) attestation for
+   standardization for attested TLS protocols:
 
    +===+===========+=========================================+=========================+
    |No.|Binding    |Used in                                  |Artifacts                |
@@ -957,19 +1293,40 @@ Table of Contents
 
     Table 5: Binding mechanisms, implementations and ProVerif artifacts
 
- We provide a formal proof of insecurity of all the above candidate
+ In {{Intra-handshake.fail}} and {{EarlyAttestationTschuess}},
+ we provide a formal proof of insecurity of all the above candidate
  binding mechanisms of intra-handshake attestation using the
  state-of-the-art tool ProVerif and propose a mitigation for the
  discovered security vulnerabilities. Our study reveals that it may
  not be possible to achieve strong application-traffic (level 3)
- binding using intra-handshake attestation alone. This can be exploited
- for relay attacks, where an attacker makes a client accept an evidence
- from a different machine. So the client cannot be sure that it connects
- to its desired server.
+ binding using intra-handshake attestation alone without additional
+ assumptions. This can be exploited for relay attacks, where an attacker
+ makes a client accept an evidence from a different machine.
+ So the client cannot be sure that it connects to its desired server.
 
-   We responsibly disclosed the vulnerability in intra-handshake
-   attestation -- as noted in [GHSA-Cocos-AI] issued -- to the vendors,
-   which resulted in [CVE-2026-33697] of CVSS 7.5.
+   We responsibly disclosed the vulnerabilities in early attestation to
+   the vendors, which resulted in:
+
+   *  [CVE-2026-33697] of CVSS 7.5 against Cocos AI
+
+   *  [CVE-2026-100835] of CVSS 9.1 against Edgeless Systems Contrast <
+      v1.16.0
+
+   *  [CVE-2026-112377] of CVSS 9.1 against CCC Attestation SIG
+
+   *  [CVE-2026-108362] of CVSS 9.1 against Privasys
+
+   *  [CVE-2026-108265] of CVSS 9.1 against Privasys
+
+   *  [CVE-2026-108266] of CVSS 9.1 against Privasys
+
+   *  [CVE-2026-108267] of CVSS 9.1 against Privasys
+
+   *  [CVE-2026-108268] of CVSS 9.1 against Privasys
+
+   *  [CVE-2026-108269] of CVSS 9.1 against Privasys
+
+   *  [CVE-2026-119344] of CVSS 9.1 against Cocos AI
 
 3.2.  Modeling Other Binding Mechanisms
 
@@ -1010,8 +1367,10 @@ Table of Contents
 
 4.  Threat Model
 
-   The threat model is explained in Sec. 6.1 of [Intra-handshake.fail]
-   and Sec. 4 of [ID-Crisis].
+   Each paper has a dedicated section on threat model under which the
+   analysis is done.  For example, the threat model is explained in Sec.
+   6.1 of [Intra-handshake.fail] and Sec. 4 of [ID-Crisis].  This
+   section provides additional details.
 
    Beyond post-generation leakage of privEK considered in
    [Intra-handshake.fail], the same adversary capability may arise from
@@ -1185,23 +1544,23 @@ Table of Contents
    |                                                                            |September,|
    |                                                                            |2026      |
    +----------------------------------------------------------------------------+----------+
-   |Privasys published [GHSA-Privasys-rustls] [*Severity = HIGH (CVSS 7.4)*]    |3         |
+   |Privasys published [GHSA-Privasys-rustls] [*Severity = CRITICAL (CVSS 9.1)*]|3         |
    |                                                                            |September,|
    |                                                                            |2026      |
    +----------------------------------------------------------------------------+----------+
-   |Privasys published [GHSA-Privasys-go] [*Severity = HIGH (CVSS 7.4)*]        |3         |
+   |Privasys published [GHSA-Privasys-go] [*Severity = CRITICAL (CVSS 9.1)*]    |3         |
    |                                                                            |September,|
    |                                                                            |2026      |
    +----------------------------------------------------------------------------+----------+
-   |Privasys published [GHSA-Privasys-eov] [*Severity = HIGH (CVSS 7.4)*]       |3         |
+   |Privasys published [GHSA-Privasys-eov] [*Severity = CRITICAL (CVSS 9.1)*]   |3         |
    |                                                                            |September,|
    |                                                                            |2026      |
    +----------------------------------------------------------------------------+----------+
-   |Privasys published [GHSA-Privasys-eom] [*Severity = HIGH (CVSS 7.4)*]       |3         |
+   |Privasys published [GHSA-Privasys-eom] [*Severity = CRITICAL (CVSS 9.1)*]   |3         |
    |                                                                            |September,|
    |                                                                            |2026      |
    +----------------------------------------------------------------------------+----------+
-   |Privasys published [GHSA-Privasys-rtc] [*Severity = HIGH (CVSS 7.4)*]       |3         |
+   |Privasys published [GHSA-Privasys-rtc] [*Severity = CRITICAL (CVSS 9.1)*]   |3         |
    |                                                                            |September,|
    |                                                                            |2026      |
    +----------------------------------------------------------------------------+----------+
@@ -1274,7 +1633,7 @@ Table of Contents
    |                                                                            |2026      |
    +----------------------------------------------------------------------------+----------+
    |Privasys published GHSA-f96w-jjf8-xpw3 (https://github.com/Privasys/enclave-|19        |
-   |os-mini/security/advisories/GHSA-fmrx-fjqw-37gp)                            |September,|
+   |os-mini/security/advisories/GHSA-f96w-jjf8-xpw3)                            |September,|
    |                                                                            |2026      |
    +----------------------------------------------------------------------------+----------+
    |Privasys published GHSA-fqrx-3wc2-4g49 (https://github.com/Privasys/enclave-|19        |
@@ -1305,6 +1664,10 @@ Table of Contents
    |                                                                            |September,|
    |                                                                            |2026      |
    +----------------------------------------------------------------------------+----------+
+   |GitHub published [GHSA-Edgeless-Systems5]                                   |27        |
+   |                                                                            |September,|
+   |                                                                            |2026      |
+   +----------------------------------------------------------------------------+----------+
    |CVE [CVE-2026-100835] published  [*Severity = CRITICAL (CVSS 9.1)*]         |27        |
    |                                                                            |September,|
    |                                                                            |2026      |
@@ -1317,9 +1680,37 @@ Table of Contents
    |                                                                            |September,|
    |                                                                            |2026      |
    +----------------------------------------------------------------------------+----------+
-   |ENISA published EUVD [EUVD-2026-87853]  [*Severity = HIGH (CVSS 7.6)*]      |27        |
+   |ENISA published EUVD [EUVD-2026-87853]  [*Severity = HIGH (CVSS 8.6)*]      |27        |
    |                                                                            |September,|
    |                                                                            |2026      |
+   +----------------------------------------------------------------------------+----------+
+   |Veraison published GHSA-q46g-34w4-vhmp                                      |1 October,|
+   |(https://github.com/veraison/services/security/advisories/GHSA-q46g-        |2026      |
+   |34w4-vhmp)                                                                  |          |
+   +----------------------------------------------------------------------------+----------+
+   |Veraison published GHSA-jj9v-7353-35cv                                      |1 October,|
+   |(https://github.com/veraison/services/security/advisories/GHSA-jj9v-        |2026      |
+   |7353-35cv)                                                                  |          |
+   +----------------------------------------------------------------------------+----------+
+   |Veraison published GHSA-9rfg-55gm-hwvw                                      |1 October,|
+   |(https://github.com/veraison/services/security/advisories/GHSA-9rfg-55gm-   |2026      |
+   |hwvw)                                                                       |          |
+   +----------------------------------------------------------------------------+----------+
+   |Veraison published GHSA-ccfw-q8vr-cww3                                      |1 October,|
+   |(https://github.com/veraison/services/security/advisories/GHSA-ccfw-q8vr-   |2026      |
+   |cww3)                                                                       |          |
+   +----------------------------------------------------------------------------+----------+
+   |Veraison published GHSA-ffg7-hfjp-rj7v                                      |1 October,|
+   |(https://github.com/veraison/services/security/advisories/GHSA-ffg7-hfjp-   |2026      |
+   |rj7v)                                                                       |          |
+   +----------------------------------------------------------------------------+----------+
+   |Veraison published GHSA-cxxj-pvvx-6xcv                                      |1 October,|
+   |(https://github.com/veraison/services/security/advisories/GHSA-cxxj-pvvx-   |2026      |
+   |6xcv)                                                                       |          |
+   +----------------------------------------------------------------------------+----------+
+   |Veraison published GHSA-pv6g-4385-q8c8                                      |1 October,|
+   |(https://github.com/veraison/services/security/advisories/GHSA-pv6g-        |2026      |
+   |4385-q8c8)                                                                  |          |
    +----------------------------------------------------------------------------+----------+
    |CVE [CVE-2026-108265] published  [*Severity = CRITICAL (CVSS 9.1)*]         |9 October,|
    |                                                                            |2026      |
@@ -1364,6 +1755,22 @@ Table of Contents
    |                                                                            |2026      |
    +----------------------------------------------------------------------------+----------+
    |ENISA published EUVD [EUVD-2026-97781]  [*Severity = CRITICAL (CVSS 9.1)*]  |12        |
+   |                                                                            |October,  |
+   |                                                                            |2026      |
+   +----------------------------------------------------------------------------+----------+
+   |CVE [CVE-2026-109358] published  [*Severity = HIGH (CVSS 8.5)*]             |12        |
+   |                                                                            |October,  |
+   |                                                                            |2026      |
+   +----------------------------------------------------------------------------+----------+
+   |ENISA published [EUVD-2026-97660]                                           |12        |
+   |                                                                            |October,  |
+   |                                                                            |2026      |
+   +----------------------------------------------------------------------------+----------+
+   |CVE [CVE-2026-109359] published  [*Severity = HIGH (CVSS 8.7)*]             |12        |
+   |                                                                            |October,  |
+   |                                                                            |2026      |
+   +----------------------------------------------------------------------------+----------+
+   |ENISA published [EUVD-2026-97661]                                           |12        |
    |                                                                            |October,  |
    |                                                                            |2026      |
    +----------------------------------------------------------------------------+----------+
@@ -1427,12 +1834,164 @@ Table of Contents
    |                                                                            |November, |
    |                                                                            |2026      |
    +----------------------------------------------------------------------------+----------+
+   |ENISA published [EUVD-2026-117558]                                          |5         |
+   |                                                                            |November, |
+   |                                                                            |2026      |
+   +----------------------------------------------------------------------------+----------+
    |[CVE-2026-119345] published [*Severity = HIGH (CVSS 7.2)*]                  |2         |
+   |                                                                            |November, |
+   |                                                                            |2026      |
+   +----------------------------------------------------------------------------+----------+
+   |ENISA published [EUVD-2026-117556]                                          |5         |
    |                                                                            |November, |
    |                                                                            |2026      |
    +----------------------------------------------------------------------------+----------+
    |[CVE-2026-129092] published [*Severity = HIGH (CVSS 7.0)*]                  |13        |
    |                                                                            |November, |
+   |                                                                            |2026      |
+   +----------------------------------------------------------------------------+----------+
+   |ENISA published [EUVD-2026-125432]                                          |13        |
+   |                                                                            |November, |
+   |                                                                            |2026      |
+   +----------------------------------------------------------------------------+----------+
+   |GitHub published CVE-2026-137018 (https://www.cve.org/CVERecord?id=CVE-     |30        |
+   |2026-137018)                                                                |November, |
+   |                                                                            |2026      |
+   +----------------------------------------------------------------------------+----------+
+   |ENISA published [EUVD-2026-139559]                                          |30        |
+   |                                                                            |November, |
+   |                                                                            |2026      |
+   +----------------------------------------------------------------------------+----------+
+   |GitHub published CVE-2026-137019 (https://www.cve.org/CVERecord?id=CVE-     |30        |
+   |2026-137019)                                                                |November, |
+   |                                                                            |2026      |
+   +----------------------------------------------------------------------------+----------+
+   |ENISA published [EUVD-2026-139561]                                          |30        |
+   |                                                                            |November, |
+   |                                                                            |2026      |
+   +----------------------------------------------------------------------------+----------+
+   |GitHub published CVE-2026-137020 (https://www.cve.org/CVERecord?id=CVE-     |30        |
+   |2026-137020)                                                                |November, |
+   |                                                                            |2026      |
+   +----------------------------------------------------------------------------+----------+
+   |ENISA published [EUVD-2026-139562]                                          |30        |
+   |                                                                            |November, |
+   |                                                                            |2026      |
+   +----------------------------------------------------------------------------+----------+
+   |GitHub published CVE-2026-137021 (https://www.cve.org/CVERecord?id=CVE-     |30        |
+   |2026-137021)                                                                |November, |
+   |                                                                            |2026      |
+   +----------------------------------------------------------------------------+----------+
+   |ENISA published [EUVD-2026-139563]                                          |30        |
+   |                                                                            |November, |
+   |                                                                            |2026      |
+   +----------------------------------------------------------------------------+----------+
+   |GitHub published CVE-2026-137022 (https://www.cve.org/CVERecord?id=CVE-     |30        |
+   |2026-137022)                                                                |November, |
+   |                                                                            |2026      |
+   +----------------------------------------------------------------------------+----------+
+   |ENISA published [EUVD-2026-139564]                                          |30        |
+   |                                                                            |November, |
+   |                                                                            |2026      |
+   +----------------------------------------------------------------------------+----------+
+   |GitHub published CVE-2026-137023 (https://www.cve.org/CVERecord?id=CVE-     |30        |
+   |2026-137023)                                                                |November, |
+   |                                                                            |2026      |
+   +----------------------------------------------------------------------------+----------+
+   |ENISA published [EUVD-2026-139566]                                          |30        |
+   |                                                                            |November, |
+   |                                                                            |2026      |
+   +----------------------------------------------------------------------------+----------+
+   |GitHub published CVE-2026-137024 (https://www.cve.org/CVERecord?id=CVE-     |30        |
+   |2026-137024)                                                                |November, |
+   |                                                                            |2026      |
+   +----------------------------------------------------------------------------+----------+
+   |ENISA published [EUVD-2026-139567]                                          |30        |
+   |                                                                            |November, |
+   |                                                                            |2026      |
+   +----------------------------------------------------------------------------+----------+
+   |GitHub published CVE-2026-137025 (https://www.cve.org/CVERecord?id=CVE-     |30        |
+   |2026-137025)                                                                |November, |
+   |                                                                            |2026      |
+   +----------------------------------------------------------------------------+----------+
+   |ENISA published [EUVD-2026-139611]                                          |30        |
+   |                                                                            |November, |
+   |                                                                            |2026      |
+   +----------------------------------------------------------------------------+----------+
+   |GitHub published CVE-2026-137026 (https://www.cve.org/CVERecord?id=CVE-     |30        |
+   |2026-137026)                                                                |November, |
+   |                                                                            |2026      |
+   +----------------------------------------------------------------------------+----------+
+   |ENISA published [EUVD-2026-139612]                                          |30        |
+   |                                                                            |November, |
+   |                                                                            |2026      |
+   +----------------------------------------------------------------------------+----------+
+   |GitHub published CVE-2026-137027 (https://www.cve.org/CVERecord?id=CVE-     |30        |
+   |2026-137027)                                                                |November, |
+   |                                                                            |2026      |
+   +----------------------------------------------------------------------------+----------+
+   |ENISA published [EUVD-2026-139614]                                          |30        |
+   |                                                                            |November, |
+   |                                                                            |2026      |
+   +----------------------------------------------------------------------------+----------+
+   |GitHub published CVE-2026-137028 (https://www.cve.org/CVERecord?id=CVE-     |30        |
+   |2026-137028)                                                                |November, |
+   |                                                                            |2026      |
+   +----------------------------------------------------------------------------+----------+
+   |ENISA published [EUVD-2026-139616]                                          |30        |
+   |                                                                            |November, |
+   |                                                                            |2026      |
+   +----------------------------------------------------------------------------+----------+
+   |GitHub published CVE-2026-137029 (https://www.cve.org/CVERecord?id=CVE-     |30        |
+   |2026-137029)                                                                |November, |
+   |                                                                            |2026      |
+   +----------------------------------------------------------------------------+----------+
+   |ENISA published [EUVD-2026-139617]                                          |30        |
+   |                                                                            |November, |
+   |                                                                            |2026      |
+   +----------------------------------------------------------------------------+----------+
+   |GitHub published CVE-2026-137030 (https://www.cve.org/CVERecord?id=CVE-     |30        |
+   |2026-137030)                                                                |November, |
+   |                                                                            |2026      |
+   +----------------------------------------------------------------------------+----------+
+   |ENISA published [EUVD-2026-139620]                                          |30        |
+   |                                                                            |November, |
+   |                                                                            |2026      |
+   +----------------------------------------------------------------------------+----------+
+   |Cocos AI published [GHSA-fg4x-3qwj-v2w5]                                    |30        |
+   |                                                                            |November, |
+   |                                                                            |2026      |
+   +----------------------------------------------------------------------------+----------+
+   |GitHub published [GHSA-cfr4-mrfp-44px]                                      |6         |
+   |                                                                            |December, |
+   |                                                                            |2026      |
+   +----------------------------------------------------------------------------+----------+
+   |[AVD-2026-145829] published                                                 |6         |
+   |                                                                            |December, |
+   |                                                                            |2026      |
+   +----------------------------------------------------------------------------+----------+
+   |GitHub published [CVE-2026-151949]                                          |15        |
+   |                                                                            |December, |
+   |                                                                            |2026      |
+   +----------------------------------------------------------------------------+----------+
+   |GitHub published [CVE-2026-152000]                                          |15        |
+   |                                                                            |December, |
+   |                                                                            |2026      |
+   +----------------------------------------------------------------------------+----------+
+   |GitHub published [CVE-2026-152001]                                          |15        |
+   |                                                                            |December, |
+   |                                                                            |2026      |
+   +----------------------------------------------------------------------------+----------+
+   |GitHub published [CVE-2026-152002]                                          |15        |
+   |                                                                            |December, |
+   |                                                                            |2026      |
+   +----------------------------------------------------------------------------+----------+
+   |GitHub published [CVE-2026-152003]                                          |15        |
+   |                                                                            |December, |
+   |                                                                            |2026      |
+   +----------------------------------------------------------------------------+----------+
+   |GitHub published [CVE-2026-152004]                                          |15        |
+   |                                                                            |December, |
    |                                                                            |2026      |
    +----------------------------------------------------------------------------+----------+
 
@@ -1461,7 +2020,7 @@ Table of Contents
                  +--------------------+------+----------+
                  | [EUVD-2026-87851]  | 9.1  | Critical |
                  +--------------------+------+----------+
-                 | [EUVD-2026-87853]  | 7.6  | High     |
+                 | [EUVD-2026-87853]  | 8.6  | High     |
                  +--------------------+------+----------+
                  | [EUVD-2026-95996]  | 9.1  | Critical |
                  +--------------------+------+----------+
@@ -1473,11 +2032,47 @@ Table of Contents
                  +--------------------+------+----------+
                  | [EUVD-2026-96019]  | 9.1  | Critical |
                  +--------------------+------+----------+
+                 | [EUVD-2026-97660]  | 8.5  | High     |
+                 +--------------------+------+----------+
+                 | [EUVD-2026-97661]  | 8.7  | High     |
+                 +--------------------+------+----------+
                  | [EUVD-2026-97782]  | 7.2  | High     |
                  +--------------------+------+----------+
                  | [EUVD-2026-97781]  | 9.1  | Critical |
                  +--------------------+------+----------+
                  | [EUVD-2026-104535] | 9.1  | Critical |
+                 +--------------------+------+----------+
+                 | [EUVD-2026-117556] | 7.2  | High     |
+                 +--------------------+------+----------+
+                 | [EUVD-2026-117558] | 9.1  | Critical |
+                 +--------------------+------+----------+
+                 | [EUVD-2026-125432] | 7.0  | High     |
+                 +--------------------+------+----------+
+                 | [EUVD-2026-139559] | 9.8  | Critical |
+                 +--------------------+------+----------+
+                 | [EUVD-2026-139561] | 9.1  | Critical |
+                 +--------------------+------+----------+
+                 | [EUVD-2026-139562] | 6.5  | Medium   |
+                 +--------------------+------+----------+
+                 | [EUVD-2026-139563] | 8.2  | High     |
+                 +--------------------+------+----------+
+                 | [EUVD-2026-139564] | 7.4  | High     |
+                 +--------------------+------+----------+
+                 | [EUVD-2026-139566] | 6.3  | Medium   |
+                 +--------------------+------+----------+
+                 | [EUVD-2026-139567] | 7.5  | High     |
+                 +--------------------+------+----------+
+                 | [EUVD-2026-139611] | 7.5  | High     |
+                 +--------------------+------+----------+
+                 | [EUVD-2026-139612] | 7.7  | High     |
+                 +--------------------+------+----------+
+                 | [EUVD-2026-139614] | 5.3  | Medium   |
+                 +--------------------+------+----------+
+                 | [EUVD-2026-139616] | 4.4  | Medium   |
+                 +--------------------+------+----------+
+                 | [EUVD-2026-139617] | 3.7  | Low      |
+                 +--------------------+------+----------+
+                 | [EUVD-2026-139620] | 4.2  | Medium   |
                  +--------------------+------+----------+
 
                       Table 9: ENISA's issued EUVDs
@@ -1524,7 +2119,7 @@ Table of Contents
    |staleus_usenix26.pdf)       |                                         |    |        |
    +----------------------------+-----------------------------------------+----+--------+
    |BreakFAST (https://xca-     |CVE-2025-61972 (https://www.cve.org/     |4.2 |Medium  |
-   |attacks.github.io/breakfast/|CVERecord?id=CVE-2025-6197)              |    |        |
+   |attacks.github.io/breakfast/|CVERecord?id=CVE-2025-61972)             |    |        |
    |breakfast_oakland26.pdf)    |                                         |    |        |
    +----------------------------+-----------------------------------------+----+--------+
    |BadRAM (https://badram.eu/  |CVE-2024-21944                           |5.3 |Medium  |
@@ -1577,90 +2172,51 @@ Table of Contents
                             computing literature
 
    The comparison of the above with CVSS up to *10.0* for early
-   attestation indicates that it is not mature yet compared to the rest
-   of the confidential computing stack, and is currently one of the
-   weakest links in the ecosystem.
+   attestation ecosystem indicates that it is not mature yet compared to
+   the rest of the confidential computing stack, and is potentially one
+   of the weakest links in the overall ecosystem.
 
 8.  More CVEs
 
    Further code review and formal analysis has led to the following
-   potential CVEs for intra-handshake (aka early) attestation (currently
-   under review and disclosure):
+   potential CVEs for early attestation ecosystem (currently under
+   review and disclosure):
 
                  +==========+==========+================+
                  | CVSS     | Severity | Number of CVEs |
                  +==========+==========+================+
                  | 9.0–10.0 | Critical | 3              |
                  +----------+----------+----------------+
-                 | 9.8      | Critical | 2              |
+                 | 9.8      | Critical | 1              |
                  +----------+----------+----------------+
                  | 8.7      | High     | 1              |
                  +----------+----------+----------------+
-                 | 7.8      | High     | 3              |
-                 +----------+----------+----------------+
-                 | 7.7      | High     | 2              |
+                 | 7.8      | High     | 2              |
                  +----------+----------+----------------+
                  | 7.6      | High     | 1              |
                  +----------+----------+----------------+
-                 | 7.5      | High     | 6              |
+                 | 7.5      | High     | 1              |
                  +----------+----------+----------------+
-                 | 7.4      | High     | 13             |
+                 | 7.4      | High     | 12             |
                  +----------+----------+----------------+
-                 | 6.5      | Medium   | 10             |
+                 | 6.5      | Medium   | 8              |
                  +----------+----------+----------------+
-                 | 6.3      | Medium   | 10             |
-                 +----------+----------+----------------+
-                 | 5.5      | Medium   | 1              |
-                 +----------+----------+----------------+
-                 | 5.3      | Medium   | 1              |
-                 +----------+----------+----------------+
-                 | 4.4      | Medium   | 1              |
-                 +----------+----------+----------------+
-                 | 4.3      | Medium   | 1              |
-                 +----------+----------+----------------+
-                 | 4.2      | Medium   | 1              |
-                 +----------+----------+----------------+
-                 | 3.7      | Low      | 1              |
+                 | 6.3      | Medium   | 9              |
                  +----------+----------+----------------+
 
-                    Table 11: Expected CVEs for intra-
-                    handshake (aka early) attestation
-                               under review
+                    Table 11: Expected CVEs for early
+                    attestation ecosystem under review
 
    These are preliminary estimates of scores, not final assigned score.
    They are still under review.
 
-9.  Vulnerable Implementations
+   Note that within each column, the 9.0–10.0 row excludes entries
+   listed separately with exact scores.  Each record is counted once per
+   column.
 
-   As demonstrated in [Intra-handshake.fail] and
-   [Intra-handshake.fail-repo], at least the following intra-handshake
-   implementations are vulnerable:
+9.  Archived/Mitigated Implementations
 
-   *  Meta's AI (https://ai.meta.com/static-resource/private-processing-
-      technical-whitepaper): [CVE-2026-33697] and [EUVD-2026-16488]
-      [*Severity = HIGH (CVSS 7.5)*]
-
-   *  Edgeless Systems Contrast (https://github.com/edgelesssys/
-      contrast): [CVE-2026-33697] and [EUVD-2026-16488] [*Severity =
-      HIGH (CVSS 7.5)*]
-
-   Both violate the fundamental requirement in SEAT charter of binding
-   to connection.
-
-   As presented in Section 9.2 of [EarlyAttestationTschuess], while a
-   workaround for [CVE-2026-100835] and [GHSA-Edgeless-Systems5]
-   [*Severity = CRITICAL (CVSS 9.1)*] has been applied in Contrast
-   v1.16.0 in an *optional* manner, *users of Edgeless Systems Contrast
-   need to blindly trust Edgeless Systems for the provided hardware
-   identifiers*. This keeps Edgeless Systems within the TCB.
-
-   If you are aware of any other intra-handshake attestation
-   implementation, please let us know so that we can check and
-   responsibly disclose the vulnerabilities to them.
-
-9.1.  Archived/Mitigated Implementations
-
-   The following intra-handshake implementations were vulnerable and
+   The following early attestation implementations were vulnerable and
    have been *archived* or moved to *post*-handshake attestation:
 
    *  CCC Attestation SIG (https://github.com/CCC-Attestation)'s adopted
@@ -1675,13 +2231,27 @@ Table of Contents
       to post-handshake attestation since v0.9.0
 
    *  Privasys rustls <= privasys-v0.2.0 (https://github.com/Privasys/
-      rustls): [GHSA-Privasys-rustls] [*Severity = HIGH (CVSS 7.4)*],
-      *archived* and Privasys migrated to post-handshake attestation
+      rustls): [GHSA-Privasys-rustls] and [CVE-2026-108266] [*Severity =
+      CRITICAL (CVSS 9.1)*], *archived* and Privasys migrated to post-
+      handshake attestation
 
    *  Privasys go <= privasys-v0.3.0-go1.26.5
-      (https://github.com/Privasys/go): [GHSA-Privasys-go] [*Severity =
-      HIGH (CVSS 7.4)*], *archived* and Privasys migrated to post-
-      handshake attestation
+      (https://github.com/Privasys/go): [GHSA-Privasys-go] and
+      [CVE-2026-108267] [*Severity = CRITICAL (CVSS 9.1)*], *archived*
+      and Privasys migrated to post-handshake attestation
+
+   If you are aware of any other early (intra-handshake) attestation
+   implementation not covered in the papers [Intra-handshake.fail] and
+   [EarlyAttestationTschuess], please let us know so that we can check
+   and responsibly disclose the vulnerabilities to them.
+
+   See [AVD-2026-145829], [GHSA-cfr4-mrfp-44px], and
+   [EarlyAttestationTschuess] for the details on implementations that we
+   believe to be potentially vulnerable at the time of writing.  Readers
+   are encouraged to perform their own judgement.  Any corrections to
+   the draft are welcome at https://github.com/muhammad-usama-sardar/
+   intra-handshake-fail (https://github.com/muhammad-usama-sardar/intra-
+   handshake-fail).
 
 10.  Vulnerable Protocol Specifications
 
@@ -1689,8 +2259,9 @@ Table of Contents
    attestation _path_ are vulnerable to [CVE-2026-33697] and
    [EUVD-2026-16488]:
 
-   *  [I-D.fossati-tls-attestation-09]: symbolic proof of insecurity;
-      [I-D.fossati-tls-attestation-10] *withdrawn* after the CVE
+   *  [I-D.fossati-tls-attestation-09]: symbolic proof of insecurity
+      [EarlyAttestationTschuess]; [I-D.fossati-tls-attestation-10]
+      *withdrawn* after the CVE
 
    *  [I-D.ritz-seat-facts]: symbolic proof of insecurity; draft
       *archived*
@@ -1743,14 +2314,16 @@ Table of Contents
    3.  Application traffic key (atsc) used for encryption of application
        data
 
-   Please see Sec. 6.2 of [Intra-handshake.fail] for details.
+   Please see Sec. 6.2 of [Intra-handshake.fail] and
+   [EarlyAttestationTschuess] for details.
 
    In early attestation, Evidence must be conveyed before the server
    Finished message, and no later carrier is available: SEAT charter
    precludes modification of the TLS protocol, so no new handshake
    message can be introduced to convey Evidence after server
-   authentication.  Level 3 is therefore unachievable in early
-   attestation alone.
+   authentication.  Hence, level 3 may not be achievable in early
+   attestation alone without additional assumptions within the scope of
+   SEAT charter.
 
 12.  Security Properties (Correlation Goals)
 
@@ -1763,11 +2336,12 @@ Table of Contents
 
    3.  Correlation of Evidence to Client’s Application Traffic Key (G3)
 
-   Please see Sec. 6.3 of [Intra-handshake.fail] for details.
+   Please see Sec. 6.3 of [Intra-handshake.fail] and Sec. 6.2
+   [EarlyAttestationTschuess] for details.
 
 13.  Main Results
 
-   *  All analyzed binding mechanisms and the corresponding
+   *  The analyzed binding mechanisms and the corresponding
       implementations of intra-handshake attestation are vulnerable to
       relay attacks.
 
@@ -1796,6 +2370,13 @@ Table of Contents
 
    Please see Sec. 7.1 and Figure 5 of [Intra-handshake.fail] for
    details of attacks.
+
+   The proposed mechanism uses the binder rdata = (ar, cb, pubEK) in
+   proposal/tls-lib-simple.pvl, where hs is the TLS 1.3 Handshake
+   Secret, log_SH is the ClientHello...ServerHello transcript, and ar is
+   the attestation nonce; cb = kdf_exp(hs, log_SH) replaces the early
+   exporter used by binder3.  This construction is described in Sec. 7.2
+   of [Intra-handshake.fail].
 
 13.1.  Expected Results
 
@@ -1866,9 +2447,10 @@ Table of Contents
 
 14.1.  Implications of Findings for IETF SEAT WG
 
-   *  We believe post-handshake attestation alone, such as draft-
-      fossati-seat-expat (https://datatracker.ietf.org/doc/draft-
-      fossati-seat-expat/), can achieve level 3 binding.
+   Our analysis suggests the following:
+
+   *  In our analysis, [I-D.fossati-seat-expat] alone (without early
+      attestation) can achieve level 3 binding.
 
    *  Post-handshake attestation requires one additional round trip, in
       which the Verifying Relying Party conveys the attestation nonce
@@ -1881,16 +2463,17 @@ Table of Contents
       intra-handshake attestation and post-handshake attestation)
       [I-D.fossati-seat-early-attestation] and [I-D.ritz-seat-facts] may
       add *unnecessary complexity* of intra-handshake attestation
-      without adding any security benefit compared to post-handshake
-      attestation alone, such as draft-fossati-seat-expat
-      (https://datatracker.ietf.org/doc/draft-fossati-seat-expat/).  We
-      are not aware of any *security property* that hybrid proposals can
-      achieve that post-handshake attestation alone cannot achieve.
+      without adding any security benefit compared to
+      [I-D.fossati-seat-expat].  From all the discussions at several
+      forums, we are not aware of any *security property* that hybrid
+      proposals can achieve that [I-D.fossati-seat-expat] alone cannot
+      achieve.
 
    *  As demonstrated by our symbolic analysis using ProVerif, the
       protocol specifications [I-D.fossati-seat-early-attestation] and
-      [I-D.ritz-seat-facts] remain vulnerable to CVE-2026-33697.  We
-      have also proved that [I-D.fossati-seat-early-attestation-04] and
+      [I-D.ritz-seat-facts] remain vulnerable to vulnerability class of
+      [CVE-2026-33697].  We have also proved that
+      [I-D.fossati-seat-early-attestation-04] and
       [I-D.fossati-seat-early-attestation] violate the security theorems
       in the computational model.
 
@@ -1906,13 +2489,14 @@ Table of Contents
       [I-D.fossati-tls-attestation-10].
 
    *  Remote attestation _within_ the handshake is very dangerous, since
-      to our knowledge, it is one of the highest scored published
+      to our knowledge, it leads to some of the highest scored published
       vulnerabilities in confidential computing literature (see
       Section 7).  For reference, *Heartbleed* was *7.5 CVSS*.
 
- Given the high- and critical-severity vulnerabilities, we recommend
- that the developers and maintainers of intra-handshake attestation MUST
- urgently move to post-handshake attestation.
+   Given the high- and critical-severity vulnerabilities in the early
+   attestation ecosystem, we recommend that the developers and
+   maintainers of intra-handshake attestation urgently move to
+   {{I-D.fossati-seat-expat}}.
 
 14.4.  Implications of Findings for Agent2Agent
 
@@ -1942,9 +2526,513 @@ Table of Contents
    that intervention remains feasible as agents interact.  Relying
    parties should therefore consider how authorization boundaries,
    attribution, monitoring, and timely suspension or revocation are
-   maintained throughout the interaction.  These are operational
-   governance considerations, not additional security properties
-   established by the formal analysis in this draft.
+   maintained throughout the interaction.  For delegated operations,
+   deployments should state where and by when revocation takes effect,
+   and whether work already accepted may still complete.  For example,
+   the party authorized to intervene could check a status record for the
+   delegated authority showing which enforcement points have confirmed
+   revocation, when each applied it, and where confirmation is still
+   pending.  The record could also indicate whether work already
+   accepted or passed on to another service can still proceed, and flag
+   any cases where this is unknown.  If confirmation is overdue, the
+   deployment should specify who follows up and which dependent actions,
+   if any, must wait until enforcement status is known.
+
+   Even if revocation takes effect within the stated time, it may come
+   too late to prevent an irreversible action.  Deployments should
+   specify in advance when an agent may act immediately within its
+   authority and when human review is required, weighing the risk of
+   acting against the risk of delay.  While review is pending, the agent
+   should pause the task.  The agent may take a step only if it is
+   reversible, policy explicitly permits it, and the reviewer can still
+   prevent the proposed action and its irreversible effects.  If handing
+   the task to another service would leave no further opportunity to
+   prevent the action, the handoff should proceed only after the
+   required checks have passed.  Where human approval is required, the
+   relying party should check before execution or irreversible handoff
+   that the approval still covers the proposed action in light of any
+   material changes since review.  If the relying party cannot establish
+   that the approval still applies, it should pause the action for
+   reassessment.
+
+   For example, approval to send a document only to the members of a
+   group at review time does not cover a new member, even if that member
+   is authorized to receive it.  If the reviewer explicitly approved
+   delivery to whoever belongs to the group at delivery time, a
+   membership change alone need not trigger another review.  An existing
+   member can also lose authorization to receive the document without
+   leaving the group.  At the last opportunity to stop delivery, the
+   service controlling release should check that the approval covers the
+   actual recipients and that each is still authorized to receive the
+   document.  A check performed immediately before disclosure does not,
+   by itself, establish that the underlying authorization information
+   accurately reflects the recipient's current entitlement.  If the
+   service cannot establish both conditions for a recipient at
+   disclosure, it should withhold the document from that recipient.  It
+   may still deliver to other recipients only if the approval and
+   applicable policy permit separate deliveries and the service
+   establishes both conditions for each of them.
+
+   For a deterministic release check, a proof of correct execution can
+   establish the decision for the committed inputs but cannot by itself
+   show that the service enforced that decision.  The relying party
+   should pause any irreversible handoff to another service unless it
+   can establish that the service will enforce both conditions on every
+   delivery path, including retries and alternate routes, taking account
+   of changes up to the point of disclosure.
+
+   Suppose a security advisory calls into question the binding between
+   Evidence and the TLS connection over which a service obtained a
+   recipient list.  The relying party should be able to identify each
+   delivery that relied on that binding, including work queued or passed
+   to other services.  Figure 1 illustrates how the service could
+   reassess a delivery before release or retry.  For a group, apply the
+   figure to each recipient's delivery only if both the approval and
+   applicable policy permit separate deliveries.  The service can then
+   reassess a pending delivery to B without repeating a completed
+   delivery to A.
+
+      Proposed delivery or retry        Later advisory
+             |                          Trace affected deliveries.
+             |                                |
+             +--------------------------------+
+             v
+      Has this delivery already occurred
+      or become impossible to stop? -- Yes --> Do not retry.
+             | No or unknown                   Assess the impact.
+             v
+      Is delivery still pending and
+      preventable on every path? -- No or unknown --> Escalate.
+             | Yes                                    Request a hold
+             |                                        on every path.
+             |                                        Check status.
+             |                                        Do not retry.
+             v
+      Does delivery rely on a disputed
+      binding between Evidence and
+      an earlier TLS connection? ----- No ---------------------------+
+             | Yes or unknown                                        |
+             v                                                       |
+      Request a hold on every path.                                  |
+      Has each service confirmed                                     |
+      that its hold still covers                                     |
+      this delivery? ------------- No or unknown --> Escalate.       |
+             | Yes                                   Do not resume.  |
+             v                                                       |
+      Attestation on a new connection alone cannot establish         |
+      the origin of the earlier list.                                |
+      Has the designated reviewer independently                      |
+      verified the list? --------- No or unknown --> Keep delivery   |
+             | Yes                                   on hold.        |
+             +<------------------------------------------------------+
+             v
+      At the last point of control, is the recipient still
+      authorized, does the approval apply, and are all release
+      conditions met on every path?
+             |
+             +-- No or unknown --> Withhold if still possible.
+             |                     Recheck delivery status.
+             v Yes
+      Release within the approved scope.
+
+                  Figure 1: Reassessing document delivery
+
+   A hold confirmation indicates that a service paused the identified
+   delivery, which may resume later if the release conditions are met.
+   Verification of the recipient list does not, by itself, lift an
+   existing hold or override a revocation.  If responsibility or routing
+   changes, the party authorized to intervene should verify that the
+   hold still covers the same delivery on every path that could complete
+   it.  This includes any previous path that remains active.  If any
+   required confirmation is missing, assume delivery may still proceed,
+   escalate, and do not resume or retry.  If it is too late to stop
+   delivery, assess the impact and follow the applicable incident
+   procedure.
+
+   Record the observed delivery status separately from the decision to
+   request a hold and from each service's confirmation.  When more than
+   one path or attempt can complete the same delivery, link each
+   observed outcome at the relevant delivery boundary to the path and an
+   attempt identity unambiguous in its applicable scope, where the link
+   is established.  If delivery is confirmed but the path or attempt is
+   uncertain, retain the confirmed delivery status and record that
+   uncertainty separately.  If delivery status is unknown, record that
+   uncertainty, escalate, and do not retry.
+
+   The designated reviewer could, for example, confirm the exact list
+   with its authorized source.  The reviewer can link the reassessment
+   to the original decision and record who decided, when, on what
+   evidence and why, along with the outcome and the status of each hold.
+
+   These are operational governance considerations, not additional
+   security properties established by the formal analysis in this draft.
+
+14.4.1.  Identity of the AI Agent
+
+   A relying party that can identify an agent still has to establish who
+   authorised the agent to act, whether that authority covers the
+   specific action, and whether the authority still holds when the
+   action is performed.  Attestation Evidence and the Attestation
+   Results a Verifier produces from it [RFC9334] describe the platform
+   and workload the agent runs on and do not by themselves establish the
+   principal's delegation for this action.  Early attestation can leave
+   a relying party holding valid Evidence from a genuine platform for an
+   agent its principal never authorised, one that has gone beyond the
+   authority granted, or one whose authority was withdrawn after
+   attestation.  [I-D.morrison-acts-for-05] illustrates some of these
+   checks for an agent signing in to a website on behalf of a person:
+   its pass names the person by an identifier specific to that website
+   and the agent as actor in the sense of Section 4.1 of [RFC8693] and
+   carries the limits the person set.  Where policy also requires the
+   person's acknowledgement of a specific operation, the relying party
+   needs separate evidence of that acknowledgement.  Once the issuer
+   records withdrawal, it stops issuing passes for that grant.  A pass
+   already issued can remain valid until its expiry, at most 300 seconds
+   after withdrawal was recorded.  The profile is single-hop, leaves out
+   how the person grants authority to the agent and makes no use of
+   platform attestation.  The profile adds no security property to the
+   formal analysis in this draft.
+
+14.4.2.  Verifiable Execution as Defense in Depth
+
+   Attestation Evidence, even when correctly bound to the connection and
+   to the hardware, establishes the state of the platform at attestation
+   time; any inference that a specific output came from a specific
+   program and input still rests on trusting that platform and its
+   attestation chain.  Where the integrity of a deterministic output
+   matters to the relying party, deployments can complement attested
+   channels with a succinct proof of correct execution, such as a STARK
+   proof [STARK].  Such proofs can also be used without a TEE when
+   confidentiality of the input against the executor is not required, or
+   when the party that holds the input generates the proof itself.
+
+   In the paired pattern, the relying party commits to its input with
+   fresh randomness r of fixed length, c = H(x || r), before sending x
+   and r over the attested channel together with a fresh challenge.  The
+   remote service computes y = P(x) and returns y together with a proof
+   that y is the output of program P on an input opening c, bound to the
+   identifier of P, c, y, and the challenge.  The relying party verifies
+   the proof against these values and acts on y only if verification
+   succeeds.  Proof verification establishes only that P produced y on
+   the committed input, not that acting on y is authorized; where the
+   action relies on an agent's authority or delegation, the relying
+   party still has to check at that point that the authority covers the
+   action and has not been withdrawn (see Section 14.4 and
+   Section 14.4.1).
+
+   The two mechanisms cover different properties:
+
+   *  Attested TLS, with the binding rules discussed in this draft, aims
+      to protect the confidentiality of x and y by releasing x only over
+      an encrypted channel bound to the intended TEE, conditional on TEE
+      isolation and the attestation TCB.
+
+   *  The execution proof protects the integrity of y.  Verification
+      does not depend on the hardware vendor's attestation
+      infrastructure or on the party supplying reference values, which
+      otherwise remain inside the relying party's TCB.  For integrity,
+      the trusted base shifts to the agreed identifier of P and the
+      proof verifier.
+
+   If attestation fails open, for example through a relay, a diversion,
+   or a verifier that accepts invalid Evidence, confidentiality of x and
+   y is lost and the mitigations in this draft remain necessary.
+   However, a forged or altered y fails proof verification, so the
+   relying party does not act on it.  STARK proofs rely on symmetric
+   hash-based assumptions rather than algebraic hardness assumptions,
+   require no trusted setup, and are considered plausibly post-quantum
+   secure, which matters for evidence that must remain checkable over
+   long periods.  Where a proof travels over a channel that may be
+   compromised, or is checked later by a third party, a zero-knowledge
+   STARK proof reveals no additional information about x beyond what can
+   already be inferred from y and the other public inputs (such as c,
+   the identifier of P, and the challenge).
+
+   This pattern has preconditions.  It applies to deterministic programs
+   over committed inputs; a program that reads server-side state needs
+   that state committed and bound into the proof, or an attacker outside
+   the TEE can supply false state and still produce a valid proof.  For
+   stateful programs, binding the state commitment into the proof is not
+   sufficient on its own: the relying party also needs an expected
+   commitment, or a rule for accepting one, that is authenticated
+   independently of the prover.  Where state freshness matters, the
+   relying party checks the commitment against that rule (for example,
+   signed commitments with version or expiry bounds, or a transparency
+   log), since a fresh challenge establishes freshness of the request,
+   not of the state.  Proof generation adds latency and cost: it is
+   practical today for tools, policy checks, and verifier logic, while
+   proving full model inference remains expensive.  The proof shows that
+   P was executed faithfully, not that P is the right or bug-free
+   program, so the identifier of P still has to be agreed out of band.
+   These are deployment considerations, not additional security
+   properties established by the formal analysis in this draft.
+
+14.4.3.  Authority and Decision Evidence at Dispatch
+
+   Attestation Evidence and execution proofs describe the agent and what
+   ran on committed input.  They do not establish that the principal
+   authorised this particular action, that the delegation covers its
+   parameters, or that the authority still held when the action was
+   dispatched.  The relying party needs evidence of the authorisation
+   decision at the point where the action is committed.
+
+   Two objects should be kept separate: the agent identity, which names
+   the agent and its principal or controller, and the delegation, which
+   states what that controller has permitted the agent to do (see
+   Section 14.4.1).  Delegation narrows: each step in a chain has to
+   fall within the authority of the party that issued it, and authority
+   read from different chains is not pooled.  Where policy requires
+   several authorities for an action, each required chain has to
+   authorise that action in full.  A wider authority cannot be assembled
+   by combining narrower grants.  Where it is genuinely needed, it comes
+   from a new delegation by a party that already holds the wider scope.
+
+   Where multiple distinct approvers are required, a second signature or
+   a different key identifier over the same record does not by itself
+   show that a second person approved.  The authority record names the
+   appointment list that binds each signing key to a person, the version
+   of that list, and its age, and it establishes the approvers' distinct
+   authorised identities in the appointment scope that applies.  With
+   all other gates satisfied, a current list that supports the
+   appointments permits this check to pass.  When authority cannot be
+   established, dispatch is withheld and the record distinguishes the
+   reason: positive evidence of denial or withdrawal is recorded
+   separately from a known expired state and from unavailable or
+   insufficient evidence, so a later reliance appraisal can apply the
+   receiver-side verdicts and reliance record (Section 14.4.4) without
+   treating every withheld dispatch as positive evidence against
+   reliance.
+
+   Before dispatch, the enforcement point checks the authority against
+   the exact proposed action: the principal, the agent and its
+   delegation chain, the target resource, the permitted operation and
+   limits, the expiry, and the revocation state.  The decision is bound
+   to a digest of the action parameters, so an approval for one request
+   does not cover a modified request.  Where a separate approval is
+   required, the enforcement point compares the exact action against
+   authenticated evidence of that approval, not merely a digest of the
+   request in its own decision record.  It establishes that the approval
+   and the underlying entitlement remain applicable at the last point
+   where the irreversible effect can still be prevented, including
+   retries or alternate routes.  A recent read of the authority state
+   does not by itself establish the currency of the underlying
+   entitlement.  If these conditions cannot be established, the action
+   is withheld and reassessed.  Where the authority state was read from
+   a status source, the decision records the time of the read and the
+   maximum age it accepts.  If the state cannot be confirmed within that
+   age, the action is withheld and the record distinguishes an expired
+   state from unavailable or insufficient evidence.  During a long-
+   running action the authority is checked again at the next enforcement
+   point.  A revocation stops subsequent steps that still require the
+   revoked authority from its effective time; the record establishes the
+   decision and its effective time, while whether a given path enforced
+   it and what effect had already committed are separate observations.
+
+   The decision is emitted as a signed, content-addressed record, the
+   Portable Proof record model used for authority decisions and
+   receipts.  The record names the authority checked, the action digest,
+   the decision, and a typed reason where it refuses.  When a reason
+   code covers several grounds, the relying party checks the decision
+   record and any authenticated evidence bound to that decision.  If
+   these do not establish which grounds the service relied on, the
+   relying party reports the refusal and leaves the specific grounds
+   undetermined.  The signature sits outside the content hash, so a
+   relying party or later auditor can verify the record offline without
+   contacting the issuer, and a key can be rotated or replaced without
+   changing the content identifier.  Retaining the content identifier
+   after re-signing does not by itself establish that the signing key
+   was authorised at the recorded decision time; offline appraisal
+   relies on authenticated key history or other applicable trust
+   evidence.  A principal is identified by an identifier specific to the
+   relying party, and an agent or root authority by its key, such as a
+   wallet address or a public key thumbprint, rather than by an
+   unverified label.  Where privacy requires unlinkability, other stable
+   identifiers or keys disclosed by the decision evidence are considered
+   as well.
+
+   The decision record establishes that a check was made and what it
+   decided.  It does not by itself establish that every execution path
+   enforced that decision.  The deployment has to ensure that no path
+   bypasses the enforcement point, and the record covers only the path
+   on which it was produced.
+
+   An executable suite covering the checks in this section, with eight
+   cases, a script that verifies every disclosed envelope offline, and a
+   hosted-service reproduction kit that runs the same cases under an
+   operator's own account and keys, is in the Portable Proof authority-
+   at-dispatch packet at
+   https://github.com/proofable/docs/tree/de8e84253aee9d342bd9d7c425454a135fc5205b/public/
+   evidence/aaif/authority-at-dispatch/2026-11-23-suite-c2.
+
+14.4.4.  Receiver-Side Verdicts and Reliance Records
+
+   Attestation validity and justified reliance are different questions.
+   Evidence can verify while the binding it proves is weaker than the
+   reliance placed on it, while the authority behind it is unknown or
+   withdrawn, while reference values are missing, or while revocation
+   information is too old to trust.  Section 14 notes that attestation
+   is not governability; this section makes the receiving party's
+   decision recordable, so that a later reader can tell these situations
+   apart without asking the party that decided.
+
+   A relying party SHOULD record, for each reliance decision, a verdict
+   from the following set, together with the reason codes and evidence
+   references that produced it:
+
+   *  *ALLOW* — the evidence, binding level, authority, and freshness
+      all support the reliance actually placed on them, and no condition
+      or human decision is outstanding.
+
+   *  *ALLOW_CONDITIONAL* — reliance is supportable only under a named
+      condition whose receipt is not yet present (for example, a Level 2
+      binding relied on as Level 2, with a post-handshake confirmation
+      still to arrive).  This verdict is not partial permission for an
+      irreversible step: while the condition is outstanding, only
+      reversible, logged preparation is in scope, and no effect token
+      (see Stacked gates below) is issued.  When the matching receipt
+      arrives and no other gate is outstanding, the verdict becomes
+      ALLOW; a receipt that does not match is REFUSE.  A Level 2
+      reliance does not remain conditional once the required matching
+      receipt is present.
+
+   *  *ESCALATE* — the evidence is complete, but policy requires a named
+      human to decide, within a stated deadline.  ESCALATE is not a
+      statement that evidence is missing; if the reviewer or the
+      deadline is not named, the verdict is NOT EVALUABLE instead.
+
+   *  *STALE* — the material was once usable but is no longer current:
+      evidence past its validity, a revocation cache older than its
+      bound, an expired qualification required for the reliance, or a
+      decision deadline that has passed.  A timeout MUST NOT be recorded
+      as, or converted into, an automatic ALLOW.
+
+   *  *NOT EVALUABLE* — the receiver cannot establish what it would be
+      relying on: reference values missing, authority unknown, verifier
+      unreachable, evidence incomplete, a required binding level above
+      the level actually proven (without a false claim), or a condition
+      or reviewer left unnamed.  Missing evidence MUST NOT be recorded
+      as a pass, and MUST NOT be conflated with positive evidence
+      against reliance, because the remedy differs: supply the missing
+      material.
+
+   *  *REFUSE* — positive evidence against reliance: authority
+      withdrawn, a withdrawn qualification required for the reliance, a
+      binding claim exceeding the level proven (including relayed
+      evidence from another machine presented as local), a condition
+      receipt that does not match its condition, or a human denial at
+      any point.
+
+   When several verdicts apply, the recorded verdict is the first in
+   this priority order:
+
+   REFUSE > NOT EVALUABLE > STALE > ESCALATE >
+   ALLOW_CONDITIONAL > ALLOW
+
+14.4.4.1.  The reliance record
+
+   The record states, at minimum: the subject and session the decision
+   was bound to; the binding level proven and the level relied on; the
+   evidence appraised, by digest; what was missing, stale, negative, or
+   incomplete; the authority and reference-value sources consulted and
+   their age; the verdict and reason codes; and the time of decision.
+   The original attestation result and the reliance decision are
+   recorded separately: a valid result does not by itself establish that
+   reliance was justified, and a decision not to rely does not rewrite
+   the result.  Attribution is unchanged in either case.
+
+   Qualification is part of the record, not an assumption.  The
+   verifier, reference-value provider, and platform each have a
+   qualification state (current, expired, withdrawn, unknown) with its
+   own validity window.  A withdrawn qualification required for the
+   reliance is positive evidence against that reliance (REFUSE); an
+   expired qualification is STALE and an unknown qualification is NOT
+   EVALUABLE, subject to the stated verdict priority.  This holds even
+   when the Evidence itself verifies.
+
+   Re-evaluation does not overwrite history.  When new evidence arrives
+   — for example, post-handshake (expat) confirmation after an intra-
+   handshake decision — the receiver records a new verdict linked to the
+   previous one, stating what changed.  A decision that was NOT
+   EVALUABLE can become ALLOW on the new material while the earlier
+   record remains readable as it stood.
+
+14.4.4.2.  Stacked gates and the commit point
+
+   A condition and a human decision can be outstanding at the same time.
+   In that stacked case the verdict is ESCALATE, not ALLOW_CONDITIONAL:
+   the human gate dominates, and conditional release is never reached
+   while a person still has to decide.  The transitions follow from the
+   priority order.  If the condition receipt arrives first, the verdict
+   remains ESCALATE.  If the human approves first, it drops to
+   ALLOW_CONDITIONAL.  When both are satisfied, it becomes ALLOW.  A
+   denial at any point is REFUSE, and a passed deadline is STALE.
+
+   Neither pending gate permits an irreversible step.  The mechanism is
+   an effect token: a capability that the execution gateway checks at
+   the commit point against every gate — condition receipt present and
+   matching, named reviewer approval recorded, evidence still fresh.
+   While any gate is pending, no token is issued and only reversible,
+   logged preparation is in scope.  An already-issued token does not
+   establish that the gates remain satisfied.  At commit the gateway
+   should establish that the required approvals and other gates still
+   hold, and withhold the effect if it cannot establish this.
+   Prevention depends on enforcement at every active path before the
+   irreversible effect.
+
+   Acknowledging a withdrawal request does not establish that release
+   was prevented.  The service should distinguish receipt of the
+   request, enforcement on every active delivery path, and the observed
+   outcome for each recipient.
+
+14.4.4.3.  Worked rows
+
+   The following rows illustrate the mapping; a machine-readable vector
+   set accompanies this contribution so other implementations can check
+   their reading row by row.
+
+          +=================================+===================+
+          | Situation                       | Verdict           |
+          +=================================+===================+
+          | Level 3 claimed, only intra-    | REFUSE            |
+          | handshake binding proven        |                   |
+          +---------------------------------+-------------------+
+          | Level 1 proven, Level 2 relied  | NOT EVALUABLE     |
+          | on, no false claim              |                   |
+          +---------------------------------+-------------------+
+          | Level 2 proven and relied on as | ALLOW_CONDITIONAL |
+          | Level 2, confirmation pending   |                   |
+          +---------------------------------+-------------------+
+          | Post-handshake G3, fresh,       | ALLOW             |
+          | authority covers                |                   |
+          +---------------------------------+-------------------+
+          | Evidence valid, authority       | REFUSE / NOT      |
+          | withdrawn / unknown             | EVALUABLE         |
+          +---------------------------------+-------------------+
+          | Evidence expired, or revocation | STALE             |
+          | cache stale                     |                   |
+          +---------------------------------+-------------------+
+          | Reference values missing, or    | NOT EVALUABLE     |
+          | verifier unreachable            |                   |
+          +---------------------------------+-------------------+
+          | Condition receipt missing and   | ESCALATE          |
+          | human decision pending          |                   |
+          +---------------------------------+-------------------+
+          | Human approves, receipt still   | ALLOW_CONDITIONAL |
+          | missing                         |                   |
+          +---------------------------------+-------------------+
+          | Both gates satisfied            | ALLOW             |
+          +---------------------------------+-------------------+
+          | Denial at any point; receipt    | REFUSE            |
+          | mismatch                        |                   |
+          +---------------------------------+-------------------+
+          | Deadline passes while gates     | STALE             |
+          | pending                         |                   |
+          +---------------------------------+-------------------+
+          | Re-evaluated on new expat       | new verdict,      |
+          | evidence                        | prior preserved   |
+          +---------------------------------+-------------------+
+
+                                  Table 15
 
 15.  Technical Details
 
@@ -2000,7 +3088,7 @@ Table of Contents
 
 15.3.  Properties
 
-   Properties in [Intra-handshake.fail] are complemetary to properties
+   Properties in [Intra-handshake.fail] are complementary to properties
    in [ID-Crisis].  Sec. 8 of [ID-Crisis] mentions:
 
       We emphasize that both diversion and relay attacks are orthogonal
@@ -2013,8 +3101,9 @@ Table of Contents
 
 15.4.1.  Vulnerabilities
 
-   Sec. 7.1 of [Intra-handshake.fail] presents the technical details
-   with abstract attack traces of the vulnerabilities.
+   Sec. 7.1 of [Intra-handshake.fail] and Sec. 7 of
+   [EarlyAttestationTschuess] present the technical details with
+   abstract attack traces of the vulnerabilities.
 
 15.4.2.  Mitigations
 
@@ -2033,20 +3122,15 @@ Table of Contents
 15.5.  Artifacts
 
    Artifacts are available at [Intra-handshake.fail-repo] under Apache-
-   2.0 License.
+   2.0 License.  The artifact snapshot used for the results in this
+   revision is commit 57b3001e9f7f0afb0e6325658025bdff829adc02 of
+   [Intra-handshake.fail-repo].
 
 16.  Media Coverage
 
    Several cybersecurity and media professionals and bloggers have
    covered the vulnerabilities to protect the community from the harm of
    early attestation.
-
-   If you have written an article on this and would like to be added
-   here, please send us a PR at https://github.com/muhammad-usama-
-   sardar/intra-handshake-fail (https://github.com/muhammad-usama-
-   sardar/intra-handshake-fail) or an email with the subject "Media
-   coverage of EarlyAttestationTschüss (EAT)/EarlyAttestationBleed/
-   Intra-handshake.fail."
 
 16.1.  EarlyAttestationTschüss (EAT)
 
@@ -2070,7 +3154,26 @@ Table of Contents
    *  NHI Forum (https://nhimg.org/community/nhi-breaches/attested-tls-
       relay-attacks-what-do-security-teams-need-to-change/)
 
-16.1.1.  CVE-2026-100835
+16.1.1.  AVD-2026-145829
+
+   [AVD-2026-145829]
+
+   *  Alibaba Cloud Vulnerability Database (https://avd.aliyun.com/
+      detail?id=AVD-2026-145829)
+
+   *  Hackerwire (https://www.thehackerwire.com/vulnerability/CVE-
+      2026-145829/)
+
+   *  securityonline (https://securityonline.info/cve-watchtower/cve-
+      2026-145829/)
+
+   *  feedly (https://feedly.com/cve/CVE-2026-145829)
+
+   *  ismalicious (https://ismalicious.com/cve/CVE-2026-145829)
+
+   *  vulnfox (https://vulnfox.ai/en/cve/CVE-2026-145829/)
+
+16.1.2.  CVE-2026-100835
 
    [CVE-2026-100835]
 
@@ -2089,7 +3192,7 @@ Table of Contents
    *  CIRCL's vulnerability (https://vulnerability.circl.lu/vuln/cve-
       2026-100835)
 
-16.1.2.  CVE-2026-112377
+16.1.3.  CVE-2026-112377
 
    [CVE-2026-112377]
 
@@ -2103,7 +3206,7 @@ Table of Contents
    *  Hackerstorm (https://www.hackerstorm.com/nvd/search/
       cveTestReport.php?id=CVE-2026-112377)
 
-16.1.3.  CVE-2026-108362
+16.1.4.  CVE-2026-108362
 
    [CVE-2026-108362]
 
@@ -2121,7 +3224,7 @@ Table of Contents
    *  Phish Herald (https://phishherald.com/topic/vulnerabilities/orgs-
       face-impersonation-risk-privasys-ra-tls/)
 
-16.1.4.  CVE-2026-108265
+16.1.5.  CVE-2026-108265
 
    [CVE-2026-108265]
 
@@ -2134,7 +3237,7 @@ Table of Contents
    *  acidpeak (https://www.acidpeak.com/product/privasys-enclave-os-
       mini/)
 
-16.1.5.  CVE-2026-108266
+16.1.6.  CVE-2026-108266
 
    [CVE-2026-108266]
 
@@ -2155,7 +3258,7 @@ Table of Contents
    *  datasaferadar (https://datasaferadar.com/section/vulnerabilities/
       privasys-rustls-quote-relay-flaw-bypasses/)
 
-16.1.6.  CVE-2026-108267
+16.1.7.  CVE-2026-108267
 
    [CVE-2026-108267]
 
@@ -2172,7 +3275,7 @@ Table of Contents
       (https://darkwebdispatch.com/topic/vulnerabilities/patch-privasys-
       go-before-v0-5-1-to-block-critical/)
 
-16.1.7.  CVE-2026-108268
+16.1.8.  CVE-2026-108268
 
    [CVE-2026-108268]
 
@@ -2188,7 +3291,7 @@ Table of Contents
    *  bitshieldnews (https://bitshieldnews.com/section/
       vulnerabilities/9-1-cvss-privasys-enclave-os-critical-flaw/)
 
-16.1.8.  CVE-2026-108269
+16.1.9.  CVE-2026-108269
 
    [CVE-2026-108269]
 
@@ -3100,8 +4203,8 @@ Table of Contents
    attestation solutions.  In particular, those who have closed-source
    implementations are most likely more vulnerable than the open-source
    ones, since the former cannot easily be reviewed by the security
-   community.  Even extensive security reviews -- of closed-source
-   implementations -- by cybersecurity firms often do not perform formal
+   community.  Even extensive security reviews of closed-source
+   implementations by cybersecurity firms often do not perform formal
    analysis, and thus such reviews may miss corner cases and subtle
    vulnerabilities.
 
@@ -3115,22 +4218,23 @@ Table of Contents
    including but not limited to Muhammad Usama Sardar, Mariam Moustafa,
    Tuomas Aura, Viacheslav Dubeyko, Jean-Marie Jacquet, Songbo Bu,
    Chengxin Huang, Haowen Song, Kaya Ercihan, Dr. Kubilay Ahmet Küçük,
-   Sylvain Bellemare, Eva C.  M.  Willems, Justin DESSENNES SAINTEN,
-   Massimiliano Brighindi, Mikerah Quintyne-Collins, and Iman Schrock)
-   are ethical researchers aiming to protect the community from the
+   Blake Morrison, Sylvain Bellemare, Eva C.  M.  Willems, Justin
+   DESSENNES SAINTEN, Massimiliano Brighindi, Mikerah Quintyne-Collins,
+   Iman Schrock, Islam Aboubakarov, Ammara Gul, and Venkat Malladi) are
+   ethical researchers aiming to protect the community from the
    potential harm caused by the exploitability of the vulnerabilities in
-   early attestation.  The finders of Section 2 have *responsibly
-   disclosed* the vulnerabilities to the respective developers and
-   maintainers following their respective disclosure processes and
-   provided them the proposed mitigations and requested them to take
-   rapid action.
+   early attestation ecosystem.  The finders of Section 2 have
+   *responsibly disclosed* the vulnerabilities to the respective
+   developers and maintainers following their respective disclosure
+   processes and provided them our proposed mitigations and requested
+   them to take rapid action.
 
-   We have released only the formal analysis for published CVE-
-   2026-33697.  To minimize exploit in the wild, we have not publicly
-   released the proof-of-concept exploit code.
+   We have released only the formal analysis for [CVE-2026-33697].  To
+   minimize exploit in the wild, we have not publicly released the
+   proof-of-concept exploit code.
 
-   We have not retrieved any real data from any real system.  We have
-   not released any key to any public forum or to any person.
+   We have not retrieved any real data or key from any real system.  We
+   have not released any key to any public forum or to any person.
 
 20.1.  Evidence of Explanation of Vulnerabilities to the Authors of
        Vulnerable Drafts
@@ -3163,17 +4267,17 @@ Table of Contents
    |                                                |USA       |2026      |MnrA2-3davw?t=5915)                                                                   |
    |                                                |(Virtual) |          |                                                                                      |
    +------------------------------------------------+----------+----------+--------------------------------------------------------------------------------------+
-   |Data Security Work Stream (DSWS)                |Virtual   |16 Nov,   |slides, video (https://us02web.zoom.us/rec/share/                                     |
-   |(https://www.ga4gh.org/work_stream/data-        |          |2026      |r5JFsGLI39okHloPsl18Mdqgi_d66g4nX0VjhN_YfxvFn7ZQ4t3qmpadyTbwAZZD.YDwncy74MPzJlsOR)    |
-   |security/) at the Global Alliance for Genomics  |          |          |                                                                                      |
-   |and Health (GA4GH) (https://www.ga4gh.org/)     |          |          |                                                                                      |
+   |Data Security Work Stream (DSWS)                |Virtual   |16 Nov,   |slides (https://www.researchgate.net/                                                 |
+   |(https://www.ga4gh.org/work_stream/data-        |          |2026      |publication/418309490_Presentation_EarlyAttestationTschuss_EAT), video                |
+   |security/) at the Global Alliance for Genomics  |          |          |(https://us02web.zoom.us/rec/share/                                                   |
+   |and Health (GA4GH) (https://www.ga4gh.org/)     |          |          |r5JFsGLI39okHloPsl18Mdqgi_d66g4nX0VjhN_YfxvFn7ZQ4t3qmpadyTbwAZZD.YDwncy74MPzJlsOR)    |
    +------------------------------------------------+----------+----------+--------------------------------------------------------------------------------------+
    |HotRFC @ IETF 127 (https://www.ietf.org/        |San       |15        |slides (https://datatracker.ietf.org/meeting/127/materials/slides-127-hotrfc-sessa-   |
    |meeting/127/)                                   |Francisco,|November, |confidential-computing-and-digital-sovereignty-00), video                             |
    |                                                |USA       |2026      |(https://youtu.be/_c7VYycfRXA?t=3962)                                                 |
    |                                                |(Virtual) |          |                                                                                      |
    +------------------------------------------------+----------+----------+--------------------------------------------------------------------------------------+
-   |IETF 126 Hackathon                              |San       |15        |Hackathon project (https://wiki.ietf.org/en/meeting/127/                              |
+   |IETF 127 Hackathon                              |San       |15        |Hackathon project (https://wiki.ietf.org/en/meeting/127/                              |
    |(https://www.ietf.org/meeting/                  |Francisco,|November, |hackathon#earlyattestationbleed-earlyattestationtsch%C3%BCss-eat-and-co-cve-          |
    |hackathons/127-hackathon/)                      |USA       |2026      |2026-100835-of-cvss-91-and-41-other-cves-of-up-to-expected-cvss-100-on-early-         |
    |                                                |(Virtual) |          |attestation), slides (https://datatracker.ietf.org/meeting/127/materials/slides-127-  |
@@ -3352,7 +4456,7 @@ Table of Contents
    |                                                |          |          |oZidg?list=PLmfkUJc39uMhZsNGmpx-qD-uCoQyMglIp&t=2920)                                 |
    +------------------------------------------------+----------+----------+--------------------------------------------------------------------------------------+
 
-      Table 15: Evidence of several explanations of vulnerabilities to
+      Table 16: Evidence of several explanations of vulnerabilities to
                       the authors of vulnerable drafts
 
 20.1.2.  Archives
@@ -3393,7 +4497,7 @@ Table of Contents
       (https://mailarchive.ietf.org/arch/msg/agent2agent/
       xHhjA94fzed6ONIvPRgwTT-WRmA/)
 
-   *  DSMC list (https://mailarchive.ietf.org/arch/msg/dmsc/
+   *  DMSC list (https://mailarchive.ietf.org/arch/msg/dmsc/
       QC2adIcYkxiTlniEcc7ggk86BAY/)
 
    *  Hackathon (https://mailarchive.ietf.org/arch/msg/hackathon/
@@ -3501,15 +4605,16 @@ Table of Contents
    If you know any other relevant mailing list that we should inform for
    protection of users, please let us know.
 
-21.  Contributions
+21.  Contributions/Corrections
 
-   Contributions to the draft are welcome at https://github.com/
-   muhammad-usama-sardar/intra-handshake-fail (https://github.com/
-   muhammad-usama-sardar/intra-handshake-fail).
+   Contributions/corrections to the draft are welcome at
+   https://github.com/muhammad-usama-sardar/intra-handshake-fail
+   (https://github.com/muhammad-usama-sardar/intra-handshake-fail).
 
-   Wenn Sie nur Deutsch sprechen, können Sie sich gerne per E-Mail an
-   den Erstautor wenden.  Wir haben Mitglieder, die Ihnen bei der
-   Übersetzung Ihres Beitrags helfen können.
+   Auch wenn Sie nur Deutsch sprechen, können Sie gerne ein Ticket auf
+   GitHub auf Deutsch einreichen: https://github.com/muhammad-usama-
+   sardar/intra-handshake-fail/issues/new (https://github.com/muhammad-
+   usama-sardar/intra-handshake-fail/issues/new).
 
    如果您只会说中文，非常欢迎您通过电子邮件联系第四位作者。我们有成员可以协助翻译您的投稿。
 
@@ -3520,6 +4625,10 @@ Table of Contents
 23.  References
 
 23.1.  Normative References
+
+   [AVD-2026-145829]
+              CVE, "AVD-2026-145829", December 2026,
+              <https://avd.aliyun.com/vuln/AVD-2026-145829>.
 
    [CSA-eBPF] Cloud Security Alliance, "MITRE's New Framework: Securing
               the eBPF Layer Your AI Depends On", September 2026,
@@ -3582,6 +4691,14 @@ Table of Contents
               CVE, "CVE-2026-108362", October 2026,
               <https://www.cve.org/CVERecord?id=CVE-2026-108362>.
 
+   [CVE-2026-109358]
+              CVE, "CVE-2026-109358", October 2026,
+              <https://www.cve.org/CVERecord?id=CVE-2026-109358>.
+
+   [CVE-2026-109359]
+              CVE, "CVE-2026-109359", October 2026,
+              <https://www.cve.org/CVERecord?id=CVE-2026-109359>.
+
    [CVE-2026-112377]
               CVE, "CVE-2026-112377", October 2026,
               <https://www.cve.org/CVERecord?id=CVE-2026-112377>.
@@ -3597,6 +4714,30 @@ Table of Contents
    [CVE-2026-129092]
               CVE, "CVE-2026-129092", November 2026,
               <https://www.cve.org/CVERecord?id=CVE-2026-129092>.
+
+   [CVE-2026-151949]
+              CVE, "CVE-2026-151949", December 2026,
+              <https://www.cve.org/CVERecord?id=CVE-2026-151949>.
+
+   [CVE-2026-152000]
+              CVE, "CVE-2026-152000", December 2026,
+              <https://www.cve.org/CVERecord?id=CVE-2026-152000>.
+
+   [CVE-2026-152001]
+              CVE, "CVE-2026-152001", December 2026,
+              <https://www.cve.org/CVERecord?id=CVE-2026-152001>.
+
+   [CVE-2026-152002]
+              CVE, "CVE-2026-152002", December 2026,
+              <https://www.cve.org/CVERecord?id=CVE-2026-152002>.
+
+   [CVE-2026-152003]
+              CVE, "CVE-2026-152003", December 2026,
+              <https://www.cve.org/CVERecord?id=CVE-2026-152003>.
+
+   [CVE-2026-152004]
+              CVE, "CVE-2026-152004", December 2026,
+              <https://www.cve.org/CVERecord?id=CVE-2026-152004>.
 
    [EarlyAttestationBleed]
               Sardar, M. U. and Songbo Bu, "EarlyAttestationBleed: Three
@@ -3654,6 +4795,14 @@ Table of Contents
               ENISA, "EUVD-2026-96019", October 2026,
               <https://euvd.enisa.europa.eu/enisa/EUVD-2026-96019>.
 
+   [EUVD-2026-97660]
+              ENISA, "EUVD-2026-97660", October 2026,
+              <https://euvd.enisa.europa.eu/enisa/EUVD-2026-97660>.
+
+   [EUVD-2026-97661]
+              ENISA, "EUVD-2026-97661", October 2026,
+              <https://euvd.enisa.europa.eu/enisa/EUVD-2026-97661>.
+
    [EUVD-2026-97781]
               ENISA, "EUVD-2026-97781", October 2026,
               <https://euvd.enisa.europa.eu/enisa/EUVD-2026-97781>.
@@ -3665,6 +4814,77 @@ Table of Contents
    [EUVD-2026-104535]
               ENISA, "EUVD-2026-104535", October 2026,
               <https://euvd.enisa.europa.eu/enisa/EUVD-2026-104535>.
+
+   [EUVD-2026-117556]
+              ENISA, "EUVD-2026-117556", November 2026,
+              <https://euvd.enisa.europa.eu/enisa/EUVD-2026-117556>.
+
+   [EUVD-2026-117558]
+              ENISA, "EUVD-2026-117558", November 2026,
+              <https://euvd.enisa.europa.eu/enisa/EUVD-2026-117558>.
+
+   [EUVD-2026-125432]
+              ENISA, "EUVD-2026-125432", November 2026,
+              <https://euvd.enisa.europa.eu/enisa/EUVD-2026-125432>.
+
+   [EUVD-2026-139559]
+              ENISA, "EUVD-2026-139559", November 2026,
+              <https://euvd.enisa.europa.eu/enisa/EUVD-2026-139559>.
+
+   [EUVD-2026-139561]
+              ENISA, "EUVD-2026-139561", November 2026,
+              <https://euvd.enisa.europa.eu/enisa/EUVD-2026-139561>.
+
+   [EUVD-2026-139562]
+              ENISA, "EUVD-2026-139562", November 2026,
+              <https://euvd.enisa.europa.eu/enisa/EUVD-2026-139562>.
+
+   [EUVD-2026-139563]
+              ENISA, "EUVD-2026-139563", November 2026,
+              <https://euvd.enisa.europa.eu/enisa/EUVD-2026-139563>.
+
+   [EUVD-2026-139564]
+              ENISA, "EUVD-2026-139564", November 2026,
+              <https://euvd.enisa.europa.eu/enisa/EUVD-2026-139564>.
+
+   [EUVD-2026-139566]
+              ENISA, "EUVD-2026-139566", November 2026,
+              <https://euvd.enisa.europa.eu/enisa/EUVD-2026-139566>.
+
+   [EUVD-2026-139567]
+              ENISA, "EUVD-2026-139567", November 2026,
+              <https://euvd.enisa.europa.eu/enisa/EUVD-2026-139567>.
+
+   [EUVD-2026-139611]
+              ENISA, "EUVD-2026-139611", November 2026,
+              <https://euvd.enisa.europa.eu/enisa/EUVD-2026-139611>.
+
+   [EUVD-2026-139612]
+              ENISA, "EUVD-2026-139612", November 2026,
+              <https://euvd.enisa.europa.eu/enisa/EUVD-2026-139612>.
+
+   [EUVD-2026-139614]
+              ENISA, "EUVD-2026-139614", November 2026,
+              <https://euvd.enisa.europa.eu/enisa/EUVD-2026-139614>.
+
+   [EUVD-2026-139616]
+              ENISA, "EUVD-2026-139616", November 2026,
+              <https://euvd.enisa.europa.eu/enisa/EUVD-2026-139616>.
+
+   [EUVD-2026-139617]
+              ENISA, "EUVD-2026-139617", November 2026,
+              <https://euvd.enisa.europa.eu/enisa/EUVD-2026-139617>.
+
+   [EUVD-2026-139620]
+              ENISA, "EUVD-2026-139620", November 2026,
+              <https://euvd.enisa.europa.eu/enisa/EUVD-2026-139620>.
+
+   [GHSA-cfr4-mrfp-44px]
+              GitHub, "Edgeless Systems Contrast through 1.28.1 contains
+              an attestation binding weakness in attested TLS that binds
+              evidence to the TLS public key but not the handshake.",
+              December 2026,
+              <https://github.com/advisories/GHSA-cfr4-mrfp-44px>.
 
    [GHSA-Cocos-AI]
               Ultraviolet Cocos AI, "CoCoS attested TLS is vulnerable to
@@ -3702,7 +4922,7 @@ Table of Contents
 
    [GHSA-Edgeless-Systems]
               Edgeless Systems, "Remote attestation is susceptible to
-              relay attacks", August 2026,
+              relay attacks", July 2026,
               <https://github.com/edgelesssys/contrast/security/
               advisories/GHSA-hjgc-jc5v-fw7h>.
 
@@ -3727,7 +4947,7 @@ Table of Contents
 
    [GHSA-Edgeless-Systems5]
               Edgeless Systems, "Contrast before 1.16.0 is susceptible
-              to remote attestation relay attacks", August 2026,
+              to remote attestation relay attacks", September 2026,
               <https://github.com/advisories/GHSA-jw33-f4wc-8736>.
 
    [GHSA-Edgeless-Systems6]
@@ -3736,6 +4956,13 @@ Table of Contents
               that fail to detect all container image substitutions.",
               September 2026,
               <https://github.com/advisories/GHSA-MJJ6-PX65-JQ92>.
+
+   [GHSA-fg4x-3qwj-v2w5]
+              Cocos AI, "Early attestation implementation of Cocos AI
+              leaked hardware-level Claims including hardware
+              identities", November 2026,
+              <https://github.com/ultravioletrs/cocos/security/
+              advisories/GHSA-fg4x-3qwj-v2w5>.
 
    [GHSA-Privasys-eom]
               Privasys, "enclave-os-mini: RA-TLS challenge certificates
@@ -3818,6 +5045,15 @@ Table of Contents
               and Privacy (SP) pp. 483-502, DOI 10.1109/sp.2017.26, May
               2017, <https://doi.org/10.1109/sp.2017.26>.
 
+   [RFC2119]  Bradner, S., "Key words for use in RFCs to Indicate
+              Requirement Levels", BCP 14, RFC 2119,
+              DOI 10.17487/RFC2119, March 1997,
+              <https://www.rfc-editor.org/rfc/rfc2119>.
+
+   [RFC8174]  Leiba, B., "Ambiguity of Uppercase vs Lowercase in RFC
+              2119 Key Words", BCP 14, RFC 8174, DOI 10.17487/RFC8174,
+              May 2017, <https://www.rfc-editor.org/rfc/rfc8174>.
+
    [SEAT-vulnerability-report]
               Sardar, M. U., "Relay Attacks in Intra-handshake
               Attestation for Confidential Agentic AI Systems", January
@@ -3851,6 +5087,14 @@ Table of Contents
               <https://datatracker.ietf.org/doc/html/draft-fossati-seat-
               early-attestation-04>.
 
+   [I-D.fossati-seat-expat]
+              Sardar, M. U., Fossati, T., Reddy.K, T., Sheffer, Y.,
+              Tschofenig, H., and I. Mihalcea, "Remote Attestation with
+              Exported Authenticators", Work in Progress, Internet-
+              Draft, draft-fossati-seat-expat-05, 2 November 2026,
+              <https://datatracker.ietf.org/doc/html/draft-fossati-seat-
+              expat-05>.
+
    [I-D.fossati-tls-attestation-06]
               Tschofenig, H., Sheffer, Y., Howard, P., Mihalcea, I.,
               Deshpande, Y., Niemi, A., and T. Fossati, "Using
@@ -3878,12 +5122,34 @@ Table of Contents
               2026, <https://datatracker.ietf.org/doc/html/draft-
               fossati-tls-attestation-10>.
 
+   [I-D.morrison-acts-for-05]
+              Morrison, B., "Acts-For: Signing In to a Website with a
+              ~handle, for a Person or an Agent Acting for One", Work in
+              Progress, Internet-Draft, draft-morrison-acts-for-05, 11
+              December 2026, <https://datatracker.ietf.org/doc/html/
+              draft-morrison-acts-for-05>.
+
    [I-D.ritz-seat-facts]
               Ritz, N., "Factor-based Attestation and Credential
               Transport Scheme (FACTS) over TLS 1.3", Work in Progress,
               Internet-Draft, draft-ritz-seat-facts-00, 1 March 2026,
               <https://datatracker.ietf.org/doc/html/draft-ritz-seat-
               facts-00>.
+
+   [RFC8693]  Jones, M., Nadalin, A., Campbell, B., Ed., Bradley, J.,
+              and C. Mortimore, "OAuth 2.0 Token Exchange", RFC 8693,
+              DOI 10.17487/RFC8693, January 2020,
+              <https://www.rfc-editor.org/rfc/rfc8693>.
+
+   [RFC9334]  Birkholz, H., Thaler, D., Richardson, M., Smith, N., and
+              W. Pan, "Remote ATtestation procedureS (RATS)
+              Architecture", RFC 9334, DOI 10.17487/RFC9334, January
+              2023, <https://www.rfc-editor.org/rfc/rfc9334>.
+
+   [STARK]    Ben-Sasson, E., Bentov, I., Horesh, Y., and M. Riabzev,
+              "Scalable, transparent, and post-quantum secure
+              computational integrity", 2018,
+              <https://eprint.iacr.org/2018/046>.
 
 Acknowledgments
 
@@ -3934,18 +5200,20 @@ Acknowledgments
 
    *  Marc Molas (MintID)
 
+   *  Moe Mahhouk
+
    *EarlyAttestationBleed* [EarlyAttestationBleed]
 
    We wish to express our sincere appreciation to the following for
    their review:
 
-   *  Sammy Kerata Oina
+   *  Sammy Kerata Oina (Cocos AI maintainer)
 
-   *  Drasko Draskovic
+   *  Drasko Draskovic (Cocos AI owner)
 
-   *  Markus Rudy
+   *  Markus Rudy (Edgeless Systems maintainer)
 
-   *  Kaya Ercihan
+   *  Kaya Ercihan (Switch)
 
    *  Jan Kahmen
 
@@ -4092,9 +5360,9 @@ Acknowledgments
 
    *General*
 
-   Several others at the IETF, IRTF, CCC, and GA4GH have contributed by
-   providing feedback over the years.  A non-exhaustive list of
-   contributors is here
+   Several others at the IETF, IRTF, CCC, GA4GH, and AAIF have
+   contributed by providing feedback over the years.  A non-exhaustive
+   list of contributors is here
    (https://datatracker.ietf.org/meeting/126/materials/slides-126-iepg-
    sessa-05-intra-handshakefail-cve-2026-33697-00#page=17).
 
@@ -4148,6 +5416,11 @@ Authors' Addresses
    Dr Kubilay Ahmet Küçük
    DPhil Oxford University
    Email: dr.kucuk@oxfordalumni.org
+
+
+   Blake Morrison
+   Alter Meridian Pty Ltd
+   Email: blake@truealter.com
 
 
    Sylvain Bellemare
@@ -4204,3 +5477,47 @@ Authors' Addresses
    Dallas, TX,  75019
    United States of America
    Email: vmalladi@verily.com
+
+
+   Adithya Dinesh
+   StarkWare
+   Email: adithya@starkware.co
+
+
+   Ruth Jo. Scheier
+   Global Brain
+   Switzerland
+   Email: jo.scheier.rjs@gmail.com
+
+
+   Pavan Kumar Dubasi
+   Independent
+   India
+   Email: pavan.dubasi2024@gmail.com
+
+
+   Xinghua Zhao
+   SynomosAI
+   Email: zhaoxinghua09@gmail.com
+
+
+   Tinhinane Chekrouba
+   Independent
+   Email: t_chekrouba@estin.dz
+
+
+   Melihcan Kara
+   Ankara Yildirim Beyazit University
+   06000 Ankara/
+   Türkiye
+   Email: melihcankara26@aybu.edu.tr
+
+
+   Chris Leal
+   Proofable
+   Email: chris@proofable.me
+
+
+   Greggory Don Butler
+   TA-14 Authority Governance Institution
+   Email: ta14admissibleexecution@gmail.com
