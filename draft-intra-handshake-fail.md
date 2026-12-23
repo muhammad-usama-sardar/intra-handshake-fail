@@ -159,6 +159,10 @@ author:
     fullname: "Greggory Don Butler"
     organization: TA-14 Authority Governance Institution
     email: "ta14admissibleexecution@gmail.com"
+ -
+    fullname: "Kyle June"
+    organization: Udibo
+    email: "kyle@udibo.com"
 
 normative:
   Intra-handshake.fail:
