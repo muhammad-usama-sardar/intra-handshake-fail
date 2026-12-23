@@ -1448,10 +1448,11 @@ While review is pending, the agent should pause the task.
 The agent may take a step only if it is reversible, policy explicitly permits it, and the reviewer can still prevent the proposed action and its irreversible effects.
 If handing the task to another service would leave no further opportunity to prevent the action, the handoff should proceed only after the required checks have passed.
 Human approval should be obtained through a channel that the requesting agent cannot operate; a click in a browser session the agent controls does not establish that a person approved.
-The description shown to the reviewer should be derived from the action to be executed, with any text supplied by the agent identified as unverified.
+The description shown to the reviewer should be derived from the action to be executed and make its material scope, effects, limits and uncertainties clear, with any text supplied by the agent identified as unverified.
 Where human approval is required, the relying party should check before execution or irreversible handoff that the approval still covers the proposed action in light of any material changes since review.
 If the relying party cannot establish that the approval still applies, it should pause the action for reassessment.
-Unless the reviewer explicitly approved repeated execution, an approval should cover only one execution, so an identical later request needs a new approval.
+By default, an approval should cover at most one execution of the action across all attempts and paths combined.
+Each additional execution should require fresh approval unless the reviewer explicitly authorized repetition and that execution falls within the approved limits.
 
 For example, approval to send a document only to the members of a group at review time does not cover a new member, even if that member is authorized to receive it.
 If the reviewer explicitly approved delivery to whoever belongs to the group at delivery time, a membership change alone need not trigger another review.
