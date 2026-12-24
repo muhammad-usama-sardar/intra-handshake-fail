@@ -1,6 +1,6 @@
 {
   "magic": "E!vIA5L86J2I",
-  "timestamp": "2026-12-22T04:52:04.708402+00:00",
+  "timestamp": "2026-12-24T04:06:45.948722+00:00",
   "repo": "muhammad-usama-sardar/intra-handshake-fail",
   "labels": [
     {
@@ -328,7 +328,7 @@
       "id": "I_kwDOTPsy-c8AAAABqO8mzA",
       "title": "\u00a714.4 \u2014 Distinguish confirmed delivery from attribution to a specific attempt after rerouting",
       "url": "https://github.com/muhammad-usama-sardar/intra-handshake-fail/issues/68",
-      "state": "OPEN",
+      "state": "CLOSED",
       "author": "MikhailSergeev369",
       "authorAssociation": "CONTRIBUTOR",
       "assignees": [
@@ -341,8 +341,8 @@
       "labels": [],
       "body": "Hi Muhammad and co-authors,\n\nThe revised example in \u00a714.4 distinguishes a request to hold a delivery, a service's confirmation of the hold and the observed delivery status. One more distinction matters after rerouting. We may know the document was delivered and still be unable to tell which attempt delivered it.\n\n**Suggested text** immediately after the [paragraph on recording delivery status](https://github.com/muhammad-usama-sardar/intra-handshake-fail/blob/e49b77fdb4fbcea71e79dd874e60f1458ef6c9ee/draft-intra-handshake-fail.md#L1365-L1366).\n\n> When more than one path can complete the same delivery, link each observed outcome to the attempt and path that produced it, where known. If delivery is confirmed but the path or attempt is uncertain, retain the confirmed delivery status and record that uncertainty separately.\n\n**Example.** The old path A stays active after a switch to B. Both paths number their attempts locally. A1 and B2 can produce the same final file as A2 and B1. In both cases each path delivered once, and attempts numbered 1 and 2 each delivered once. Separate counts cannot tell us whether A1 delivered.\n\nI tested this with [two local writers and a filesystem observer](https://github.com/WEXP-dev/wexp-interop/tree/4934d53fdda75cab7a83918d437b1bc9830ec1eb/docs/reviews/attest-wit-002). Across 16 constructed histories, separate counts by path and attempt number left exactly this pair indistinguishable. Linking the path and local attempt at each file handoff distinguished all 16. The test used one Linux host and synthetic files. It did not exercise TLS, remote attestation or end-user receipt.\n\nThe suggestion leaves the existing retry rule unchanged and requires no particular identifier format. Would this clarification fit the example?\n\nMikhail Sergeev",
       "createdAt": "2026-12-19T23:33:53Z",
-      "updatedAt": "2026-12-20T07:45:01Z",
-      "closedAt": null,
+      "updatedAt": "2026-12-22T12:11:54Z",
+      "closedAt": "2026-12-22T12:11:54Z",
       "comments": [
         {
           "author": "phiomegaruntime-rgb",
@@ -357,8 +357,47 @@
           "body": "@MikhailSergeev369 Thanks for the issue. Based on Massimiliano's feedback, I suggest submitting a PR for review of authors. That will be easier to get merged. ",
           "createdAt": "2026-12-20T07:45:01Z",
           "updatedAt": "2026-12-20T07:45:01Z"
+        },
+        {
+          "author": "muhammad-usama-sardar",
+          "authorAssociation": "OWNER",
+          "body": "Addressed in #69. Closing it now. If something is left, please submit a new PR.",
+          "createdAt": "2026-12-22T12:11:54Z",
+          "updatedAt": "2026-12-22T12:11:54Z"
         }
       ]
+    },
+    {
+      "number": 75,
+      "id": "I_kwDOTPsy-c8AAAABrVLpeA",
+      "title": "To be issued EUVDs",
+      "url": "https://github.com/muhammad-usama-sardar/intra-handshake-fail/issues/75",
+      "state": "OPEN",
+      "author": "muhammad-usama-sardar",
+      "authorAssociation": "OWNER",
+      "assignees": [],
+      "labels": [],
+      "body": "https://github.com/muhammad-usama-sardar/muhammad-usama-sardar.github.io/issues/17",
+      "createdAt": "2026-12-23T01:41:34Z",
+      "updatedAt": "2026-12-23T01:41:34Z",
+      "closedAt": null,
+      "comments": []
+    },
+    {
+      "number": 76,
+      "id": "I_kwDOTPsy-c8AAAABrVV1XQ",
+      "title": "Add reference",
+      "url": "https://github.com/muhammad-usama-sardar/intra-handshake-fail/issues/76",
+      "state": "OPEN",
+      "author": "muhammad-usama-sardar",
+      "authorAssociation": "OWNER",
+      "assignees": [],
+      "labels": [],
+      "body": "https://muhammad-usama-sardar.github.io/#vulnerabilities",
+      "createdAt": "2026-12-23T01:50:59Z",
+      "updatedAt": "2026-12-23T01:50:59Z",
+      "closedAt": null,
+      "comments": []
     }
   ],
   "pulls": [
@@ -5373,25 +5412,35 @@
       "id": "PR_kwDOTPsy-c8AAAABY2deJQ",
       "title": "Add Greggory as co-author",
       "url": "https://github.com/muhammad-usama-sardar/intra-handshake-fail/pull/72",
-      "state": "OPEN",
+      "state": "MERGED",
       "author": "muhammad-usama-sardar",
       "authorAssociation": "OWNER",
       "assignees": [],
       "labels": [],
       "body": "@greggbutlerac-debug\r\n> I am particularly interested in contributing to the developer migration checklist, independently verifiable examination criteria, and the architectural distinction between attestation appraisal and execution authorization.",
       "createdAt": "2026-12-21T22:54:48Z",
-      "updatedAt": "2026-12-22T00:17:42Z",
+      "updatedAt": "2026-12-22T14:47:22Z",
       "baseRepository": "muhammad-usama-sardar/intra-handshake-fail",
       "baseRefName": "main",
       "baseRefOid": "c41d799f2acad002f4c431aed145528fce444d2e",
       "headRepository": "muhammad-usama-sardar/intra-handshake-fail",
       "headRefName": "add-greggory",
       "headRefOid": "ba3af7b23f35206a1eda867e0c75be93b2cb2a5a",
-      "closedAt": null,
-      "mergedAt": null,
-      "mergedBy": null,
-      "mergeCommit": null,
-      "comments": [],
+      "closedAt": "2026-12-22T14:47:22Z",
+      "mergedAt": "2026-12-22T14:47:22Z",
+      "mergedBy": "muhammad-usama-sardar",
+      "mergeCommit": {
+        "oid": "525e0c5fd9efff39bf4c4397c59ca201372ffb5c"
+      },
+      "comments": [
+        {
+          "author": "muhammad-usama-sardar",
+          "authorAssociation": "OWNER",
+          "body": "Merging it based on 4 approvals. Welcome on board Greggory. Pleasure to collaborate with you. ",
+          "createdAt": "2026-12-22T14:47:14Z",
+          "updatedAt": "2026-12-22T14:47:14Z"
+        }
+      ],
       "reviews": [
         {
           "id": "PRR_kwDOTPsy-c8AAAABgIAitQ",
@@ -5405,8 +5454,209 @@
           "createdAt": "2026-12-22T00:17:42Z",
           "updatedAt": "2026-12-22T00:17:42Z",
           "comments": []
+        },
+        {
+          "id": "PRR_kwDOTPsy-c8AAAABgPFXtA",
+          "commit": {
+            "abbreviatedOid": "ba3af7b"
+          },
+          "author": "maxchop",
+          "authorAssociation": "COLLABORATOR",
+          "state": "APPROVED",
+          "body": "",
+          "createdAt": "2026-12-22T10:54:45Z",
+          "updatedAt": "2026-12-22T10:54:45Z",
+          "comments": []
+        },
+        {
+          "id": "PRR_kwDOTPsy-c8AAAABgP24Kw",
+          "commit": {
+            "abbreviatedOid": "ba3af7b"
+          },
+          "author": "joscheierrjs-spec",
+          "authorAssociation": "COLLABORATOR",
+          "state": "APPROVED",
+          "body": "",
+          "createdAt": "2026-12-22T11:43:51Z",
+          "updatedAt": "2026-12-22T11:43:51Z",
+          "comments": []
+        },
+        {
+          "id": "PRR_kwDOTPsy-c8AAAABgRFUnQ",
+          "commit": {
+            "abbreviatedOid": "ba3af7b"
+          },
+          "author": "ercihan",
+          "authorAssociation": "COLLABORATOR",
+          "state": "APPROVED",
+          "body": "",
+          "createdAt": "2026-12-22T13:02:39Z",
+          "updatedAt": "2026-12-22T13:02:39Z",
+          "comments": []
         }
       ]
+    },
+    {
+      "number": 77,
+      "id": "PR_kwDOTPsy-c8AAAABZS5e2Q",
+      "title": "Clarify what a human approval establishes before an agent acts (\u00a714.4)",
+      "url": "https://github.com/muhammad-usama-sardar/intra-handshake-fail/pull/77",
+      "state": "OPEN",
+      "author": "KyleJune",
+      "authorAssociation": "NONE",
+      "assignees": [],
+      "labels": [],
+      "body": "Section 14.4 says when human approval is needed and that it must still cover the action at execution. This adds five sentences for cases the current text leaves open:\n\n- **Intent:** an agent with valid authority can still be following instructions hidden in a message or web page.\n- **Channel:** if the agent can operate the approval channel, it can approve its own request.\n- **Description:** the reviewer may be reading the agent's account of the action, not the action itself.\n- **Reuse:** an identical second request matches the first approval, so matching the action alone does not stop it running twice.\n\nAttestation does not settle any of these, because correct Evidence about the agent does not show that a person approved the action.\n\nNo existing text is changed, and the formal analysis is unaffected. The second commit adds my author entry, as invited.\n\n**AI use:** Claude (Anthropic) reviewed the draft, identified these gaps, and drafted the added sentences and this description. I have reviewed them and take responsibility for them.\n",
+      "createdAt": "2026-12-23T03:10:43Z",
+      "updatedAt": "2026-12-24T01:36:09Z",
+      "baseRepository": "muhammad-usama-sardar/intra-handshake-fail",
+      "baseRefName": "main",
+      "baseRefOid": "e958632920d3213d8cb1a6b7392a9fdfba161fa0",
+      "headRepository": "KyleJune/intra-handshake-fail",
+      "headRefName": "human-approval-14-4",
+      "headRefOid": "0c4c4c2519065d6e257800d1b1bc861df993cffa",
+      "closedAt": null,
+      "mergedAt": null,
+      "mergedBy": null,
+      "mergeCommit": null,
+      "comments": [
+        {
+          "author": "muhammad-usama-sardar",
+          "authorAssociation": "OWNER",
+          "body": "Thank you, @KyleJune. Adding relevant contributors to this section for their review. ",
+          "createdAt": "2026-12-23T09:15:55Z",
+          "updatedAt": "2026-12-23T09:15:55Z"
+        },
+        {
+          "author": "phiomegaruntime-rgb",
+          "authorAssociation": "COLLABORATOR",
+          "body": "Thank you, Kyle and Usama, for the invitation to review. I support the\r\ndistinction between authority, intent and actual human approval, and\r\nAndrii's clarification of the single-execution default. One\r\ncomplementary point concerns the description presented at review time:\r\nderiving it from the proposed action is necessary, but it does not by\r\nitself establish that the reviewer has been shown its material scope\r\nand effects.\r\n\r\nI suggest adding: \u201cThe relying party should make the material scope,\r\neffects and limits of the proposed action clear to the reviewer, and\r\nidentify any material uncertainty. If it cannot establish that the\r\napproval covers the relevant scope and effects, it should pause for\r\nreassessment.\u201d\r\n\r\nThis is about what can be established from the approval, not a claim\r\nthat approval proves subsequent execution. It also preserves the\r\nexisting distinction between an established inconsistency and evidence\r\nthat remains unavailable. Source review at pinned revision 3f6ca86; no\r\nnew implementation or experiment is claimed.\r\n\r\nResearch method: M (Massimiliano Brighindi), AI-assisted analysis and drafting.\r\n\r\nMassimiliano Brighindi\r\n\r\nOn Wed, 23 Dec 2026 01:14:42 -0800, Muhammad Usama Sardar\r\n***@***.***> wrote:\r\n> @muhammad-usama-sardar requested your review on: muhammad-usama-sardar/intra-handshake-fail#77 Clarify what a human approval establishes before an agent acts (\u00a714.4).\r\n>\r\n> --\r\n> Reply to this email directly or view it on GitHub: https://github.com/muhammad-usama-sardar/intra-handshake-fail/pull/77?email_source=notifications_review_requested&email_token=CJYZ2DXR7B4MEPMMXD3W4FL57OEIHBFGORXXA2LDOOJYFJLWMFWHKZNKGEZDSMJVGMYTAMBRUR2HS4DFVJZGK4DPONUXI33SPGBKK5TBNR2WLKRXGIYDINBXGA3DGN5EOR4XAZNFNFZXG5LFQKSXMYLMOVS2UNJZHEZDKMBVGA2DTJDUPFYGLLDQOVWGYX3SMVYXKZLTOSVGC5DUOJUWE5LUMVZZNAVFOZQWY5LFUR2HE5LFURXGC3LFXN2GQ4TFMFSF64DBOJ2GSY3JOBQW45C7MFRXI2LWNF2HTAVFOZQWY5LFXNEXG43VMVCXMZLOOQ5HEZLWNFSXOX3SMVYXKZLTORSWJJDOMFWWLWQAEBRXK43UN5WV65DIOJSWCZC7ON2WE43DOJUXA5DJN5XF6ZLWMVXHJAVFOZQWY5LFVA2TMMZVGU2TSMVENZQW2ZNIMFRXI33SL5UWJAVFOZQWY5LFUVTGC3DTMWSG4YLNMW2GCY3UN5ZF62LTL5QWOZLOORUWGX3BOBYIFJLWMFWHKZNMOB2WY3C7OJSXC5LFON2KI3TBNVS2W5DIOJSWCZC7OR4XAZMCUV3GC3DVMWSHI4TVMWSG4YLNMWXHOYLUMNUF6YLDORUXM2LUPGWHG5LCNJSWG5C7OR4XAZNKJFZXG5LFIV3GK3TUU52HE2LHM5SXFMDSMV3GSZLXL5ZGK4LVMVZXIZLE&notification_id=%2Fmuhammad-usama-sardar%2Fintra-handshake-fail%2Fpull%2F77%23event-40402041294#event-40402041294\r\n> Unsubscribe from this thread: https://github.com/notifications/unsubscribe-auth/CJYZ2DRTATQNXBGARJD4Z6D57OEIFBFGORXXA2LDOOJYFJLWMFWHKZNKGEZDSMJVGMYTAMBRUR2HS4DFVJZGK4DPONUXI33SPGBKK5TBNR2WLKRXGIYDINBXGA3DGN5EOR4XAZNFNFZXG5LFQKSXMYLMOVS2UNJZHEZDKMBVGA2DTJDUPFYGLLDQOVWGYX3SMVYXKZLTOSVGC5DUOJUWE5LUMVZZNAVFOZQWY5LFUR2HE5LFURXGC3LFXN2GQ4TFMFSF64DBOJ2GSY3JOBQW45C7MFRXI2LWNF2HTAVFOZQWY5LFXNEXG43VMVCXMZLOOQ5HEZLWNFSXOX3SMVYXKZLTORSWJJDOMFWWLWQAEBRXK43UN5WV65DIOJSWCZC7ON2WE43DOJUXA5DJN5XF6ZLWMVXHJAVFOZQWY5LFVA2TMMZVGU2TSMVENZQW2ZNIMFRXI33SL5UWJAVFOZQWY5LFUVTGC3DTMWSG4YLNMW2GCY3UN5ZF62LTL5QWOZLOORUWGX3BOBYIFJLWMFWHKZNMOB2WY3C7OJSXC5LFON2KI3TBNVS2W5DIOJSWCZC7OR4XAZMCUV3GC3DVMWSHI4TVMWSG4YLNMWXHOYLUMNUF6YLDORUXM2LUPGTXI4TJM5TWK4VQOJSXM2LFO5PXEZLROVSXG5DFMSWHG5LCNJSWG5C7OR4XAZNKJFZXG5LFIV3GK3TU\r\n> You are receiving this because your review was requested\r\n>\r\n> Message ID: ***@***.***>\r\n",
+          "createdAt": "2026-12-23T10:29:07Z",
+          "updatedAt": "2026-12-23T10:29:07Z"
+        },
+        {
+          "author": "KyleJune",
+          "authorAssociation": "NONE",
+          "body": "Thanks, @AAkhtanin. You're right: a delayed duplicate should return the recorded status, not trigger another approval. Your wording also covers concurrent paths, which mine missed. I've replaced the sentence with yours.",
+          "createdAt": "2026-12-23T12:27:40Z",
+          "updatedAt": "2026-12-23T12:27:40Z"
+        },
+        {
+          "author": "KyleJune",
+          "authorAssociation": "NONE",
+          "body": "Thanks, @phiomegaruntime-rgb. I agree that deriving the description from the action isn't enough on its own. I've added scope, effects, limits and uncertainties to that sentence. I left out the pause because the paragraph already says to pause for reassessment if the relying party can't establish that the approval still applies. Does that cover your point?",
+          "createdAt": "2026-12-23T12:27:58Z",
+          "updatedAt": "2026-12-23T12:27:58Z"
+        },
+        {
+          "author": "phiomegaruntime-rgb",
+          "authorAssociation": "COLLABORATOR",
+          "body": "Thanks, @KyleJune. Yes, that covers my point. The revised sentence makes clear what the reviewer needs to see, including the action\u2019s limits and uncertainties. I agree that the existing reassessment sentence already covers when to pause. No further change requested on this point.\r\n\r\nReviewed using M (Massimiliano Brighindi), with AI assistance.",
+          "createdAt": "2026-12-23T12:38:49Z",
+          "updatedAt": "2026-12-23T12:38:49Z"
+        }
+      ],
+      "reviews": [
+        {
+          "id": "PRR_kwDOTPsy-c8AAAABghKQoA",
+          "commit": {
+            "abbreviatedOid": "3f6ca86"
+          },
+          "author": "AAkhtanin",
+          "authorAssociation": "COLLABORATOR",
+          "state": "COMMENTED",
+          "body": "Kyle, Usama, I agree with the single-use default. Could we tie [the need for fresh approval](https://github.com/KyleJune/intra-handshake-fail/blob/3f6ca86e9f6c0f79c1c895a7c7f2c419d478ddd8/draft-intra-handshake-fail.md?plain=1#L1452-L1454) to another execution of the action?\n\nSuppose a reviewer approves one file handoff to `R`.\n\n- **Two copies of one request.** After the handoff, the service recognizes a delayed duplicate and returns only the recorded status to an authorized reader.\n- **Two paths for one request.** Both paths could see an unused approval before either acts. At the [last point of control](https://github.com/KyleJune/intra-handshake-fail/blob/3f6ca86e9f6c0f79c1c895a7c7f2c419d478ddd8/draft-intra-handshake-fail.md?plain=1#L1508-L1515), at most one may release the file.\n\nIn [Mikhail Sergeev\u2019s ATTEST-WIT-002](https://github.com/muhammad-usama-sardar/intra-handshake-fail/pull/69), the [`A1`](https://github.com/WEXP-dev/wexp-interop/blob/4934d53fdda75cab7a83918d437b1bc9830ec1eb/docs/reviews/attest-wit-002/forward.json#L7-L26) history records one move into `R/document` and the [`A1 + B1`](https://github.com/WEXP-dev/wexp-interop/blob/4934d53fdda75cab7a83918d437b1bc9830ec1eb/docs/reviews/attest-wit-002/forward.json#L100-L132) history records two. The final SHA-256 is identical, so it cannot establish whether the one-handoff limit held. The [file moves were sequential](https://github.com/WEXP-dev/wexp-interop/blob/4934d53fdda75cab7a83918d437b1bc9830ec1eb/docs/reviews/attest-wit-002/PROTOCOL.md?plain=1#L3-L17). The approval limit and concurrent checks are hypothetical.\n\nCould we replace [line 1454](https://github.com/KyleJune/intra-handshake-fail/blob/3f6ca86e9f6c0f79c1c895a7c7f2c419d478ddd8/draft-intra-handshake-fail.md?plain=1#L1454) with the following?\n\n> By default, an approval should cover at most one execution of the action across all attempts and paths combined. Each additional execution should require fresh approval unless the reviewer explicitly authorized repetition and that execution falls within the approved limits.\n\nFresh approval cannot establish whether an earlier delivery occurred. While delivery status remains unknown, [record the uncertainty, escalate, and do not retry](https://github.com/KyleJune/intra-handshake-fail/blob/3f6ca86e9f6c0f79c1c895a7c7f2c419d478ddd8/draft-intra-handshake-fail.md?plain=1#L1526-L1529).\n\nAndrii Akhtanin (Radiolaria)\n\nAI tools assisted with this review and drafting. I did not rerun the experiment. I take responsibility for this comment.",
+          "createdAt": "2026-12-23T10:13:34Z",
+          "updatedAt": "2026-12-23T10:13:34Z",
+          "comments": []
+        },
+        {
+          "id": "PRR_kwDOTPsy-c8AAAABgkmTwg",
+          "commit": {
+            "abbreviatedOid": "0c4c4c2"
+          },
+          "author": "phiomegaruntime-rgb",
+          "authorAssociation": "COLLABORATOR",
+          "state": "APPROVED",
+          "body": "Thanks, Kyle and Usama. The revised wording in \u00a714.4 addresses my comment on material scope, effects, limits and uncertainties. The existing pause for reassessment covers cases where continued approval cannot be established. Reviewed using M (Massimiliano Brighindi), with AI assistance.",
+          "createdAt": "2026-12-23T14:12:39Z",
+          "updatedAt": "2026-12-23T14:12:39Z",
+          "comments": []
+        },
+        {
+          "id": "PRR_kwDOTPsy-c8AAAABgmjBYQ",
+          "commit": {
+            "abbreviatedOid": "0c4c4c2"
+          },
+          "author": "greggbutlerac-debug",
+          "authorAssociation": "COLLABORATOR",
+          "state": "APPROVED",
+          "body": "Thank you, Kyle, Usama, Andrii and Massimiliano.\n\nI have independently reviewed the revised \u00a714.4 language, including commit `0c4c4c2`, from the perspective of TA-14's admissible execution architecture.\n\nThe revisions strengthen several essential distinctions:\n\n- Valid authority does not independently establish human intent.\n- Intelligence must not control its own approval channel.\n- Approval must establish material scope, effects, limits and uncertainties.\n- Authorization must remain applicable at the execution boundary.\n- A single approval must not permit duplicate execution across equivalent or concurrent paths.\n\nHuman approval establishes authorization within defined conditions. It does not independently establish that execution occurred or that the intended consequence was achieved.\n\nI support the revised language and have no further changes to request within the scope of this PR.\n\nTechnical source review and drafting assisted by AI. No new implementation or runtime examination is claimed.\n\nGreggory Don Butler\nTA-14 Authority Governance Institution",
+          "createdAt": "2026-12-23T16:18:47Z",
+          "updatedAt": "2026-12-23T16:18:47Z",
+          "comments": []
+        },
+        {
+          "id": "PRR_kwDOTPsy-c8AAAABgsZi6Q",
+          "commit": {
+            "abbreviatedOid": "0c4c4c2"
+          },
+          "author": "maxchop",
+          "authorAssociation": "COLLABORATOR",
+          "state": "APPROVED",
+          "body": "@KyleJune looks good to me. @AAkhtanin's wording also covers a retry of a request we know never ran.\n\nCheers",
+          "createdAt": "2026-12-24T00:32:08Z",
+          "updatedAt": "2026-12-24T00:32:08Z",
+          "comments": []
+        },
+        {
+          "id": "PRR_kwDOTPsy-c8AAAABgs5alg",
+          "commit": {
+            "abbreviatedOid": "0c4c4c2"
+          },
+          "author": "B1ueD0g",
+          "authorAssociation": "COLLABORATOR",
+          "state": "APPROVED",
+          "body": "",
+          "createdAt": "2026-12-24T01:36:09Z",
+          "updatedAt": "2026-12-24T01:36:09Z",
+          "comments": []
+        }
+      ]
+    },
+    {
+      "number": 78,
+      "id": "PR_kwDOTPsy-c8AAAABZmT8fw",
+      "title": "Update Pavan Kumar Dubasi affiliation to VibeTensor",
+      "url": "https://github.com/muhammad-usama-sardar/intra-handshake-fail/pull/78",
+      "state": "OPEN",
+      "author": "ascender1729",
+      "authorAssociation": "COLLABORATOR",
+      "assignees": [],
+      "labels": [],
+      "body": "My LASR Labs affiliation ended in October 2026. This lists me under VibeTensor and adds my country, matching the other author entries. No other changes.",
+      "createdAt": "2026-12-23T21:33:54Z",
+      "updatedAt": "2026-12-23T23:43:15Z",
+      "baseRepository": "muhammad-usama-sardar/intra-handshake-fail",
+      "baseRefName": "main",
+      "baseRefOid": "e958632920d3213d8cb1a6b7392a9fdfba161fa0",
+      "headRepository": "muhammad-usama-sardar/intra-handshake-fail",
+      "headRefName": "fix/pavan-affiliation",
+      "headRefOid": "707d4d59353e1b54625fa257c2d6dd8bf10d8040",
+      "closedAt": null,
+      "mergedAt": null,
+      "mergedBy": null,
+      "mergeCommit": null,
+      "comments": [
+        {
+          "author": "muhammad-usama-sardar",
+          "authorAssociation": "OWNER",
+          "body": "Since your co-authorship is approved already, changing affiliation is purely your own choice, which does not need any review. Feel free to merge it yourself. ",
+          "createdAt": "2026-12-23T23:43:15Z",
+          "updatedAt": "2026-12-23T23:43:15Z"
+        }
+      ],
+      "reviews": []
     }
   ]
 }
