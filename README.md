@@ -73,6 +73,7 @@ We warmly welcome new authors from multiple domains, including governance, forma
   - your name,
   - affiliation, and
   - email address.
+
 In the PR description, write briefly how you would like to contribute.
 - **Option 2**: If you already have proposed changes, please submit these changes as part of your PR adding yourself as author with the above fields.
 
