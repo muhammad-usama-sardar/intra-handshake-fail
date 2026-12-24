@@ -89,13 +89,13 @@ Nevertheless, unless a PR is huge, it usually starts getting reviews within hour
 
 ## Guidelines for Reviewers 
 
-Decisions are made based on rough consensus of the authors. As the number of authors increases, the coordination may become challenging. To streamline the review process, here is how we interpret the three PR review options:
+Decisions are made based on rough consensus of the authors and community feedback. As the number of authors increases, the coordination may become challenging. To streamline the review process, here is how we interpret the three PR review options:
 
 - **Comment**: We interpret this as a general clarification which is good to have, but not blocking the merging of PR. 
 - **Approve**: We interpret this as explicit approval that you agree the PR to be merged. 
 - **Request changes**: You place a BLOCK, i.e., you believe it should not be merged until your comments are addressed. Ideally, a BLOCK can only be lifted by the reviewer who placed it. If that reviewer becomes unavailable, or if the disagreement cannot be resolved, another author may help resolve the matter through discussion and rough consensus. Any such decision should be documented, including the reasoning for lifting the BLOCK. Please use BLOCK only if you STRONGLY disagree with the PR.
 
-Note that your approval is considered to hold even if some commits are made later to address comments of other reviewers. If you feel that a new commit has invalidated your approval, feel free to change your decision and explain it.
+Note that in general, your approval is considered to hold even if some commits are made later to address comments of other reviewers. If a later edit changes the substance of an already reviewed decision, PR author is encouraged to briefly describe what changed and tag the affected reviewers before relying on their earlier approval. If a reviewer feels that a new commit has invalidated the previous approval, feel free to change your decision and explain it.
 
 Generally, if there are two approvals and no BLOCK, we merge PRs. So if you have concerns, please raise them early. Merging does not preclude further discussion on the PR. Further discussion can continue in a new PR.
 
