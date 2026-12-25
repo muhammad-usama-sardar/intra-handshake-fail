@@ -31,6 +31,7 @@
 <meta content="Melihcan Kara" name="author">
 <meta content="Chris Leal" name="author">
 <meta content="Greggory Don Butler" name="author">
+<meta content="Kyle June" name="author">
 <meta content="
        This Internet-Draft is a work-in-progress based on several research papers, such as  ,  ,  ,  ,   (EAT), and some ongoing research.
 As presented in   (EAT), many major open-source early attestation implementations have declared end of life of early attestation, because of our responsibly disclosed vulnerabilities.
@@ -1219,6 +1220,10 @@ svg {
 <div class="author">
       <div class="author-name">G. D. Butler</div>
 <div class="org">TA-14 Authority Governance Institution</div>
+</div>
+<div class="author">
+      <div class="author-name">K. June</div>
+<div class="org">Udibo</div>
 </div>
 </dd>
 </dl>
@@ -4803,11 +4808,16 @@ The record could also indicate whether work already accepted or passed on to ano
 If confirmation is overdue, the deployment should specify who follows up and which dependent actions, if any, must wait until enforcement status is known.<a href="#section-14.4-3" class="pilcrow">¶</a></p>
 <p id="section-14.4-4">Even if revocation takes effect within the stated time, it may come too late to prevent an irreversible action.
 Deployments should specify in advance when an agent may act immediately within its authority and when human review is required, weighing the risk of acting against the risk of delay.
+Valid authority does not, by itself, establish that the principal intended an action, because an agent can act within its authority on instructions embedded in content it processes, such as a message or web page.
 While review is pending, the agent should pause the task.
 The agent may take a step only if it is reversible, policy explicitly permits it, and the reviewer can still prevent the proposed action and its irreversible effects.
 If handing the task to another service would leave no further opportunity to prevent the action, the handoff should proceed only after the required checks have passed.
+Human approval should be obtained through a channel that the requesting agent cannot operate; a click in a browser session the agent controls does not establish that a person approved.
+The description shown to the reviewer should be derived from the action to be executed and make its material scope, effects, limits and uncertainties clear, with any text supplied by the agent identified as unverified.
 Where human approval is required, the relying party should check before execution or irreversible handoff that the approval still covers the proposed action in light of any material changes since review.
-If the relying party cannot establish that the approval still applies, it should pause the action for reassessment.<a href="#section-14.4-4" class="pilcrow">¶</a></p>
+If the relying party cannot establish that the approval still applies, it should pause the action for reassessment.
+By default, an approval should cover at most one execution of the action across all attempts and paths combined.
+Each additional execution should require fresh approval unless the reviewer explicitly authorized repetition and that execution falls within the approved limits.<a href="#section-14.4-4" class="pilcrow">¶</a></p>
 <p id="section-14.4-5">For example, approval to send a document only to the members of a group at review time does not cover a new member, even if that member is authorized to receive it.
 If the reviewer explicitly approved delivery to whoever belongs to the group at delivery time, a membership change alone need not trigger another review.
 An existing member can also lose authorization to receive the document without leaving the group.
@@ -7816,6 +7826,14 @@ We also sincerely thank the author of <span>[<a href="#I-D.ritz-seat-facts" clas
 <div class="email">
 <span>Email:</span>
 <a href="mailto:ta14admissibleexecution@gmail.com" class="email">ta14admissibleexecution@gmail.com</a>
+</div>
+</address>
+<address class="vcard">
+        <div dir="auto" class="left"><span class="fn nameRole">Kyle June</span></div>
+<div dir="auto" class="left"><span class="org">Udibo</span></div>
+<div class="email">
+<span>Email:</span>
+<a href="mailto:kyle@udibo.com" class="email">kyle@udibo.com</a>
 </div>
 </address>
 </section>
