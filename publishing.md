@@ -1,5 +1,8 @@
 # Publishing Updated Version on Datatracker
 
+In general, publishing the updates to the draft is assigned to the technical team working actively on the security analysis handles.
+New authors can safely ignore this file.
+
 - Commit the final changes. 
 
 - Publish
