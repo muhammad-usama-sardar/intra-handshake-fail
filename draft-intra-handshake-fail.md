@@ -530,19 +530,19 @@ normative:
         org: CVE
      title: CVE-2026-116197
      target: https://www.cve.org/CVERecord?id=CVE-2026-116197
-     date: 8 Oct 2026
+     date: 25 Nov 2026
   CVE-2026-98432:
      author:
         org: CVE
      title: CVE-2026-98432
      target: https://www.cve.org/CVERecord?id=CVE-2026-98432
-     date: 6 Nov 2026
+     date: 15 Oct 2026
   CVE-2026-145606:
      author:
         org: CVE
      title: CVE-2026-145606
      target: https://www.cve.org/CVERecord?id=CVE-2026-145606
-     date: 20 Nov 2026
+     date: 6 Dec 2026
   EarlyAttestationTschuess:
     title: "EarlyAttestationTschüss (EAT): 8+ Critical-Severity Vulnerabilities of CVSS 9.1 Resulting in End of Life of Early Attestation"
     date: November 2026,
@@ -761,7 +761,7 @@ This draft aims to provide technical details of these vulnerabilities.
 Vulnerabilities include [CVE-2026-137018](https://www.cve.org/CVERecord?id=CVE-2026-137018) of CVSS 9.8, {{CVE-2026-100833}} of CVSS 9.6, {{CVE-2026-112377}} of CVSS 9.1, {{CVE-2026-108265}} of CVSS 9.1, {{CVE-2026-108266}} of CVSS 9.1, {{CVE-2026-108267}} of CVSS 9.1, {{CVE-2026-108268}} of CVSS 9.1, {{CVE-2026-108269}} of CVSS 9.1, {{CVE-2026-100835}} of CVSS 9.1, {{CVE-2026-92701}} of CVSS 9.1, {{CVE-2026-92702}} of CVSS 9.1, {{CVE-2026-108362}} of CVSS 9.1, {{CVE-2026-119344}} of CVSS 9.1, {{AVD-2026-145829}} of CVSS 9.1, [CVE-2026-137019](https://www.cve.org/CVERecord?id=CVE-2026-137019) of CVSS 9.1, {{CVE-2026-109359}} of CVSS 8.7, {{CVE-2026-109358}} of CVSS 8.5, {{CVE-2026-98432}} of CVSS 9.8, [CVE-2026-137021](https://www.cve.org/CVERecord?id=CVE-2026-137021) of CVSS 8.2, {{CVE-2026-145606}} of CVSS 9.2, [CVE-2026-137026](https://www.cve.org/CVERecord?id=CVE-2026-137026) of CVSS 7.7, {{CVE-2026-33697}} of CVSS 7.5, [CVE-2026-137024](https://www.cve.org/CVERecord?id=CVE-2026-137024) of CVSS 7.5, [CVE-2026-137025](https://www.cve.org/CVERecord?id=CVE-2026-137025) of CVSS 7.5, {{CVE-2026-151949}} of CVSS 7.5, {{CVE-2026-152000}} of CVSS 7.5, {{CVE-2026-152001}} of CVSS 7.5, [CVE-2026-137022](https://www.cve.org/CVERecord?id=CVE-2026-137022) of CVSS 7.4, {{CVE-2026-108361}} of CVSS 7.2, {{CVE-2026-119345}} of CVSS 7.2, {{CVE-2026-129092}} of CVSS 7.0, [CVE-2026-137020](https://www.cve.org/CVERecord?id=CVE-2026-137020) of CVSS 6.5,  {{CVE-2026-152004}} of CVSS 6.5, [CVE-2026-137023](https://www.cve.org/CVERecord?id=CVE-2026-137023) of CVSS 6.3, {{CVE-2026-152002}} of CVSS 5.5, [CVE-2026-137027](https://www.cve.org/CVERecord?id=CVE-2026-137027) of CVSS 5.3, [CVE-2026-137028](https://www.cve.org/CVERecord?id=CVE-2026-137028) of CVSS 4.4,  {{CVE-2026-152003}} of CVSS 4.3, {{CVE-2026-116197}} of CVSS 2.6, [CVE-2026-137030](https://www.cve.org/CVERecord?id=CVE-2026-137030) of CVSS 4.2, [CVE-2026-137029](https://www.cve.org/CVERecord?id=CVE-2026-137029) of CVSS 3.7 and 38 more expected CVEs in process against early attestation ecosystem in the process of getting CVE IDs, which provide substantial technical evidence of how the broader early attestation ecosystem, including {{I-D.fossati-tls-attestation-10}} and {{I-D.fossati-seat-early-attestation}}, fails in practice, even **without physical access** to the **desired** machine in our formal security analysis.
 Moreover, since continuous attestation is generally required {{CSA-eBPF}} {{MITRE-Continuous-Attestation}}, early attestation adds **unnecessary complexity**.
 The results are backed by the research {{ID-Crisis}}, {{Intra-handshake.fail}}, {{TLS-RA}}, {{EarlyAttestationBleed}}, {{EarlyAttestationTschuess}} and the artifacts {{ID-Crisis-repo}}, {{Intra-handshake.fail-repo}} in state-of-the-art formal analysis tool, ProVerif, under Apache-2.0 license for reproducibility, extensibility, and review, and have been acknowledged by many relevant stakeholders.
-Currently, there are **two CVEs of CVSS 9.8, one CVE of CVSS 9.6, one CVE of CVSS 9.2, 13 CVEs of CVSS 9.1, one CVE of CVSS 8.7, one CVE of CVSS 8.5, one CVE of CVSS 8.2, one CVE of CVSS 7.7, six CVEs of CVSS 7.5, one CVE of CVSS 7.4, two CVEs of CVSS 7.2, one CVE of CVSS 7.0, two CVEs of CVSS 6.5, one CVE of CVSS 6.3, one CVE of CVSS 5.5, one CVE of CVSS 5.3, one CVE of CVSS 4.4, one CVE of CVSS 4.3, one CVE of CVSS 4.2, one CVE of CVSS 3.7, and 38 more expected CVEs in process against the broader early attestation covering all layers of the ecosystem up to the application**.
+Currently, there are **two CVEs of CVSS 9.8, one CVE of CVSS 9.6, one CVE of CVSS 9.2, 13 CVEs of CVSS 9.1, one CVE of CVSS 8.7, one CVE of CVSS 8.5, one CVE of CVSS 8.2, one CVE of CVSS 7.7, six CVEs of CVSS 7.5, one CVE of CVSS 7.4, two CVEs of CVSS 7.2, one CVE of CVSS 7.0, two CVEs of CVSS 6.5, one CVE of CVSS 6.3, one CVE of CVSS 5.5, one CVE of CVSS 5.3, one CVE of CVSS 4.4, one CVE of CVSS 4.3, one CVE of CVSS 4.2, one CVE of CVSS 3.7, one CVE of CVSS 2.6, and 38 more expected CVEs in process against the broader early attestation covering all layers of the ecosystem up to the application**.
 The research papers on these are currently either under submission or being prepared for submission.
 The artifacts of these papers will be shared with the community under Apache-2.0 license for reproducibility, extensibility, and review.
 Based on our work, as noted above, most implementations of early attestation have been archived, withdrawn, or moved to post-handshake attestation.
