@@ -1180,7 +1180,7 @@ Per-VM memory-encryption key is used to encrypt confidential VM's RAM.
 | Veraison published [GHSA-ffg7-hfjp-rj7v](https://github.com/veraison/services/security/advisories/GHSA-ffg7-hfjp-rj7v) | 1 October, 2026 |
 | Veraison published [GHSA-cxxj-pvvx-6xcv](https://github.com/veraison/services/security/advisories/GHSA-cxxj-pvvx-6xcv) | 1 October, 2026 |
 | Veraison published [GHSA-pv6g-4385-q8c8](https://github.com/veraison/services/security/advisories/GHSA-pv6g-4385-q8c8) | 1 October, 2026 |
-| Edgeless Systems published {{GHSA-Edgeless-Systems7}} / {{CVE-2026-116197}} [**Severity = LOW (CVSS 2.6)**] | 8 October, 2026 |
+| Edgeless Systems published {{GHSA-Edgeless-Systems7}} [**Severity = LOW (CVSS 2.6)**] | 8 October, 2026 |
 | CVE {{CVE-2026-108265}} published  [**Severity = CRITICAL (CVSS 9.1)**] | 9 October, 2026 |
 | ENISA published EUVD {{EUVD-2026-95996}}  [**Severity = CRITICAL (CVSS 9.1)**] | 9 October, 2026 |
 | CVE {{CVE-2026-108266}} published  [**Severity = CRITICAL (CVSS 9.1)**] | 9 October, 2026 |
@@ -1199,6 +1199,7 @@ Per-VM memory-encryption key is used to encrypt confidential VM's RAM.
 | ENISA published {{EUVD-2026-97660}} | 12 October, 2026 |
 | CVE {{CVE-2026-109359}} published  [**Severity = HIGH (CVSS 8.7)**] | 12 October, 2026 |
 | ENISA published {{EUVD-2026-97661}} | 12 October, 2026 |
+| kernel.org published {{CVE-2026-98432}} [**Severity = CRITICAL (CVSS 9.8)**] | 15 October, 2026 |
 | Veraison published [GHSA-86rg-3pxr-6h8c](https://github.com/veraison/services/security/advisories/GHSA-86rg-3pxr-6h8c) [**Severity = LOW (CVSS 3.7)**] | 16 October, 2026 |
 | CVE {{CVE-2026-112377}} published  [**Severity = CRITICAL (CVSS 9.1)**] | 19 October, 2026 |
 | ENISA published EUVD {{EUVD-2026-104535}}  [**Severity = CRITICAL (CVSS 9.1)**] | 19 October, 2026 |
@@ -1213,11 +1214,12 @@ Per-VM memory-encryption key is used to encrypt confidential VM's RAM.
 | Privasys published [GHSA-j83r-456j-5qj2](https://github.com/Privasys/enclave-os-virtual/security/advisories/GHSA-j83r-456j-5qj2) [**Severity = MODERATE (CVSS 6.9)**] | 20 October, 2026 |
 | Privasys published [GHSA-qp28-6j56-j83v](https://github.com/Privasys/enclave-os-virtual/security/advisories/GHSA-qp28-6j56-j83v) [**Severity = CRITICAL (CVSS 9.2)**] | 20 October, 2026 |
 | Privasys published [GHSA-qrvp-grrm-qpqv](https://github.com/Privasys/enclave-os-virtual/security/advisories/GHSA-qrvp-grrm-qpqv) [**Severity = CRITICAL (CVSS 9.4)**] | 20 October, 2026 |
+| VulnCheck published {{CVE-2026-116197}} [**Severity = LOW (CVSS 2.6)**] | 25 October, 2026 |
 | {{CVE-2026-119344}} published [**Severity = CRITICAL (CVSS 9.1)**] | 2 November, 2026 |
 | ENISA published {{EUVD-2026-117558}} | 5 November, 2026 |
 | {{CVE-2026-119345}} published [**Severity = HIGH (CVSS 7.2)**] | 2 November, 2026 |
 | ENISA published {{EUVD-2026-117556}} | 5 November, 2026 |
-| Edgeless Systems published {{GHSA-Edgeless-Systems8}} / {{CVE-2026-98432}} [**Severity = HIGH (CVSS 8.1)**] | 6 November, 2026 |
+| Edgeless Systems published {{GHSA-Edgeless-Systems8}} [**Severity = HIGH (CVSS 8.1)**] | 6 November, 2026 |
 | {{CVE-2026-129092}} published [**Severity = HIGH (CVSS 7.0)**] | 13 November, 2026 |
 | ENISA published {{EUVD-2026-125432}} | 13 November, 2026 |
 | Edgeless Systems published {{GHSA-Edgeless-Systems9}} / {{CVE-2026-145606}} [**Severity = HIGH (CVSS 7.9)**] | 20 November, 2026 |
@@ -1250,6 +1252,7 @@ Per-VM memory-encryption key is used to encrypt confidential VM's RAM.
 | Cocos AI published {{GHSA-fg4x-3qwj-v2w5}} | 30 November, 2026 |
 | GitHub published {{GHSA-cfr4-mrfp-44px}} | 6 December, 2026 |
 | {{AVD-2026-145829}} published | 6 December, 2026 |
+| VulnCheck published {{CVE-2026-145606}} [**Severity = CRITICAL (CVSS 9.2)**] | 6 December, 2026 |
 | GitHub published {{CVE-2026-151949}} | 15 December, 2026 |
 | GitHub published {{CVE-2026-152000}} | 15 December, 2026 |
 | GitHub published {{CVE-2026-152001}} | 15 December, 2026 |
