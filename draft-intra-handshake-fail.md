@@ -134,7 +134,8 @@ author:
     email: "jo.scheier.rjs@gmail.com"
  -
     fullname: "Pavan Kumar Dubasi"
-    organization: LASR Labs
+    organization: VibeTensor
+    country: India
     email: "pavan.dubasi2024@gmail.com"
  -
     fullname: "Xinghua Zhao"
