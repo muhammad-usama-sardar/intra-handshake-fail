@@ -135,22 +135,22 @@ Abstract
    [ID-Crisis-repo], [Intra-handshake.fail-repo] in state-of-the-art
    formal analysis tool, ProVerif, under Apache-2.0 license for
    reproducibility, extensibility, and review, and have been
-   acknowledged by many relevant stakeholders.  Currently, there is *one
-   CVE of CVSS 9.8, one CVE of CVSS 9.6, 13 CVEs of CVSS 9.1, one CVE of
-   CVSS 8.7, one CVE of CVSS 8.5, one CVE of CVSS 8.2, one CVE of CVSS
-   7.7, six CVEs of CVSS 7.5, one CVE of CVSS 7.4, two CVEs of CVSS 7.2,
-   one CVE of CVSS 7.0, two CVEs of CVSS 6.5, one CVE of CVSS 6.3, one
-   CVE of CVSS 5.5, one CVE of CVSS 5.3, one CVE of CVSS 4.4, one CVE of
-   CVSS 4.3, one CVE of CVSS 4.2, one CVE of CVSS 3.7, and 38 more
-   expected CVEs in process against the broader early attestation
-   covering all layers of the ecosystem up to the application*. The
-   research papers on these are currently either under submission or
-   being prepared for submission.  The artifacts of these papers will be
-   shared with the community under Apache-2.0 license for
-   reproducibility, extensibility, and review.  Based on our work, as
-   noted above, most implementations of early attestation have been
-   archived, withdrawn, or moved to post-handshake attestation.  In our
-   analysis [Intra-handshake.fail-repo], [ID-Crisis-repo], and
+   acknowledged by many relevant stakeholders.  Currently, there are
+   *two CVEs of CVSS 9.8, one CVE of CVSS 9.6, one CVE of CVSS 9.2, 13
+   CVEs of CVSS 9.1, one CVE of CVSS 8.7, one CVE of CVSS 8.5, one CVE
+   of CVSS 8.2, one CVE of CVSS 7.7, six CVEs of CVSS 7.5, one CVE of
+   CVSS 7.4, two CVEs of CVSS 7.2, one CVE of CVSS 7.0, two CVEs of CVSS
+   6.5, one CVE of CVSS 6.3, one CVE of CVSS 5.5, one CVE of CVSS 5.3,
+   one CVE of CVSS 4.4, one CVE of CVSS 4.3, one CVE of CVSS 4.2, one
+   CVE of CVSS 3.7, and 38 more expected CVEs in process against the
+   broader early attestation covering all layers of the ecosystem up to
+   the application*. The research papers on these are currently either
+   under submission or being prepared for submission.  The artifacts of
+   these papers will be shared with the community under Apache-2.0
+   license for reproducibility, extensibility, and review.  Based on our
+   work, as noted above, most implementations of early attestation have
+   been archived, withdrawn, or moved to post-handshake attestation.  In
+   our analysis [Intra-handshake.fail-repo], [ID-Crisis-repo], and
    [EarlyAttestationTschuess] (EAT) and based on discussions in the CCC
    Attestation SIG, IETF SEAT WG, IRTF UFMRG, IRTF CFRG, and several
    other forums, the two other implementations of early attestation
@@ -330,7 +330,7 @@ Table of Contents
       +===================+=======+==========+======+========+=====+
       | *GHSAs Published* |  *55* |    15    |  20  |   16   |  4  |
       +-------------------+-------+----------+------+--------+-----+
-      | *CVEs Published*  |  *41* |    15    |  16  |   8    |  2  |
+      | *CVEs Published*  |  *41* |    17    |  14  |   8    |  2  |
       +-------------------+-------+----------+------+--------+-----+
       | *CVEs in Process* |  *38* |    4     |  17  |   17   |  0  |
       +-------------------+-------+----------+------+--------+-----+
@@ -387,13 +387,13 @@ Table of Contents
    +==========+==========+===========================+================+
    | 9.0–10.0 | Critical | 1                         | —              |
    +----------+----------+---------------------------+----------------+
-   | 9.8      | Critical | 1                         | 1              |
+   | 9.8      | Critical | 1                         | 2              |
    +----------+----------+---------------------------+----------------+
    | 9.6      | Critical | —                         | 1              |
    +----------+----------+---------------------------+----------------+
    | 9.4      | Critical | 1                         | —              |
    +----------+----------+---------------------------+----------------+
-   | 9.2      | Critical | 2                         | —              |
+   | 9.2      | Critical | 2                         | 1              |
    +----------+----------+---------------------------+----------------+
    | 9.1      | Critical | 10                        | 13             |
    +----------+----------+---------------------------+----------------+
@@ -403,11 +403,11 @@ Table of Contents
    +----------+----------+---------------------------+----------------+
    | 8.3      | High     | 1                         | —              |
    +----------+----------+---------------------------+----------------+
-   | 8.1      | High     | 1                         | 1              |
+   | 8.1      | High     | 1                         | —              |
    +----------+----------+---------------------------+----------------+
    | 8.2      | High     | 3                         | 1              |
    +----------+----------+---------------------------+----------------+
-   | 7.9      | High     | 1                         | 1              |
+   | 7.9      | High     | 1                         | —              |
    +----------+----------+---------------------------+----------------+
    | 7.8      | High     | 2                         | —              |
    +----------+----------+---------------------------+----------------+
