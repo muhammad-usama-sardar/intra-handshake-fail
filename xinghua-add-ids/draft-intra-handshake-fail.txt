@@ -1719,8 +1719,8 @@ Table of Contents
    |(https://github.com/veraison/services/security/advisories/GHSA-pv6g-        |2026      |
    |4385-q8c8)                                                                  |          |
    +----------------------------------------------------------------------------+----------+
-   |Edgeless Systems published [GHSA-Edgeless-Systems7] / [CVE-2026-116197]     |8 October,|
-   |[*Severity = LOW (CVSS 2.6)*]                                               |2026      |
+   |Edgeless Systems published [GHSA-Edgeless-Systems7] [*Severity = LOW (CVSS  |8 October,|
+   |2.6)*]                                                                      |2026      |
    +----------------------------------------------------------------------------+----------+
    |CVE [CVE-2026-108265] published  [*Severity = CRITICAL (CVSS 9.1)*]         |9 October,|
    |                                                                            |2026      |
@@ -1784,6 +1784,10 @@ Table of Contents
    |                                                                            |October,  |
    |                                                                            |2026      |
    +----------------------------------------------------------------------------+----------+
+   |kernel.org published [CVE-2026-98432] [*Severity = CRITICAL (CVSS 9.8)*]    |15        |
+   |                                                                            |October,  |
+   |                                                                            |2026      |
+   +----------------------------------------------------------------------------+----------+
    |Veraison published GHSA-86rg-3pxr-6h8c                                      |16        |
    |(https://github.com/veraison/services/security/advisories/GHSA-86rg-3pxr-   |October,  |
    |6h8c) [*Severity = LOW (CVSS 3.7)*]                                         |2026      |
@@ -1840,6 +1844,10 @@ Table of Contents
    |os-virtual/security/advisories/GHSA-qrvp-grrm-qpqv) [*Severity = CRITICAL   |October,  |
    |(CVSS 9.4)*]                                                                |2026      |
    +----------------------------------------------------------------------------+----------+
+   |VulnCheck published [CVE-2026-116197] [*Severity = LOW (CVSS 2.6)*]         |25        |
+   |                                                                            |October,  |
+   |                                                                            |2026      |
+   +----------------------------------------------------------------------------+----------+
    |[CVE-2026-119344] published [*Severity = CRITICAL (CVSS 9.1)*]              |2         |
    |                                                                            |November, |
    |                                                                            |2026      |
@@ -1856,8 +1864,8 @@ Table of Contents
    |                                                                            |November, |
    |                                                                            |2026      |
    +----------------------------------------------------------------------------+----------+
-   |Edgeless Systems published [GHSA-Edgeless-Systems8] / [CVE-2026-98432]      |6         |
-   |[*Severity = HIGH (CVSS 8.1)*]                                              |November, |
+   |Edgeless Systems published [GHSA-Edgeless-Systems8] [*Severity = HIGH (CVSS |6         |
+   |8.1)*]                                                                      |November, |
    |                                                                            |2026      |
    +----------------------------------------------------------------------------+----------+
    |[CVE-2026-129092] published [*Severity = HIGH (CVSS 7.0)*]                  |13        |
@@ -1985,6 +1993,10 @@ Table of Contents
    |                                                                            |2026      |
    +----------------------------------------------------------------------------+----------+
    |[AVD-2026-145829] published                                                 |6         |
+   |                                                                            |December, |
+   |                                                                            |2026      |
+   +----------------------------------------------------------------------------+----------+
+   |VulnCheck published [CVE-2026-145606] [*Severity = CRITICAL (CVSS 9.2)*]    |6         |
    |                                                                            |December, |
    |                                                                            |2026      |
    +----------------------------------------------------------------------------+----------+
