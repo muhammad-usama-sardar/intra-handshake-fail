@@ -1293,15 +1293,15 @@ Per-VM memory-encryption key is used to encrypt confidential VM's RAM.
 | {{AVD-2026-145829}} published | 6 December, 2026 |
 | VulnCheck published {{CVE-2026-145606}} [**Severity = CRITICAL (CVSS 9.2)**] | 6 December, 2026 |
 | GitHub published {{CVE-2026-151949}} | 26 December, 2026 |
+| ENISA published {{EUVD-2026-167289}} | 26 December, 2026 |
 | GitHub published {{CVE-2026-152000}} | 26 December, 2026 |
+| ENISA published {{EUVD-2026-167336}} | 26 December, 2026 |
 | GitHub published {{CVE-2026-152001}} | 15 December, 2026 |
 | GitHub published {{CVE-2026-152002}} | 26 December, 2026 |
-| GitHub published {{CVE-2026-152003}} | 26 December, 2026 |
-| GitHub published {{CVE-2026-152004}} | 26 December, 2026 |
-| ENISA published {{EUVD-2026-167289}} | 26 December, 2026 |
-| ENISA published {{EUVD-2026-167336}} | 26 December, 2026 |
 | ENISA published {{EUVD-2026-167388}} | 26 December, 2026 |
+| GitHub published {{CVE-2026-152003}} | 26 December, 2026 |
 | ENISA published {{EUVD-2026-167390}} | 26 December, 2026 |
+| GitHub published {{CVE-2026-152004}} | 26 December, 2026 |
 | ENISA published {{EUVD-2026-167392}} | 26 December, 2026 |
 {: title="Detailed vulnerability disclosure timeline and acknowledgements"}
 
