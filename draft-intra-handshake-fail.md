@@ -1527,7 +1527,7 @@ The service can then reassess a pending delivery to B without repeating a comple
           | No or unknown                   Assess the impact.
           v
    Is delivery still pending and
-   preventable on every path? -- No or unknown --> Escalate.
+   preventable on every path? -- No or unknown --> Refer to human.
           | Yes                                    Request a hold
           |                                        on every path.
           |                                        Check status.
@@ -1541,7 +1541,7 @@ The service can then reassess a pending delivery to B without repeating a comple
    Request a hold on every path.                                  |
    Has each service confirmed                                     |
    that its hold still covers                                     |
-   this delivery? ------------- No or unknown --> Escalate.       |
+   this delivery? ------------- No or unknown --> Refer to human. |
           | Yes                                   Do not resume.  |
           v                                                       |
    Attestation on a new connection alone cannot establish         |
@@ -1562,17 +1562,19 @@ The service can then reassess a pending delivery to B without repeating a comple
 ~~~
 {: title="Reassessing document delivery" #fig-delivery-reassessment}
 
+In {{fig-delivery-reassessment}}, "refer to human" is a workflow step, not the ESCALATE verdict of {{receiver-side-verdicts-and-reliance-records}}. That verdict applies only when the evidence is complete and a named human must decide within a stated deadline.
+
 A hold confirmation indicates that a service paused the identified delivery, which may resume later if the release conditions are met.
 Verification of the recipient list does not, by itself, lift an existing hold or override a revocation.
 If responsibility or routing changes, the party authorized to intervene should verify that the hold still covers the same delivery on every path that could complete it.
 This includes any previous path that remains active.
-If any required confirmation is missing, assume delivery may still proceed, escalate, and do not resume or retry.
+If any required confirmation is missing, assume delivery may still proceed, refer to a human, and do not resume or retry.
 If it is too late to stop delivery, assess the impact and follow the applicable incident procedure.
 
 Record the observed delivery status separately from the decision to request a hold and from each service's confirmation.
 When more than one path or attempt can complete the same delivery, link each observed outcome at the relevant delivery boundary to the path and an attempt identity unambiguous in its applicable scope, where the link is established.
 If delivery is confirmed but the path or attempt is uncertain, retain the confirmed delivery status and record that uncertainty separately.
-If delivery status is unknown, record that uncertainty, escalate, and do not retry.
+If delivery status is unknown, record that uncertainty, refer to a human, and do not retry.
 
 The designated reviewer could, for example, confirm the exact list with its authorized source.
 The reviewer can link the reassessment to the original decision and record who decided, when, on what evidence and why, along with the outcome and the status of each hold.
@@ -1687,6 +1689,10 @@ recorded separately: a valid result does not by itself establish
 that reliance was justified, and a decision not to rely does not
 rewrite the result. Attribution is unchanged in either case.
 
+Reason codes are implementation-defined strings; this document does not define a registry for them. For example, an implementation may use authority-withdrawn, reference-values-missing, revocation-cache-stale, condition-receipt-missing, human-decision-pending, or deadline-passed.
+
+A qualification is a statement by an accountable authority that a named party or object meets defined criteria, in a stated scope and validity window, for the reliance concerned. It is a claim to be verified, not something inferred from a role name.
+
 Qualification is part of the record, not an assumption. The verifier,
 reference-value provider, and platform each have a qualification
 state (current, expired, withdrawn, unknown) with its own validity
@@ -1734,9 +1740,8 @@ each recipient.
 
 #### Worked rows
 
-The following rows illustrate the mapping; a machine-readable vector
-set accompanies this contribution so other implementations can check
-their reading row by row.
+The following rows illustrate the mapping. A machine-readable vector set
+and checker accompany this contribution at [the pinned vector artifact](https://github.com/zhaoxinghua09-cell/nosai-attribution-evidence/tree/c3fe38207e4adc686159cb23182644f1b7cec771/handshake-contrib-20261218), so other implementations can check their reading row by row.
 
 | Situation | Verdict |
 |---|---|
@@ -1744,7 +1749,8 @@ their reading row by row.
 | Level 1 proven, Level 2 relied on, no false claim | NOT EVALUABLE |
 | Level 2 proven and relied on as Level 2, confirmation pending | ALLOW_CONDITIONAL |
 | Post-handshake G3, fresh, authority covers | ALLOW |
-| Evidence valid, authority withdrawn / unknown | REFUSE / NOT EVALUABLE |
+| Evidence valid, authority withdrawn | REFUSE |
+| Evidence valid, authority unknown | NOT EVALUABLE |
 | Evidence expired, or revocation cache stale | STALE |
 | Reference values missing, or verifier unreachable | NOT EVALUABLE |
 | Condition receipt missing and human decision pending | ESCALATE |
