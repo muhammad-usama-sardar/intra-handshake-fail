@@ -62,7 +62,7 @@ We kindly ask you to declare usage of AI as precisely as you can in the descript
 
 ### Latest draft
 
-In addition to the [latest published draft](https://datatracker.ietf.org/doc/draft-intra-handshake-fail), we kindly ask you to check the [Compare Editor's Copy to Individual Draft](https://muhammad-usama-sardar.github.io/intra-handshake-fail/#go.draft-intra-handshake-fail.diff).
+In addition to the [latest published draft](https://datatracker.ietf.org/doc/draft-intra-handshake-fail), we kindly ask you to check the [Editor's Copy to Individual Draft](https://muhammad-usama-sardar.github.io/intra-handshake-fail/#go.draft-intra-handshake-fail.diff).
 
 
 ### Path to Authorship
@@ -74,7 +74,7 @@ We warmly welcome new authors from multiple domains, including governance, forma
   - affiliation, and
   - email address.
 
-In the PR description, write briefly how you would like to contribute.
+In the PR description, write briefly your relevance and how you would like to contribute.
 - **Option 2**: If you already have proposed changes, please submit these changes as part of your PR adding yourself as author with the above fields.
 
 > [!WARNING]
@@ -83,7 +83,10 @@ In the PR description, write briefly how you would like to contribute.
 ### What to expect after submitting PR
 
 > [!CAUTION]
-> In principle, we work on a voluntary and "mutual respect" basis. That is, there is no obligation to review and authors work according to their own convenience/availability.
+> In principle, we work on a voluntary and "mutual respect" basis. That is, there is no obligation to review, and authors work according to their own convenience/availability/priority.
+
+> [!NOTE]
+> We also expect respect from the one submitting the PR. That includes keeping the PR focused, precise, and concise. Long PRs do not automatically justify authorship. A short, precise, concise, relevant PR suffices. We do not count the number of lines, rather the substantive content. As an example, a single sentence of technical substance is sufficient, while several paragraphs of no technical substance are not.
 
 Nevertheless, unless a PR is huge, it usually starts getting reviews within hours of publishing and is merged within a few days in general.
 
@@ -101,9 +104,11 @@ Note that in general, your approval is considered to hold even if some commits a
 Generally, if there are two approvals and no BLOCK, we merge PRs. So if you have concerns, please raise them early. Merging does not preclude further discussion on the PR. Further discussion can continue in a new PR.
 
 > [!CAUTION]
-> Different rules apply to the work that is to be disseminated to other defenders on an urgent basis. For example, the issuance of new GHSAs/CVEs should be urgently published, there is typically nothing to review here as it is a statement of the data from the GHSA/CVE. Based on this information, other defenders can immediately take actions to protect their implementations. The technical team actively working on the security analysis can directly push to the main branch and publish the draft to make the published vulnerability available to these defenders.
+> Different rules apply to the work that is to be disseminated to other defenders on an urgent basis. For example, the issuance of new GHSAs/CVEs should be urgently published, since there is typically nothing to review here because it is a statement of the data from the GHSA/CVE. Based on this information, other defenders can immediately take actions to protect their users by applying the patches to their implementations. The core technical team actively working on the security analysis can directly push to the main branch and publish the draft to make the published vulnerability available to these defenders.
 
-The core technical team working on security analysis can always make exceptions depending on certain circumstances, for example it is an issue that has been openly discussed in the community for long time and is known publicly or from a previous research. 
+The core technical team actively working on the security analysis can always make exceptions depending on certain circumstances, for example disclosing an issue that has been openly discussed in the community for long time and is known publicly or comes from previous research literature.
+
+If you ever have any concerns about any merged PR or commit on the main, you are very welcome to propose a new PR with your proposed fix.
 
 ## Command Line Usage
 
