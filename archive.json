@@ -1,6 +1,6 @@
 {
   "magic": "E!vIA5L86J2I",
-  "timestamp": "2026-12-24T04:06:45.948722+00:00",
+  "timestamp": "2026-12-27T03:26:19.631184+00:00",
   "repo": "muhammad-usama-sardar/intra-handshake-fail",
   "labels": [
     {
@@ -372,15 +372,15 @@
       "id": "I_kwDOTPsy-c8AAAABrVLpeA",
       "title": "To be issued EUVDs",
       "url": "https://github.com/muhammad-usama-sardar/intra-handshake-fail/issues/75",
-      "state": "OPEN",
+      "state": "CLOSED",
       "author": "muhammad-usama-sardar",
       "authorAssociation": "OWNER",
       "assignees": [],
       "labels": [],
       "body": "https://github.com/muhammad-usama-sardar/muhammad-usama-sardar.github.io/issues/17",
       "createdAt": "2026-12-23T01:41:34Z",
-      "updatedAt": "2026-12-23T01:41:34Z",
-      "closedAt": null,
+      "updatedAt": "2026-12-26T23:36:43Z",
+      "closedAt": "2026-12-26T23:36:43Z",
       "comments": []
     },
     {
@@ -5501,24 +5501,26 @@
       "id": "PR_kwDOTPsy-c8AAAABZS5e2Q",
       "title": "Clarify what a human approval establishes before an agent acts (\u00a714.4)",
       "url": "https://github.com/muhammad-usama-sardar/intra-handshake-fail/pull/77",
-      "state": "OPEN",
+      "state": "MERGED",
       "author": "KyleJune",
-      "authorAssociation": "NONE",
+      "authorAssociation": "CONTRIBUTOR",
       "assignees": [],
       "labels": [],
       "body": "Section 14.4 says when human approval is needed and that it must still cover the action at execution. This adds five sentences for cases the current text leaves open:\n\n- **Intent:** an agent with valid authority can still be following instructions hidden in a message or web page.\n- **Channel:** if the agent can operate the approval channel, it can approve its own request.\n- **Description:** the reviewer may be reading the agent's account of the action, not the action itself.\n- **Reuse:** an identical second request matches the first approval, so matching the action alone does not stop it running twice.\n\nAttestation does not settle any of these, because correct Evidence about the agent does not show that a person approved the action.\n\nNo existing text is changed, and the formal analysis is unaffected. The second commit adds my author entry, as invited.\n\n**AI use:** Claude (Anthropic) reviewed the draft, identified these gaps, and drafted the added sentences and this description. I have reviewed them and take responsibility for them.\n",
       "createdAt": "2026-12-23T03:10:43Z",
-      "updatedAt": "2026-12-24T01:36:09Z",
+      "updatedAt": "2026-12-25T16:18:17Z",
       "baseRepository": "muhammad-usama-sardar/intra-handshake-fail",
       "baseRefName": "main",
       "baseRefOid": "e958632920d3213d8cb1a6b7392a9fdfba161fa0",
       "headRepository": "KyleJune/intra-handshake-fail",
       "headRefName": "human-approval-14-4",
       "headRefOid": "0c4c4c2519065d6e257800d1b1bc861df993cffa",
-      "closedAt": null,
-      "mergedAt": null,
-      "mergedBy": null,
-      "mergeCommit": null,
+      "closedAt": "2026-12-25T16:18:17Z",
+      "mergedAt": "2026-12-25T16:18:17Z",
+      "mergedBy": "muhammad-usama-sardar",
+      "mergeCommit": {
+        "oid": "27fdfe0bc2ef6c611d30901d151bedb550fe6ee7"
+      },
       "comments": [
         {
           "author": "muhammad-usama-sardar",
@@ -5536,14 +5538,14 @@
         },
         {
           "author": "KyleJune",
-          "authorAssociation": "NONE",
+          "authorAssociation": "CONTRIBUTOR",
           "body": "Thanks, @AAkhtanin. You're right: a delayed duplicate should return the recorded status, not trigger another approval. Your wording also covers concurrent paths, which mine missed. I've replaced the sentence with yours.",
           "createdAt": "2026-12-23T12:27:40Z",
           "updatedAt": "2026-12-23T12:27:40Z"
         },
         {
           "author": "KyleJune",
-          "authorAssociation": "NONE",
+          "authorAssociation": "CONTRIBUTOR",
           "body": "Thanks, @phiomegaruntime-rgb. I agree that deriving the description from the action isn't enough on its own. I've added scope, effects, limits and uncertainties to that sentence. I left out the pause because the paragraph already says to pause for reassessment if the relying party can't establish that the approval still applies. Does that cover your point?",
           "createdAt": "2026-12-23T12:27:58Z",
           "updatedAt": "2026-12-23T12:27:58Z"
@@ -5554,6 +5556,13 @@
           "body": "Thanks, @KyleJune. Yes, that covers my point. The revised sentence makes clear what the reviewer needs to see, including the action\u2019s limits and uncertainties. I agree that the existing reassessment sentence already covers when to pause. No further change requested on this point.\r\n\r\nReviewed using M (Massimiliano Brighindi), with AI assistance.",
           "createdAt": "2026-12-23T12:38:49Z",
           "updatedAt": "2026-12-23T12:38:49Z"
+        },
+        {
+          "author": "muhammad-usama-sardar",
+          "authorAssociation": "OWNER",
+          "body": "Merging based on 5 approvals. This should not preclude discussion. Further PRs welcome.",
+          "createdAt": "2026-12-25T16:18:03Z",
+          "updatedAt": "2026-12-25T16:18:03Z"
         }
       ],
       "reviews": [
@@ -5621,6 +5630,19 @@
           "createdAt": "2026-12-24T01:36:09Z",
           "updatedAt": "2026-12-24T01:36:09Z",
           "comments": []
+        },
+        {
+          "id": "PRR_kwDOTPsy-c8AAAABg9Doig",
+          "commit": {
+            "abbreviatedOid": "0c4c4c2"
+          },
+          "author": "AAkhtanin",
+          "authorAssociation": "COLLABORATOR",
+          "state": "APPROVED",
+          "body": "Kyle, the revised \u00a714.4 at `0c4c4c2` counts executions across all attempts and paths. The separate rule for unknown delivery status still prevents a retry. This addresses my review. Thank you.\n\nAI tools assisted with this review and drafting. I take responsibility for this review.",
+          "createdAt": "2026-12-25T09:55:22Z",
+          "updatedAt": "2026-12-25T09:55:22Z",
+          "comments": []
         }
       ]
     },
@@ -5632,11 +5654,13 @@
       "state": "OPEN",
       "author": "ascender1729",
       "authorAssociation": "COLLABORATOR",
-      "assignees": [],
+      "assignees": [
+        "ascender1729"
+      ],
       "labels": [],
       "body": "My LASR Labs affiliation ended in October 2026. This lists me under VibeTensor and adds my country, matching the other author entries. No other changes.",
       "createdAt": "2026-12-23T21:33:54Z",
-      "updatedAt": "2026-12-23T23:43:15Z",
+      "updatedAt": "2026-12-24T11:43:25Z",
       "baseRepository": "muhammad-usama-sardar/intra-handshake-fail",
       "baseRefName": "main",
       "baseRefOid": "e958632920d3213d8cb1a6b7392a9fdfba161fa0",
@@ -5657,6 +5681,171 @@
         }
       ],
       "reviews": []
+    },
+    {
+      "number": 79,
+      "id": "PR_kwDOTPsy-c8AAAABZ2lJVw",
+      "title": "Author guidance",
+      "url": "https://github.com/muhammad-usama-sardar/intra-handshake-fail/pull/79",
+      "state": "OPEN",
+      "author": "muhammad-usama-sardar",
+      "authorAssociation": "OWNER",
+      "assignees": [],
+      "labels": [],
+      "body": "- Onboarding for new authors\r\n- Path to authorship\r\n- Review process\r\n- Publishing draft separate file\r\n\r\nThis is explaining explicitly what we have been roughly following.\r\nDue to vacation period, please do not merge until the new year to give everyone the chance to have a look. Since this PR defines how we operate, I suggest waiting for at least 8 approvals to merge.",
+      "createdAt": "2026-12-24T15:09:42Z",
+      "updatedAt": "2026-12-25T15:46:22Z",
+      "baseRepository": "muhammad-usama-sardar/intra-handshake-fail",
+      "baseRefName": "main",
+      "baseRefOid": "e958632920d3213d8cb1a6b7392a9fdfba161fa0",
+      "headRepository": "muhammad-usama-sardar/intra-handshake-fail",
+      "headRefName": "author-guidance",
+      "headRefOid": "77d14dd8164e7f1d70d815ff721cc7f6cd37a212",
+      "closedAt": null,
+      "mergedAt": null,
+      "mergedBy": null,
+      "mergeCommit": null,
+      "comments": [
+        {
+          "author": "phiomegaruntime-rgb",
+          "authorAssociation": "COLLABORATOR",
+          "body": "Thanks, Usama. One non-blocking suggestion on the reviewer guidance at\r\nf72a4468. An approval carries forward after later edits, but volunteer\r\nreviewers may miss a change that affects what they approved. For\r\ninstance, an author could approve a wording fix before a later commit\r\nchanges who can lift a BLOCK.\r\n\r\nCould we add one sentence? \u201cIf a later edit changes the substance of\r\nan already reviewed decision, briefly describe what changed and tag\r\nthe affected reviewers before relying on their earlier approval.\u201d\r\n\r\nThat keeps routine editorial fixes moving and gives reviewers a chance\r\nto revisit the specific decision. I understand the separate request to\r\nwait until the new year and seek eight approvals on this PR. This\r\ncomment does not count as one.\r\n\r\nMassimiliano Brighindi \u00b7 Review method M. AI assistance was used to\r\ncompare the proposed rules and draft this comment.",
+          "createdAt": "2026-12-24T17:31:21Z",
+          "updatedAt": "2026-12-24T17:33:01Z"
+        },
+        {
+          "author": "muhammad-usama-sardar",
+          "authorAssociation": "OWNER",
+          "body": "> Could we add one sentence? \u201cIf a later edit changes the substance of an already reviewed decision, briefly describe what changed and tag the affected reviewers before relying on their earlier approval.\u201d\r\n\r\n@phiomegaruntime-rgb Thanks Massimiliano.\r\nDon't want to make it too difficult for the PR authors to fall into repeated loops. But added as a recommendation (encouraged to).",
+          "createdAt": "2026-12-24T21:08:25Z",
+          "updatedAt": "2026-12-24T21:08:25Z"
+        }
+      ],
+      "reviews": [
+        {
+          "id": "PRR_kwDOTPsy-c8AAAABg3Zyog",
+          "commit": {
+            "abbreviatedOid": "f72a446"
+          },
+          "author": "ercihan",
+          "authorAssociation": "COLLABORATOR",
+          "state": "APPROVED",
+          "body": "",
+          "createdAt": "2026-12-24T19:56:41Z",
+          "updatedAt": "2026-12-24T19:56:41Z",
+          "comments": []
+        },
+        {
+          "id": "PRR_kwDOTPsy-c8AAAABg4EocQ",
+          "commit": {
+            "abbreviatedOid": "1554385"
+          },
+          "author": "R4iid3n",
+          "authorAssociation": "COLLABORATOR",
+          "state": "APPROVED",
+          "body": "Just one minor thing : \nthe line \"In the PR description...\" needs a two-space indent, or GitHub puts it inside the \"email address\" bullet",
+          "createdAt": "2026-12-24T21:31:57Z",
+          "updatedAt": "2026-12-24T21:31:57Z",
+          "comments": []
+        },
+        {
+          "id": "PRR_kwDOTPsy-c8AAAABg_WAmw",
+          "commit": {
+            "abbreviatedOid": "77d14dd"
+          },
+          "author": "phiomegaruntime-rgb",
+          "authorAssociation": "COLLABORATOR",
+          "state": "APPROVED",
+          "body": "Thank you, Usama, for incorporating the suggestion in 77d14dd. Encouraging authors to explain substantive changes and tag affected reviewers before relying on an earlier approval gives reviewers a chance to revisit the decision without requiring another review for routine edits. I support waiting until the new year for wider feedback.\n\nMassimiliano Brighindi \u00b7 Review method M. AI assisted with the comparison and drafting.",
+          "createdAt": "2026-12-25T15:46:22Z",
+          "updatedAt": "2026-12-25T15:46:22Z",
+          "comments": []
+        }
+      ]
+    },
+    {
+      "number": 80,
+      "id": "PR_kwDOTPsy-c8AAAABaJRrHQ",
+      "title": "Xinghua's analysis of Edgeless Systems",
+      "url": "https://github.com/muhammad-usama-sardar/intra-handshake-fail/pull/80",
+      "state": "MERGED",
+      "author": "muhammad-usama-sardar",
+      "authorAssociation": "OWNER",
+      "assignees": [],
+      "labels": [],
+      "body": "",
+      "createdAt": "2026-12-25T15:04:54Z",
+      "updatedAt": "2026-12-25T16:14:36Z",
+      "baseRepository": "muhammad-usama-sardar/intra-handshake-fail",
+      "baseRefName": "main",
+      "baseRefOid": "e958632920d3213d8cb1a6b7392a9fdfba161fa0",
+      "headRepository": "muhammad-usama-sardar/intra-handshake-fail",
+      "headRefName": "xinghua-add-ids",
+      "headRefOid": "157d4e409553b0e90de97962b1c19ab77eebf569",
+      "closedAt": "2026-12-25T16:14:36Z",
+      "mergedAt": "2026-12-25T16:14:36Z",
+      "mergedBy": "R4iid3n",
+      "mergeCommit": {
+        "oid": "b1168ba6ac8806bee6af2b1768a982100c044777"
+      },
+      "comments": [],
+      "reviews": [
+        {
+          "id": "PRR_kwDOTPsy-c8AAAABg_fR7g",
+          "commit": {
+            "abbreviatedOid": "157d4e4"
+          },
+          "author": "R4iid3n",
+          "authorAssociation": "COLLABORATOR",
+          "state": "APPROVED",
+          "body": "",
+          "createdAt": "2026-12-25T16:14:03Z",
+          "updatedAt": "2026-12-25T16:14:03Z",
+          "comments": []
+        }
+      ]
+    },
+    {
+      "number": 81,
+      "id": "PR_kwDOTPsy-c8AAAABad56cg",
+      "title": "Add EUVDs for the five Veraison CVEs and update their dates",
+      "url": "https://github.com/muhammad-usama-sardar/intra-handshake-fail/pull/81",
+      "state": "MERGED",
+      "author": "R4iid3n",
+      "authorAssociation": "COLLABORATOR",
+      "assignees": [],
+      "labels": [],
+      "body": "Adds the EUVD numbers for the five Veraison CVEs published on 26 December, looked up on the ENISA EUVD site:\n\nCVE-2026-151949 \u2192 EUVD-2026-167289\nCVE-2026-152000 \u2192 EUVD-2026-167336\nCVE-2026-152002 \u2192 EUVD-2026-167388\nCVE-2026-152003 \u2192 EUVD-2026-167390\nCVE-2026-152004 \u2192 EUVD-2026-167392\nEach EUVD is added to the references, the finders table (below its CVE), the timeline and the ENISA table. The dates of the five CVEs (references and timeline) are changed from 15 to 26 December, the publication date on cve.org.\n\nCVE-2026-152001 is unchanged: it has no record on cve.org and no EUVD yet.\n\nAI use: AI-assisted lookup and editing. I checked the EUVD numbers and dates myself and reviewed all changes.",
+      "createdAt": "2026-12-26T22:56:32Z",
+      "updatedAt": "2026-12-26T23:36:42Z",
+      "baseRepository": "muhammad-usama-sardar/intra-handshake-fail",
+      "baseRefName": "main",
+      "baseRefOid": "27fdfe0bc2ef6c611d30901d151bedb550fe6ee7",
+      "headRepository": "muhammad-usama-sardar/intra-handshake-fail",
+      "headRefName": "add-veraison-euvds",
+      "headRefOid": "ae0c0bad1363e4c7c1576da0fca23b237660d55b",
+      "closedAt": "2026-12-26T23:36:42Z",
+      "mergedAt": "2026-12-26T23:36:42Z",
+      "mergedBy": "muhammad-usama-sardar",
+      "mergeCommit": {
+        "oid": "6e986161dd8b884832ec2463e65a9efdd1faa60c"
+      },
+      "comments": [],
+      "reviews": [
+        {
+          "id": "PRR_kwDOTPsy-c8AAAABhH3SkA",
+          "commit": {
+            "abbreviatedOid": "6ebde6e"
+          },
+          "author": "muhammad-usama-sardar",
+          "authorAssociation": "OWNER",
+          "state": "APPROVED",
+          "body": "Thank you. \nJust one small change: In the second last table change, better to keep the format: \n\nCVE row \ncorresponding EUVD row \nand so on \n\nrather than EUVDs together at end.",
+          "createdAt": "2026-12-26T23:10:13Z",
+          "updatedAt": "2026-12-26T23:10:13Z",
+          "comments": []
+        }
+      ]
     }
   ]
 }
