@@ -5,7 +5,7 @@
 SEAT                                                        M. U. Sardar
 Internet-Draft                                                     GA4GH
 Intended status: Informational                                V. Dubeyko
-Expires: 29 June 2027                                          CoreWeave
+Expires: 1 July 2027                                           CoreWeave
                                                               J. Jacquet
                                                      University of Namur
                                                                    S. Bu
@@ -56,7 +56,7 @@ Expires: 29 June 2027                                          CoreWeave
                                   TA-14 Authority Governance Institution
                                                                  K. June
                                                                    Udibo
-                                                        26 December 2026
+                                                        28 December 2026
 
 
  Early Attestation Ecosystem Considered Very Harmful (CVE-2026-100833,
@@ -192,7 +192,7 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 29 June 2027.
+   This Internet-Draft will expire on 1 July 2027.
 
 Copyright Notice
 
