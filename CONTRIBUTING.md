@@ -36,5 +36,5 @@ Here are two ways to create a pull request ("PR"):
   - Select "Propose"
   - When prompted, click on "Create Pull Request"
 
-Document authors/editors are often happy to accept contributions of text,
-and might be willing to help you through the process. Email them and ask.
+Document authors/editors are happy to accept contributions of text,
+and are willing to help you through the process.
