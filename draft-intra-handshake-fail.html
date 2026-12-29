@@ -32,6 +32,7 @@
 <meta content="Chris Leal" name="author">
 <meta content="Greggory Don Butler" name="author">
 <meta content="Kyle June" name="author">
+<meta content="Jason Wang" name="author">
 <meta content="
        This Internet-Draft is a work-in-progress based on several research papers, such as  ,  ,  ,  ,   (EAT), and some ongoing research.
 As presented in   (EAT), many major open-source early attestation implementations have declared end of life of early attestation, because of our responsibly disclosed vulnerabilities.
@@ -1096,7 +1097,7 @@ svg {
 </tr></thead>
 <tfoot><tr>
 <td class="left">Sardar, et al.</td>
-<td class="center">Expires 1 July 2027</td>
+<td class="center">Expires 2 July 2027</td>
 <td class="right">[Page]</td>
 </tr></tfoot>
 </table>
@@ -1109,12 +1110,12 @@ svg {
 <dd class="internet-draft">draft-intra-handshake-fail-latest</dd>
 <dt class="label-published">Published:</dt>
 <dd class="published">
-<time datetime="2026-12-28" class="published">28 December 2026</time>
+<time datetime="2026-12-29" class="published">29 December 2026</time>
     </dd>
 <dt class="label-intended-status">Intended Status:</dt>
 <dd class="intended-status">Informational</dd>
 <dt class="label-expires">Expires:</dt>
-<dd class="expires"><time datetime="2027-07-01">1 July 2027</time></dd>
+<dd class="expires"><time datetime="2027-07-02">2 July 2027</time></dd>
 <dt class="label-authors">Authors:</dt>
 <dd class="authors">
 <div class="author">
@@ -1225,6 +1226,10 @@ svg {
       <div class="author-name">K. June</div>
 <div class="org">Udibo</div>
 </div>
+<div class="author">
+      <div class="author-name">J. Wang</div>
+<div class="org">Ond</div>
+</div>
 </dd>
 </dl>
 </div>
@@ -1281,7 +1286,7 @@ If you are aware of any open-source implementation of early attestation that is 
         time. It is inappropriate to use Internet-Drafts as reference
         material or to cite them other than as "work in progress."<a href="#section-boilerplate.1-3" class="pilcrow">¶</a></p>
 <p id="section-boilerplate.1-4">
-        This Internet-Draft will expire on 1 July 2027.<a href="#section-boilerplate.1-4" class="pilcrow">¶</a></p>
+        This Internet-Draft will expire on 2 July 2027.<a href="#section-boilerplate.1-4" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="copyright">
@@ -5030,8 +5035,9 @@ The reviewer can link the reassessment to the original decision and record who d
 <p id="section-14.4.3-3">Where multiple distinct approvers are required, a second signature or a different key identifier over the same record does not by itself show that a second person approved. The authority record names the appointment list that binds each signing key to a person, the version of that list, and its age, and it establishes the approvers' distinct authorised identities in the appointment scope that applies. With all other gates satisfied, a current list that supports the appointments permits this check to pass. When authority cannot be established, dispatch is withheld and the record distinguishes the reason: positive evidence of denial or withdrawal is recorded separately from a known expired state and from unavailable or insufficient evidence, so a later reliance appraisal can apply the receiver-side verdicts and reliance record (<a href="#receiver-side-verdicts-and-reliance-records" class="auto internal xref">Section 14.4.4</a>) without treating every withheld dispatch as positive evidence against reliance.<a href="#section-14.4.3-3" class="pilcrow">¶</a></p>
 <p id="section-14.4.3-4">Before dispatch, the enforcement point checks the authority against the exact proposed action: the principal, the agent and its delegation chain, the target resource, the permitted operation and limits, the expiry, and the revocation state. The decision is bound to a digest of the action parameters, so an approval for one request does not cover a modified request. Where a separate approval is required, the enforcement point compares the exact action against authenticated evidence of that approval, not merely a digest of the request in its own decision record. It establishes that the approval and the underlying entitlement remain applicable at the last point where the irreversible effect can still be prevented, including retries or alternate routes. A recent read of the authority state does not by itself establish the currency of the underlying entitlement. If these conditions cannot be established, the action is withheld and reassessed. Where the authority state was read from a status source, the decision records the time of the read and the maximum age it accepts. If the state cannot be confirmed within that age, the action is withheld and the record distinguishes an expired state from unavailable or insufficient evidence. During a long-running action the authority is checked again at the next enforcement point. A revocation stops subsequent steps that still require the revoked authority from its effective time; the record establishes the decision and its effective time, while whether a given path enforced it and what effect had already committed are separate observations.<a href="#section-14.4.3-4" class="pilcrow">¶</a></p>
 <p id="section-14.4.3-5">The decision is emitted as a signed, content-addressed record, the Portable Proof record model used for authority decisions and receipts. The record names the authority checked, the action digest, the decision, and a typed reason where it refuses. When a reason code covers several grounds, the relying party checks the decision record and any authenticated evidence bound to that decision. If these do not establish which grounds the service relied on, the relying party reports the refusal and leaves the specific grounds undetermined. The signature sits outside the content hash, so a relying party or later auditor can verify the record offline without contacting the issuer, and a key can be rotated or replaced without changing the content identifier. Retaining the content identifier after re-signing does not by itself establish that the signing key was authorised at the recorded decision time; offline appraisal relies on authenticated key history or other applicable trust evidence. A principal is identified by an identifier specific to the relying party, and an agent or root authority by its key, such as a wallet address or a public key thumbprint, rather than by an unverified label. Where privacy requires unlinkability, other stable identifiers or keys disclosed by the decision evidence are considered as well.<a href="#section-14.4.3-5" class="pilcrow">¶</a></p>
-<p id="section-14.4.3-6">The decision record establishes that a check was made and what it decided. It does not by itself establish that every execution path enforced that decision. The deployment has to ensure that no path bypasses the enforcement point, and the record covers only the path on which it was produced.<a href="#section-14.4.3-6" class="pilcrow">¶</a></p>
-<p id="section-14.4.3-7">An executable suite covering the checks in this section, with eight cases, a script that verifies every disclosed envelope offline, and a hosted-service reproduction kit that runs the same cases under an operator's own account and keys, is in the Portable Proof authority-at-dispatch packet at https://github.com/proofable/docs/tree/de8e84253aee9d342bd9d7c425454a135fc5205b/public/evidence/aaif/authority-at-dispatch/2026-11-23-suite-c2.<a href="#section-14.4.3-7" class="pilcrow">¶</a></p>
+<p id="section-14.4.3-6">A valid signature shows which key signed the record. It does not show the state of the service holding that key at the time. Where that state matters, the record can reference, by digest, an Attestation Result <span>[<a href="#RFC9334" class="cite xref">RFC9334</a>]</span> for the signing service. The relying party checks that the Attestation Result comes from a Verifier it accepts, was current at the recorded decision time, and covers the key that signed the record; Evidence bound only to a TLS connection does not cover a separate signing key. If the record has been re-signed, a relying party assessing the original signing service's state establishes which key signed the record originally and checks that the Attestation Result covers that key. The signer's state is recorded apart from the signature result, using the verdicts in <a href="#receiver-side-verdicts-and-reliance-records" class="auto internal xref">Section 14.4.4</a>: NOT EVALUABLE if the Attestation Result is missing or a check cannot be completed, STALE if it had expired. An acceptable result does not show that the decision was right or that the action took effect.<a href="#section-14.4.3-6" class="pilcrow">¶</a></p>
+<p id="section-14.4.3-7">The decision record establishes that a check was made and what it decided. It does not by itself establish that every execution path enforced that decision. The deployment has to ensure that no path bypasses the enforcement point, and the record covers only the path on which it was produced.<a href="#section-14.4.3-7" class="pilcrow">¶</a></p>
+<p id="section-14.4.3-8">An executable suite covering selected checks in this section, with eight cases, a script that verifies every disclosed envelope offline, and a hosted-service reproduction kit that runs the same cases under an operator's own account and keys, is in the Portable Proof authority-at-dispatch packet at https://github.com/proofable/docs/tree/de8e84253aee9d342bd9d7c425454a135fc5205b/public/evidence/aaif/authority-at-dispatch/2026-11-23-suite-c2.<a href="#section-14.4.3-8" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="receiver-side-verdicts-and-reliance-records">
@@ -7949,6 +7955,15 @@ We also sincerely thank the author of <span>[<a href="#I-D.ritz-seat-facts" clas
 <div class="email">
 <span>Email:</span>
 <a href="mailto:kyle@udibo.com" class="email">kyle@udibo.com</a>
+</div>
+</address>
+<address class="vcard">
+        <div dir="auto" class="left"><span class="fn nameRole">Jason Wang</span></div>
+<div dir="auto" class="left"><span class="org">Ond</span></div>
+<div dir="auto" class="left"><span class="country-name">Canada</span></div>
+<div class="email">
+<span>Email:</span>
+<a href="mailto:jw@ond.cc" class="email">jw@ond.cc</a>
 </div>
 </address>
 </section>

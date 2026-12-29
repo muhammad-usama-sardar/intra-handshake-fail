@@ -5,7 +5,7 @@
 SEAT                                                        M. U. Sardar
 Internet-Draft                                                     GA4GH
 Intended status: Informational                                V. Dubeyko
-Expires: 1 July 2027                                           CoreWeave
+Expires: 2 July 2027                                           CoreWeave
                                                               J. Jacquet
                                                      University of Namur
                                                                    S. Bu
@@ -56,7 +56,9 @@ Expires: 1 July 2027                                           CoreWeave
                                   TA-14 Authority Governance Institution
                                                                  K. June
                                                                    Udibo
-                                                        28 December 2026
+                                                                 J. Wang
+                                                                     Ond
+                                                        29 December 2026
 
 
  Early Attestation Ecosystem Considered Very Harmful (CVE-2026-100833,
@@ -192,7 +194,7 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 1 July 2027.
+   This Internet-Draft will expire on 2 July 2027.
 
 Copyright Notice
 
@@ -2960,17 +2962,34 @@ Table of Contents
    identifiers or keys disclosed by the decision evidence are considered
    as well.
 
+   A valid signature shows which key signed the record.  It does not
+   show the state of the service holding that key at the time.  Where
+   that state matters, the record can reference, by digest, an
+   Attestation Result [RFC9334] for the signing service.  The relying
+   party checks that the Attestation Result comes from a Verifier it
+   accepts, was current at the recorded decision time, and covers the
+   key that signed the record; Evidence bound only to a TLS connection
+   does not cover a separate signing key.  If the record has been re-
+   signed, a relying party assessing the original signing service's
+   state establishes which key signed the record originally and checks
+   that the Attestation Result covers that key.  The signer's state is
+   recorded apart from the signature result, using the verdicts in
+   Section 14.4.4: NOT EVALUABLE if the Attestation Result is missing or
+   a check cannot be completed, STALE if it had expired.  An acceptable
+   result does not show that the decision was right or that the action
+   took effect.
+
    The decision record establishes that a check was made and what it
    decided.  It does not by itself establish that every execution path
    enforced that decision.  The deployment has to ensure that no path
    bypasses the enforcement point, and the record covers only the path
    on which it was produced.
 
-   An executable suite covering the checks in this section, with eight
-   cases, a script that verifies every disclosed envelope offline, and a
-   hosted-service reproduction kit that runs the same cases under an
-   operator's own account and keys, is in the Portable Proof authority-
-   at-dispatch packet at
+   An executable suite covering selected checks in this section, with
+   eight cases, a script that verifies every disclosed envelope offline,
+   and a hosted-service reproduction kit that runs the same cases under
+   an operator's own account and keys, is in the Portable Proof
+   authority-at-dispatch packet at
    https://github.com/proofable/docs/tree/de8e84253aee9d342bd9d7c425454a135fc5205b/public/
    evidence/aaif/authority-at-dispatch/2026-11-23-suite-c2.
 
@@ -5686,3 +5705,9 @@ Authors' Addresses
    Kyle June
    Udibo
    Email: kyle@udibo.com
+
+
+   Jason Wang
+   Ond
+   Canada
+   Email: jw@ond.cc
