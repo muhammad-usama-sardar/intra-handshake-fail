@@ -1,6 +1,6 @@
 {
   "magic": "E!vIA5L86J2I",
-  "timestamp": "2026-12-27T03:26:19.631184+00:00",
+  "timestamp": "2026-12-29T05:17:19.566416+00:00",
   "repo": "muhammad-usama-sardar/intra-handshake-fail",
   "labels": [
     {
@@ -386,7 +386,7 @@
     {
       "number": 76,
       "id": "I_kwDOTPsy-c8AAAABrVV1XQ",
-      "title": "Add reference",
+      "title": "Add reference to vulnerability framework web page",
       "url": "https://github.com/muhammad-usama-sardar/intra-handshake-fail/issues/76",
       "state": "OPEN",
       "author": "muhammad-usama-sardar",
@@ -395,7 +395,7 @@
       "labels": [],
       "body": "https://muhammad-usama-sardar.github.io/#vulnerabilities",
       "createdAt": "2026-12-23T01:50:59Z",
-      "updatedAt": "2026-12-23T01:50:59Z",
+      "updatedAt": "2026-12-28T13:56:34Z",
       "closedAt": null,
       "comments": []
     }
@@ -5687,24 +5687,26 @@
       "id": "PR_kwDOTPsy-c8AAAABZ2lJVw",
       "title": "Author guidance",
       "url": "https://github.com/muhammad-usama-sardar/intra-handshake-fail/pull/79",
-      "state": "OPEN",
+      "state": "MERGED",
       "author": "muhammad-usama-sardar",
       "authorAssociation": "OWNER",
       "assignees": [],
       "labels": [],
       "body": "- Onboarding for new authors\r\n- Path to authorship\r\n- Review process\r\n- Publishing draft separate file\r\n\r\nThis is explaining explicitly what we have been roughly following.\r\nDue to vacation period, please do not merge until the new year to give everyone the chance to have a look. Since this PR defines how we operate, I suggest waiting for at least 8 approvals to merge.",
       "createdAt": "2026-12-24T15:09:42Z",
-      "updatedAt": "2026-12-25T15:46:22Z",
+      "updatedAt": "2026-12-28T12:38:20Z",
       "baseRepository": "muhammad-usama-sardar/intra-handshake-fail",
       "baseRefName": "main",
       "baseRefOid": "e958632920d3213d8cb1a6b7392a9fdfba161fa0",
       "headRepository": "muhammad-usama-sardar/intra-handshake-fail",
       "headRefName": "author-guidance",
-      "headRefOid": "77d14dd8164e7f1d70d815ff721cc7f6cd37a212",
-      "closedAt": null,
-      "mergedAt": null,
-      "mergedBy": null,
-      "mergeCommit": null,
+      "headRefOid": "d2942c2dc8b37999cbfdd5cafd53acbf98a496d4",
+      "closedAt": "2026-12-28T12:38:20Z",
+      "mergedAt": "2026-12-28T12:38:20Z",
+      "mergedBy": "muhammad-usama-sardar",
+      "mergeCommit": {
+        "oid": "ca1d60c99b67a133a28d540bfaf40eee614ad3b4"
+      },
       "comments": [
         {
           "author": "phiomegaruntime-rgb",
@@ -5719,6 +5721,34 @@
           "body": "> Could we add one sentence? \u201cIf a later edit changes the substance of an already reviewed decision, briefly describe what changed and tag the affected reviewers before relying on their earlier approval.\u201d\r\n\r\n@phiomegaruntime-rgb Thanks Massimiliano.\r\nDon't want to make it too difficult for the PR authors to fall into repeated loops. But added as a recommendation (encouraged to).",
           "createdAt": "2026-12-24T21:08:25Z",
           "updatedAt": "2026-12-24T21:08:25Z"
+        },
+        {
+          "author": "phiomegaruntime-rgb",
+          "authorAssociation": "COLLABORATOR",
+          "body": "**Update (27 December 2026): I withdraw my suggested addition.**\r\n\r\nI am sorry that my comment added pressure rather than support for the vulnerability researchers. The existing text already gives the active technical team discretion to publish urgent updates. My illustrative checks examined only the internal consistency of my proposed conditions; they do not establish that adding those conditions would help researchers or defenders in practice.\r\n\r\nI support the existing urgent-publication exception, the team's discretion, and the voluntary nature of contributions. I do not request any additional review or approval requirement. This withdrawal concerns my own suggestion only, not Eva's contribution or the work of the team.\r\n\r\nThank you for the feedback. It is important to correct our own work as well.\r\n\r\nMassimiliano Brighindi \u2014 research method M; AI assistance in analysis and drafting.",
+          "createdAt": "2026-12-27T11:52:07Z",
+          "updatedAt": "2026-12-27T13:39:29Z"
+        },
+        {
+          "author": "joscheierrjs-spec",
+          "authorAssociation": "COLLABORATOR",
+          "body": "P.S.: Even if new authors don\u2019t need to run the Datatracker release commands themselves, `CONTRIBUTING.md` and the publishing basics are still essential reading to know and acknowledge from day one \ud83d\ude09",
+          "createdAt": "2026-12-27T18:43:47Z",
+          "updatedAt": "2026-12-27T18:43:47Z"
+        },
+        {
+          "author": "muhammad-usama-sardar",
+          "authorAssociation": "OWNER",
+          "body": "Hi all,\r\nI've updated it based on the comments. In general, I'd like it be friendly and respectful. Making it transparent is good but we should still be giving the core technical team the freedom to keep the focus on the technical work and make decisions based on their best judgement.\r\nAs I generally state while merging, any disgareement can be brought as a new PR.",
+          "createdAt": "2026-12-27T20:51:05Z",
+          "updatedAt": "2026-12-27T20:51:05Z"
+        },
+        {
+          "author": "muhammad-usama-sardar",
+          "authorAssociation": "OWNER",
+          "body": "Xinghua sent his approval to me. I believe the current text strikes the right balance as a baseline of basic principles. \r\n\r\nMerging it based on 8 approvals. As stated in the PR, merging does not preclude further discussion. I don't want people to spend too much time on it; rather, focus on the technical work.",
+          "createdAt": "2026-12-28T12:37:44Z",
+          "updatedAt": "2026-12-28T12:37:44Z"
         }
       ],
       "reviews": [
@@ -5759,6 +5789,71 @@
           "body": "Thank you, Usama, for incorporating the suggestion in 77d14dd. Encouraging authors to explain substantive changes and tag affected reviewers before relying on an earlier approval gives reviewers a chance to revisit the decision without requiring another review for routine edits. I support waiting until the new year for wider feedback.\n\nMassimiliano Brighindi \u00b7 Review method M. AI assisted with the comparison and drafting.",
           "createdAt": "2026-12-25T15:46:22Z",
           "updatedAt": "2026-12-25T15:46:22Z",
+          "comments": []
+        },
+        {
+          "id": "PRR_kwDOTPsy-c8AAAABhJ-5Ig",
+          "commit": {
+            "abbreviatedOid": "77d14dd"
+          },
+          "author": "maxchop",
+          "authorAssociation": "COLLABORATOR",
+          "state": "APPROVED",
+          "body": "No changes from me @muhammad-usama-sardar and no rush to merge it before the new year.\n\nCheers",
+          "createdAt": "2026-12-27T07:58:40Z",
+          "updatedAt": "2026-12-27T07:58:40Z",
+          "comments": []
+        },
+        {
+          "id": "PRR_kwDOTPsy-c8AAAABhK7Z6w",
+          "commit": {
+            "abbreviatedOid": "77d14dd"
+          },
+          "author": "ECMW",
+          "authorAssociation": "COLLABORATOR",
+          "state": "COMMENTED",
+          "body": "Thank you, Usama, for putting this together. I particularly appreciate the emphasis on mutual respect and the voluntary nature of our contributions.\n\nI was wondering about one possible scenario. If a PR contains both a newly published vulnerability and an interpretation of its implications that is still under discussion, would it make sense to publish the factual update immediately while leaving the interpretation subject to the usual review process?\n\nPerhaps this is already what you had in mind. I just wondered whether making that distinction explicit might be helpful.\n\n**Clarification:** My question concerned a hypothetical situation involving the broader governance implications of a technical finding, for example in \u00a714.4. I fully support the timely publication of urgent technical updates. No additional review or approval requirements were intended.",
+          "createdAt": "2026-12-27T11:38:37Z",
+          "updatedAt": "2026-12-28T11:27:42Z",
+          "comments": []
+        },
+        {
+          "id": "PRR_kwDOTPsy-c8AAAABhM4whg",
+          "commit": {
+            "abbreviatedOid": "77d14dd"
+          },
+          "author": "joscheierrjs-spec",
+          "authorAssociation": "COLLABORATOR",
+          "state": "APPROVED",
+          "body": "Looks great to me! Clear, balanced, and captures our workflow well \u2014 especially the AI transparency note, the explicit entry point for Governance/Legal, and the rule for tagging reviewers after substantive edits. Approved!",
+          "createdAt": "2026-12-27T18:39:09Z",
+          "updatedAt": "2026-12-27T18:39:09Z",
+          "comments": []
+        },
+        {
+          "id": "PRR_kwDOTPsy-c8AAAABhM-bCQ",
+          "commit": {
+            "abbreviatedOid": "77d14dd"
+          },
+          "author": "Chekrouba-Tinhinane",
+          "authorAssociation": "COLLABORATOR",
+          "state": "APPROVED",
+          "body": "",
+          "createdAt": "2026-12-27T18:58:54Z",
+          "updatedAt": "2026-12-27T18:58:54Z",
+          "comments": []
+        },
+        {
+          "id": "PRR_kwDOTPsy-c8AAAABhTO1Yg",
+          "commit": {
+            "abbreviatedOid": "d2942c2"
+          },
+          "author": "ECMW",
+          "authorAssociation": "COLLABORATOR",
+          "state": "APPROVED",
+          "body": "",
+          "createdAt": "2026-12-28T11:27:59Z",
+          "updatedAt": "2026-12-28T11:27:59Z",
           "comments": []
         }
       ]
@@ -5843,6 +5938,154 @@
           "body": "Thank you. \nJust one small change: In the second last table change, better to keep the format: \n\nCVE row \ncorresponding EUVD row \nand so on \n\nrather than EUVDs together at end.",
           "createdAt": "2026-12-26T23:10:13Z",
           "updatedAt": "2026-12-26T23:10:13Z",
+          "comments": []
+        }
+      ]
+    },
+    {
+      "number": 82,
+      "id": "PR_kwDOTPsy-c8AAAABahjbNg",
+      "title": "Separate the signer's state from its signature (\u00a714.4.3)",
+      "url": "https://github.com/muhammad-usama-sardar/intra-handshake-fail/pull/82",
+      "state": "OPEN",
+      "author": "jw-ond",
+      "authorAssociation": "NONE",
+      "assignees": [],
+      "labels": [],
+      "body": "Section 14.4.3 says a signed decision record can be verified offline. This adds one paragraph on what the signature leaves open: the state of the service that held the key.\n\n- The record can reference an Attestation Result for its signer, by digest.\n- The result has to cover the key that signed the record. Evidence bound only to the TLS connection doesn't.\n- The signer's state is recorded apart from the signature result, with the verdicts already in \u00a714.4.4.\n\nIt's the link I offered in the Attestation & Evidence channel. Besides the new paragraph, one word changes in the paragraph about the executable suite, and I'm added as an author. The formal analysis is unaffected.\n\nDisclosure: I run Ond, which makes a product that signs action receipts. Those receipts don't carry this reference today.\n\nAI use: an AI assistant helped draft the text and this description. I reviewed both and take responsibility for them.\n",
+      "createdAt": "2026-12-27T05:12:43Z",
+      "updatedAt": "2026-12-29T02:26:38Z",
+      "baseRepository": "muhammad-usama-sardar/intra-handshake-fail",
+      "baseRefName": "main",
+      "baseRefOid": "6e986161dd8b884832ec2463e65a9efdd1faa60c",
+      "headRepository": "jw-ond/intra-handshake-fail",
+      "headRefName": "signer-state-14-4-3",
+      "headRefOid": "630a5c030478c984db259e8921cc19cb689b3932",
+      "closedAt": null,
+      "mergedAt": null,
+      "mergedBy": null,
+      "mergeCommit": null,
+      "comments": [
+        {
+          "author": "joscheierrjs-spec",
+          "authorAssociation": "COLLABORATOR",
+          "body": "Not on the formal reviewer list here, just wanted to leave a quick supportive note: separating the signer's state from the signature itself is such a clean, essential distinction for real-world auditability. Also appreciate the clear AI disclosure. Nice work!",
+          "createdAt": "2026-12-27T18:55:59Z",
+          "updatedAt": "2026-12-27T18:55:59Z"
+        },
+        {
+          "author": "muhammad-usama-sardar",
+          "authorAssociation": "OWNER",
+          "body": "Thanks @jw-ond for your contribution.\r\n\r\n> Not on the formal reviewer list here\r\n\r\nRuth, I deeply apologize. My bad, and in fact my internet's bad :( It is very unstable today. ",
+          "createdAt": "2026-12-27T19:24:30Z",
+          "updatedAt": "2026-12-27T19:24:30Z"
+        },
+        {
+          "author": "chrisjleal",
+          "authorAssociation": "COLLABORATOR",
+          "body": "Approve. Separating the signing service's runtime state from signature verification and keeping the RFC 9334 Attestation Result optional via digest reference aligns cleanly with the \u00a714.4.3 decision-record model without overloading decision validity or downstream effect.",
+          "createdAt": "2026-12-28T09:05:06Z",
+          "updatedAt": "2026-12-28T09:05:06Z"
+        },
+        {
+          "author": "muhammad-usama-sardar",
+          "authorAssociation": "OWNER",
+          "body": "> Approve.\r\n\r\nIt would be easiest if folks follow [this](https://docs.github.com/en/pull-requests/how-tos/review-pull-requests/approving-a-pull-request-with-required-reviews), so that approvals can be readily seen. I'll add this to the author and reviewer guide too.",
+          "createdAt": "2026-12-28T13:51:07Z",
+          "updatedAt": "2026-12-28T13:51:07Z"
+        },
+        {
+          "author": "jw-ond",
+          "authorAssociation": "NONE",
+          "body": "@AAkhtanin Thank you. You're right: once a record has been re-signed, \"the key that signed the record\" can mean two keys. I've added your sentence as you wrote it. Reader B then ends up at NOT EVALUABLE, as you say, because the check can't be completed.\n\nI also changed \"covering the checks\" to \"covering selected checks\", since the published C2 results don't list this one. @chrisjleal, that paragraph is yours, so please say if you'd word it differently.\n\n@phiomegaruntime-rgb @chrisjleal, the sentence on re-signed records is the only change to the paragraph you reviewed.\n\n@muhammad-usama-sardar, thank you for the invitation. I've added myself as an author in the same commit. I work on approvals and decision records for agent actions, so \u00a714.4 is where I can help most.\n\nAI use: an AI assistant helped with these edits and this reply. I reviewed both and take responsibility for them.",
+          "createdAt": "2026-12-28T15:11:44Z",
+          "updatedAt": "2026-12-28T15:11:44Z"
+        },
+        {
+          "author": "phiomegaruntime-rgb",
+          "authorAssociation": "COLLABORATOR",
+          "body": "Thank you, @jw-ond, for the clarification and for incorporating Andrii's suggestions. @AAkhtanin, I appreciate the connection to #66 and your clear two-reader example.\r\n\r\nI checked the textual changes in `630a5c0`. The added sentence preserves the distinction between verifying a signature and establishing which key signed the original record; when that original signing event cannot be established, the signing service's state remains NOT EVALUABLE under the proposed wording. The change to \"selected checks\" also makes the stated scope of the suite more precise. I have no further changes to suggest on these points.\r\n\r\nWelcome, Jason, and thank you to Usama, Ruth, Chris, Andrii and everyone contributing their time and expertise.\r\n\r\nMassimiliano Brighindi \u2014 review method M; AI assistance in comparing the textual changes and drafting this comment. I did not rerun the suite or verify signatures.",
+          "createdAt": "2026-12-28T19:13:47Z",
+          "updatedAt": "2026-12-28T19:16:40Z"
+        }
+      ],
+      "reviews": [
+        {
+          "id": "PRR_kwDOTPsy-c8AAAABhN9h9w",
+          "commit": {
+            "abbreviatedOid": "ae17917"
+          },
+          "author": "phiomegaruntime-rgb",
+          "authorAssociation": "COLLABORATOR",
+          "state": "COMMENTED",
+          "body": "Thank you, @jw-ond, for this thoughtful addition, and thank you, Usama, for inviting me to review it. I agree with Ruth: separating the signature result from the signing service's state is a useful distinction. I checked the proposed paragraph (ae17917) against the surrounding \u00a7\u00a714.4.3\u201314.4.4 and RFC 9334 (especially the freshness discussion). The existing verdicts also preserve the important difference between unavailable evidence and positive evidence against reliance. The paragraph appropriately leaves the correctness of the decision and the actual effect as separate questions. I support the addition as written and have no requested changes. This is a review of the proposed text, not a new implementation or formal-analysis verification.\n\nThank you to everyone contributing their time and expertise.\n\nMassimiliano Brighindi \u2014 review method M; AI assistance in analysis and drafting.",
+          "createdAt": "2026-12-27T22:44:23Z",
+          "updatedAt": "2026-12-27T22:44:23Z",
+          "comments": []
+        },
+        {
+          "id": "PRR_kwDOTPsy-c8AAAABhSPfYw",
+          "commit": {
+            "abbreviatedOid": "ae17917"
+          },
+          "author": "AAkhtanin",
+          "authorAssociation": "COLLABORATOR",
+          "state": "COMMENTED",
+          "body": "Jason, Usama, I support recording the signing service\u2019s state separately. [Massimiliano\u2019s point about key rotation in #66](https://github.com/muhammad-usama-sardar/intra-handshake-fail/pull/66#issuecomment-7869420171) also applies to the [new paragraph](https://github.com/jw-ond/intra-handshake-fail/blob/ae179176d48ae83071bce13110a17b73b158bec8/draft-intra-handshake-fail.md?plain=1#L1660-L1662). A key authorised at the recorded decision time may have signed the same content only later.\n\nSuppose a decision record was signed once and later re-signed. Two offline readers can each verify both signatures over the same content, one under `K1` and one under `K2`. Both keys were authorised at decision time. Neither signature establishes which came first. An Attestation Result from a Verifier both readers accept was current at decision time and covers only `K1`.\n\n- **Reader A** also has an authenticated log entry linking `K1` to the original signing event for this decision. That establishes key coverage.\n- **Reader B** has no evidence of the signing order. Either key could have signed first. Both signatures verify, but for B the original signing service\u2019s state at decision time is [NOT EVALUABLE](https://github.com/jw-ond/intra-handshake-fail/blob/ae179176d48ae83071bce13110a17b73b158bec8/draft-intra-handshake-fail.md?plain=1#L1705-L1711).\n\nI\u2019d add one sentence after the key coverage check.\n\n> If the record has been re-signed, a relying party assessing the original signing service\u2019s state establishes which key signed the record originally and checks that the Attestation Result covers that key.\n\nIn the [last paragraph](https://github.com/jw-ond/intra-handshake-fail/blob/ae179176d48ae83071bce13110a17b73b158bec8/draft-intra-handshake-fail.md?plain=1#L1666), I\u2019d change \u201ccovering the checks\u201d to \u201ccovering selected checks\u201d. The [C2 manifest](https://github.com/proofable/docs/blob/de8e84253aee9d342bd9d7c425454a135fc5205b/public/evidence/aaif/authority-at-dispatch/2026-11-23-suite-c2/manifest.json#L46-L60) reports a record for each of eight expected cases. The [published results](https://github.com/proofable/docs/blob/de8e84253aee9d342bd9d7c425454a135fc5205b/public/evidence/aaif/authority-at-dispatch/2026-11-23-suite-c2/README.md?plain=1#L15-L34) don\u2019t list a check of the signing service\u2019s Attestation Result.\n\nAndrii Akhtanin (Radiolaria)\n\nAI tools assisted with review and drafting. The example is hypothetical. I did not rerun the suite or verify signatures. I take responsibility for this review.",
+          "createdAt": "2026-12-28T09:52:32Z",
+          "updatedAt": "2026-12-28T09:52:32Z",
+          "comments": []
+        },
+        {
+          "id": "PRR_kwDOTPsy-c8AAAABhYmzwA",
+          "commit": {
+            "abbreviatedOid": "630a5c0"
+          },
+          "author": "chrisjleal",
+          "authorAssociation": "COLLABORATOR",
+          "state": "APPROVED",
+          "body": "The change from \"covering the checks\" to \"covering selected checks\" works well and matches the published C2 packet, which does not test RFC 9334 signer attestation. The added sentence on re-signed key order is clear and keeps the acting-side boundary intact. ",
+          "createdAt": "2026-12-28T19:26:38Z",
+          "updatedAt": "2026-12-28T19:26:38Z",
+          "comments": []
+        },
+        {
+          "id": "PRR_kwDOTPsy-c8AAAABhZuz3A",
+          "commit": {
+            "abbreviatedOid": "630a5c0"
+          },
+          "author": "joscheierrjs-spec",
+          "authorAssociation": "COLLABORATOR",
+          "state": "APPROVED",
+          "body": "Approve.\n\nThank you `@jw-ond` for this addition and for incorporating `@AAkhtanin`'s point on re-signed records in `630a5c0`. Keeping the signing service's state separate from signature verification\u2014and leaving it as `NOT EVALUABLE` when the original signing event cannot be established\u2014keeps the boundary clean and consistent. The adjustment to \"covering selected checks\" is also spot-on.\n\nBest regards, Ruth",
+          "createdAt": "2026-12-28T21:10:46Z",
+          "updatedAt": "2026-12-28T21:10:46Z",
+          "comments": []
+        },
+        {
+          "id": "PRR_kwDOTPsy-c8AAAABha6c4w",
+          "commit": {
+            "abbreviatedOid": "630a5c0"
+          },
+          "author": "R4iid3n",
+          "authorAssociation": "COLLABORATOR",
+          "state": "APPROVED",
+          "body": "Looks good to me too. This separation of which key signed the record from the state of the service holding it works well with the way that the draft treats TLS-bound Evidence, and all the references and verdicts resolve.",
+          "createdAt": "2026-12-28T23:20:46Z",
+          "updatedAt": "2026-12-28T23:20:46Z",
+          "comments": []
+        },
+        {
+          "id": "PRR_kwDOTPsy-c8AAAABhcQeqA",
+          "commit": {
+            "abbreviatedOid": "630a5c0"
+          },
+          "author": "B1ueD0g",
+          "authorAssociation": "COLLABORATOR",
+          "state": "APPROVED",
+          "body": "",
+          "createdAt": "2026-12-29T02:26:38Z",
+          "updatedAt": "2026-12-29T02:26:38Z",
           "comments": []
         }
       ]
