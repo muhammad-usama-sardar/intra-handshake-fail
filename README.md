@@ -2,7 +2,7 @@
 
 # Early Attestation Ecosystem Considered Very Harmful
 
-This is the working area for the individual Internet-Draft, "Intra-handshake fail".
+This is the working area for the individual Internet-Draft draft-intra-handshake-fail.
 
 ## Quick Start Guide
 
@@ -80,6 +80,10 @@ In the PR description, write briefly your relevance and how you would like to co
 > [!WARNING]
 > Being a co-author of this draft does not necessarily give you access to the vulnerabilities under responsible disclosure. In general, these disclosures are kept limited to the finders. Typically, finders only share the number of vulnerabilities without disclosing the details of the vulnerability.
 
+> [!NOTE]
+> For PRs, we kindly ask you to follow the style of one sentence per line.
+> This makes it easier for future tracking on what has changed in the upcoming PRs.
+
 ### What to expect after submitting PR
 
 > [!CAUTION]
@@ -103,12 +107,19 @@ Note that in general, your approval is considered to hold even if some commits a
 
 Generally, if there are two approvals and no BLOCK, we merge PRs. So if you have concerns, please raise them early. Merging does not preclude further discussion on the PR. Further discussion can continue in a new PR.
 
+> [!NOTE]
+> For selection of the above 3 options, use "Submit review" feature of GitHub. 
+> For example, see [this](https://docs.github.com/en/pull-requests/how-tos/review-pull-requests/approving-a-pull-request-with-required-reviews) for approval. 
+
 > [!CAUTION]
 > Different rules apply to the work that is to be disseminated to other defenders on an urgent basis. For example, the issuance of new GHSAs/CVEs should be urgently published, since there is typically nothing to review here because it is a statement of the data from the GHSA/CVE. Based on this information, other defenders can immediately take actions to protect their users by applying the patches to their implementations. The core technical team actively working on the security analysis can directly push to the main branch and publish the draft to make the published vulnerability available to these defenders.
 
 The core technical team actively working on the security analysis can always make exceptions depending on certain circumstances, for example disclosing an issue that has been openly discussed in the community for long time and is known publicly or comes from previous research literature.
 
 If you ever have any concerns about any merged PR or commit on the main, you are very welcome to propose a new PR with your proposed fix.
+
+> [!NOTE]
+> Disclosure of AI usage applies to each comment in the repo.
 
 ## Command Line Usage
 
