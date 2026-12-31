@@ -60,6 +60,11 @@ author:
     country: China
     email: "havan12050544@gmail.com"
  -
+    fullname: "Islam Aboubakarov"
+    organization: Independent
+    country: France
+    email: "islamaboubakarov@yahoo.com"
+ -
     fullname: "Kaya Ercihan"
     organization: Switch
     city: Zurich
@@ -71,51 +76,25 @@ author:
     organization: DPhil Oxford University
     email: "dr.kucuk@oxfordalumni.org"
  -
-    fullname: "Blake Morrison"
-    organization: Alter Meridian Pty Ltd
-    email: blake@truealter.com
- -
-    fullname: "Sylvain Bellemare"
-    organization: Sureshot Labs
-    country: Japan
-    email: "sbellem@gmail.com"
- -
     fullname: "Eva C. M. Willems"
     ins: E. C. M. Willems
     organization: Independent
     country: Netherlands
     email: "evac.m.willems@proton.me"
  -
-    fullname: "Justin DESSENNES SAINTEN"
-    organization: Independent Corporate Risk Consultant
-    city: Paris
-    country: France
-    email: "dessennes_sainten@msn.com"
+    fullname: "Chris Leal"
+    organization: Proofable
+    email: "chris@proofable.me"
+ -
+    fullname: "Blake Morrison"
+    organization: Alter Meridian Pty Ltd
+    email: blake@truealter.com
  -
     fullname: "Massimiliano Brighindi"
     organization: PHI-OMEGA
     city: San Benedetto del Tronto
     country: Italy
     email: "phiomega.runtime@gmail.com"
- -
-    fullname: "Mikerah Quintyne-Collins"
-    organization: HashCloak Inc and Stoffel Labs Inc
-    country: Canada
-    email: "mikerah@hashcloak.com"
- -
-    fullname: "Iman Schrock"
-    organization: EMILIA Protocol, Inc.
-    email: "team@emiliaprotocol.ai"
- -
-    fullname: "Islam Aboubakarov"
-    organization: Independent
-    country: France
-    email: "islamaboubakarov@yahoo.com"
- -
-    fullname: "Ammara Gul"
-    organization: Birmingham City University
-    country: UK
-    email: "ammara.gul@bcu.ac.uk"
  -
     fullname: "Venkat Malladi"
     organization: Verily
@@ -124,37 +103,22 @@ author:
     code: 75019
     email: vmalladi@verily.com
  -
-    fullname: "Adithya Dinesh"
-    organization: StarkWare
-    email: "adithya@starkware.co"
- -
     fullname: "Ruth Jo. Scheier"
     organization: "Global Brain"
     country: Switzerland
     email: "jo.scheier.rjs@gmail.com"
  -
-    fullname: "Pavan Kumar Dubasi"
-    organization: LASR Labs
-    email: "pavan.dubasi2024@gmail.com"
- -
     fullname: "Xinghua Zhao"
     organization: "SynomosAI"
     email: "zhaoxinghua09@gmail.com"
  -
-    fullname: "Tinhinane Chekrouba"
-    organization: Independent
-    email: "t_chekrouba@estin.dz"
+    fullname: "Adithya Dinesh"
+    organization: StarkWare
+    email: "adithya@starkware.co"
  -
-    fullname: "Melihcan Kara"
-    organization: Ankara Yildirim Beyazit University
-    city: Ankara
-    country: TR
-    code: "06000"
-    email: "melihcankara26@aybu.edu.tr"
- -
-    fullname: "Chris Leal"
-    organization: Proofable
-    email: "chris@proofable.me"
+    fullname: "Pavan Kumar Dubasi"
+    organization: LASR Labs
+    email: "pavan.dubasi2024@gmail.com"
  -
     fullname: "Greggory Don Butler"
     organization: TA-14 Authority Governance Institution
@@ -168,6 +132,42 @@ author:
     organization: Ond
     country: Canada
     email: "jw@ond.cc"
+ -
+    fullname: "Tinhinane Chekrouba"
+    organization: Independent
+    email: "t_chekrouba@estin.dz"
+ -
+    fullname: "Melihcan Kara"
+    organization: Ankara Yildirim Beyazit University
+    city: Ankara
+    country: TR
+    code: "06000"
+    email: "melihcankara26@aybu.edu.tr"
+ -
+    fullname: "Iman Schrock"
+    organization: EMILIA Protocol, Inc.
+    email: "team@emiliaprotocol.ai"
+ -
+    fullname: "Sylvain Bellemare"
+    organization: Sureshot Labs
+    country: Japan
+    email: "sbellem@gmail.com"
+ -
+    fullname: "Ammara Gul"
+    organization: Birmingham City University
+    country: UK
+    email: "ammara.gul@bcu.ac.uk"
+ -
+    fullname: "Mikerah Quintyne-Collins"
+    organization: HashCloak Inc and Stoffel Labs Inc
+    country: Canada
+    email: "mikerah@hashcloak.com"
+ -
+    fullname: "Justin DESSENNES SAINTEN"
+    organization: Independent Corporate Risk Consultant
+    city: Paris
+    country: France
+    email: "dessennes_sainten@msn.com"
 
 normative:
   Intra-handshake.fail:
