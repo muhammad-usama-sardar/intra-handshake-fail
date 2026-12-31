@@ -186,6 +186,7 @@ normative:
       - ins: M. U. Sardar
       - ins: V. Dubeyko
       - ins: J-M. Jacquet
+  Intra-handshake.fail.DOI: DOI.10.1007/978-3-032-38692-2_6
   CVE-2026-33697:
      author:
         org: CVE
@@ -1834,7 +1835,7 @@ Properties in {{Intra-handshake.fail}} are complementary to properties in {{ID-C
 > We emphasize that both diversion and relay attacks are orthogonal and thus the two works are complementary.
 
 ## Technical Vulnerability Report
-Technical vulnerability report is available at {{Intra-handshake.fail}}. It is published at ESORICS 2026.
+Technical vulnerability report is available at {{Intra-handshake.fail}}. It is published at ESORICS 2026 {{Intra-handshake.fail.DOI}}.
 
 ### Vulnerabilities
 Sec. 7.1 of {{Intra-handshake.fail}} and Sec. 7 of {{EarlyAttestationTschuess}} present the technical details with abstract attack traces of the vulnerabilities.
