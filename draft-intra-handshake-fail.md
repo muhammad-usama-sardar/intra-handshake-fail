@@ -1857,10 +1857,23 @@ The artifact snapshot used for the results in this revision is commit `57b3001e9
 
 Several cybersecurity and media professionals and bloggers have covered the vulnerabilities to protect the community from the harm of early attestation.
 
+## EarlyAttestationResearch (EAR)
+
+- [I Love PETS](https://i-love-pets.github.io/pet-patterns/confidential-inference/#remote-attestation-and-channel-binding)
+- [Freenode](https://www.freenode.com/article/early-attestation-flaws-push-vendors-off-handshake-time-proofs)
+- [Digest 1297](https://www.freenode.com/digest/1297)
+- [Digest 1307](https://www.freenode.com/digest/1307)
+- [Digest 1316](https://www.freenode.com/digest/1316)
+- [Digest 1325](https://www.freenode.com/digest/1325)
+- [Digest 1334](https://www.freenode.com/digest/1334)
+- [Digest 1351](https://www.freenode.com/digest/1351)
+
 ## EarlyAttestationTschüss (EAT)
 
 {{EarlyAttestationTschuess}}
 
+- [Freenode](https://www.freenode.com/article/early-attestation-is-losing-deployments-not-the-proof)
+- [Freenode](https://www.freenode.com/article/formal-analysis-early-attestation-broken-spec-author-says-prove-it)
 - (Chinese) [KK Security Talk](https://mp.weixin.qq.com/s/dWq3C4iisYNpgLogz7za-g)
 - (Chinese) [Security 114](https://www.anquan114.com/archives/7472)
 - (Chinese) [cn-sec](https://cn-sec.com/archives/5584496.html)
@@ -2054,7 +2067,7 @@ CC refers to Confidential Computing, and attested TLS is the core trust mechanis
 # Reviews
 
 ## Conference Reviews
-{{Intra-handshake.fail}} has been peer-reviewed and accepted for publication at ESORICS 2026.
+{{Intra-handshake.fail}} has been peer-reviewed and published at ESORICS 2026.
 
 ## IETF/IRTF
 Several participants of the IETF/IRTF have attested to the results by independently reproducing the results and reviewing the code. Some of the participants have independently reproduced the results by developing their own formal models and a proof-of-concept implementation of the vulnerabilities. Some of the messages are mentioned below (**excluding** the messages of authors of {{Intra-handshake.fail}}):
@@ -2284,6 +2297,26 @@ We also sincerely thank the author of {{I-D.ritz-seat-facts}} for archiving the 
 {: #sec-archives }
 
 Since January'26, we have publicly informed the authors of vulnerable drafts {{I-D.fossati-tls-attestation-09}}, {{I-D.fossati-seat-early-attestation}}, and {{I-D.ritz-seat-facts}} and shared our results with the community for review and to raise awareness on high- and critical-severity vulnerabilities and apply appropriate mitigations for the safety of their users:
+
+#### EarlyAttestationResearch (EAR)
+
+##### AAIF Security and Privacy
+- [EarlyAttestationBleed](https://lists.aaif.io/g/wg-security-privacy/topic/contribution/121504323)
+- [EarlyAttestationTschüss (EAT)](https://lists.aaif.io/g/wg-security-privacy/topic/contribution/121847989)
+- [13 CVEs](https://lists.aaif.io/g/wg-security-privacy/topic/contribution_13_new_cves/122762504)
+- [5 CVEs](https://lists.aaif.io/g/wg-security-privacy/topic/technical_contribution_5_new/122948404)
+- [NemesIIS and Early Attestation](https://lists.aaif.io/g/wg-security-privacy/topic/nemesiis_fingerprinted_4_944/122910753)
+- [Claude Desktop fingerprinting and Early Attestation](https://lists.aaif.io/g/wg-security-privacy/topic/claude_desktop_needed_153/122973963)
+- [Confidential Computing](https://lists.aaif.io/g/wg-security-privacy/topic/factual_errors_about/122959455)
+- [Review checklist PR](https://github.com/aaif/wg-security-and-privacy/pull/64)
+
+##### AAIF Identity and Trust
+- [EarlyAttestationBleed](https://lists.aaif.io/g/wg-identity-trust/topic/contribution/121504656)
+- [EarlyAttestationTschüss (EAT)](https://lists.aaif.io/g/wg-identity-trust/topic/contribution/121848020)
+- [EAT issue](https://github.com/aaif/wg-identity-and-trust/issues/29)
+- [13 CVEs](https://lists.aaif.io/g/wg-identity-trust/topic/contribution_13_new_cves/122753357)
+- [5 CVEs](https://lists.aaif.io/g/wg-identity-trust/topic/technical_contribution_5_new/122948419)
+- [NemesIIS and Early Attestation](https://lists.aaif.io/g/wg-identity-trust/topic/nemesiis_fingerprinted_4_944/122903696)
 
 #### Intra-handshake.fail
 
