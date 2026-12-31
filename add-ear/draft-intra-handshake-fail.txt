@@ -3227,7 +3227,8 @@ Table of Contents
 15.4.  Technical Vulnerability Report
 
    Technical vulnerability report is available at
-   [Intra-handshake.fail].  It is published at ESORICS 2026.
+   [Intra-handshake.fail].  It is published at ESORICS 2026
+   [Intra-handshake.fail.DOI].
 
 15.4.1.  Vulnerabilities
 
@@ -5288,6 +5289,15 @@ Table of Contents
               handshake.fail (CVE-2026-33697): High-severity CVE in
               Attested TLS", July 2026, <https://github.com/muhammad-
               usama-sardar/intra-handshake.fail>.
+
+   [Intra-handshake.fail.DOI]
+              Sardar, M., Dubeyko, V., and J. Jacquet, "Intra-
+              handshake.fail (CVE-2026-33697): High-Severity CVE in
+              Attested TLS", Springer Nature Switzerland, Lecture Notes
+              in Computer Science pp. 104-124,
+              DOI 10.1007/978-3-032-38692-2_6, ISBN ["9783032386915",
+              "9783032386922"], October 2026,
+              <https://doi.org/10.1007/978-3-032-38692-2_6>.
 
    [MITRE-Continuous-Attestation]
               MITRE's Confidential Computing Layered Attestation Working
