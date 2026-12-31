@@ -1,6 +1,6 @@
 {
   "magic": "E!vIA5L86J2I",
-  "timestamp": "2026-12-29T05:17:19.566416+00:00",
+  "timestamp": "2026-12-31T04:20:00.646425+00:00",
   "repo": "muhammad-usama-sardar/intra-handshake-fail",
   "labels": [
     {
@@ -5947,24 +5947,26 @@
       "id": "PR_kwDOTPsy-c8AAAABahjbNg",
       "title": "Separate the signer's state from its signature (\u00a714.4.3)",
       "url": "https://github.com/muhammad-usama-sardar/intra-handshake-fail/pull/82",
-      "state": "OPEN",
+      "state": "MERGED",
       "author": "jw-ond",
-      "authorAssociation": "NONE",
+      "authorAssociation": "COLLABORATOR",
       "assignees": [],
       "labels": [],
       "body": "Section 14.4.3 says a signed decision record can be verified offline. This adds one paragraph on what the signature leaves open: the state of the service that held the key.\n\n- The record can reference an Attestation Result for its signer, by digest.\n- The result has to cover the key that signed the record. Evidence bound only to the TLS connection doesn't.\n- The signer's state is recorded apart from the signature result, with the verdicts already in \u00a714.4.4.\n\nIt's the link I offered in the Attestation & Evidence channel. Besides the new paragraph, one word changes in the paragraph about the executable suite, and I'm added as an author. The formal analysis is unaffected.\n\nDisclosure: I run Ond, which makes a product that signs action receipts. Those receipts don't carry this reference today.\n\nAI use: an AI assistant helped draft the text and this description. I reviewed both and take responsibility for them.\n",
       "createdAt": "2026-12-27T05:12:43Z",
-      "updatedAt": "2026-12-29T02:26:38Z",
+      "updatedAt": "2026-12-29T13:17:29Z",
       "baseRepository": "muhammad-usama-sardar/intra-handshake-fail",
       "baseRefName": "main",
       "baseRefOid": "6e986161dd8b884832ec2463e65a9efdd1faa60c",
       "headRepository": "jw-ond/intra-handshake-fail",
       "headRefName": "signer-state-14-4-3",
       "headRefOid": "630a5c030478c984db259e8921cc19cb689b3932",
-      "closedAt": null,
-      "mergedAt": null,
-      "mergedBy": null,
-      "mergeCommit": null,
+      "closedAt": "2026-12-29T13:17:29Z",
+      "mergedAt": "2026-12-29T13:17:29Z",
+      "mergedBy": "muhammad-usama-sardar",
+      "mergeCommit": {
+        "oid": "3d691f881fd3efde9935e2553b4e06f36fec6e39"
+      },
       "comments": [
         {
           "author": "joscheierrjs-spec",
@@ -5996,7 +5998,7 @@
         },
         {
           "author": "jw-ond",
-          "authorAssociation": "NONE",
+          "authorAssociation": "COLLABORATOR",
           "body": "@AAkhtanin Thank you. You're right: once a record has been re-signed, \"the key that signed the record\" can mean two keys. I've added your sentence as you wrote it. Reader B then ends up at NOT EVALUABLE, as you say, because the check can't be completed.\n\nI also changed \"covering the checks\" to \"covering selected checks\", since the published C2 results don't list this one. @chrisjleal, that paragraph is yours, so please say if you'd word it differently.\n\n@phiomegaruntime-rgb @chrisjleal, the sentence on re-signed records is the only change to the paragraph you reviewed.\n\n@muhammad-usama-sardar, thank you for the invitation. I've added myself as an author in the same commit. I work on approvals and decision records for agent actions, so \u00a714.4 is where I can help most.\n\nAI use: an AI assistant helped with these edits and this reply. I reviewed both and take responsibility for them.",
           "createdAt": "2026-12-28T15:11:44Z",
           "updatedAt": "2026-12-28T15:11:44Z"
@@ -6007,6 +6009,13 @@
           "body": "Thank you, @jw-ond, for the clarification and for incorporating Andrii's suggestions. @AAkhtanin, I appreciate the connection to #66 and your clear two-reader example.\r\n\r\nI checked the textual changes in `630a5c0`. The added sentence preserves the distinction between verifying a signature and establishing which key signed the original record; when that original signing event cannot be established, the signing service's state remains NOT EVALUABLE under the proposed wording. The change to \"selected checks\" also makes the stated scope of the suite more precise. I have no further changes to suggest on these points.\r\n\r\nWelcome, Jason, and thank you to Usama, Ruth, Chris, Andrii and everyone contributing their time and expertise.\r\n\r\nMassimiliano Brighindi \u2014 review method M; AI assistance in comparing the textual changes and drafting this comment. I did not rerun the suite or verify signatures.",
           "createdAt": "2026-12-28T19:13:47Z",
           "updatedAt": "2026-12-28T19:16:40Z"
+        },
+        {
+          "author": "muhammad-usama-sardar",
+          "authorAssociation": "OWNER",
+          "body": "Thanks to all reviewers. Merging it based on 7 approvals. Merging does not preclude further discussion on the PR. Further discussion can continue in a new PR.\r\n\r\nWelcome on board, Jason. Please review the [guidelines](https://github.com/muhammad-usama-sardar/intra-handshake-fail#quick-start-guide) for future contributions.",
+          "createdAt": "2026-12-29T13:17:19Z",
+          "updatedAt": "2026-12-29T13:17:19Z"
         }
       ],
       "reviews": [
@@ -6086,6 +6095,141 @@
           "body": "",
           "createdAt": "2026-12-29T02:26:38Z",
           "updatedAt": "2026-12-29T02:26:38Z",
+          "comments": []
+        },
+        {
+          "id": "PRR_kwDOTPsy-c8AAAABhfcalA",
+          "commit": {
+            "abbreviatedOid": "630a5c0"
+          },
+          "author": "AAkhtanin",
+          "authorAssociation": "COLLABORATOR",
+          "state": "APPROVED",
+          "body": "Thanks, Jason. `630a5c0` resolves both points from my review.\n\nIn [our example](https://github.com/muhammad-usama-sardar/intra-handshake-fail/pull/82#pullrequestreview-6528687971), Reader B can verify both signatures. The Attestation Result was current at the recorded decision time but covered only `K1`. Since B can't tell which key signed first, `NOT EVALUABLE` is the right verdict for the original signing service's state.\n\n\u201cSelected checks\u201d accurately describes the scope of the published C2 suite.\n\nAndrii Akhtanin (Radiolaria)\n\nAI tools assisted with this textual review and drafting. I did not rerun the C2 suite. I take responsibility for this review.\n",
+          "createdAt": "2026-12-29T09:06:22Z",
+          "updatedAt": "2026-12-29T09:06:22Z",
+          "comments": []
+        },
+        {
+          "id": "PRR_kwDOTPsy-c8AAAABhhBqDw",
+          "commit": {
+            "abbreviatedOid": "630a5c0"
+          },
+          "author": "phiomegaruntime-rgb",
+          "authorAssociation": "COLLABORATOR",
+          "state": "APPROVED",
+          "body": "Thank you, Usama, for clarifying the review process, and thank you, Jason and Andrii, for the careful revision. I am recording my earlier textual support as a formal approval of 630a5c0.\n\nAs a small independent check, I generated two Ed25519 signing keys locally, signed the same decision bytes in both possible orders, and verified both detached signatures. With no authenticated signing-order evidence, the final unordered signature set and content digest were identical in both histories. This is a deliberately constructed cryptographic control, not a rerun of C2 or a verification of any deployed attestation service. It supports the distinction in the added sentence. I also checked the pinned C2 manifest and README; the stated grading scope supports the more precise wording \u201cselected checks\u201d.\n\nMany thanks to Ruth, Chris and everyone for the thoughtful collaboration.\n\nMassimiliano Brighindi \u2014 review method M; AI assistance in the local check, source comparison and drafting.",
+          "createdAt": "2026-12-29T11:35:18Z",
+          "updatedAt": "2026-12-29T11:35:18Z",
+          "comments": []
+        },
+        {
+          "id": "PRR_kwDOTPsy-c8AAAABhiEoOw",
+          "commit": {
+            "abbreviatedOid": "630a5c0"
+          },
+          "author": "ECMW",
+          "authorAssociation": "COLLABORATOR",
+          "state": "APPROVED",
+          "body": "",
+          "createdAt": "2026-12-29T13:09:28Z",
+          "updatedAt": "2026-12-29T13:09:28Z",
+          "comments": []
+        }
+      ]
+    },
+    {
+      "number": 83,
+      "id": "PR_kwDOTPsy-c8AAAABbNW7cQ",
+      "title": "Further author reviewer guidance",
+      "url": "https://github.com/muhammad-usama-sardar/intra-handshake-fail/pull/83",
+      "state": "MERGED",
+      "author": "muhammad-usama-sardar",
+      "authorAssociation": "OWNER",
+      "assignees": [],
+      "labels": [],
+      "body": "- style for PRs: one sentence per line \n- \"Submit review\" option\n- Disclosure of AI",
+      "createdAt": "2026-12-29T13:24:52Z",
+      "updatedAt": "2026-12-30T13:07:18Z",
+      "baseRepository": "muhammad-usama-sardar/intra-handshake-fail",
+      "baseRefName": "main",
+      "baseRefOid": "3d691f881fd3efde9935e2553b4e06f36fec6e39",
+      "headRepository": "muhammad-usama-sardar/intra-handshake-fail",
+      "headRefName": "author-reviewer",
+      "headRefOid": "8790642cfb8e3bd8f74be3e4a3bfad55c7e92fbf",
+      "closedAt": "2026-12-30T13:07:18Z",
+      "mergedAt": "2026-12-30T13:07:18Z",
+      "mergedBy": "muhammad-usama-sardar",
+      "mergeCommit": {
+        "oid": "86ff290e06e0311cb08665a7541dd58860da9994"
+      },
+      "comments": [
+        {
+          "author": "phiomegaruntime-rgb",
+          "authorAssociation": "COLLABORATOR",
+          "body": "Thank you, Andrii, for your careful review, and thank you, Usama, for your\r\nwork and for encouraging clear and transparent collaboration. I appreciate\r\nthe guidance on AI disclosure and reviewer responsibility.\r\n\r\nWishing you both a very happy New Year!\r\n\r\nBest wishes,\r\nMassimiliano Brighindi\r\n\r\nAI-assisted message, sent on my behalf with my approval.\r\n\r\n\r\nOn Wed, 30 Dec 2026 01:37:32 -0800, Andrii Akhtanin <\r\n***@***.***> wrote:\r\n\r\n***@***.**** approved this pull request.\r\n<https://github.com/muhammad-usama-sardar/intra-handshake-fail/pull/83?email_source=notifications_comment_review_requested&email_token=CJYZ2DW3FXMCT7IDC5QBGL36ATEF5BFGORXXA2LDOOKIFJLWMFWHKZNKGEZDSMJVGMYTAMBRUR2HS4DFVJZGK4DPONUXI33SPGBKK5TBNR2WLKRWGU2TQMRSGEYDOM5EOR4XAZNTOB2WY3C7OJSXC5LFON2F64TFOZUWK54CUV3GC3DVMWVDMMJSGA4TCMZXG432I5DZOBS2Y4DVNRWF64TFOF2WK43UQKSXMYLMOVS2UNZTGU4TMMBZGEYTNJDUPFYGLJLJONZXKZNKMF2HI4TJMJ2XIZLTSSBKK5TBNR2WLJDUOJ2WLJDOMFWWLO3UNBZGKYLEL5YGC4TUNFRWS4DBNZ2F6YLDORUXM2LUPGBKK5TBNR2WLLDQOVWGYX3SMVYXKZLTOSSG4YLNMWVXI2DSMVQWIX3UPFYGLAVFOZQWY5LFUR2HE5LFURXGC3LFVZ3WC5DDNBPWCY3UNF3GS5DZQKSXMYLMOVS2SMRZGAYDMNBZGA4KI3TBNVS2QYLDORXXEX3JMSWHG5LCNJSWG5C7OR4XAZNRKB2WY3CSMVYXKZLTORJGK5TJMV32O5DSNFTWOZLSWVYHK3DML5ZGK4LVMVZXIX3SMV3GSZLXMVSA&event=pr_review_notifications_click&notification_id=%2Fmuhammad-usama-sardar%2Fintra-handshake-fail%2Fpull%2F83%23pullrequestreview-6558221073#pullrequestreview-6558221073>\r\n\r\nThanks, Usama.\r\nI support merging 8790642.\r\n\r\nOne sentence per line will make future edits easier to review.\r\nThe instructions for using *Submit review* and disclosing AI use in each\r\ncomment are clear.\r\n\r\nAndrii Akhtanin (Radiolaria)\r\n\r\nAI tools helped compare the README revisions and draft this review.\r\nI take responsibility for this review.\r\n\r\n\u2014\r\nReply to this email directly, view it on GitHub\r\n<https://github.com/muhammad-usama-sardar/intra-handshake-fail/pull/83?email_source=notifications_comment_review_requested&email_token=CJYZ2DW3FXMCT7IDC5QBGL36ATEF5BFGORXXA2LDOOKIFJLWMFWHKZNKGEZDSMJVGMYTAMBRUR2HS4DFVJZGK4DPONUXI33SPGBKK5TBNR2WLKRWGU2TQMRSGEYDOM5EOR4XAZNTOB2WY3C7OJSXC5LFON2F64TFOZUWK54CUV3GC3DVMWVDMMJSGA4TCMZXG432I5DZOBS2Y4DVNRWF64TFOF2WK43UQKSXMYLMOVS2UNZTGU4TMMBZGEYTNJDUPFYGLJLJONZXKZNKMF2HI4TJMJ2XIZLTSSBKK5TBNR2WLJDUOJ2WLJDOMFWWLO3UNBZGKYLEL5YGC4TUNFRWS4DBNZ2F6YLDORUXM2LUPGBKK5TBNR2WLLDQOVWGYX3SMVYXKZLTOSSG4YLNMWVXI2DSMVQWIX3UPFYGLAVFOZQWY5LFUR2HE5LFURXGC3LFVZ3WC5DDNBPWCY3UNF3GS5DZQKSXMYLMOVS2SMRZGAYDMNBZGA4KI3TBNVS2QYLDORXXEX3JMSWHG5LCNJSWG5C7OR4XAZNRKB2WY3CSMVYXKZLTORJGK5TJMV32O5DSNFTWOZLSWVYHK3DML5ZGK4LVMVZXIX3SMV3GSZLXMVSA&notification_id=%2Fmuhammad-usama-sardar%2Fintra-handshake-fail%2Fpull%2F83%23pullrequestreview-6558221073#pullrequestreview-6558221073>\r\nor unsubscribe\r\n<https://github.com/notifications/unsubscribe-auth/CJYZ2DRJXAV4F222M42F3Y36ATEF5BFGORXXA2LDOOKIFJLWMFWHKZNKGEZDSMJVGMYTAMBRUR2HS4DFVJZGK4DPONUXI33SPGBKK5TBNR2WLKRWGU2TQMRSGEYDOM5EOR4XAZNTOB2WY3C7OJSXC5LFON2F64TFOZUWK54CUV3GC3DVMWVDMMJSGA4TCMZXG432I5DZOBS2Y4DVNRWF64TFOF2WK43UQKSXMYLMOVS2UNZTGU4TMMBZGEYTNJDUPFYGLJLJONZXKZNKMF2HI4TJMJ2XIZLTSSBKK5TBNR2WLJDUOJ2WLJDOMFWWLO3UNBZGKYLEL5YGC4TUNFRWS4DBNZ2F6YLDORUXM2LUPGBKK5TBNR2WLLDQOVWGYX3SMVYXKZLTOSSG4YLNMWVXI2DSMVQWIX3UPFYGLAVFOZQWY5LFUR2HE5LFURXGC3LFVZ3WC5DDNBPWCY3UNF3GS5DZQKSXMYLMOVS2SMRZGAYDMNBZGA4KI3TBNVS2QYLDORXXEX3JMSWHG5LCNJSWG5C7OR4XAZNRKB2WY3CSMVYXKZLTORJGK5TJMV32O5DSNFTWOZLSWVYHK3DML5ZGK4LVMVZXIX3SMV3GSZLXMVSA>\r\n.\r\nYou are receiving this email because your review was requested.\r\n\r\nTriage notifications on the go with GitHub Mobile for iOS\r\n<https://apps.apple.com/app/apple-store/id1477376905?ct=notification-email&mt=8&pt=524675>\r\nor Android\r\n<https://play.google.com/store/apps/details?id=com.github.android&referrer=utm_campaign%3Dnotification-email%26utm_medium%3Demail%26utm_source%3Dgithub>\r\n.\r\n",
+          "createdAt": "2026-12-30T10:14:45Z",
+          "updatedAt": "2026-12-30T10:14:45Z"
+        },
+        {
+          "author": "muhammad-usama-sardar",
+          "authorAssociation": "OWNER",
+          "body": "Merging it based on 4 approvals and no objection. ",
+          "createdAt": "2026-12-30T13:07:09Z",
+          "updatedAt": "2026-12-30T13:07:09Z"
+        }
+      ],
+      "reviews": [
+        {
+          "id": "PRR_kwDOTPsy-c8AAAABhib9WQ",
+          "commit": {
+            "abbreviatedOid": "8790642"
+          },
+          "author": "phiomegaruntime-rgb",
+          "authorAssociation": "COLLABORATOR",
+          "state": "APPROVED",
+          "body": "Thank you, Usama, for keeping the guidance clear, friendly, and respectful.\nI reviewed the README changes at `8790642` and support all three clarifications: one sentence per line, formal review submission, and AI disclosure in each comment.\nI checked the linked GitHub documentation and the new notes against the existing guidance.\nA small local line-diff check also confirmed the practical benefit of sentence-level edits in that example.\nI have no changes to request.\n\nThank you to everyone for the thoughtful collaboration on #82, and congratulations on the new draft revision.\n\nMassimiliano Brighindi \u2014 AI-assisted source comparison, local diff check, and drafting.",
+          "createdAt": "2026-12-29T13:39:20Z",
+          "updatedAt": "2026-12-29T13:39:20Z",
+          "comments": []
+        },
+        {
+          "id": "PRR_kwDOTPsy-c8AAAABhjAQLQ",
+          "commit": {
+            "abbreviatedOid": "8790642"
+          },
+          "author": "joscheierrjs-spec",
+          "authorAssociation": "COLLABORATOR",
+          "state": "APPROVED",
+          "body": "Thank you, Usama, for clarifying these three points.\n\nI reviewed the changes and support one sentence per line for PRs, using GitHub's \"Submit review\" option, and disclosing AI usage in each comment.\n\nI have no changes to request.\n\n*(AI assistance was used to draft this review comment; I take full responsibility for it.)*",
+          "createdAt": "2026-12-29T14:24:37Z",
+          "updatedAt": "2026-12-29T14:24:37Z",
+          "comments": []
+        },
+        {
+          "id": "PRR_kwDOTPsy-c8AAAABhqjTdQ",
+          "commit": {
+            "abbreviatedOid": "8790642"
+          },
+          "author": "B1ueD0g",
+          "authorAssociation": "COLLABORATOR",
+          "state": "APPROVED",
+          "body": "",
+          "createdAt": "2026-12-30T02:02:08Z",
+          "updatedAt": "2026-12-30T02:02:08Z",
+          "comments": []
+        },
+        {
+          "id": "PRR_kwDOTPsy-c8AAAABhuaDEQ",
+          "commit": {
+            "abbreviatedOid": "8790642"
+          },
+          "author": "AAkhtanin",
+          "authorAssociation": "COLLABORATOR",
+          "state": "APPROVED",
+          "body": "Thanks, Usama.\nI support merging `8790642`.\n\nOne sentence per line will make future edits easier to review.\nThe instructions for using **Submit review** and disclosing AI use in each comment are clear.\n\nAndrii Akhtanin (Radiolaria)\n\nAI tools helped compare the README revisions and draft this review.\nI take responsibility for this review.",
+          "createdAt": "2026-12-30T09:37:11Z",
+          "updatedAt": "2026-12-30T09:37:11Z",
           "comments": []
         }
       ]
