@@ -1861,7 +1861,7 @@ Several cybersecurity and media professionals and bloggers have covered the vuln
 ## EarlyAttestationResearch (EAR)
 
 - [I Love PETS](https://i-love-pets.github.io/pet-patterns/confidential-inference/#remote-attestation-and-channel-binding)
-- [Freenode](https://www.freenode.com/article/early-attestation-flaws-push-vendors-off-handshake-time-proofs)
+- [Freenode: Early attestation flaws push off-handshake](https://www.freenode.com/article/early-attestation-flaws-push-vendors-off-handshake-time-proofs)
 - [Digest 1297](https://www.freenode.com/digest/1297)
 - [Digest 1307](https://www.freenode.com/digest/1307)
 - [Digest 1316](https://www.freenode.com/digest/1316)
@@ -1873,13 +1873,13 @@ Several cybersecurity and media professionals and bloggers have covered the vuln
 
 {{EarlyAttestationTschuess}}
 
-- [Freenode](https://www.freenode.com/article/early-attestation-is-losing-deployments-not-the-proof)
-- [Freenode](https://www.freenode.com/article/formal-analysis-early-attestation-broken-spec-author-says-prove-it)
+- [Freenode: Early attestation losing deployments](https://www.freenode.com/article/early-attestation-is-losing-deployments-not-the-proof)
+- [Freenode: Early attestation broken](https://www.freenode.com/article/formal-analysis-early-attestation-broken-spec-author-says-prove-it)
 - (Chinese) [KK Security Talk](https://mp.weixin.qq.com/s/dWq3C4iisYNpgLogz7za-g)
 - (Chinese) [Security 114](https://www.anquan114.com/archives/7472)
 - (Chinese) [cn-sec](https://cn-sec.com/archives/5584496.html)
 - [al-ice.ai](https://al-ice.ai/posts/2026/10/privasys-ra-tls-five-cves-channel-binding-self-disclosure/)
-- [freenode](https://www.freenode.com/digest/766)
+- [freenode digest 766](https://www.freenode.com/digest/766)
 - [NHI Management Group](https://nhimg.org/articles/attested-tls-relay-flaws-show-where-confidential-computing-binding-fails/)
 - [NHI Forum](https://nhimg.org/community/nhi-breaches/attested-tls-relay-attacks-what-do-security-teams-need-to-change/)
 
