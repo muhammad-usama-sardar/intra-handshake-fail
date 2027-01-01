@@ -86,6 +86,10 @@ author:
     country: Netherlands
     email: "evac.m.willems@proton.me"
  -
+    fullname: "Tina Tsou"
+    organization: SVP, AI Ecosystem, Bitdeer
+    email: "tinatsou6@gmail.com"
+ -
     fullname: "Justin DESSENNES SAINTEN"
     organization: Independent Corporate Risk Consultant
     city: Paris
