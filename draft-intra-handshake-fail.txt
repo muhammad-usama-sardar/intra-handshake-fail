@@ -5,7 +5,7 @@
 SEAT                                                        M. U. Sardar
 Internet-Draft                                                     GA4GH
 Intended status: Informational                                V. Dubeyko
-Expires: 4 July 2027                                           CoreWeave
+Expires: 5 July 2027                                           CoreWeave
                                                               J. Jacquet
                                                      University of Namur
                                                                    S. Bu
@@ -58,7 +58,7 @@ Expires: 4 July 2027                                           CoreWeave
                                                                    Udibo
                                                                  J. Wang
                                                                      Ond
-                                                        31 December 2026
+                                                          1 January 2027
 
 
  Early Attestation Ecosystem Considered Very Harmful (CVE-2026-100833,
@@ -148,24 +148,27 @@ Abstract
    one CVE of CVSS 4.4, one CVE of CVSS 4.3, one CVE of CVSS 4.2, one
    CVE of CVSS 3.7, one CVE of CVSS 2.6, and 38 more expected CVEs in
    process against the broader early attestation covering all layers of
-   the ecosystem up to the application*. The research papers on these
-   are currently either under submission or being prepared for
-   submission.  The artifacts of these papers will be shared with the
-   community under Apache-2.0 license for reproducibility,
-   extensibility, and review.  Based on our work, as noted above, most
-   implementations of early attestation have been archived, withdrawn,
-   or moved to post-handshake attestation.  In our analysis
-   [Intra-handshake.fail-repo], [ID-Crisis-repo], and
-   [EarlyAttestationTschuess] (EAT) and based on discussions in the CCC
-   Attestation SIG, IETF SEAT WG, IRTF UFMRG, IRTF CFRG, and several
-   other forums, the two other implementations of early attestation
-   using the binding mechanism proposed in the withdrawn
-   [I-D.fossati-tls-attestation-10] remain vulnerable due to lack of
-   binding to the underlying connection.  We recommend users of these
-   implementations to carefully evaluate their systems and understand
-   the risks.  If you are aware of any open-source implementation of
-   early attestation that is not yet covered in this draft, please let
-   us know to responsibly disclose the vulnerabilities to them.
+   the ecosystem up to the application*. All published vulnerabilities
+   are listed in a searchable vulnerability framework (https://muhammad-
+   usama-sardar.github.io/#vulnerabilities), with filters by vendor,
+   root cause, and paper.  The research papers on these are currently
+   either under submission or being prepared for submission.  The
+   artifacts of these papers will be shared with the community under
+   Apache-2.0 license for reproducibility, extensibility, and review.
+   Based on our work, as noted above, most implementations of early
+   attestation have been archived, withdrawn, or moved to post-handshake
+   attestation.  In our analysis [Intra-handshake.fail-repo],
+   [ID-Crisis-repo], and [EarlyAttestationTschuess] (EAT) and based on
+   discussions in the CCC Attestation SIG, IETF SEAT WG, IRTF UFMRG,
+   IRTF CFRG, and several other forums, the two other implementations of
+   early attestation using the binding mechanism proposed in the
+   withdrawn [I-D.fossati-tls-attestation-10] remain vulnerable due to
+   lack of binding to the underlying connection.  We recommend users of
+   these implementations to carefully evaluate their systems and
+   understand the risks.  If you are aware of any open-source
+   implementation of early attestation that is not yet covered in this
+   draft, please let us know to responsibly disclose the vulnerabilities
+   to them.
 
 About This Document
 
@@ -194,11 +197,11 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 4 July 2027.
+   This Internet-Draft will expire on 5 July 2027.
 
 Copyright Notice
 
-   Copyright (c) 2026 IETF Trust and the persons identified as the
+   Copyright (c) 2027 IETF Trust and the persons identified as the
    document authors.  All rights reserved.
 
    This document is subject to BCP 78 and the IETF Trust's Legal
@@ -215,13 +218,14 @@ Table of Contents
    1.  Introduction
      1.1.  Scope
      1.2.  Executive Summary of Current Status
-     1.3.  EarlyAttestationTschüss (EAT) Profiles
-       1.3.1.  Published GHSAs and CVEs
-     1.4.  Intra-handshake.fail
-     1.5.  ID-Crisis
-     1.6.  EarlyAttestationBleed
-       1.6.1.  Architectural Flaws in Early Attestation
-     1.7.  EarlyAttestationTschüss (EAT)
+     1.3.  Vulnerability Framework
+     1.4.  EarlyAttestationTschüss (EAT) Profiles
+       1.4.1.  Published GHSAs and CVEs
+     1.5.  Intra-handshake.fail
+     1.6.  ID-Crisis
+     1.7.  EarlyAttestationBleed
+       1.7.1.  Architectural Flaws in Early Attestation
+     1.8.  EarlyAttestationTschüss (EAT)
    2.  Published GHSAs/CVEs
    3.  Intra-handshake.fail
      3.1.  Overview
@@ -344,7 +348,19 @@ Table of Contents
         Table 1: Overall status of discovered vulnerabilities (AI-
                              generated table)
 
-1.3.  EarlyAttestationTschüss (EAT) Profiles
+1.3.  Vulnerability Framework
+
+   All published vulnerabilities covered in this draft are listed in a
+   searchable vulnerability framework (https://muhammad-usama-
+   sardar.github.io/#vulnerabilities).  It lists each CVE, GHSA, and
+   EUVD with its CVSS score, affected product, finders, and links to the
+   original advisory, and can be filtered by type, severity, root cause,
+   paper, and vendor.  Developers can use it to check whether an
+   implementation they rely on is affected.  Corrections and additions
+   are welcome in its repository (https://github.com/muhammad-usama-
+   sardar/muhammad-usama-sardar.github.io).
+
+1.4.  EarlyAttestationTschüss (EAT) Profiles
 
    The paper [EarlyAttestationTschuess] summarizes the EAT profiles of
    major open-source early attestation providers:
@@ -378,7 +394,7 @@ Table of Contents
       Table 2: EarlyAttestationTschüss (EAT) Profiles of Major Open-
                     Source Early Attestation Providers
 
-1.3.1.  Published GHSAs and CVEs
+1.4.1.  Published GHSAs and CVEs
 
    The table below presents the current status of published GHSAs and
    CVEs against implementations of early attestation with confirmed
@@ -461,7 +477,7 @@ Table of Contents
    listed separately with exact scores.  Each record is counted once per
    column.
 
-1.4.  Intra-handshake.fail
+1.5.  Intra-handshake.fail
 
    [Intra-handshake.fail] presents a general approach to analyze the
    intra-handshake (aka early) attestation proposals, regardless of
@@ -476,7 +492,7 @@ Table of Contents
 
    *  This work resulted in [CVE-2026-33697] of CVSS 7.5.
 
-1.5.  ID-Crisis
+1.6.  ID-Crisis
 
    A _complementary_ paper [ID-Crisis] presents the identity crisis in
    pre- and intra-handshake attestation.
@@ -485,7 +501,7 @@ Table of Contents
       2.0 license for reproducibility, extensibility, and further
       research.
 
-1.6.  EarlyAttestationBleed
+1.7.  EarlyAttestationBleed
 
    [EarlyAttestationBleed] presents a formal analysis together with
    regression tests of the broader attestation ecosystem and discovered
@@ -502,7 +518,7 @@ Table of Contents
       in [GHSA-Edgeless-Systems2] of CVSS 9.0-10.0 and [CVE-2026-100833]
       of CVSS v3.1 of 9.6.
 
-1.6.1.  Architectural Flaws in Early Attestation
+1.7.1.  Architectural Flaws in Early Attestation
 
    Sec. 7 of [EarlyAttestationBleed] presents four architectural flaws
    in early attestation:
@@ -521,7 +537,7 @@ Table of Contents
    *  Early attestation results in high handshake latency, timeouts, and
       even failures.
 
-1.7.  EarlyAttestationTschüss (EAT)
+1.8.  EarlyAttestationTschüss (EAT)
 
    [EarlyAttestationTschuess] resulted in the following CVEs
    demonstrating relay and diversion attacks against early attestation
