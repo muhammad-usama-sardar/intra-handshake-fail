@@ -802,6 +802,7 @@ Vulnerabilities include [CVE-2026-137018](https://www.cve.org/CVERecord?id=CVE-2
 Moreover, since continuous attestation is generally required {{CSA-eBPF}} {{MITRE-Continuous-Attestation}}, early attestation adds **unnecessary complexity**.
 The results are backed by the research {{ID-Crisis}}, {{Intra-handshake.fail}}, {{TLS-RA}}, {{EarlyAttestationBleed}}, {{EarlyAttestationTschuess}} and the artifacts {{ID-Crisis-repo}}, {{Intra-handshake.fail-repo}} in state-of-the-art formal analysis tool, ProVerif, under Apache-2.0 license for reproducibility, extensibility, and review, and have been acknowledged by many relevant stakeholders.
 Currently, there are **two CVEs of CVSS 9.8, one CVE of CVSS 9.6, one CVE of CVSS 9.2, 13 CVEs of CVSS 9.1, one CVE of CVSS 8.7, one CVE of CVSS 8.5, one CVE of CVSS 8.2, one CVE of CVSS 7.7, six CVEs of CVSS 7.5, one CVE of CVSS 7.4, two CVEs of CVSS 7.2, one CVE of CVSS 7.0, two CVEs of CVSS 6.5, one CVE of CVSS 6.3, one CVE of CVSS 5.5, one CVE of CVSS 5.3, one CVE of CVSS 4.4, one CVE of CVSS 4.3, one CVE of CVSS 4.2, one CVE of CVSS 3.7, one CVE of CVSS 2.6, and 38 more expected CVEs in process against the broader early attestation covering all layers of the ecosystem up to the application**.
+All published vulnerabilities are listed in a searchable [vulnerability framework](https://muhammad-usama-sardar.github.io/#vulnerabilities), with filters by vendor, root cause, and paper.
 The research papers on these are currently either under submission or being prepared for submission.
 The artifacts of these papers will be shared with the community under Apache-2.0 license for reproducibility, extensibility, and review.
 Based on our work, as noted above, most implementations of early attestation have been archived, withdrawn, or moved to post-handshake attestation.
@@ -832,6 +833,10 @@ The draft presents the vulnerabilities at a relatively high level of abstraction
 | **CVEs Published** | **41** | 17 | 14 | 8 | 2 |
 | **CVEs in Process** | **38** | 4 | 17 | 17 | 0 |
 {: title="Overall status of discovered vulnerabilities (AI-generated table)"}
+
+## Vulnerability Framework
+
+All published vulnerabilities covered in this draft are listed in a searchable [vulnerability framework](https://muhammad-usama-sardar.github.io/#vulnerabilities). It lists each CVE, GHSA, and EUVD with its CVSS score, affected product, finders, and links to the original advisory, and can be filtered by type, severity, root cause, paper, and vendor. Developers can use it to check whether an implementation they rely on is affected. Corrections and additions are welcome in its [repository](https://github.com/muhammad-usama-sardar/muhammad-usama-sardar.github.io).
 
 ## EarlyAttestationTschüss (EAT) Profiles
 
