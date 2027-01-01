@@ -716,6 +716,12 @@ normative:
      title: EUVD-2026-167392
      target: https://euvd.enisa.europa.eu/enisa/EUVD-2026-167392
      date: 26 December 2026
+  EUVD-2026-168896:
+     author:
+        org: ENISA
+     title: EUVD-2026-168896
+     target: https://euvd.enisa.europa.eu/enisa/EUVD-2026-168896
+     date: 28 December 2026
   CVE-2026-151949:
      author:
         org: CVE
@@ -732,7 +738,7 @@ normative:
      author:
         org: CVE
      title: CVE-2026-152001
-     date: 15 December 2026
+     date: 28 December 2026
      target: https://www.cve.org/CVERecord?id=CVE-2026-152001
   CVE-2026-152002:
      author:
@@ -1062,6 +1068,7 @@ most runtime Claims may not be available at the handshake time.
 | {{CVE-2026-152000}} | 7.5 | Chengxin Huang, Songbo Bu, and Muhammad Usama Sardar; independently by XOR  |
 | {{EUVD-2026-167336}} | 7.5 | Chengxin Huang, Songbo Bu, and Muhammad Usama Sardar; independently by XOR  |
 | {{CVE-2026-152001}} | 7.5 | Chengxin Huang, Songbo Bu, and Muhammad Usama Sardar  |
+| {{EUVD-2026-168896}} | 7.5 | Chengxin Huang, Songbo Bu, and Muhammad Usama Sardar  |
 | {{CVE-2026-152002}} | 5.5 | Chengxin Huang, Songbo Bu, and Muhammad Usama Sardar  |
 | {{EUVD-2026-167388}} | 5.5 | Chengxin Huang, Songbo Bu, and Muhammad Usama Sardar  |
 | {{CVE-2026-152003}} | 4.3 | Songbo Bu, Chengxin Huang, and Muhammad Usama Sardar  |
@@ -1307,13 +1314,14 @@ Per-VM memory-encryption key is used to encrypt confidential VM's RAM.
 | ENISA published {{EUVD-2026-167289}} | 26 December, 2026 |
 | GitHub published {{CVE-2026-152000}} | 26 December, 2026 |
 | ENISA published {{EUVD-2026-167336}} | 26 December, 2026 |
-| GitHub published {{CVE-2026-152001}} | 15 December, 2026 |
 | GitHub published {{CVE-2026-152002}} | 26 December, 2026 |
 | ENISA published {{EUVD-2026-167388}} | 26 December, 2026 |
 | GitHub published {{CVE-2026-152003}} | 26 December, 2026 |
 | ENISA published {{EUVD-2026-167390}} | 26 December, 2026 |
 | GitHub published {{CVE-2026-152004}} | 26 December, 2026 |
 | ENISA published {{EUVD-2026-167392}} | 26 December, 2026 |
+| GitHub published {{CVE-2026-152001}} | 28 December, 2026 |
+| ENISA published {{EUVD-2026-168896}} | 28 December, 2026 |
 {: title="Detailed vulnerability disclosure timeline and acknowledgements"}
 
 **Neither the GHSAs nor the CVEs have any dependency whatsoever on the considered threat model with `WeakHash`, `WeakDH`, or `BadElement`.** They hold independent of those, i.e., with `StrongHash` and `StrongDH` and all good elements within a group.
@@ -1360,6 +1368,7 @@ European Union's [ENISA](https://euvd.enisa.europa.eu/homepage) has independentl
 | {{EUVD-2026-167388}} | 5.5 | Medium |
 | {{EUVD-2026-167390}} | 4.3 | Medium |
 | {{EUVD-2026-167392}} | 6.5 | Medium |
+| {{EUVD-2026-168896}} | 7.5 | High |
 {: title="ENISA's issued EUVDs"}
 
 # Comparison with Other Vulnerabilities in Confidential Computing Literature
