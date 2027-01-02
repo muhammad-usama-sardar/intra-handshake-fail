@@ -5,7 +5,7 @@
 SEAT                                                        M. U. Sardar
 Internet-Draft                                                     GA4GH
 Intended status: Informational                                V. Dubeyko
-Expires: 5 July 2027                                           CoreWeave
+Expires: 6 July 2027                                           CoreWeave
                                                               J. Jacquet
                                                      University of Namur
                                                                    S. Bu
@@ -24,6 +24,8 @@ Expires: 5 July 2027                                           CoreWeave
                                                            Sureshot Labs
                                                         E. C. M. Willems
                                                              Independent
+                                                                 T. Tsou
+                                              SVP, AI Ecosystem, Bitdeer
                                                            J. D. SAINTEN
                                    Independent Corporate Risk Consultant
                                                             M. Brighindi
@@ -58,7 +60,7 @@ Expires: 5 July 2027                                           CoreWeave
                                                                    Udibo
                                                                  J. Wang
                                                                      Ond
-                                                          1 January 2027
+                                                          2 January 2027
 
 
  Early Attestation Ecosystem Considered Very Harmful (CVE-2026-100833,
@@ -197,7 +199,7 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 5 July 2027.
+   This Internet-Draft will expire on 6 July 2027.
 
 Copyright Notice
 
@@ -5734,6 +5736,11 @@ Authors' Addresses
    Independent
    Netherlands
    Email: evac.m.willems@proton.me
+
+
+   Tina Tsou
+   SVP, AI Ecosystem, Bitdeer
+   Email: tinatsou6@gmail.com
 
 
    Justin DESSENNES SAINTEN
