@@ -842,7 +842,7 @@ The draft presents the vulnerabilities at a relatively high level of abstraction
 
 ## Vulnerability Framework
 
-All published vulnerabilities covered in this draft are listed in a searchable [vulnerability framework](https://muhammad-usama-sardar.github.io/#vulnerabilities). It lists each CVE, GHSA, and EUVD with its CVSS score, affected product, finders, and links to the original advisory, and can be filtered by type, severity, root cause, paper, and vendor. Developers can use it to check whether an implementation they rely on is affected. Corrections and additions are welcome in its [repository](https://github.com/muhammad-usama-sardar/muhammad-usama-sardar.github.io).
+All published vulnerabilities covered in this draft are listed in a searchable [vulnerability framework](https://muhammad-usama-sardar.github.io/#vulnerabilities). It indexes CVE, GHSA, and EUVD identifiers, including CVE aliases on GHSA records, with the displayed advisory's CVSS score, affected product, finders, and links to the original advisory. An alias may have a different published CVSS score; consult the corresponding source. The catalog can be filtered by type, severity, root cause, paper, and vendor. Developers can use it to check whether an implementation they rely on is affected. Corrections and additions are welcome in its [repository](https://github.com/muhammad-usama-sardar/muhammad-usama-sardar.github.io).
 
 ## EarlyAttestationTschüss (EAT) Profiles
 
