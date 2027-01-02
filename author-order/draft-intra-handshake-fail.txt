@@ -5,7 +5,7 @@
 SEAT                                                        M. U. Sardar
 Internet-Draft                                                     GA4GH
 Intended status: Informational                                V. Dubeyko
-Expires: 4 July 2027                                           CoreWeave
+Expires: 6 July 2027                                           CoreWeave
                                                               J. Jacquet
                                                      University of Namur
                                                                    S. Bu
@@ -22,6 +22,8 @@ Expires: 4 July 2027                                           CoreWeave
                                                  DPhil Oxford University
                                                         E. C. M. Willems
                                                              Independent
+                                                                 T. Tsou
+                                              SVP, AI Ecosystem, Bitdeer
                                                                  C. Leal
                                                                Proofable
                                                              B. Morrison
@@ -58,7 +60,7 @@ Expires: 4 July 2027                                           CoreWeave
                                       HashCloak Inc and Stoffel Labs Inc
                                                            J. D. SAINTEN
                                    Independent Corporate Risk Consultant
-                                                        31 December 2026
+                                                          2 January 2027
 
 
  Early Attestation Ecosystem Considered Very Harmful (CVE-2026-100833,
@@ -194,11 +196,11 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 4 July 2027.
+   This Internet-Draft will expire on 6 July 2027.
 
 Copyright Notice
 
-   Copyright (c) 2026 IETF Trust and the persons identified as the
+   Copyright (c) 2027 IETF Trust and the persons identified as the
    document authors.  All rights reserved.
 
    This document is subject to BCP 78 and the IETF Trust's Legal
@@ -5608,6 +5610,11 @@ Authors' Addresses
    Independent
    Netherlands
    Email: evac.m.willems@proton.me
+
+
+   Tina Tsou
+   SVP, AI Ecosystem, Bitdeer
+   Email: tinatsou6@gmail.com
 
 
    Chris Leal
