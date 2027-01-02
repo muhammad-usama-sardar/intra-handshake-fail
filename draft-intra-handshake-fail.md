@@ -190,6 +190,7 @@ normative:
       - ins: M. U. Sardar
       - ins: V. Dubeyko
       - ins: J-M. Jacquet
+  Intra-handshake.fail.DOI: DOI.10.1007/978-3-032-38692-2_6
   CVE-2026-33697:
      author:
         org: CVE
@@ -719,6 +720,12 @@ normative:
      title: EUVD-2026-167392
      target: https://euvd.enisa.europa.eu/enisa/EUVD-2026-167392
      date: 26 December 2026
+  EUVD-2026-168896:
+     author:
+        org: ENISA
+     title: EUVD-2026-168896
+     target: https://euvd.enisa.europa.eu/enisa/EUVD-2026-168896
+     date: 28 December 2026
   CVE-2026-151949:
      author:
         org: CVE
@@ -735,7 +742,7 @@ normative:
      author:
         org: CVE
      title: CVE-2026-152001
-     date: 15 December 2026
+     date: 28 December 2026
      target: https://www.cve.org/CVERecord?id=CVE-2026-152001
   CVE-2026-152002:
      author:
@@ -805,6 +812,7 @@ Vulnerabilities include [CVE-2026-137018](https://www.cve.org/CVERecord?id=CVE-2
 Moreover, since continuous attestation is generally required {{CSA-eBPF}} {{MITRE-Continuous-Attestation}}, early attestation adds **unnecessary complexity**.
 The results are backed by the research {{ID-Crisis}}, {{Intra-handshake.fail}}, {{TLS-RA}}, {{EarlyAttestationBleed}}, {{EarlyAttestationTschuess}} and the artifacts {{ID-Crisis-repo}}, {{Intra-handshake.fail-repo}} in state-of-the-art formal analysis tool, ProVerif, under Apache-2.0 license for reproducibility, extensibility, and review, and have been acknowledged by many relevant stakeholders.
 Currently, there are **two CVEs of CVSS 9.8, one CVE of CVSS 9.6, one CVE of CVSS 9.2, 13 CVEs of CVSS 9.1, one CVE of CVSS 8.7, one CVE of CVSS 8.5, one CVE of CVSS 8.2, one CVE of CVSS 7.7, six CVEs of CVSS 7.5, one CVE of CVSS 7.4, two CVEs of CVSS 7.2, one CVE of CVSS 7.0, two CVEs of CVSS 6.5, one CVE of CVSS 6.3, one CVE of CVSS 5.5, one CVE of CVSS 5.3, one CVE of CVSS 4.4, one CVE of CVSS 4.3, one CVE of CVSS 4.2, one CVE of CVSS 3.7, one CVE of CVSS 2.6, and 38 more expected CVEs in process against the broader early attestation covering all layers of the ecosystem up to the application**.
+All published vulnerabilities are listed in a searchable [vulnerability framework](https://muhammad-usama-sardar.github.io/#vulnerabilities), with filters by vendor, root cause, and paper.
 The research papers on these are currently either under submission or being prepared for submission.
 The artifacts of these papers will be shared with the community under Apache-2.0 license for reproducibility, extensibility, and review.
 Based on our work, as noted above, most implementations of early attestation have been archived, withdrawn, or moved to post-handshake attestation.
@@ -835,6 +843,10 @@ The draft presents the vulnerabilities at a relatively high level of abstraction
 | **CVEs Published** | **41** | 17 | 14 | 8 | 2 |
 | **CVEs in Process** | **38** | 4 | 17 | 17 | 0 |
 {: title="Overall status of discovered vulnerabilities (AI-generated table)"}
+
+## Vulnerability Framework
+
+All published vulnerabilities covered in this draft are listed in a searchable [vulnerability framework](https://muhammad-usama-sardar.github.io/#vulnerabilities). It lists each CVE, GHSA, and EUVD with its CVSS score, affected product, finders, and links to the original advisory, and can be filtered by type, severity, root cause, paper, and vendor. Developers can use it to check whether an implementation they rely on is affected. Corrections and additions are welcome in its [repository](https://github.com/muhammad-usama-sardar/muhammad-usama-sardar.github.io).
 
 ## EarlyAttestationTschüss (EAT) Profiles
 
@@ -1060,6 +1072,7 @@ most runtime Claims may not be available at the handshake time.
 | {{CVE-2026-152000}} | 7.5 | Chengxin Huang, Songbo Bu, and Muhammad Usama Sardar; independently by XOR  |
 | {{EUVD-2026-167336}} | 7.5 | Chengxin Huang, Songbo Bu, and Muhammad Usama Sardar; independently by XOR  |
 | {{CVE-2026-152001}} | 7.5 | Chengxin Huang, Songbo Bu, and Muhammad Usama Sardar  |
+| {{EUVD-2026-168896}} | 7.5 | Chengxin Huang, Songbo Bu, and Muhammad Usama Sardar  |
 | {{CVE-2026-152002}} | 5.5 | Chengxin Huang, Songbo Bu, and Muhammad Usama Sardar  |
 | {{EUVD-2026-167388}} | 5.5 | Chengxin Huang, Songbo Bu, and Muhammad Usama Sardar  |
 | {{CVE-2026-152003}} | 4.3 | Songbo Bu, Chengxin Huang, and Muhammad Usama Sardar  |
@@ -1305,13 +1318,14 @@ Per-VM memory-encryption key is used to encrypt confidential VM's RAM.
 | ENISA published {{EUVD-2026-167289}} | 26 December, 2026 |
 | GitHub published {{CVE-2026-152000}} | 26 December, 2026 |
 | ENISA published {{EUVD-2026-167336}} | 26 December, 2026 |
-| GitHub published {{CVE-2026-152001}} | 15 December, 2026 |
 | GitHub published {{CVE-2026-152002}} | 26 December, 2026 |
 | ENISA published {{EUVD-2026-167388}} | 26 December, 2026 |
 | GitHub published {{CVE-2026-152003}} | 26 December, 2026 |
 | ENISA published {{EUVD-2026-167390}} | 26 December, 2026 |
 | GitHub published {{CVE-2026-152004}} | 26 December, 2026 |
 | ENISA published {{EUVD-2026-167392}} | 26 December, 2026 |
+| GitHub published {{CVE-2026-152001}} | 28 December, 2026 |
+| ENISA published {{EUVD-2026-168896}} | 28 December, 2026 |
 {: title="Detailed vulnerability disclosure timeline and acknowledgements"}
 
 **Neither the GHSAs nor the CVEs have any dependency whatsoever on the considered threat model with `WeakHash`, `WeakDH`, or `BadElement`.** They hold independent of those, i.e., with `StrongHash` and `StrongDH` and all good elements within a group.
@@ -1358,6 +1372,7 @@ European Union's [ENISA](https://euvd.enisa.europa.eu/homepage) has independentl
 | {{EUVD-2026-167388}} | 5.5 | Medium |
 | {{EUVD-2026-167390}} | 4.3 | Medium |
 | {{EUVD-2026-167392}} | 6.5 | Medium |
+| {{EUVD-2026-168896}} | 7.5 | High |
 {: title="ENISA's issued EUVDs"}
 
 # Comparison with Other Vulnerabilities in Confidential Computing Literature
@@ -1838,7 +1853,7 @@ Properties in {{Intra-handshake.fail}} are complementary to properties in {{ID-C
 > We emphasize that both diversion and relay attacks are orthogonal and thus the two works are complementary.
 
 ## Technical Vulnerability Report
-Technical vulnerability report is available at {{Intra-handshake.fail}}. It is published at ESORICS 2026.
+Technical vulnerability report is available at {{Intra-handshake.fail}}. It is published at ESORICS 2026 {{Intra-handshake.fail.DOI}}.
 
 ### Vulnerabilities
 Sec. 7.1 of {{Intra-handshake.fail}} and Sec. 7 of {{EarlyAttestationTschuess}} present the technical details with abstract attack traces of the vulnerabilities.
@@ -1861,15 +1876,28 @@ The artifact snapshot used for the results in this revision is commit `57b3001e9
 
 Several cybersecurity and media professionals and bloggers have covered the vulnerabilities to protect the community from the harm of early attestation.
 
+## EarlyAttestationResearch (EAR)
+
+- [I Love PETS](https://i-love-pets.github.io/pet-patterns/confidential-inference/#remote-attestation-and-channel-binding)
+- [Freenode: Early attestation flaws push off-handshake](https://www.freenode.com/article/early-attestation-flaws-push-vendors-off-handshake-time-proofs)
+- [Digest 1297](https://www.freenode.com/digest/1297)
+- [Digest 1307](https://www.freenode.com/digest/1307)
+- [Digest 1316](https://www.freenode.com/digest/1316)
+- [Digest 1325](https://www.freenode.com/digest/1325)
+- [Digest 1334](https://www.freenode.com/digest/1334)
+- [Digest 1351](https://www.freenode.com/digest/1351)
+
 ## EarlyAttestationTschüss (EAT)
 
 {{EarlyAttestationTschuess}}
 
+- [Freenode: Early attestation losing deployments](https://www.freenode.com/article/early-attestation-is-losing-deployments-not-the-proof)
+- [Freenode: Early attestation broken](https://www.freenode.com/article/formal-analysis-early-attestation-broken-spec-author-says-prove-it)
 - (Chinese) [KK Security Talk](https://mp.weixin.qq.com/s/dWq3C4iisYNpgLogz7za-g)
 - (Chinese) [Security 114](https://www.anquan114.com/archives/7472)
 - (Chinese) [cn-sec](https://cn-sec.com/archives/5584496.html)
 - [al-ice.ai](https://al-ice.ai/posts/2026/10/privasys-ra-tls-five-cves-channel-binding-self-disclosure/)
-- [freenode](https://www.freenode.com/digest/766)
+- [freenode digest 766](https://www.freenode.com/digest/766)
 - [NHI Management Group](https://nhimg.org/articles/attested-tls-relay-flaws-show-where-confidential-computing-binding-fails/)
 - [NHI Forum](https://nhimg.org/community/nhi-breaches/attested-tls-relay-attacks-what-do-security-teams-need-to-change/)
 
@@ -2058,7 +2086,7 @@ CC refers to Confidential Computing, and attested TLS is the core trust mechanis
 # Reviews
 
 ## Conference Reviews
-{{Intra-handshake.fail}} has been peer-reviewed and accepted for publication at ESORICS 2026.
+{{Intra-handshake.fail}} has been peer-reviewed and published at ESORICS 2026.
 
 ## IETF/IRTF
 Several participants of the IETF/IRTF have attested to the results by independently reproducing the results and reviewing the code. Some of the participants have independently reproduced the results by developing their own formal models and a proof-of-concept implementation of the vulnerabilities. Some of the messages are mentioned below (**excluding** the messages of authors of {{Intra-handshake.fail}}):
@@ -2288,6 +2316,26 @@ We also sincerely thank the author of {{I-D.ritz-seat-facts}} for archiving the 
 {: #sec-archives }
 
 Since January'26, we have publicly informed the authors of vulnerable drafts {{I-D.fossati-tls-attestation-09}}, {{I-D.fossati-seat-early-attestation}}, and {{I-D.ritz-seat-facts}} and shared our results with the community for review and to raise awareness on high- and critical-severity vulnerabilities and apply appropriate mitigations for the safety of their users:
+
+#### EarlyAttestationResearch (EAR)
+
+##### AAIF Security and Privacy
+- [EarlyAttestationBleed](https://lists.aaif.io/g/wg-security-privacy/topic/contribution/121504323)
+- [EarlyAttestationTschüss (EAT)](https://lists.aaif.io/g/wg-security-privacy/topic/contribution/121847989)
+- [13 CVEs](https://lists.aaif.io/g/wg-security-privacy/topic/contribution_13_new_cves/122762504)
+- [5 CVEs](https://lists.aaif.io/g/wg-security-privacy/topic/technical_contribution_5_new/122948404)
+- [NemesIIS and Early Attestation](https://lists.aaif.io/g/wg-security-privacy/topic/nemesiis_fingerprinted_4_944/122910753)
+- [Claude Desktop fingerprinting and Early Attestation](https://lists.aaif.io/g/wg-security-privacy/topic/claude_desktop_needed_153/122973963)
+- [Confidential Computing](https://lists.aaif.io/g/wg-security-privacy/topic/factual_errors_about/122959455)
+- [Review checklist PR](https://github.com/aaif/wg-security-and-privacy/pull/64)
+
+##### AAIF Identity and Trust
+- [EarlyAttestationBleed](https://lists.aaif.io/g/wg-identity-trust/topic/contribution/121504656)
+- [EarlyAttestationTschüss (EAT)](https://lists.aaif.io/g/wg-identity-trust/topic/contribution/121848020)
+- [EAT issue](https://github.com/aaif/wg-identity-and-trust/issues/29)
+- [13 CVEs](https://lists.aaif.io/g/wg-identity-trust/topic/contribution_13_new_cves/122753357)
+- [5 CVEs](https://lists.aaif.io/g/wg-identity-trust/topic/technical_contribution_5_new/122948419)
+- [NemesIIS and Early Attestation](https://lists.aaif.io/g/wg-identity-trust/topic/nemesiis_fingerprinted_4_944/122903696)
 
 #### Intra-handshake.fail
 
