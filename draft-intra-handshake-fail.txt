@@ -14,52 +14,52 @@ Expires: 6 July 2027                                           CoreWeave
                                                              Independent
                                                                  H. Song
                        Shanghai Guan An Information Technology Co., Ltd.
+                                                          I. Aboubakarov
+                                                             Independent
                                                               K. Ercihan
                                                                   Switch
                                                           D. K. A. Küçük
                                                  DPhil Oxford University
-                                                             B. Morrison
-                                                  Alter Meridian Pty Ltd
-                                                            S. Bellemare
-                                                           Sureshot Labs
                                                         E. C. M. Willems
                                                              Independent
                                                                  T. Tsou
                                               SVP, AI Ecosystem, Bitdeer
-                                                           J. D. SAINTEN
-                                   Independent Corporate Risk Consultant
-                                                            M. Brighindi
-                                                               PHI-OMEGA
-                                                     M. Quintyne-Collins
-                                      HashCloak Inc and Stoffel Labs Inc
-                                                              I. Schrock
-                                                   EMILIA Protocol, Inc.
-                                                          I. Aboubakarov
-                                                             Independent
-                                                                  A. Gul
-                                              Birmingham City University
-                                                              V. Malladi
-                                                                  Verily
-                                                               A. Dinesh
-                                                               StarkWare
-                                                           R. J. Scheier
-                                                            Global Brain
-                                                            P. K. Dubasi
-                                                               LASR Labs
-                                                                 X. Zhao
-                                                               SynomosAI
-                                                            T. Chekrouba
-                                                             Independent
-                                                                 M. Kara
-                                      Ankara Yildirim Beyazit University
                                                                  C. Leal
                                                                Proofable
+                                                             B. Morrison
+                                                  Alter Meridian Pty Ltd
+                                                            M. Brighindi
+                                                               PHI-OMEGA
+                                                              V. Malladi
+                                                                  Verily
+                                                           R. J. Scheier
+                                                            Global Brain
+                                                                 X. Zhao
+                                                               SynomosAI
+                                                               A. Dinesh
+                                                               StarkWare
+                                                            P. K. Dubasi
+                                                               LASR Labs
                                                             G. D. Butler
                                   TA-14 Authority Governance Institution
                                                                  K. June
                                                                    Udibo
                                                                  J. Wang
                                                                      Ond
+                                                            T. Chekrouba
+                                                             Independent
+                                                                 M. Kara
+                                      Ankara Yildirim Beyazit University
+                                                              I. Schrock
+                                                   EMILIA Protocol, Inc.
+                                                            S. Bellemare
+                                                           Sureshot Labs
+                                                                  A. Gul
+                                              Birmingham City University
+                                                     M. Quintyne-Collins
+                                      HashCloak Inc and Stoffel Labs Inc
+                                                           J. D. SAINTEN
+                                   Independent Corporate Risk Consultant
                                                           2 January 2027
 
 
@@ -5709,6 +5709,12 @@ Authors' Addresses
    Email: havan12050544@gmail.com
 
 
+   Islam Aboubakarov
+   Independent
+   France
+   Email: islamaboubakarov@yahoo.com
+
+
    Kaya Ercihan
    Switch
    CH- Zurich
@@ -5719,17 +5725,6 @@ Authors' Addresses
    Dr Kubilay Ahmet Küçük
    DPhil Oxford University
    Email: dr.kucuk@oxfordalumni.org
-
-
-   Blake Morrison
-   Alter Meridian Pty Ltd
-   Email: blake@truealter.com
-
-
-   Sylvain Bellemare
-   Sureshot Labs
-   Japan
-   Email: sbellem@gmail.com
 
 
    Eva C. M. Willems
@@ -5743,11 +5738,14 @@ Authors' Addresses
    Email: tinatsou6@gmail.com
 
 
-   Justin DESSENNES SAINTEN
-   Independent Corporate Risk Consultant
-   Paris
-   France
-   Email: dessennes_sainten@msn.com
+   Chris Leal
+   Proofable
+   Email: chris@proofable.me
+
+
+   Blake Morrison
+   Alter Meridian Pty Ltd
+   Email: blake@truealter.com
 
 
    Massimiliano Brighindi
@@ -5757,39 +5755,11 @@ Authors' Addresses
    Email: phiomega.runtime@gmail.com
 
 
-   Mikerah Quintyne-Collins
-   HashCloak Inc and Stoffel Labs Inc
-   Canada
-   Email: mikerah@hashcloak.com
-
-
-   Iman Schrock
-   EMILIA Protocol, Inc.
-   Email: team@emiliaprotocol.ai
-
-
-   Islam Aboubakarov
-   Independent
-   France
-   Email: islamaboubakarov@yahoo.com
-
-
-   Ammara Gul
-   Birmingham City University
-   United Kingdom
-   Email: ammara.gul@bcu.ac.uk
-
-
    Venkat Malladi
    Verily
    Dallas, TX,  75019
    United States of America
    Email: vmalladi@verily.com
-
-
-   Adithya Dinesh
-   StarkWare
-   Email: adithya@starkware.co
 
 
    Ruth Jo. Scheier
@@ -5798,31 +5768,19 @@ Authors' Addresses
    Email: jo.scheier.rjs@gmail.com
 
 
-   Pavan Kumar Dubasi
-   LASR Labs
-   Email: pavan.dubasi2024@gmail.com
-
-
    Xinghua Zhao
    SynomosAI
    Email: zhaoxinghua09@gmail.com
 
 
-   Tinhinane Chekrouba
-   Independent
-   Email: t_chekrouba@estin.dz
+   Adithya Dinesh
+   StarkWare
+   Email: adithya@starkware.co
 
 
-   Melihcan Kara
-   Ankara Yildirim Beyazit University
-   06000 Ankara/
-   Türkiye
-   Email: melihcankara26@aybu.edu.tr
-
-
-   Chris Leal
-   Proofable
-   Email: chris@proofable.me
+   Pavan Kumar Dubasi
+   LASR Labs
+   Email: pavan.dubasi2024@gmail.com
 
 
    Greggory Don Butler
@@ -5839,3 +5797,45 @@ Authors' Addresses
    Ond
    Canada
    Email: jw@ond.cc
+
+
+   Tinhinane Chekrouba
+   Independent
+   Email: t_chekrouba@estin.dz
+
+
+   Melihcan Kara
+   Ankara Yildirim Beyazit University
+   06000 Ankara/
+   Türkiye
+   Email: melihcankara26@aybu.edu.tr
+
+
+   Iman Schrock
+   EMILIA Protocol, Inc.
+   Email: team@emiliaprotocol.ai
+
+
+   Sylvain Bellemare
+   Sureshot Labs
+   Japan
+   Email: sbellem@gmail.com
+
+
+   Ammara Gul
+   Birmingham City University
+   United Kingdom
+   Email: ammara.gul@bcu.ac.uk
+
+
+   Mikerah Quintyne-Collins
+   HashCloak Inc and Stoffel Labs Inc
+   Canada
+   Email: mikerah@hashcloak.com
+
+
+   Justin DESSENNES SAINTEN
+   Independent Corporate Risk Consultant
+   Paris
+   France
+   Email: dessennes_sainten@msn.com
